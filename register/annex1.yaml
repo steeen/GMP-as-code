@@ -1,0 +1,199 @@
+# Eisenregister — EU GMP Annex 1 (2022), tak 1: classificatie en environmental monitoring
+# Structuur losjes naar NIST OSCAL: catalogus -> groepen -> controles (eisen) met parameters.
+# Dit bestand is de ENIGE specificatie voor de implementaties (DMN en Python-referentie).
+# Limietwaarden staan niet hier maar in bron/tabellen.yaml; eisen verwijzen ernaar.
+
+catalogus:
+  id: EU-GMP-A1-2022
+  titel: "EU GMP Annex 1 (2022) — classificatie en environmental monitoring"
+  bron: bron/tabellen.yaml
+  versie_register: "0.1.0"
+  status: concept
+
+conventies:
+  graden: [A, B, C, D]
+  toestanden: [rust, operatie]          # at rest / in operation
+  deeltjesgroottes: ["0.5", "5.0"]      # >= 0,5 um en >= 5 um
+  methoden_viabel: [lucht, bezinkplaat, contactplaat, handschoen]
+  vergelijking: "Een meting is conform zolang ze kleiner dan of gelijk aan de limiet is. Boven de limiet is een overschrijding. Gelijk aan de limiet is dus conform."
+  no_growth: "Limiet 0 betekent 'no growth': elke telling >= 1 is een overschrijding."
+  uitkomsten:
+    classificatie: [conform, niet_conform, geen_limiet_ccs, limiet_niet_vastgelegd, ongeldige_invoer]
+    monitoring: [binnen_limieten, alert_excursie, actie_excursie, geen_limiet, limiet_niet_vastgelegd, ongeldige_invoer]
+    kwalificatie: [conform, niet_conform, ongeldige_invoer]
+    requalificatie: [geldig, verlopen, ongeldige_invoer]
+    reeks: [geen_signaal, onderzoeken, actie_excursie, parameter_ontbreekt, ongeldige_invoer]
+    clean_up: [binnen_richtwaarde, boven_richtwaarde, ongeldige_invoer]
+  ongeldige_invoer: "Onbekende graad, toestand, grootte of methode, een negatieve telling of een ongeldige parameter geeft altijd 'ongeldige_invoer' en niets anders."
+
+eisen:
+
+  - id: A1-CLS-01
+    titel: "Classificatie op totale deeltjes volgens Tabel 1"
+    bron: {paragraaf: "4.27", tabel: tabel_1}
+    type: numerieke_limiet
+    uitvoerbaar: true
+    beslissing: classificatie
+    invoer:
+      graad: "A|B|C|D"
+      toestand: "rust|operatie"
+      grootte: "0.5|5.0"
+      concentratie: "geheel getal >= 0, deeltjes per m3"
+      bedrijfslimiet: "optioneel, geheel getal > 0; alleen gebruikt voor cellen met voetnoot (b)"
+    regel: |
+      1. Valideer de invoer; fout -> ongeldige_invoer. Een bedrijfslimiet <= 0 -> ongeldige_invoer.
+      2. Zoek de limiet in tabel_1 voor (graad, toestand, grootte).
+      3. Is de limiet een getal: concentratie <= limiet -> conform, anders niet_conform. Een eventuele bedrijfslimiet wordt hier genegeerd.
+      4. Is de cel 'not specified (a)' (A 5.0 rust en operatie, B 5.0 rust): geen_limiet_ccs.
+      5. Is de cel 'not predetermined (b)' (D operatie, beide groottes): met bedrijfslimiet -> vergelijk zoals in stap 3; zonder -> limiet_niet_vastgelegd.
+
+  - id: A1-QUAL-01
+    titel: "Microbiële limieten tijdens kwalificatie volgens Tabel 2"
+    bron: {paragraaf: "4.31", tabel: tabel_2}
+    type: numerieke_limiet
+    uitvoerbaar: true
+    beslissing: kwalificatie
+    invoer:
+      graad: "A|B|C|D"
+      methode: "lucht|bezinkplaat|contactplaat"
+      cfu: "geheel getal >= 0"
+    regel: |
+      1. Valideer; 'handschoen' komt niet voor in Tabel 2 -> ongeldige_invoer.
+      2. cfu <= limiet uit tabel_2 -> conform, anders niet_conform.
+
+  - id: A1-REQ-01
+    titel: "Maximaal requalificatie-interval"
+    bron: {paragraaf: "4.32", tabel: termijnen.requalificatie}
+    type: termijn
+    uitvoerbaar: true
+    beslissing: requalificatie
+    invoer:
+      graad: "A|B|C|D"
+      datum_laatste: "ISO-datum JJJJ-MM-DD van de laatste (re)kwalificatie"
+      datum_evaluatie: "ISO-datum JJJJ-MM-DD waarop de status bepaald wordt"
+    uitvoer_extra:
+      vervaldatum: "ISO-datum"
+    regel: |
+      1. Valideer; datum_evaluatie vóór datum_laatste -> ongeldige_invoer.
+      2. vervaldatum = datum_laatste + N kalendermaanden (N = 6 voor A en B, 12 voor C en D).
+         Bestaat die dag niet in de doelmaand, neem de laatste dag van die maand (31-08 + 6 maanden = 28-02 of 29-02).
+      3. datum_evaluatie <= vervaldatum -> geldig, anders verlopen.
+      4. Bij ongeldige_invoer is vervaldatum leeg.
+
+  - id: A1-CU-01
+    titel: "Clean-up naar rustlimieten"
+    bron: {paragraaf: "4.29", tabel: termijnen.clean_up}
+    type: richtwaarde
+    uitvoerbaar: true
+    beslissing: clean_up
+    invoer:
+      minuten: "getal >= 0"
+    regel: |
+      minuten < 20 -> binnen_richtwaarde, anders boven_richtwaarde (20 zelf is dus boven_richtwaarde, want de richtwaarde is 'minder dan 20').
+      Een richtwaarde is geen harde limiet: boven_richtwaarde vraagt een verantwoording in de kwalificatie, geen afkeuring.
+
+  - id: A1-EM-01
+    titel: "Monitoring totale deeltjes: actielimiet volgens Tabel 5 en alertniveau"
+    bron: {paragraaf: "9.15, 9.9, 9.10", tabel: tabel_5}
+    type: numerieke_limiet
+    uitvoerbaar: true
+    beslissing: monitoring_deeltjes
+    invoer:
+      graad: "A|B|C|D"
+      toestand: "rust|operatie"
+      grootte: "0.5|5.0"
+      concentratie: "geheel getal >= 0, deeltjes per m3"
+      strengere_actielimiet: "optioneel, geheel getal >= 0; bedrijfseigen actielimiet (9.9: strenger mag)"
+      alertniveau: "optioneel, geheel getal >= 0; bedrijfseigen (9.9, 9.10)"
+    regel: |
+      1. Valideer de invoer.
+      2. Tabellimiet T = tabel_5 voor (graad, toestand, grootte).
+      3. Effectieve actielimiet L:
+         - T is een getal en er is geen strengere_actielimiet: L = T.
+         - T is een getal en strengere_actielimiet S is gegeven: S > T -> ongeldige_invoer (een bedrijfslimiet mag niet ruimer zijn); anders L = S.
+         - T is 'not predetermined' (D operatie): L = S indien gegeven, anders -> limiet_niet_vastgelegd (stop).
+      4. Alertniveau gegeven en alertniveau > L -> ongeldige_invoer.
+      5. concentratie > L -> actie_excursie.
+      6. Anders: alertniveau gegeven en concentratie > alertniveau -> alert_excursie.
+      7. Anders -> binnen_limieten.
+
+  - id: A1-EM-02
+    titel: "Monitoring viabele contaminatie: actielimiet volgens Tabel 6 en alertniveau"
+    bron: {paragraaf: "9.30, 9.9, 9.10", tabel: tabel_6}
+    type: numerieke_limiet
+    uitvoerbaar: true
+    beslissing: monitoring_viabel
+    invoer:
+      graad: "A|B|C|D"
+      methode: "lucht|bezinkplaat|contactplaat|handschoen"
+      cfu: "geheel getal >= 0"
+      strengere_actielimiet: "optioneel, geheel getal >= 0"
+      alertniveau: "optioneel, geheel getal >= 0"
+    regel: |
+      1. Valideer de invoer.
+      2. Tabellimiet T = tabel_6 voor (graad, methode).
+      3. T is leeg (handschoen in C of D) -> geen_limiet (stop).
+      4. Graad A: een alertniveau of strengere_actielimiet is zinloos bij 'no growth' (9.10 voorziet alertniveaus voor grade A alleen bij totale deeltjes) -> ongeldige_invoer als een van beide gegeven is.
+      5. Effectieve actielimiet L = T, of S als strengere_actielimiet S gegeven is (S > T -> ongeldige_invoer).
+      6. Alertniveau gegeven en alertniveau > L -> ongeldige_invoer.
+      7. cfu > L -> actie_excursie; anders alertniveau gegeven en cfu > alertniveau -> alert_excursie; anders binnen_limieten.
+
+  - id: A1-EM-03
+    titel: "Opvolging na een monitoringresultaat"
+    bron: {paragraaf: "9.13, tabel 6 voetnoot (c), tabel 5 voetnoot (a)"}
+    type: beslislogica
+    uitvoerbaar: true
+    beslissing: opvolging
+    invoer:
+      uitkomst: "een uitkomst van A1-EM-01, A1-EM-02 of A1-EM-04"
+    uitvoer: "lijst van vereiste acties, in deze vaste volgorde"
+    regel: |
+      actie_excursie        -> [root_cause_onderzoek, impactbeoordeling_batches, capa]
+      onderzoeken           -> [root_cause_onderzoek]
+      alert_excursie        -> [beoordeling_en_opvolging]
+      limiet_niet_vastgelegd-> [limiet_vastleggen_risicobeoordeling]
+      binnen_limieten       -> []
+      geen_signaal          -> []
+      geen_limiet           -> []
+      andere waarde         -> ongeldige_invoer
+
+  - id: A1-EM-04
+    titel: "Reeks van lage tellingen >= 5 um in grade A"
+    bron: {paragraaf: "9.15, tabel 5 noot 2"}
+    gebruikt_limiet_van: A1-EM-01   # actielimiet grade A, 5 um = tabel_5 A.operatie_5_0 (29)
+    type: open_norm_geparametriseerd
+    uitvoerbaar: true
+    beslissing: reeks_grade_a
+    invoer:
+      tellingen: "lijst van gehele getallen >= 0, deeltjes >= 5 um per m3, in tijdsvolgorde"
+      drempel_opeenvolgend: "geheel getal >= 2; bedrijfsparameter die 'opeenvolgende of regelmatige lage tellingen' concreet maakt"
+    regel: |
+      1. Valideer; lege lijst of negatieve telling -> ongeldige_invoer; drempel gegeven maar < 2 -> ongeldige_invoer.
+      2. Een telling > de actielimiet voor grade A, 5 um, in operatie uit tabel_5 (29) -> actie_excursie (gaat voor alles behalve ongeldige_invoer).
+      3. Geen drempel_opeenvolgend gegeven -> parameter_ontbreekt.
+      4. Minstens drempel_opeenvolgend opeenvolgende tellingen > 0 -> onderzoeken.
+      5. Anders -> geen_signaal.
+    open_norm: "Annex 1 definieert 'regular' niet. Alleen het opeenvolgende patroon is uitvoerbaar gemaakt; 'regelmatig maar niet opeenvolgend' blijft een beoordeling door QA."
+
+  # --- Niet-uitvoerbare eisen: opgenomen voor volledige traceerbaarheid ---
+
+  - id: A1-EM-05
+    titel: "Alert- en actieniveaus instellen en periodiek herzien"
+    bron: {paragraaf: "9.9, 9.10"}
+    type: open_norm
+    uitvoerbaar: false
+    invulling: "Bedrijfseigen: alertniveaus en strengere actielimieten worden als parameter aan A1-EM-01 en A1-EM-02 meegegeven. Herzieningsfrequentie vastleggen in de SOP voor environmental monitoring."
+
+  - id: A1-EM-06
+    titel: "Trends bewaken"
+    bron: {paragraaf: "9.11"}
+    type: open_norm
+    uitvoerbaar: false
+    invulling: "Gedeeltelijk afgedekt door A1-EM-04 (opeenvolgende lage tellingen). Toenemende excursies, gemeenschappelijke oorzaken en veranderingen in de flora vragen een periodieke trendanalyse door QA."
+
+  - id: A1-EM-07
+    titel: "Continue monitoring van grade A met alarmering"
+    bron: {paragraaf: "9.17"}
+    type: procesvereiste
+    uitvoerbaar: false
+    invulling: "Systeemeis voor het monitoringsysteem (EMS): continue meting van >= 0,5 en >= 5 um bij minstens 28 l/min, alarm bij overschrijding van het alertniveau. Te toetsen in de systeemkwalificatie, niet met deze regels."

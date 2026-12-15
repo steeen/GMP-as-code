@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a1_em_03" name="A1-EM-03 Opvolging na een monitoringresultaat" namespace="https://gmp-als-code/annex1/a1_em_03">
+  <description>Eis A1-EM-03 uit register/annex1.yaml. Beslissing 'opvolging'. De acties staan in de vaste volgorde van het register.</description>
+  <decision id="opvolging" name="Opvolging (A1-EM-03)">
+    <description>Vereiste acties per monitoringuitkomst (9.13, Tabel 6 voetnoot c, Tabel 5 voetnoot a). Elke andere waarde -&gt; ongeldige_invoer.</description>
+    <informationRequirement id="ir_opvolging__in_uitkomst"><requiredInput href="#in_uitkomst"/></informationRequirement>
+    <decisionTable id="dt_opvolging" hitPolicy="FIRST">
+      <input id="inp_1" label="uitkomst"><inputExpression id="ie_2" typeRef="string"><text>uitkomst</text></inputExpression></input>
+      <output id="out_3" label="acties" name="acties"/>
+      <output id="out_4" label="resultaat" name="resultaat" typeRef="string"/>
+      <rule id="regel_5">
+        <description>Actie-excursie</description>
+        <inputEntry id="ie_6"><text>"actie_excursie"</text></inputEntry>
+        <outputEntry id="oe_7"><text>["root_cause_onderzoek", "impactbeoordeling_batches", "capa"]</text></outputEntry>
+        <outputEntry id="oe_8"><text>"acties"</text></outputEntry>
+      </rule>
+      <rule id="regel_9">
+        <description>Reeks lage tellingen</description>
+        <inputEntry id="ie_10"><text>"onderzoeken"</text></inputEntry>
+        <outputEntry id="oe_11"><text>["root_cause_onderzoek"]</text></outputEntry>
+        <outputEntry id="oe_12"><text>"acties"</text></outputEntry>
+      </rule>
+      <rule id="regel_13">
+        <description>Alert-excursie</description>
+        <inputEntry id="ie_14"><text>"alert_excursie"</text></inputEntry>
+        <outputEntry id="oe_15"><text>["beoordeling_en_opvolging"]</text></outputEntry>
+        <outputEntry id="oe_16"><text>"acties"</text></outputEntry>
+      </rule>
+      <rule id="regel_17">
+        <description>Grade D in operatie zonder limiet</description>
+        <inputEntry id="ie_18"><text>"limiet_niet_vastgelegd"</text></inputEntry>
+        <outputEntry id="oe_19"><text>["limiet_vastleggen_risicobeoordeling"]</text></outputEntry>
+        <outputEntry id="oe_20"><text>"acties"</text></outputEntry>
+      </rule>
+      <rule id="regel_21">
+        <description>Geen actie</description>
+        <inputEntry id="ie_22"><text>"binnen_limieten"</text></inputEntry>
+        <outputEntry id="oe_23"><text>[]</text></outputEntry>
+        <outputEntry id="oe_24"><text>"acties"</text></outputEntry>
+      </rule>
+      <rule id="regel_25">
+        <description>Geen actie</description>
+        <inputEntry id="ie_26"><text>"geen_signaal"</text></inputEntry>
+        <outputEntry id="oe_27"><text>[]</text></outputEntry>
+        <outputEntry id="oe_28"><text>"acties"</text></outputEntry>
+      </rule>
+      <rule id="regel_29">
+        <description>Geen actie</description>
+        <inputEntry id="ie_30"><text>"geen_limiet"</text></inputEntry>
+        <outputEntry id="oe_31"><text>[]</text></outputEntry>
+        <outputEntry id="oe_32"><text>"acties"</text></outputEntry>
+      </rule>
+      <rule id="regel_33">
+        <description>Andere waarde</description>
+        <inputEntry id="ie_34"><text>-</text></inputEntry>
+        <outputEntry id="oe_35"><text>null</text></outputEntry>
+        <outputEntry id="oe_36"><text>"ongeldige_invoer"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_uitkomst" name="uitkomst"><variable id="var_uitkomst" name="uitkomst" typeRef="string"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a1_em_03">
+      <dmndi:DMNShape id="shape_opvolging" dmnElementRef="opvolging"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_uitkomst" dmnElementRef="in_uitkomst"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_opvolging__in_uitkomst" dmnElementRef="ir_opvolging__in_uitkomst"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

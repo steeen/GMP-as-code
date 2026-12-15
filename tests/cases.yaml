@@ -1,0 +1,2570 @@
+# Gegenereerd door tests/genereer_cases.py — niet met de hand aanpassen.
+cases:
+- id: A1-CLS-01-001
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 A rust 0.5 um: onder limiet 3520'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3519
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-002
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 A rust 0.5 um: op limiet 3520'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3520
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-003
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 A rust 0.5 um: boven limiet 3520'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3521
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-004
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 A operatie 0.5 um: onder limiet 3520'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3519
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-005
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 A operatie 0.5 um: op limiet 3520'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3520
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-006
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 A operatie 0.5 um: boven limiet 3520'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3521
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-007
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B rust 0.5 um: onder limiet 3520'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3519
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-008
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B rust 0.5 um: op limiet 3520'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3520
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-009
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B rust 0.5 um: boven limiet 3520'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3521
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-010
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B operatie 0.5 um: onder limiet 352000'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 351999
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-011
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B operatie 0.5 um: op limiet 352000'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 352000
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-012
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B operatie 0.5 um: boven limiet 352000'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 352001
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-013
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B operatie 5.0 um: onder limiet 2930'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 2929
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-014
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B operatie 5.0 um: op limiet 2930'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 2930
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-015
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 B operatie 5.0 um: boven limiet 2930'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 2931
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-016
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C rust 0.5 um: onder limiet 352000'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 351999
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-017
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C rust 0.5 um: op limiet 352000'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 352000
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-018
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C rust 0.5 um: boven limiet 352000'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 352001
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-019
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C operatie 0.5 um: onder limiet 3520000'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3519999
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-020
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C operatie 0.5 um: op limiet 3520000'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3520000
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-021
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C operatie 0.5 um: boven limiet 3520000'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3520001
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-022
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C rust 5.0 um: onder limiet 2930'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 2929
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-023
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C rust 5.0 um: op limiet 2930'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 2930
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-024
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C rust 5.0 um: boven limiet 2930'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 2931
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-025
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C operatie 5.0 um: onder limiet 29300'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 29299
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-026
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C operatie 5.0 um: op limiet 29300'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 29300
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-027
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 C operatie 5.0 um: boven limiet 29300'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 29301
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-028
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 D rust 0.5 um: onder limiet 3520000'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3519999
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-029
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 D rust 0.5 um: op limiet 3520000'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3520000
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-030
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 D rust 0.5 um: boven limiet 3520000'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3520001
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-031
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 D rust 5.0 um: onder limiet 29300'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 29299
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-032
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 D rust 5.0 um: op limiet 29300'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 29300
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-033
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'Tabel 1 D rust 5.0 um: boven limiet 29300'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 29301
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-034
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'A rust 5 um: not specified (a)'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 10
+  verwacht:
+    uitkomst: geen_limiet_ccs
+- id: A1-CLS-01-035
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'A operatie 5 um: not specified (a)'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 10
+  verwacht:
+    uitkomst: geen_limiet_ccs
+- id: A1-CLS-01-036
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'B rust 5 um: not specified (a)'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 10
+  verwacht:
+    uitkomst: geen_limiet_ccs
+- id: A1-CLS-01-037
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: Bedrijfslimiet geldt niet voor cellen met voetnoot (a)
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 0
+    bedrijfslimiet: 20
+  verwacht:
+    uitkomst: geen_limiet_ccs
+- id: A1-CLS-01-038
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: D operatie 0.5 um zonder bedrijfslimiet
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 1000
+  verwacht:
+    uitkomst: limiet_niet_vastgelegd
+- id: A1-CLS-01-039
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: D operatie 5.0 um zonder bedrijfslimiet
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 1000
+  verwacht:
+    uitkomst: limiet_niet_vastgelegd
+- id: A1-CLS-01-040
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'D operatie: op de bedrijfslimiet'
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 5000000
+    bedrijfslimiet: 5000000
+  verwacht:
+    uitkomst: conform
+- id: A1-CLS-01-041
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: 'D operatie: boven de bedrijfslimiet'
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 5000001
+    bedrijfslimiet: 5000000
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-042
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: Bedrijfslimiet wordt genegeerd bij een cel met getal
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 352001
+    bedrijfslimiet: 9999999
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-CLS-01-043
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: Onbekende graad
+  invoer:
+    graad: E
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 1
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-CLS-01-044
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: Onbekende toestand
+  invoer:
+    graad: A
+    toestand: stilstand
+    grootte: '0.5'
+    concentratie: 1
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-CLS-01-045
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: Onbekende grootte
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '1.0'
+    concentratie: 1
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-CLS-01-046
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: Negatieve concentratie
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '0.5'
+    concentratie: -1
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-CLS-01-047
+  eis: A1-CLS-01
+  beslissing: classificatie
+  omschrijving: Bedrijfslimiet 0
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 1
+    bedrijfslimiet: 0
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-QUAL-01-001
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 A lucht: op limiet 0'
+  invoer:
+    graad: A
+    methode: lucht
+    cfu: 0
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-002
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 A lucht: boven limiet 0'
+  invoer:
+    graad: A
+    methode: lucht
+    cfu: 1
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-003
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 A bezinkplaat: op limiet 0'
+  invoer:
+    graad: A
+    methode: bezinkplaat
+    cfu: 0
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-004
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 A bezinkplaat: boven limiet 0'
+  invoer:
+    graad: A
+    methode: bezinkplaat
+    cfu: 1
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-005
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 A contactplaat: op limiet 0'
+  invoer:
+    graad: A
+    methode: contactplaat
+    cfu: 0
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-006
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 A contactplaat: boven limiet 0'
+  invoer:
+    graad: A
+    methode: contactplaat
+    cfu: 1
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-007
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B lucht: onder limiet 10'
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: 9
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-008
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B lucht: op limiet 10'
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: 10
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-009
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B lucht: boven limiet 10'
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: 11
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-010
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B bezinkplaat: onder limiet 5'
+  invoer:
+    graad: B
+    methode: bezinkplaat
+    cfu: 4
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-011
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B bezinkplaat: op limiet 5'
+  invoer:
+    graad: B
+    methode: bezinkplaat
+    cfu: 5
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-012
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B bezinkplaat: boven limiet 5'
+  invoer:
+    graad: B
+    methode: bezinkplaat
+    cfu: 6
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-013
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B contactplaat: onder limiet 5'
+  invoer:
+    graad: B
+    methode: contactplaat
+    cfu: 4
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-014
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B contactplaat: op limiet 5'
+  invoer:
+    graad: B
+    methode: contactplaat
+    cfu: 5
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-015
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 B contactplaat: boven limiet 5'
+  invoer:
+    graad: B
+    methode: contactplaat
+    cfu: 6
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-016
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C lucht: onder limiet 100'
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 99
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-017
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C lucht: op limiet 100'
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 100
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-018
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C lucht: boven limiet 100'
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 101
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-019
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C bezinkplaat: onder limiet 50'
+  invoer:
+    graad: C
+    methode: bezinkplaat
+    cfu: 49
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-020
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C bezinkplaat: op limiet 50'
+  invoer:
+    graad: C
+    methode: bezinkplaat
+    cfu: 50
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-021
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C bezinkplaat: boven limiet 50'
+  invoer:
+    graad: C
+    methode: bezinkplaat
+    cfu: 51
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-022
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C contactplaat: onder limiet 25'
+  invoer:
+    graad: C
+    methode: contactplaat
+    cfu: 24
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-023
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C contactplaat: op limiet 25'
+  invoer:
+    graad: C
+    methode: contactplaat
+    cfu: 25
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-024
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 C contactplaat: boven limiet 25'
+  invoer:
+    graad: C
+    methode: contactplaat
+    cfu: 26
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-025
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D lucht: onder limiet 200'
+  invoer:
+    graad: D
+    methode: lucht
+    cfu: 199
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-026
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D lucht: op limiet 200'
+  invoer:
+    graad: D
+    methode: lucht
+    cfu: 200
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-027
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D lucht: boven limiet 200'
+  invoer:
+    graad: D
+    methode: lucht
+    cfu: 201
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-028
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D bezinkplaat: onder limiet 100'
+  invoer:
+    graad: D
+    methode: bezinkplaat
+    cfu: 99
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-029
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D bezinkplaat: op limiet 100'
+  invoer:
+    graad: D
+    methode: bezinkplaat
+    cfu: 100
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-030
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D bezinkplaat: boven limiet 100'
+  invoer:
+    graad: D
+    methode: bezinkplaat
+    cfu: 101
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-031
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D contactplaat: onder limiet 50'
+  invoer:
+    graad: D
+    methode: contactplaat
+    cfu: 49
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-032
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D contactplaat: op limiet 50'
+  invoer:
+    graad: D
+    methode: contactplaat
+    cfu: 50
+  verwacht:
+    uitkomst: conform
+- id: A1-QUAL-01-033
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: 'Tabel 2 D contactplaat: boven limiet 50'
+  invoer:
+    graad: D
+    methode: contactplaat
+    cfu: 51
+  verwacht:
+    uitkomst: niet_conform
+- id: A1-QUAL-01-034
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: Handschoen komt niet voor in Tabel 2
+  invoer:
+    graad: B
+    methode: handschoen
+    cfu: 0
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-QUAL-01-035
+  eis: A1-QUAL-01
+  beslissing: kwalificatie
+  omschrijving: Negatieve telling
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: -3
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-REQ-01-001
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'A: precies op de vervaldatum'
+  invoer:
+    graad: A
+    datum_laatste: '2026-01-15'
+    datum_evaluatie: '2026-07-15'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2026-07-15'
+- id: A1-REQ-01-002
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'A: één dag na de vervaldatum'
+  invoer:
+    graad: A
+    datum_laatste: '2026-01-15'
+    datum_evaluatie: '2026-07-16'
+  verwacht:
+    uitkomst: verlopen
+    vervaldatum: '2026-07-15'
+- id: A1-REQ-01-003
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'B: ruim binnen 6 maanden'
+  invoer:
+    graad: B
+    datum_laatste: '2026-01-15'
+    datum_evaluatie: '2026-03-01'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2026-07-15'
+- id: A1-REQ-01-004
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'C: precies 12 maanden'
+  invoer:
+    graad: C
+    datum_laatste: '2026-01-15'
+    datum_evaluatie: '2027-01-15'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2027-01-15'
+- id: A1-REQ-01-005
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'D: 12 maanden en één dag'
+  invoer:
+    graad: D
+    datum_laatste: '2026-01-15'
+    datum_evaluatie: '2027-01-16'
+  verwacht:
+    uitkomst: verlopen
+    vervaldatum: '2027-01-15'
+- id: A1-REQ-01-006
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'C: 6 maanden is geen probleem'
+  invoer:
+    graad: C
+    datum_laatste: '2026-01-15'
+    datum_evaluatie: '2026-07-16'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2027-01-15'
+- id: A1-REQ-01-007
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'Maandeinde: 31 aug + 6 mnd = 28 feb'
+  invoer:
+    graad: A
+    datum_laatste: '2026-08-31'
+    datum_evaluatie: '2027-02-28'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2027-02-28'
+- id: A1-REQ-01-008
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'Maandeinde: 1 maart is te laat'
+  invoer:
+    graad: A
+    datum_laatste: '2026-08-31'
+    datum_evaluatie: '2027-03-01'
+  verwacht:
+    uitkomst: verlopen
+    vervaldatum: '2027-02-28'
+- id: A1-REQ-01-009
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 'Schrikkeljaar: 31 aug + 6 mnd = 29 feb'
+  invoer:
+    graad: B
+    datum_laatste: '2027-08-31'
+    datum_evaluatie: '2028-02-29'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2028-02-29'
+- id: A1-REQ-01-010
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 29 feb + 12 mnd = 28 feb
+  invoer:
+    graad: C
+    datum_laatste: '2028-02-29'
+    datum_evaluatie: '2029-02-28'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2029-02-28'
+- id: A1-REQ-01-011
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: 31 maart + 6 mnd = 30 sept
+  invoer:
+    graad: A
+    datum_laatste: '2026-03-31'
+    datum_evaluatie: '2026-09-30'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2026-09-30'
+- id: A1-REQ-01-012
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: Evaluatie op de dag van kwalificatie
+  invoer:
+    graad: A
+    datum_laatste: '2026-05-10'
+    datum_evaluatie: '2026-05-10'
+  verwacht:
+    uitkomst: geldig
+    vervaldatum: '2026-11-10'
+- id: A1-REQ-01-013
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: Evaluatie vóór kwalificatie
+  invoer:
+    graad: A
+    datum_laatste: '2026-05-10'
+    datum_evaluatie: '2026-05-09'
+  verwacht:
+    uitkomst: ongeldige_invoer
+    vervaldatum: null
+- id: A1-REQ-01-014
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: Ongeldige datum
+  invoer:
+    graad: A
+    datum_laatste: '2026-02-30'
+    datum_evaluatie: '2026-05-09'
+  verwacht:
+    uitkomst: ongeldige_invoer
+    vervaldatum: null
+- id: A1-REQ-01-015
+  eis: A1-REQ-01
+  beslissing: requalificatie
+  omschrijving: Onbekende graad
+  invoer:
+    graad: X
+    datum_laatste: '2026-01-01'
+    datum_evaluatie: '2026-02-01'
+  verwacht:
+    uitkomst: ongeldige_invoer
+    vervaldatum: null
+- id: A1-CU-01-001
+  eis: A1-CU-01
+  beslissing: clean_up
+  omschrijving: 0 minuten
+  invoer:
+    minuten: 0
+  verwacht:
+    uitkomst: binnen_richtwaarde
+- id: A1-CU-01-002
+  eis: A1-CU-01
+  beslissing: clean_up
+  omschrijving: onder 20
+  invoer:
+    minuten: 19
+  verwacht:
+    uitkomst: binnen_richtwaarde
+- id: A1-CU-01-003
+  eis: A1-CU-01
+  beslissing: clean_up
+  omschrijving: 19,5 minuten
+  invoer:
+    minuten: 19.5
+  verwacht:
+    uitkomst: binnen_richtwaarde
+- id: A1-CU-01-004
+  eis: A1-CU-01
+  beslissing: clean_up
+  omschrijving: precies 20 is niet 'minder dan 20'
+  invoer:
+    minuten: 20
+  verwacht:
+    uitkomst: boven_richtwaarde
+- id: A1-CU-01-005
+  eis: A1-CU-01
+  beslissing: clean_up
+  omschrijving: boven 20
+  invoer:
+    minuten: 21
+  verwacht:
+    uitkomst: boven_richtwaarde
+- id: A1-CU-01-006
+  eis: A1-CU-01
+  beslissing: clean_up
+  omschrijving: negatief
+  invoer:
+    minuten: -1
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-01-001
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A rust 0.5 um: onder actielimiet 3520'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3519
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-002
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A rust 0.5 um: op actielimiet 3520'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3520
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-003
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A rust 0.5 um: boven actielimiet 3520'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3521
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-004
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A operatie 0.5 um: onder actielimiet 3520'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3519
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-005
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A operatie 0.5 um: op actielimiet 3520'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3520
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-006
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A operatie 0.5 um: boven actielimiet 3520'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3521
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-007
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A rust 5.0 um: onder actielimiet 29'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 28
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-008
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A rust 5.0 um: op actielimiet 29'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 29
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-009
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A rust 5.0 um: boven actielimiet 29'
+  invoer:
+    graad: A
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 30
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-010
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A operatie 5.0 um: onder actielimiet 29'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 28
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-011
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A operatie 5.0 um: op actielimiet 29'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 29
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-012
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 A operatie 5.0 um: boven actielimiet 29'
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 30
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-013
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B rust 0.5 um: onder actielimiet 3520'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3519
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-014
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B rust 0.5 um: op actielimiet 3520'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3520
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-015
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B rust 0.5 um: boven actielimiet 3520'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3521
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-016
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B operatie 0.5 um: onder actielimiet 352000'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 351999
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-017
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B operatie 0.5 um: op actielimiet 352000'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 352000
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-018
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B operatie 0.5 um: boven actielimiet 352000'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 352001
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-019
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B rust 5.0 um: onder actielimiet 29'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 28
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-020
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B rust 5.0 um: op actielimiet 29'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 29
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-021
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B rust 5.0 um: boven actielimiet 29'
+  invoer:
+    graad: B
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 30
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-022
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B operatie 5.0 um: onder actielimiet 2930'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 2929
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-023
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B operatie 5.0 um: op actielimiet 2930'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 2930
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-024
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 B operatie 5.0 um: boven actielimiet 2930'
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 2931
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-025
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C rust 0.5 um: onder actielimiet 352000'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 351999
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-026
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C rust 0.5 um: op actielimiet 352000'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 352000
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-027
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C rust 0.5 um: boven actielimiet 352000'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 352001
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-028
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C operatie 0.5 um: onder actielimiet 3520000'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3519999
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-029
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C operatie 0.5 um: op actielimiet 3520000'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3520000
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-030
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C operatie 0.5 um: boven actielimiet 3520000'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 3520001
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-031
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C rust 5.0 um: onder actielimiet 2930'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 2929
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-032
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C rust 5.0 um: op actielimiet 2930'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 2930
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-033
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C rust 5.0 um: boven actielimiet 2930'
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 2931
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-034
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C operatie 5.0 um: onder actielimiet 29300'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 29299
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-035
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C operatie 5.0 um: op actielimiet 29300'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 29300
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-036
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 C operatie 5.0 um: boven actielimiet 29300'
+  invoer:
+    graad: C
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 29301
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-037
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 D rust 0.5 um: onder actielimiet 3520000'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3519999
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-038
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 D rust 0.5 um: op actielimiet 3520000'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3520000
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-039
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 D rust 0.5 um: boven actielimiet 3520000'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '0.5'
+    concentratie: 3520001
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-040
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 D rust 5.0 um: onder actielimiet 29300'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 29299
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-041
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 D rust 5.0 um: op actielimiet 29300'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 29300
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-042
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'Tabel 5 D rust 5.0 um: boven actielimiet 29300'
+  invoer:
+    graad: D
+    toestand: rust
+    grootte: '5.0'
+    concentratie: 29301
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-043
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Op het alertniveau
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 100000
+    alertniveau: 100000
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-044
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Net boven het alertniveau
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 100001
+    alertniveau: 100000
+  verwacht:
+    uitkomst: alert_excursie
+- id: A1-EM-01-045
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Op de actielimiet, boven alert
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 352000
+    alertniveau: 100000
+  verwacht:
+    uitkomst: alert_excursie
+- id: A1-EM-01-046
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Boven de actielimiet
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 352001
+    alertniveau: 100000
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-047
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Boven de strengere bedrijfslimiet
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 200000
+    strengere_actielimiet: 150000
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-048
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Op de strengere bedrijfslimiet
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 150000
+    strengere_actielimiet: 150000
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-049
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Alert onder strengere limiet
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 120000
+    strengere_actielimiet: 150000
+    alertniveau: 100000
+  verwacht:
+    uitkomst: alert_excursie
+- id: A1-EM-01-050
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Bedrijfslimiet ruimer dan de tabel
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 1
+    strengere_actielimiet: 400000
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-01-051
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Alertniveau boven de actielimiet
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 1
+    alertniveau: 400000
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-01-052
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Alert boven de strengere limiet
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 1
+    strengere_actielimiet: 100000
+    alertniveau: 120000
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-01-053
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Alert gelijk aan actielimiet is toegestaan
+  invoer:
+    graad: B
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 352000
+    alertniveau: 352000
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-054
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: A 5 um op 29
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 29
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-055
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: A 5 um op 30
+  invoer:
+    graad: A
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 30
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-056
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: D operatie zonder bedrijfslimiet
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 1000
+  verwacht:
+    uitkomst: limiet_niet_vastgelegd
+- id: A1-EM-01-057
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'D operatie: alert alleen zonder actielimiet'
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '0.5'
+    concentratie: 1000
+    alertniveau: 10
+  verwacht:
+    uitkomst: limiet_niet_vastgelegd
+- id: A1-EM-01-058
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'D operatie: op bedrijfslimiet'
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 40000
+    strengere_actielimiet: 40000
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-01-059
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'D operatie: boven bedrijfslimiet'
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 40001
+    strengere_actielimiet: 40000
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-01-060
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: 'D operatie: alert-excursie'
+  invoer:
+    graad: D
+    toestand: operatie
+    grootte: '5.0'
+    concentratie: 35000
+    strengere_actielimiet: 40000
+    alertniveau: 30000
+  verwacht:
+    uitkomst: alert_excursie
+- id: A1-EM-01-061
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Negatieve concentratie
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.5'
+    concentratie: -5
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-01-062
+  eis: A1-EM-01
+  beslissing: monitoring_deeltjes
+  omschrijving: Onbekende grootte
+  invoer:
+    graad: C
+    toestand: rust
+    grootte: '0.3'
+    concentratie: 5
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-02-001
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 A lucht: op actielimiet 0'
+  invoer:
+    graad: A
+    methode: lucht
+    cfu: 0
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-002
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 A lucht: boven actielimiet 0'
+  invoer:
+    graad: A
+    methode: lucht
+    cfu: 1
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-003
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 A bezinkplaat: op actielimiet 0'
+  invoer:
+    graad: A
+    methode: bezinkplaat
+    cfu: 0
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-004
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 A bezinkplaat: boven actielimiet 0'
+  invoer:
+    graad: A
+    methode: bezinkplaat
+    cfu: 1
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-005
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 A contactplaat: op actielimiet 0'
+  invoer:
+    graad: A
+    methode: contactplaat
+    cfu: 0
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-006
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 A contactplaat: boven actielimiet 0'
+  invoer:
+    graad: A
+    methode: contactplaat
+    cfu: 1
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-007
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 A handschoen: op actielimiet 0'
+  invoer:
+    graad: A
+    methode: handschoen
+    cfu: 0
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-008
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 A handschoen: boven actielimiet 0'
+  invoer:
+    graad: A
+    methode: handschoen
+    cfu: 1
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-009
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B lucht: onder actielimiet 10'
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: 9
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-010
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B lucht: op actielimiet 10'
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: 10
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-011
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B lucht: boven actielimiet 10'
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: 11
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-012
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B bezinkplaat: onder actielimiet 5'
+  invoer:
+    graad: B
+    methode: bezinkplaat
+    cfu: 4
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-013
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B bezinkplaat: op actielimiet 5'
+  invoer:
+    graad: B
+    methode: bezinkplaat
+    cfu: 5
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-014
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B bezinkplaat: boven actielimiet 5'
+  invoer:
+    graad: B
+    methode: bezinkplaat
+    cfu: 6
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-015
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B contactplaat: onder actielimiet 5'
+  invoer:
+    graad: B
+    methode: contactplaat
+    cfu: 4
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-016
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B contactplaat: op actielimiet 5'
+  invoer:
+    graad: B
+    methode: contactplaat
+    cfu: 5
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-017
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B contactplaat: boven actielimiet 5'
+  invoer:
+    graad: B
+    methode: contactplaat
+    cfu: 6
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-018
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B handschoen: onder actielimiet 5'
+  invoer:
+    graad: B
+    methode: handschoen
+    cfu: 4
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-019
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B handschoen: op actielimiet 5'
+  invoer:
+    graad: B
+    methode: handschoen
+    cfu: 5
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-020
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 B handschoen: boven actielimiet 5'
+  invoer:
+    graad: B
+    methode: handschoen
+    cfu: 6
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-021
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C lucht: onder actielimiet 100'
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 99
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-022
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C lucht: op actielimiet 100'
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 100
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-023
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C lucht: boven actielimiet 100'
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 101
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-024
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C bezinkplaat: onder actielimiet 50'
+  invoer:
+    graad: C
+    methode: bezinkplaat
+    cfu: 49
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-025
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C bezinkplaat: op actielimiet 50'
+  invoer:
+    graad: C
+    methode: bezinkplaat
+    cfu: 50
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-026
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C bezinkplaat: boven actielimiet 50'
+  invoer:
+    graad: C
+    methode: bezinkplaat
+    cfu: 51
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-027
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C contactplaat: onder actielimiet 25'
+  invoer:
+    graad: C
+    methode: contactplaat
+    cfu: 24
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-028
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C contactplaat: op actielimiet 25'
+  invoer:
+    graad: C
+    methode: contactplaat
+    cfu: 25
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-029
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C contactplaat: boven actielimiet 25'
+  invoer:
+    graad: C
+    methode: contactplaat
+    cfu: 26
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-030
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 C handschoen: geen limiet'
+  invoer:
+    graad: C
+    methode: handschoen
+    cfu: 3
+  verwacht:
+    uitkomst: geen_limiet
+- id: A1-EM-02-031
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D lucht: onder actielimiet 200'
+  invoer:
+    graad: D
+    methode: lucht
+    cfu: 199
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-032
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D lucht: op actielimiet 200'
+  invoer:
+    graad: D
+    methode: lucht
+    cfu: 200
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-033
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D lucht: boven actielimiet 200'
+  invoer:
+    graad: D
+    methode: lucht
+    cfu: 201
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-034
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D bezinkplaat: onder actielimiet 100'
+  invoer:
+    graad: D
+    methode: bezinkplaat
+    cfu: 99
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-035
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D bezinkplaat: op actielimiet 100'
+  invoer:
+    graad: D
+    methode: bezinkplaat
+    cfu: 100
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-036
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D bezinkplaat: boven actielimiet 100'
+  invoer:
+    graad: D
+    methode: bezinkplaat
+    cfu: 101
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-037
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D contactplaat: onder actielimiet 50'
+  invoer:
+    graad: D
+    methode: contactplaat
+    cfu: 49
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-038
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D contactplaat: op actielimiet 50'
+  invoer:
+    graad: D
+    methode: contactplaat
+    cfu: 50
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-039
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D contactplaat: boven actielimiet 50'
+  invoer:
+    graad: D
+    methode: contactplaat
+    cfu: 51
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-040
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Tabel 6 D handschoen: geen limiet'
+  invoer:
+    graad: D
+    methode: handschoen
+    cfu: 3
+  verwacht:
+    uitkomst: geen_limiet
+- id: A1-EM-02-041
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Op het alertniveau
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 50
+    alertniveau: 50
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-042
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Boven alert, onder actie
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 51
+    alertniveau: 50
+  verwacht:
+    uitkomst: alert_excursie
+- id: A1-EM-02-043
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Boven actie
+  invoer:
+    graad: C
+    methode: lucht
+    cfu: 101
+    alertniveau: 50
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-044
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Boven strengere limiet
+  invoer:
+    graad: B
+    methode: handschoen
+    cfu: 3
+    strengere_actielimiet: 2
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-02-045
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Op strengere limiet
+  invoer:
+    graad: B
+    methode: handschoen
+    cfu: 2
+    strengere_actielimiet: 2
+  verwacht:
+    uitkomst: binnen_limieten
+- id: A1-EM-02-046
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Strengere limiet ruimer dan de tabel
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: 1
+    strengere_actielimiet: 11
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-02-047
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Alert boven de actielimiet
+  invoer:
+    graad: D
+    methode: contactplaat
+    cfu: 1
+    alertniveau: 51
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-02-048
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Grade A: geen alertniveau bij viabel'
+  invoer:
+    graad: A
+    methode: lucht
+    cfu: 0
+    alertniveau: 0
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-02-049
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: 'Grade A: geen strengere limiet bij viabel'
+  invoer:
+    graad: A
+    methode: lucht
+    cfu: 0
+    strengere_actielimiet: 0
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-02-050
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Geen limiet gaat voor parameters
+  invoer:
+    graad: C
+    methode: handschoen
+    cfu: 3
+    alertniveau: 1
+  verwacht:
+    uitkomst: geen_limiet
+- id: A1-EM-02-051
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Onbekende methode
+  invoer:
+    graad: B
+    methode: neusswab
+    cfu: 0
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-02-052
+  eis: A1-EM-02
+  beslissing: monitoring_viabel
+  omschrijving: Negatieve telling
+  invoer:
+    graad: B
+    methode: lucht
+    cfu: -1
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-03-001
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Opvolging na actie_excursie
+  invoer:
+    uitkomst: actie_excursie
+  verwacht:
+    acties:
+    - root_cause_onderzoek
+    - impactbeoordeling_batches
+    - capa
+- id: A1-EM-03-002
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Opvolging na onderzoeken
+  invoer:
+    uitkomst: onderzoeken
+  verwacht:
+    acties:
+    - root_cause_onderzoek
+- id: A1-EM-03-003
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Opvolging na alert_excursie
+  invoer:
+    uitkomst: alert_excursie
+  verwacht:
+    acties:
+    - beoordeling_en_opvolging
+- id: A1-EM-03-004
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Opvolging na limiet_niet_vastgelegd
+  invoer:
+    uitkomst: limiet_niet_vastgelegd
+  verwacht:
+    acties:
+    - limiet_vastleggen_risicobeoordeling
+- id: A1-EM-03-005
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Opvolging na binnen_limieten
+  invoer:
+    uitkomst: binnen_limieten
+  verwacht:
+    acties: []
+- id: A1-EM-03-006
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Opvolging na geen_signaal
+  invoer:
+    uitkomst: geen_signaal
+  verwacht:
+    acties: []
+- id: A1-EM-03-007
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Opvolging na geen_limiet
+  invoer:
+    uitkomst: geen_limiet
+  verwacht:
+    acties: []
+- id: A1-EM-03-008
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Onbekende uitkomst 'conform'
+  invoer:
+    uitkomst: conform
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-03-009
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Onbekende uitkomst 'onbekend'
+  invoer:
+    uitkomst: onbekend
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-03-010
+  eis: A1-EM-03
+  beslissing: opvolging
+  omschrijving: Onbekende uitkomst ''
+  invoer:
+    uitkomst: ''
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-04-001
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Geen tellingen
+  invoer:
+    tellingen:
+    - 0
+    - 0
+    - 0
+    - 0
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: geen_signaal
+- id: A1-EM-04-002
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Verspreide losse tellingen
+  invoer:
+    tellingen:
+    - 0
+    - 1
+    - 0
+    - 2
+    - 0
+    - 1
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: geen_signaal
+- id: A1-EM-04-003
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Twee opeenvolgend, drempel 3
+  invoer:
+    tellingen:
+    - 0
+    - 1
+    - 2
+    - 0
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: geen_signaal
+- id: A1-EM-04-004
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Precies drie opeenvolgend
+  invoer:
+    tellingen:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 0
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: onderzoeken
+- id: A1-EM-04-005
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Vijf opeenvolgend
+  invoer:
+    tellingen:
+    - 5
+    - 5
+    - 5
+    - 5
+    - 5
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: onderzoeken
+- id: A1-EM-04-006
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Drempel 2
+  invoer:
+    tellingen:
+    - 1
+    - 1
+    drempel_opeenvolgend: 2
+  verwacht:
+    uitkomst: onderzoeken
+- id: A1-EM-04-007
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Telling op de actielimiet
+  invoer:
+    tellingen:
+    - 29
+    - 0
+    - 0
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: geen_signaal
+- id: A1-EM-04-008
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Telling boven de actielimiet
+  invoer:
+    tellingen:
+    - 30
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-04-009
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Actie-excursie gaat voor onderzoeken
+  invoer:
+    tellingen:
+    - 1
+    - 1
+    - 1
+    - 30
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-04-010
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Actie-excursie gaat voor ontbrekende parameter
+  invoer:
+    tellingen:
+    - 30
+    - 0
+  verwacht:
+    uitkomst: actie_excursie
+- id: A1-EM-04-011
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Geen drempel opgegeven
+  invoer:
+    tellingen:
+    - 1
+    - 1
+    - 1
+  verwacht:
+    uitkomst: parameter_ontbreekt
+- id: A1-EM-04-012
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Lege lijst
+  invoer:
+    tellingen: []
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-04-013
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Negatieve telling
+  invoer:
+    tellingen:
+    - 1
+    - -1
+    drempel_opeenvolgend: 3
+  verwacht:
+    uitkomst: ongeldige_invoer
+- id: A1-EM-04-014
+  eis: A1-EM-04
+  beslissing: reeks_grade_a
+  omschrijving: Drempel kleiner dan 2
+  invoer:
+    tellingen:
+    - 1
+    - 1
+    drempel_opeenvolgend: 1
+  verwacht:
+    uitkomst: ongeldige_invoer

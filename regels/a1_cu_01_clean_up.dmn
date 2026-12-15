@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a1_cu_01" name="A1-CU-01 Clean-up naar rustlimieten" namespace="https://gmp-als-code/annex1/a1_cu_01">
+  <description>Eis A1-CU-01 uit register/annex1.yaml. Beslissing 'clean_up'. Een richtwaarde is geen harde limiet: boven_richtwaarde vraagt een verantwoording in de kwalificatie, geen afkeuring.</description>
+  <decision id="clean_up_richtwaarde" name="Richtwaarde clean-up">
+    <description>Paragraaf 4.29 / tabel 5 noot 1: clean-up in minder dan 20 minuten (richtwaarde (guidance value), geen harde limiet).</description>
+    <decisionTable id="dt_clean_up_richtwaarde" hitPolicy="UNIQUE">
+      <output id="out_1" label="richtwaarde_minuten" name="richtwaarde_minuten" typeRef="number"/>
+      <rule id="regel_2">
+        <description>Richtwaarde: 'minder dan' deze waarde</description>
+        <outputEntry id="oe_3"><text>20</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="clean_up" name="Clean-up (A1-CU-01)">
+    <description>minuten &lt; richtwaarde -&gt; binnen_richtwaarde; de richtwaarde zelf is dus al boven_richtwaarde.</description>
+    <informationRequirement id="ir_clean_up__clean_up_richtwaarde"><requiredDecision href="#clean_up_richtwaarde"/></informationRequirement>
+    <informationRequirement id="ir_clean_up__in_minuten"><requiredInput href="#in_minuten"/></informationRequirement>
+    <decisionTable id="dt_clean_up" hitPolicy="FIRST">
+      <input id="inp_4" label="minuten"><inputExpression id="ie_5" typeRef="number"><text>minuten</text></inputExpression></input>
+      <output id="out_6" label="uitkomst" name="uitkomst" typeRef="string"/>
+      <rule id="regel_7">
+        <description>strikt minder dan de richtwaarde</description>
+        <inputEntry id="ie_8"><text>&lt; richtwaarde_minuten</text></inputEntry>
+        <outputEntry id="oe_9"><text>"binnen_richtwaarde"</text></outputEntry>
+      </rule>
+      <rule id="regel_10">
+        <description>gelijk aan of boven de richtwaarde</description>
+        <inputEntry id="ie_11"><text>-</text></inputEntry>
+        <outputEntry id="oe_12"><text>"boven_richtwaarde"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_minuten" name="minuten"><variable id="var_minuten" name="minuten" typeRef="number"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a1_cu_01">
+      <dmndi:DMNShape id="shape_clean_up_richtwaarde" dmnElementRef="clean_up_richtwaarde"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_clean_up" dmnElementRef="clean_up"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_minuten" dmnElementRef="in_minuten"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_clean_up__clean_up_richtwaarde" dmnElementRef="ir_clean_up__clean_up_richtwaarde"><di:waypoint x="530" y="220"/><di:waypoint x="530" y="160"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_clean_up__in_minuten" dmnElementRef="ir_clean_up__in_minuten"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

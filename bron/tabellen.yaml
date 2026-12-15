@@ -1,0 +1,87 @@
+# Tabellen uit EU GMP Annex 1 (versie 22-08-2022)
+# Bron: https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf
+# Status: waarden overgenomen via webtoegang tot de officiële PDF.
+#         Controle in code tegen de PDF zelf: OPEN (PDF nog niet beschikbaar in de werkomgeving).
+# Conventie: null = "not specified" / "not predetermined" (zie `toelichting` per cel).
+#            0 bij microbiologie = "no growth".
+
+bron:
+  document: "EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products"
+  versie: "2022-08-22"
+  url: "https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf"
+
+tabel_1:
+  titel: "Maximum permitted total particle concentration for classification"
+  paragraaf: "4.27"
+  eenheid: "deeltjes per m3"
+  waarden:
+    A: {rust_0_5: 3520,    operatie_0_5: 3520,    rust_5_0: null,  operatie_5_0: null}
+    B: {rust_0_5: 3520,    operatie_0_5: 352000,  rust_5_0: null,  operatie_5_0: 2930}
+    C: {rust_0_5: 352000,  operatie_0_5: 3520000, rust_5_0: 2930,  operatie_5_0: 29300}
+    D: {rust_0_5: 3520000, operatie_0_5: null,    rust_5_0: 29300, operatie_5_0: null}
+  toelichting:
+    A.rust_5_0: "not specified (a)"
+    A.operatie_5_0: "not specified (a)"
+    B.rust_5_0: "not specified (a)"
+    D.operatie_0_5: "not predetermined (b)"
+    D.operatie_5_0: "not predetermined (b)"
+  voetnoten:
+    a: "Classificatie met deeltjes >= 5 um kan overwogen worden waar de CCS of historische trends dat aangeven."
+    b: "Grade D in operatie: geen vooraf bepaalde limieten; de fabrikant legt ze vast op basis van een risicobeoordeling en routinedata."
+
+tabel_2:
+  titel: "Maximum limits for viable particle contamination during qualification"
+  paragraaf: "4.31"
+  waarden:
+    A: {lucht_cfu_m3: 0,   bezinkplaat_cfu_4u: 0,   contactplaat_cfu_plaat: 0}
+    B: {lucht_cfu_m3: 10,  bezinkplaat_cfu_4u: 5,   contactplaat_cfu_plaat: 5}
+    C: {lucht_cfu_m3: 100, bezinkplaat_cfu_4u: 50,  contactplaat_cfu_plaat: 25}
+    D: {lucht_cfu_m3: 200, bezinkplaat_cfu_4u: 100, contactplaat_cfu_plaat: 50}
+  onzeker:
+    - cel: "A.*"
+      reden: "Grade A-rij is verminkt in de tekstlaag; alleen 'No growth' leesbaar. Te verifiëren op de paginarender."
+
+tabel_5:
+  titel: "Maximum permitted total particle concentration for monitoring"
+  paragraaf: "9.15"
+  eenheid: "deeltjes per m3"
+  waarden:
+    A: {rust_0_5: 3520,    operatie_0_5: 3520,    rust_5_0: 29,    operatie_5_0: 29}
+    B: {rust_0_5: 3520,    operatie_0_5: 352000,  rust_5_0: 29,    operatie_5_0: 2930}
+    C: {rust_0_5: 352000,  operatie_0_5: 3520000, rust_5_0: 2930,  operatie_5_0: 29300}
+    D: {rust_0_5: 3520000, operatie_0_5: null,    rust_5_0: 29300, operatie_5_0: null}
+  toelichting:
+    D.operatie_0_5: "not predetermined (a)"
+    D.operatie_5_0: "not predetermined (a)"
+  voetnoten:
+    a: "Grade D in operatie: limieten door de fabrikant vast te leggen op basis van risicobeoordeling en routinedata."
+    noot_1: "Rustlimieten moeten gehaald worden na een korte clean-up van < 20 minuten (richtwaarde), onbemand na het einde van de operaties (zie 4.29)."
+    noot_2: "Occasionele tellingen >= 5 um in grade A kunnen vals zijn; opeenvolgende of regelmatige lage tellingen kunnen op contaminatie wijzen en moeten onderzocht worden."
+
+tabel_6:
+  titel: "Maximum action limits for viable particle contamination"
+  paragraaf: "9.30"
+  waarden:
+    A: {lucht_cfu_m3: 0,   bezinkplaat_cfu_4u: 0,   contactplaat_cfu_plaat: 0,   handschoen_cfu_handschoen: 0}
+    B: {lucht_cfu_m3: 10,  bezinkplaat_cfu_4u: 5,   contactplaat_cfu_plaat: 5,   handschoen_cfu_handschoen: 5}
+    C: {lucht_cfu_m3: 100, bezinkplaat_cfu_4u: 50,  contactplaat_cfu_plaat: 25,  handschoen_cfu_handschoen: null}
+    D: {lucht_cfu_m3: 200, bezinkplaat_cfu_4u: 100, contactplaat_cfu_plaat: 50,  handschoen_cfu_handschoen: null}
+  toelichting:
+    C.handschoen_cfu_handschoen: "geen limiet in de tabel"
+    D.handschoen_cfu_handschoen: "geen limiet in de tabel"
+  onzeker:
+    - cel: "A.bezinkplaat_cfu_4u, A.contactplaat_cfu_plaat, A.handschoen_cfu_handschoen"
+      reden: "Alleen 'No growth (c)' leesbaar in de tekstlaag. Te verifiëren op de paginarender."
+  voetnoten:
+    a: "Bezinkplaten in A en B: blootgesteld tijdens de volledige operatie, vervangen indien nodig, maximaal om de 4 uur."
+    b: "Contactplaatlimieten gelden voor oppervlakken van uitrusting, ruimte en kledij in A en B."
+    c: "Grade A: elke groei moet tot een onderzoek leiden."
+
+termijnen:
+  requalificatie:
+    paragraaf: "4.32"
+    max_interval_maanden: {A: 6, B: 6, C: 12, D: 12}
+  clean_up:
+    paragraaf: "4.29 / tabel 5 noot 1"
+    richtwaarde_minuten: 20
+    soort: "richtwaarde (guidance value), geen harde limiet"
