@@ -2,6 +2,10 @@
 
 Dit project zet een afgebakend deel van EU GMP Annex 1 (2022) om in een eisenregister, uitvoerbare beslisregels en testcases. Van elke uitkomst is te herleiden uit welke paragraaf ze komt. Dit is **tak 1**: cleanroomclassificatie en environmental monitoring.
 
+![Overzicht van het project](docs/overzicht.svg)
+
+Uitleg over de wetgeving, de vertaalkeuzes en de techniek: [docs/uitleg.md](docs/uitleg.md) (ook als [pdf](docs/uitleg.pdf)).
+
 > Dit is een leer- en demonstratieproject, geen gevalideerd GxP-systeem. Het vervangt de brontekst, de CCS en het oordeel van QA niet.
 
 ## Wat is er gedekt
