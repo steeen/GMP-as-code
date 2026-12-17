@@ -1,0 +1,1731 @@
+# Requirements register — EU GMP Annex 11 (2011) and 21 CFR Part 11, branch 2: computerised systems
+# Structure as register/annex1.yaml (catalog -> conventions -> requirements), loosely based on NIST OSCAL.
+# This file is the ONLY specification for the implementations (DMN and Python reference).
+# Paragraph ids in source.paragraph refer to the first column of source/annex11_part11_extract.md.
+# The draft Annex 11 (2025) is NOT implemented here; see source/annex11_draft2025_map.md.
+# Identifiers are listed in docs/glossary.md (branch 2 section).
+
+catalog:
+  id: EU-GMP-A11-2011_US-21CFR11
+  title: "EU GMP Annex 11 (2011) and 21 CFR Part 11 — computerised systems, checked against a system configuration export"
+  source: source/annex11_part11_extract.md
+  watch_item: source/annex11_draft2025_map.md
+  register_version: "0.2.3"
+  status: approved_gate_2   # gate 2 passed 2026-12-17 (Steven); decisions in conventions.decisions
+
+conventions:
+
+  paragraph_citation: >
+    source.paragraph is a list of paragraph ids separated by "; ". Every id is written in full with its prefix
+    ("A11 9; P11 11.10(e)") and must match a first-column id of source/annex11_part11_extract.md exactly.
+
+  outcomes:
+    check: [compliant, non_compliant, recommendation_not_met, not_applicable, parameter_missing, invalid_input]
+
+  outputs:
+    outcome: "one of conventions.outcomes.check"
+    findings_mandatory: >
+      List of strings, unique, sorted ascending by Unicode code point: the mandatory findings. Each names what failed: a user_id,
+      role_id, record type name, change_id or vocabulary value as stated in the rule, or, for a check on a single value, the input
+      path of that value (for example "security.lockout_threshold"). Non-empty exactly when the outcome is non_compliant.
+    findings_recommendation: >
+      List of strings in the same form: the recommendation findings. Non-empty only when severity is recommendation or mixed and a
+      recommendation finding exists (outcome recommendation_not_met, or non_compliant for mixed requirements that also have a
+      mandatory finding).
+    findings_in_rules: >
+      Rules write "findings = ..." for the findings they produce. Both output lists always exist and are empty on compliant,
+      not_applicable, parameter_missing and invalid_input. Severity mandatory: the rule's findings go to findings_mandatory.
+      Severity recommendation: they go to findings_recommendation. Severity mixed: each finding goes to the list its label names.
+    due_date: "interval requirements only: ISO date YYYY-MM-DD on compliant and non_compliant; null on every other outcome"
+
+  severity: |
+    Every executable requirement has severity mandatory, recommendation or mixed (decision D2 = B).
+    S1. mandatory: the rule's findings give non_compliant. recommendation_not_met never occurs.
+    S2. recommendation: the requirement is not forced by the 2011 texts. Its findings give recommendation_not_met
+        instead of non_compliant. non_compliant never occurs.
+    S3. mixed: the rule labels each finding mandatory or recommendation. Any mandatory finding -> non_compliant;
+        otherwise any recommendation finding -> recommendation_not_met; otherwise compliant.
+        Mandatory findings go to findings_mandatory, recommendation findings to findings_recommendation (both are reported,
+        also when the outcome is non_compliant).
+    S4. invalid_input, not_applicable and parameter_missing work as for every requirement (E1-E3).
+    S5. recommendation_not_met is reported separately from non_compliant in the verification report: it is not a GMP
+        non-compliance but a gap against a practice the company has chosen to expect.
+
+  run_inputs:
+    evaluation_date: "ISO date YYYY-MM-DD on which the status is determined; supplied with the run, not taken from the export"
+
+  evaluation_call: >
+    One evaluation of a requirement takes three separate things: (1) the configuration export (config_model), (2) the run input
+    evaluation_date (run_inputs), and (3) the company parameters (company_parameters), supplied by the company per system or
+    per site (a parameter given as null counts as not supplied, V8). evaluation_date and the company parameters are never read from the export, and an export that contains keys with
+    these names does not supply them. A requirement reads only the items it lists in inputs and parameters. This describes where
+    the values come from; it changes no rule.
+
+  # The configuration export. Generic, not tied to a vendor; node N3 turns this into a JSON schema.
+  # A missing key is treated exactly like null. null is only allowed where "or null" is written.
+  config_model:
+    system:
+      validation_status: "validated | validation_in_progress | not_validated"
+      infrastructure_qualified: "boolean"
+      operational_since: "ISO date: start of GMP use"
+      electronic_signatures_used: "boolean"
+      used_for_batch_certification: "boolean: the system is used to certify and release batches (A11 15)"
+      holds_batch_release_records: "boolean: the system holds records that support batch release (A11 8.2)"
+    record_types:   # list, at least one entry; name unique
+      - name: "non-empty string"
+        gmp_relevant: "boolean (company determination from the risk assessment)"
+        audit_trail_enabled: "boolean"
+        reason_for_change_required: "boolean: the system enforces a reason when a record is modified or deleted"
+        retention_days: "integer >= 1, or null = retained indefinitely"
+        critical_manual_entry: "boolean (company determination: critical data entered manually)"
+        manual_entry_accuracy_check: "none | second_person | electronic"
+    roles:          # list; role_id unique
+      - role_id: "non-empty string"
+        permissions: "list of values from vocabularies.permissions (may be empty)"
+    users:          # list; user_id unique (exact comparison), except as stated in CS-PW-01
+      - user_id: "non-empty string"
+        person_ids: "list of non-empty strings, at least one: every natural person this account has ever been assigned to"
+        shared: "boolean: the account is used by more than one person"
+        status: "active | disabled"
+        roles: "list of role_id values that exist in roles (may be empty)"
+        qualified_person: "boolean"
+    approved_access: # list; user_id unique. The access approved by the system owner / QA (from the access request records)
+      - user_id: "non-empty string"
+        roles: "list of role_id values that exist in roles (may be empty)"
+    audit_trail:
+      events: "list of values from vocabularies.audit_trail_events"
+      fields: "list of values from vocabularies.audit_trail_fields"
+      retention_days: "integer >= 1, or null = retained indefinitely"
+      export_human_readable: "boolean: printable on paper or exportable to a printable document, readable without the application"
+      export_electronic: "boolean: exportable in a machine-readable format"
+      last_review_date: "ISO date, or null = never reviewed"
+    time:
+      timestamp_source: "system_clock | client_clock | user_entered"
+      timestamps_include_utc_offset: "boolean"
+      clock_synchronised: "boolean: the system clock is synchronised with a reference time source"
+    security:
+      authentication_required: "boolean"
+      anonymous_access_enabled: "boolean"
+      access_change_events_logged: "list of values from vocabularies.access_change_events"
+      account_deletion_possible: "boolean"
+      session_inactivity_timeout_minutes: "integer >= 1, or null = no time-out"
+      timeout_user_can_disable: "boolean"
+      password_authentication: "local | external (external = delegated to a directory or identity provider)"
+      password_min_length: "integer >= 0"
+      password_character_classes_required: "integer 0..4 (classes: upper case, lower case, digit, symbol)"
+      password_max_age_days: "integer >= 1, or null = passwords never expire"
+      lockout_threshold: "integer >= 1 (account locked after this many consecutive failed log-ins), or null = no lockout"
+      failed_logins_logged: "boolean"
+      alert_on_lockout: "boolean: the system automatically notifies the security function when an account is locked"
+      passwords_retrievable: "boolean: an administrator can read a user's password in clear text"
+    signatures:
+      method: "non_biometric | biometric (biometric = purely biometric; non_biometric = at least one non-biometric component, a biometric component may also be configured)"
+      components: "list of values from vocabularies.signature_components (only meaningful when method == non_biometric)"
+      first_signing_components: "list of values from vocabularies.signature_components"
+      subsequent_signing_components: "list of values from vocabularies.signature_components"
+      non_continuous_signing_components: "list of values from vocabularies.signature_components"
+      display_fields: "list of values from vocabularies.signature_display_fields"
+      shown_on_screen: "boolean"
+      shown_on_printout: "boolean"
+      can_be_removed: "boolean"
+      can_be_copied_or_transferred: "boolean"
+      batch_release_requires_signature: "boolean"
+    records_export:
+      human_readable: "boolean: complete records can be printed on paper, or exported to a printable document (for example PDF), readable without the application"
+      electronic: "boolean: complete records can be exported in an electronic, machine-readable format"
+      printout_shows_changes: "boolean: printouts indicate whether data were changed since original entry"
+    backup:
+      scheduled: "boolean"
+      interval_hours: "integer >= 1, or null (null allowed only when scheduled is false)"
+      last_successful_restore_test_date: "ISO date, or null = never"
+    periodic_review:
+      last_date: "ISO date, or null = never"
+    credential_review:
+      last_date: "ISO date of the last documented periodic check of all issued identification codes and passwords, or null = never"
+    change_log:     # list; change_id unique; may be empty
+      - change_id: "non-empty string"
+        change_control_ref: "string or null"
+
+  vocabularies:
+    permissions: [read_record, create_record, modify_record, delete_record, approve_record, sign, release_batch,
+                  view_audit_trail, manage_users, manage_roles, configure_system, disable_audit_trail,
+                  change_system_time, edit_audit_trail, delete_audit_trail, sign_on_behalf]
+    gmp_permissions: [create_record, modify_record, delete_record, approve_record, sign, release_batch]
+    admin_permissions: [manage_users, manage_roles, configure_system, disable_audit_trail, change_system_time]
+    read_only_permissions: [read_record, view_audit_trail]
+    audit_trail_events: [create, modify, delete, confirm, sign, login, logout, configuration_change]
+    audit_trail_fields: [user_id, full_name, date_time, record_id, action, old_value, new_value, reason]
+    access_change_events: [account_created, authorisation_changed, account_disabled, account_deleted, password_reset]
+    signature_components: [user_id, password, pin, token, smart_card, one_time_code, biometric]   # D5 = B: biometric accepted
+    owner_only_components: [password, pin, biometric]   # D5 = B: components only the owner can execute
+    signature_display_fields: [printed_name, user_id, date, time, time_zone, meaning, role]
+
+  derived:
+    effective_permissions: "of a user: the union (set) of the permissions of all roles in users[].roles"
+    active_user: "users[].status == active"
+    user_id_key: "user_id with the ASCII letters A-Z replaced by a-z; no other change (no trimming, no Unicode case folding). Used only by CS-PW-01"
+
+  value_ranges:
+    date: "0001-01-01 to 9999-12-31 inclusive (proleptic Gregorian calendar). A date outside this range is not a valid date."
+    config_integers: >
+      Integers in the export have the lower bounds stated in config_model and no upper bound; they are only compared,
+      never used in date arithmetic.
+    date_arithmetic: >
+      "date + N calendar days" for interval checks: if the result would be after 9999-12-31, the outcome is invalid_input
+      (and due_date is null).
+
+  validation: |
+    V1. Scope of validation. A requirement validates exactly the inputs it lists, and of a listed list of objects
+        (written "list of {a, b, c}") exactly the named fields a, b, c of every element. Unnamed fields, unlisted inputs
+        and the rest of the export are ignored, even if they are malformed. evaluation_date is validated only when
+        it is listed in inputs.
+    V2. Types. boolean = JSON true/false only. integer = JSON integer (not boolean, not 8.0), within the stated range.
+        date = string YYYY-MM-DD that is a real calendar date within value_ranges.date. enum = exact, case-sensitive match.
+        non-empty string = a string of length >= 1 (whitespace is not trimmed).
+        An element of a list of objects that is not a JSON object (for example a string, number, list or null) -> invalid_input.
+        An element of a string list that is not a string -> invalid_input.
+    V3. Null. A missing key is null. null where "or null" is not written -> invalid_input. A list that is null -> invalid_input.
+    V4. Empty lists. Every list may be empty, with exactly two exceptions: record_types (when listed) and
+        users[].person_ids (when named) must have at least one element; empty -> invalid_input.
+    V5. String lists (vocabulary values, users[].roles, users[].person_ids, approved_access[].roles, permissions) are sets:
+        duplicates are allowed and ignored; elements are compared exactly (case-sensitive, no trimming, no normalisation).
+        Elements of vocabulary lists must be in the vocabulary; other elements must be non-empty strings; otherwise invalid_input.
+    V6. Keys of lists of objects (record_types[].name, roles[].role_id, users[].user_id, approved_access[].user_id,
+        change_log[].change_id) must be unique by exact comparison when the key field is named; otherwise invalid_input.
+        Only exception: users[].user_id in CS-PW-01, where duplicates are findings.
+    V7. Role references. Every role_id in users[].roles and in approved_access[].roles must exist in roles[].role_id.
+        This check runs if and only if the requirement names that roles field AND lists the input roles
+        (every requirement that names users[].roles or approved_access[].roles also lists roles).
+    V8. Company parameters are supplied separately from the export and have NO default.
+        A parameter that is present but not an integer within its range -> invalid_input; absent -> parameter_missing.
+        A parameter key that is present with value null is treated as absent -> parameter_missing, not invalid_input
+        (Steven's decision of 2026-12-17).
+
+  evaluation_order: |
+    E1. applies_if is one condition or several joined by " and ". A condition is "path == value" (true if the input equals value)
+        or "path contains value" (path is a string list; true if value is an element of it, compared exactly as in V5).
+        The conditions are taken left to right. For each condition: validate its input with the same rules as E2
+        (V1-V7, including vocabulary membership of every list element; error -> invalid_input; stop), then evaluate it
+        (false -> not_applicable; stop). An input used by several conditions is validated once, at its first condition.
+        A later condition's input is not validated when an earlier condition is false. No other input is validated
+        when the outcome is not_applicable.
+    E2. Validate every listed input not already validated in E1 (V1-V7); any error -> invalid_input; stop.
+        An input is validated exactly once, by exactly the same rules, whether in E1 or E2.
+    E3. Validate the company parameters (V8): any present and invalid -> invalid_input; then any absent -> parameter_missing; stop.
+    E4. Apply the numbered rule steps after "E1-E3". A rule that inserts a step between E2 and E3 says so explicitly.
+
+  comparison: >
+    "At most P" means value <= P is compliant; "at least P" means value >= P is compliant. Equality is compliant.
+    An interval is met on its due date (evaluation_date == due_date is compliant).
+
+  register_keys:   # how implementers treat keys that are not inputs or rules
+    gate_decisions: >
+      Informational only: the ids in conventions.decisions that shaped this requirement. Implement the requirement exactly as
+      written. (Named gate_decisions because "decision" is already the decision-table name of executable requirements.)
+    severity: "See conventions.severity: determines whether findings give non_compliant or recommendation_not_met."
+    form: >
+      Informational classification (see forms). Behaviour is defined entirely by inputs, parameters, extra_outputs and rule.
+    interpretation: "Informational: explains a choice already written into the rule. Implement the rule."
+    implementation_note: "Non-executable requirements only; nothing to implement."
+
+  forms:
+    interval:
+      description: >
+        A parameterised open norm ("regularly", "periodically") checked as a date interval: inputs include evaluation_date,
+        the output includes due_date. Every such requirement has type open_norm_parameterised and form interval.
+      requirements: [CS-AT-09, CS-BK-02, CS-PR-01, CS-PW-10]   # must equal the requirements with form: interval (checked in code)
+
+  company_parameters:   # NO default for any of them.
+    # origin (traceable to graphs/branch-2-annex11-part11.md):
+    #   acceptance_criterion_3 = "Acceptance criteria", item 3 (password length, lockout threshold, inactivity time-out,
+    #                            periodic review interval, audit trail review frequency)
+    #   candidate_table        = "Executable candidates" table, row named in ref (not in acceptance criterion 3)
+    #   added_by_analyst       = not in the graph; added in N2 to make an open norm concrete
+    #   gate_2_decision        = introduced by a gate 2 decision (graphs/branch-2-gate2.md, section Decision)
+    max_password_age_days:            {type: "integer 1..36500",  origin: candidate_table, ref: "Passwords row: 'Expiry and complexity meet the company parameters'"}
+    min_password_length:              {type: "integer 1..1024",   origin: acceptance_criterion_3, ref: "password length"}
+    min_password_character_classes:   {type: "integer 1..4",      origin: candidate_table, ref: "Passwords row: 'Expiry and complexity meet the company parameters'"}
+    max_failed_login_attempts:        {type: "integer 1..1000",   origin: acceptance_criterion_3, ref: "lockout threshold"}
+    max_inactivity_timeout_minutes:   {type: "integer 1..525600", origin: acceptance_criterion_3, ref: "inactivity time-out"}
+    max_backup_interval_hours:        {type: "integer 1..876000", origin: added_by_analyst, ref: "makes 'regular back-ups' (A11 7.2) concrete; Backup row names only the schedule"}
+    restore_test_interval_days:       {type: "integer 1..36500",  origin: candidate_table, ref: "Backup row: 'last restore test is within the company interval'"}
+    audit_trail_review_interval_days: {type: "integer 1..36500",  origin: acceptance_criterion_3, ref: "audit trail review frequency"}
+    periodic_review_interval_days:    {type: "integer 1..36500",  origin: acceptance_criterion_3, ref: "periodic review interval"}
+    credential_review_interval_days:  {type: "integer 1..36500",  origin: gate_2_decision, ref: "D6a = B: periodic check of identification codes and passwords (CS-PW-10; alternative in CS-PW-02)"}
+
+  interpretations:   # cross-cutting choices the text does not force; approved at gate 2 (2026-12-17) unless a decision in conventions.decisions changed them
+    IC-01: >
+      Stricter of both (decided at gate 2: D1 = A). Where Annex 11 and Part 11 differ, the register applies the
+      stricter one to every system. Example: Annex 11 section 9 makes an audit trail a risk-based consideration;
+      Part 11 11.10(e) requires it; the register requires it.
+    IC-02: >
+      An item that is missing from the export gives invalid_input ("export incomplete"), not non_compliant
+      (decided at gate 2: D8).
+    IC-03: >
+      The checks read what the application configuration declares. Protection at database, operating system or network
+      level, and whether the declared configuration behaves as declared, are verified in the validation (OQ), not by these rules.
+    IC-04: >
+      Which record types are GMP-relevant and which manual entries are critical is a company determination,
+      supplied as input (record_types[].gmp_relevant, critical_manual_entry); the rules never decide it.
+      Record types with gmp_relevant == false are ignored by every record-type check.
+    IC-05: >
+      All intervals are in days, not calendar months (decided at gate 2: D8).
+    IC-06: >
+      Without a previous review or test, an interval counts from system.operational_since. A previous review or test
+      dated before operational_since (for example during validation) still counts as the base.
+      Before operational_since the interval requirements are not_applicable (decided at gate 2: D8).
+    IC-07: >
+      Permission groups: gmp_permissions, admin_permissions and read_only_permissions as in vocabularies.
+      A user with any gmp permission is a "GMP user"; a user with any admin permission is an "administrator".
+    IC-08: >
+      Disabled accounts are ignored by the access checks, but are included in the uniqueness and reuse checks
+      (CS-PW-01, CS-ES-06), because a user id or signature may never be reassigned.
+    IC-09: >
+      User ids are compared case-insensitively (ASCII A-Z only) for uniqueness in CS-PW-01, because most log-in screens
+      do not distinguish case. Everywhere else user ids are compared exactly.
+    IC-10: >
+      External identity provider. When security.password_authentication == external, CS-PW-02 to CS-PW-07 and CS-PW-10 give
+      not_applicable for the system. The identity provider (directory) is then assessed as a configuration export of its own:
+      a separate run of CS-PW-02 to CS-PW-07 and CS-PW-10 in which the provider's settings fill the security section and
+      security.password_authentication == local. The two runs are linked in the verification report (node N8),
+      not in these rules. Without such a run the password checks of that system remain unassessed, not compliant.
+
+  decisions:   # gate 2 decisions (graphs/branch-2-gate2.md, section Decision). affects = requirements carrying the id in gate_decisions = CS ids named in effect (checked in code)
+    D1:
+      question: "Apply the stricter of Annex 11 and Part 11 to every system, or switch requirements per market?"
+      chosen: "A: stricter of both for every system"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "No jurisdictions input. Requirements and rule parts that rest on one text alone apply to every system: CS-RC-02, CS-AT-02, CS-AT-07, CS-TM-01, CS-TM-03, CS-PW-01, CS-PW-02, CS-PW-05, CS-PW-06, CS-PW-07, CS-PW-10, CS-ES-01, CS-ES-03, CS-ES-04, CS-ES-06, CS-ES-07, CS-ES-08, CS-ES-09, CS-ES-10, CS-AT-01, CS-AT-03, CS-AT-04, CS-AT-05, CS-AT-08, CS-ES-05, CS-VA-02, CS-DA-02, CS-BK-02, CS-RC-03, CS-AT-06, CS-AT-09, CS-CC-01, CS-PR-01, CS-AC-05, CS-BR-01, CS-BR-02. CS-AT-01 requires an audit trail although A11 9 is risk-based; CS-AT-03 rests on Part 11 11.10(e) by its interpretation."
+      affects: [CS-RC-02, CS-AT-02, CS-AT-07, CS-TM-01, CS-TM-03, CS-PW-01, CS-PW-02, CS-PW-05, CS-PW-06, CS-PW-07, CS-PW-10, CS-ES-01, CS-ES-03, CS-ES-04, CS-ES-06, CS-ES-07, CS-ES-08, CS-ES-09, CS-ES-10, CS-AT-01, CS-AT-03, CS-AT-04, CS-AT-05, CS-AT-08, CS-ES-05, CS-VA-02, CS-DA-02, CS-BK-02, CS-RC-03, CS-AT-06, CS-AT-09, CS-CC-01, CS-PR-01, CS-AC-05, CS-BR-01, CS-BR-02]
+    D2:
+      question: "Keep the requirements (or rule parts) that the 2011 texts do not force?"
+      chosen: "B: keep as executable, report as recommendation rather than non_compliant"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "Outcome recommendation_not_met and conventions.severity introduced. severity recommendation: CS-AT-03, CS-AT-06, CS-AC-04, CS-AC-06, CS-TM-02, CS-TM-03. severity mixed: CS-AT-08 (the human-readable half is mandatory, the electronic-copy half is a recommendation)."
+      affects: [CS-AT-03, CS-AT-06, CS-AT-08, CS-AC-04, CS-AC-06, CS-TM-02, CS-TM-03]
+    D3:
+      question: "Apply the 11.300 controls to every system with local passwords, or only within the 11.300 scope (electronic signatures based on identification code + password)?"
+      chosen: "B: only within the 11.300 scope"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "CS-PW-01, CS-PW-02, CS-PW-03, CS-PW-04, CS-PW-05, CS-PW-06, CS-PW-07 and CS-PW-10 get applies_if conditions: electronic signatures used, method non_biometric, signatures.components contains user_id and contains password (the 'contains' form is defined in E1). The existing condition security.password_authentication == local (IC-10) stays on CS-PW-02 to CS-PW-07 and CS-PW-10. Systems outside that scope give not_applicable."
+      affects: [CS-PW-01, CS-PW-02, CS-PW-03, CS-PW-04, CS-PW-05, CS-PW-06, CS-PW-07, CS-PW-10]
+    D4:
+      question: "Shared accounts: allowed if read-only, or banned in systems that use electronic signatures?"
+      chosen: "A: shared accounts allowed with read-only permissions"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "Step 2 of CS-AC-03 allows read_only_permissions only; steps 2 and 3 of CS-ES-06 exclude shared accounts from the reassignment set and flag them only if active and able to sign."
+      affects: [CS-AC-03, CS-ES-06]
+    D5:
+      question: "Which components count as executable only by the individual for later signings, and is biometric a signature component?"
+      chosen: "B: password, PIN or biometric"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "biometric added to signature_components; owner_only_components = [password, pin, biometric]. CS-ES-07 counts biometric as one of the two distinct components; CS-ES-08 requires it at the first signing when configured; CS-ES-09 accepts password, PIN or biometric. method == non_biometric now means 'not purely biometric'."
+      affects: [CS-ES-07, CS-ES-08, CS-ES-09]
+    D6a:
+      question: "Password expiry: can 'passwords never expire' be compliant with 11.300(b)?"
+      chosen: "B: yes, with a periodic check of identification codes and passwords"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "CS-PW-10 becomes an executable interval check with company parameter credential_review_interval_days; CS-PW-10 is a standalone mandatory check for every in-scope system. CS-PW-02: an expiry within max_password_age_days is compliant; otherwise (no expiry, or an expiry longer than the maximum) it is compliant when that periodic check is within the interval, else non_compliant. Steven's decision of 2026-12-17 (review round 4, finding 2): the periodic check satisfies 11.300(b) whatever the expiry setting."
+      affects: [CS-PW-02, CS-PW-10]
+    D6b:
+      question: "Lockout: can 'no lockout' be compliant?"
+      chosen: "A: no; lockout_threshold == null is non_compliant"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "CS-PW-05 unchanged."
+      affects: [CS-PW-05]
+    D6c:
+      question: "Is an automatic alert at lockout enough as immediate and urgent reporting?"
+      chosen: "A: yes; alert_on_lockout == true is compliant"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "CS-PW-07 unchanged."
+      affects: [CS-PW-07]
+    D7:
+      question: "An active account with no roles and no approval record: compliant or not?"
+      chosen: "B: non_compliant"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "Step 3 of CS-AC-02 flags every active account without an approval record, whatever its roles."
+      affects: [CS-AC-02]
+    D8:
+      question: "Intervals in days or months; starting point without a previous event; missing export item?"
+      chosen: "As provisional: days; first interval from operational_since; missing item = invalid_input"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "CS-AT-09, CS-BK-02, CS-PR-01, CS-PW-10 and the alternative in CS-PW-02 use days from operational_since; conventions V3 keeps invalid_input for missing items (convention level, every executable requirement)."
+      affects: [CS-AT-09, CS-BK-02, CS-PR-01, CS-PW-02, CS-PW-10]
+    D9:
+      question: "Handwritten signatures executed to electronic records (11.70): in scope or excluded?"
+      chosen: "A: in scope as a process requirement, not executable"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "CS-ES-17 stays a process requirement."
+      affects: [CS-ES-17]
+
+requirements:
+
+  # ===================== Scope, validation =====================
+
+  - id: CS-SC-01
+    title: "Scope: computerised systems used in GMP activities; closed-system controls"
+    source: {paragraph: "A11 P1; P11 11.10"}
+    type: scope
+    executable: false
+    implementation_note: >
+      Determining whether a system and its records fall under Annex 11 and/or Part 11 (predicate rules, 11.1) is a
+      company decision recorded in the system inventory. All checks in this register assume the system is in scope.
+      The 11.10 objectives (authenticity, integrity, confidentiality, non-repudiation) are implemented by the specific
+      requirements below. Open systems: see CS-OS-01.
+
+  - id: CS-VA-01
+    title: "The application is validated before and during GMP use"
+    source: {paragraph: "A11 P2; P11 11.10(a)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    decision: application_validated
+    inputs:
+      system.validation_status: "validated | validation_in_progress | not_validated"
+      system.operational_since: "ISO date"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. operational_since > evaluation_date -> not_applicable (not yet in GMP use).
+      3. validation_status == validated -> compliant.
+      4. Otherwise -> non_compliant; findings = ["system.validation_status"].
+    interpretation: >
+      The validation status is taken from the system inventory or the validation master plan, not from the application itself.
+      validation_in_progress during GMP use is non_compliant (no conditional release in the 2011 text).
+
+  - id: CS-VA-02
+    title: "The IT infrastructure is qualified"
+    source: {paragraph: "A11 P2"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: infrastructure_qualification
+    inputs:
+      system.infrastructure_qualified: "boolean"
+      system.operational_since: "ISO date"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. operational_since > evaluation_date -> not_applicable.
+      3. infrastructure_qualified == true -> compliant.
+      4. Otherwise -> non_compliant; findings = ["system.infrastructure_qualified"].
+
+  - id: CS-VA-03
+    title: "Replacing a manual operation does not reduce quality or increase risk"
+    source: {paragraph: "A11 P3"}
+    type: open_norm
+    executable: false
+    implementation_note: "Assessed in the risk assessment and validation of the system. No configuration item."
+
+  - id: CS-VA-04
+    title: "Validation documentation covers the life cycle and is justified by risk"
+    source: {paragraph: "A11 4.1"}
+    type: open_norm
+    executable: false
+    implementation_note: "Content of validation deliverables is out of scope of this branch (graph: out of scope). QA review."
+
+  - id: CS-VA-05
+    title: "Validation documentation includes change control records and deviation reports"
+    source: {paragraph: "A11 4.2"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Checked in the review of the validation package."
+
+  - id: CS-VA-06
+    title: "Inventory of systems and description of critical systems"
+    source: {paragraph: "A11 4.3"}
+    type: process_requirement
+    executable: false
+    implementation_note: >
+      QMS item, not a configuration item. A later branch could check the inventory itself (completeness, review dates).
+
+  - id: CS-VA-07
+    title: "User requirements based on risk, traceable through the life cycle"
+    source: {paragraph: "A11 4.4"}
+    type: process_requirement
+    executable: false
+    implementation_note: "URS content is out of scope (graph). Traceability could be checked in code in a later branch."
+
+  - id: CS-VA-08
+    title: "System developed under an appropriate QMS; supplier assessed"
+    source: {paragraph: "A11 4.5"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Reasonable steps' and 'appropriately' are open norms; supplier assessment is out of scope (graph)."
+
+  - id: CS-VA-09
+    title: "Quality and performance measures for bespoke or customised systems"
+    source: {paragraph: "A11 4.6"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Applies to bespoke or customised systems only; part of the supplier's development process."
+
+  - id: CS-VA-10
+    title: "Appropriate test methods and scenarios; adequacy of test tools"
+    source: {paragraph: "A11 4.7"}
+    type: open_norm
+    executable: false
+    implementation_note: "QA judgement on the test strategy. The rules in this register can serve as such evidence for the configuration items they cover."
+
+  - id: CS-VA-11
+    title: "Data migration does not alter value and meaning"
+    source: {paragraph: "A11 4.8"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Verified in a migration validation (for example record counts and checksums); no configuration item."
+
+  - id: CS-VA-12
+    title: "The system can discern invalid or altered records"
+    source: {paragraph: "P11 11.10(a)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Demonstrated by tests in the validation. Partly supported by CS-AT-01 to CS-AT-05 (audit trail)."
+
+  # ===================== Risk management, personnel, suppliers =====================
+
+  - id: CS-RM-01
+    title: "Risk management over the life cycle; extent of validation and data integrity controls based on risk"
+    source: {paragraph: "A11 1"}
+    type: open_norm
+    executable: false
+    implementation_note: >
+      Company process (ICH Q9). Its outcomes enter this register as inputs (record_types[].gmp_relevant,
+      critical_manual_entry) and company parameters; they are never filled in by the rules.
+
+  - id: CS-PE-01
+    title: "Cooperation between process owner, system owner, QP and IT; defined responsibilities and access levels"
+    source: {paragraph: "A11 2"}
+    type: open_norm
+    executable: false
+    implementation_note: "Organisational. Access levels are partly checked by CS-AC-02."
+
+  - id: CS-PE-02
+    title: "Personnel have the qualifications, education, training and experience for their tasks"
+    source: {paragraph: "A11 2; P11 11.10(i)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Training records are a QMS item. A later branch could compare users with GMP rights against training records."
+
+  - id: CS-SU-01
+    title: "Formal agreements with third parties (including internal IT) with clear responsibilities"
+    source: {paragraph: "A11 3.1"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Supplier management is out of scope (graph)."
+
+  - id: CS-SU-02
+    title: "Supplier competence and reliability; need for audit based on risk"
+    source: {paragraph: "A11 3.2"}
+    type: open_norm
+    executable: false
+    implementation_note: "Out of scope (graph): supplier audits."
+
+  - id: CS-SU-03
+    title: "Review of documentation supplied with off-the-shelf products"
+    source: {paragraph: "A11 3.3"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Out of scope (graph)."
+
+  - id: CS-SU-04
+    title: "Supplier quality and audit information available to inspectors"
+    source: {paragraph: "A11 3.4"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Out of scope (graph)."
+
+  # ===================== Data, accuracy, storage =====================
+
+  - id: CS-DA-01
+    title: "Built-in checks for electronic data exchange"
+    source: {paragraph: "A11 5"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Interface checks are verified in the validation of each interface; the configuration export does not describe them generically."
+
+  - id: CS-DA-02
+    title: "Critical manually entered data get an accuracy check (second person or validated electronic means)"
+    source: {paragraph: "A11 6"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: manual_entry_check
+    inputs:
+      record_types: "list of {name, gmp_relevant, critical_manual_entry, manual_entry_accuracy_check}"
+    rule: |
+      1. E1-E3. (An empty record_types list is invalid_input by V4.)
+      2. C = record types with gmp_relevant == true and critical_manual_entry == true.
+      3. C is empty -> not_applicable.
+      4. findings = names in C with manual_entry_accuracy_check == none.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Only record types with gmp_relevant == true are considered (IC-04): critical manual entries in a record type that the
+      company has classified as not GMP-relevant are outside Annex 11. Which data are critical is an input (IC-04).
+      'electronic' is taken to be a validated electronic check; whether it is validated is verified in the validation (IC-03).
+
+  - id: CS-DA-03
+    title: "Data protected against damage and accessible, readable and accurate throughout the retention period"
+    source: {paragraph: "A11 7.1; P11 11.10(c)"}
+    type: process_requirement
+    executable: false
+    implementation_note: >
+      Periodic readability checks and protection measures are procedural. Retention of the audit trail is checked by CS-AT-07;
+      backups by CS-BK-01 and CS-BK-02.
+
+  - id: CS-DA-04
+    title: "Configured retention of records meets the required retention period"
+    source: {paragraph: "A11 7.1; P11 11.10(c); P11 11.10(e)"}
+    type: process_requirement
+    executable: false
+    implementation_note: >
+      The required retention per record type follows from predicate rules and the company retention schedule, which are not
+      in the configuration export. QA compares the configured record_types[].retention_days with the schedule; CS-AT-07 then
+      compares the audit trail with the configured value.
+
+  # ===================== Backup =====================
+
+  - id: CS-BK-01
+    title: "Regular backups are scheduled, at most every max_backup_interval_hours"
+    source: {paragraph: "A11 7.2; P11 11.10(c)"}
+    type: open_norm_parameterised
+    executable: true
+    severity: mandatory
+    decision: backup_schedule
+    inputs:
+      backup.scheduled: "boolean"
+      backup.interval_hours: "integer >= 1, or null"
+    parameters:
+      max_backup_interval_hours: "integer 1..876000, company parameter, no default"
+    rule: |
+      1. E1-E2. scheduled == true and interval_hours == null -> invalid_input.
+      2. E3.
+      3. scheduled == false -> non_compliant; findings = ["backup.scheduled"].
+      4. interval_hours <= max_backup_interval_hours -> compliant.
+      5. Otherwise -> non_compliant; findings = ["backup.interval_hours"].
+    interpretation: >
+      "Regular" is made concrete by a company parameter (origin added_by_analyst; see conventions.company_parameters).
+      Whether "all relevant data" are in the backup scope is verified in the validation, not here.
+
+  - id: CS-BK-02
+    title: "Restore is tested at least every restore_test_interval_days"
+    source: {paragraph: "A11 7.2"}
+    type: open_norm_parameterised
+    form: interval
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D8]
+    decision: restore_test
+    inputs:
+      backup.last_successful_restore_test_date: "ISO date, or null"
+      system.operational_since: "ISO date"
+      evaluation_date: "ISO date"
+    parameters:
+      restore_test_interval_days: "integer 1..36500, company parameter, no default"
+    extra_outputs:
+      due_date: "ISO date or null"
+    rule: |
+      1. E1-E2.
+      2. operational_since > evaluation_date -> not_applicable.
+      3. last_successful_restore_test_date != null and last_successful_restore_test_date > evaluation_date -> invalid_input.
+      4. E3.
+      5. base = last_successful_restore_test_date if not null, otherwise operational_since (IC-06).
+      6. due_date = base + restore_test_interval_days calendar days. If that date would be after 9999-12-31 -> invalid_input (value_ranges.date_arithmetic).
+      7. evaluation_date <= due_date -> compliant; otherwise non_compliant with findings = ["backup.last_successful_restore_test_date"].
+      8. due_date is null on every outcome other than compliant and non_compliant.
+    interpretation: >
+      "Monitored periodically" is read as a periodic restore test; only successful tests count (a failed test does not reset the interval).
+
+  - id: CS-BK-03
+    title: "Backup integrity, accuracy and restorability checked during validation"
+    source: {paragraph: "A11 7.2"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Part of the validation (OQ/PQ)."
+
+  # ===================== Printouts and copies =====================
+
+  - id: CS-RC-01
+    title: "Accurate and complete human-readable copies (printouts) of records can be produced"
+    source: {paragraph: "A11 8.1; P11 11.10(b)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    decision: record_copy_human_readable
+    inputs:
+      records_export.human_readable: "boolean"
+    rule: |
+      1. E1-E3.
+      2. human_readable == true -> compliant; otherwise non_compliant with findings = ["records_export.human_readable"].
+    interpretation: >
+      "Human readable" (11.10(b)) and "clear printed copies" (A11 8.1) are read together as: printable on paper or exportable
+      to a printable document that can be read without the application (config_model.records_export.human_readable).
+      A screen view alone does not count.
+
+  - id: CS-RC-02
+    title: "Accurate and complete electronic copies of records can be produced"
+    source: {paragraph: "P11 11.10(b)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: record_copy_electronic
+    inputs:
+      records_export.electronic: "boolean"
+    rule: |
+      1. E1-E3.
+      2. electronic == true -> compliant; otherwise non_compliant with findings = ["records_export.electronic"].
+
+  - id: CS-RC-03
+    title: "Printouts of batch release records show whether data were changed since original entry"
+    source: {paragraph: "A11 8.2"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: printout_change_indicator
+    applies_if: "system.holds_batch_release_records == true"
+    inputs:
+      system.holds_batch_release_records: "boolean"
+      records_export.printout_shows_changes: "boolean"
+    rule: |
+      1. E1-E3.
+      2. printout_shows_changes == true -> compliant; otherwise non_compliant with findings = ["records_export.printout_shows_changes"].
+
+  # ===================== Audit trail =====================
+
+  - id: CS-AT-01
+    title: "Audit trail is enabled for every GMP-relevant record type"
+    source: {paragraph: "A11 9; P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: audit_trail_enabled
+    inputs:
+      record_types: "list of {name, gmp_relevant, audit_trail_enabled}"
+    rule: |
+      1. E1-E3. (An empty record_types list is invalid_input by V4.)
+      2. No record type with gmp_relevant == true -> not_applicable.
+      3. findings = names of record types with gmp_relevant == true and audit_trail_enabled == false.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "IC-01: Annex 11 section 9 is risk-based ('consideration should be given'); the register applies the Part 11 obligation."
+
+  - id: CS-AT-02
+    title: "Audit trail entries cannot be edited or deleted"
+    source: {paragraph: "P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: audit_trail_protected
+    inputs:
+      roles: "list of {role_id, permissions}"
+    rule: |
+      1. E1-E3.
+      2. findings = role_ids of roles whose permissions contain edit_audit_trail or delete_audit_trail.
+      3. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      "Secure" and "shall not obscure previously recorded information" are read as: no role, whether or not assigned to a user,
+      may edit or delete audit trail entries in the application (a defined role is a standing capability). Database-level protection: IC-03.
+
+  - id: CS-AT-03
+    title: "GMP users cannot disable the audit trail or change the system time"
+    source: {paragraph: "A11 9; P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: recommendation
+    gate_decisions: [D1, D2]
+    decision: audit_trail_settings_restricted
+    inputs:
+      users: "list of {user_id, status, roles}"
+      roles: "list of {role_id, permissions}"
+    rule: |
+      1. E1-E3.
+      2. findings = user_ids of active users whose effective permissions contain (disable_audit_trail or change_system_time)
+         and at least one value of gmp_permissions.
+      3. findings empty -> compliant; otherwise recommendation_not_met.
+    interpretation: >
+      Not forced by the 2011 text. Derived from "independently record" (11.10(e)): a person who creates GMP data must not be able
+      to switch off or back-date the record of it. The draft Annex 11 (2025) 12.3 states this explicitly (draft, not in force).
+      Administrators without GMP permissions may hold these permissions.
+
+  - id: CS-AT-04
+    title: "The audit trail records create, modify, delete and confirm actions"
+    source: {paragraph: "A11 9; A11 12.4; P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: audit_trail_event_coverage
+    inputs:
+      audit_trail.events: "list of values from vocabularies.audit_trail_events"
+    rule: |
+      1. E1-E3.
+      2. required = {create, modify, delete, confirm}.
+      3. findings = values of required that are not in events.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      A11 12.4 lists "entering, changing, confirming or deleting"; these are mapped to create, modify, confirm, delete.
+      "confirm" covers verification and approval actions that are not electronic signatures. 'sign' is not required here
+      (signature records are checked by CS-ES-01 to CS-ES-05).
+
+  - id: CS-AT-05
+    title: "Each audit trail entry records who, when, which record, what action, old value and new value"
+    source: {paragraph: "A11 12.4; P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: audit_trail_field_coverage
+    inputs:
+      audit_trail.fields: "list of values from vocabularies.audit_trail_fields"
+    rule: |
+      1. E1-E3.
+      2. required = {user_id, date_time, record_id, action, old_value, new_value}.
+      3. findings = values of required that are not in fields.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      old_value is required because changes "shall not obscure previously recorded information"; new_value because the entry
+      must show what the action did. reason is checked separately (CS-AT-06); full_name is not required (user_id identifies the person, see CS-AC-03).
+
+  - id: CS-AT-06
+    title: "A reason is required when a GMP-relevant record is modified or deleted"
+    source: {paragraph: "A11 9"}
+    type: configuration_check
+    executable: true
+    severity: recommendation
+    gate_decisions: [D1, D2]
+    decision: reason_for_change
+    inputs:
+      record_types: "list of {name, gmp_relevant, reason_for_change_required}"
+    rule: |
+      1. E1-E3. (An empty record_types list is invalid_input by V4.)
+      2. No record type with gmp_relevant == true -> not_applicable.
+      3. findings = names of record types with gmp_relevant == true and reason_for_change_required == false.
+      4. findings empty -> compliant; otherwise recommendation_not_met.
+    interpretation: >
+      Annex 11 says the reason "should be documented", not where. The register requires the system to enforce it.
+      Alternative not chosen: a procedural record outside the system, which these rules cannot check. (D2 decided only the severity.)
+
+  - id: CS-AT-07
+    title: "The audit trail is retained at least as long as the records it covers"
+    source: {paragraph: "P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: audit_trail_retention
+    inputs:
+      audit_trail.retention_days: "integer >= 1, or null = indefinite"
+      record_types: "list of {name, gmp_relevant, retention_days}"
+    rule: |
+      1. E1-E3. (An empty record_types list is invalid_input by V4.)
+      2. G = record types with gmp_relevant == true. G empty -> not_applicable.
+      3. audit_trail.retention_days == null -> compliant.
+      4. findings = names in G with retention_days == null, or with retention_days > audit_trail.retention_days.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      The text compares the audit trail retention with the retention "required for the subject electronic records".
+      The rule uses the configured record_types[].retention_days as a stand-in for that required retention.
+      Whether the configured record retention itself meets the required retention (predicate rules, EU GMP Chapter 4,
+      the company retention schedule) is not checked here; see CS-DA-04.
+
+  - id: CS-AT-08
+    title: "The audit trail is available in human-readable form and as an electronic copy"
+    source: {paragraph: "A11 9; P11 11.10(b); P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: mixed
+    gate_decisions: [D1, D2]
+    decision: audit_trail_export
+    inputs:
+      audit_trail.export_human_readable: "boolean"
+      audit_trail.export_electronic: "boolean"
+    rule: |
+      1. E1-E3.
+      2. "audit_trail.export_human_readable" is a mandatory finding if it is false.
+      3. "audit_trail.export_electronic" is a recommendation finding if it is false (D2).
+      4. Any mandatory finding -> non_compliant; otherwise any recommendation finding -> recommendation_not_met;
+         otherwise compliant (conventions.severity S3). findings_mandatory = the finding of step 2, if any;
+         findings_recommendation = the finding of step 3, if any.
+    interpretation: >
+      "Convertible to a generally intelligible form" (A11 9) requires the human-readable form. The electronic copy is required
+      because the audit trail is treated as part of the electronic record for "review and copying" (11.10(e), 11.10(b)).
+      This second part is an interpretation and is reported as a recommendation (D2).
+
+  - id: CS-AT-09
+    title: "The audit trail is reviewed at least every audit_trail_review_interval_days"
+    source: {paragraph: "A11 9"}
+    type: open_norm_parameterised
+    form: interval
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D8]
+    decision: audit_trail_review
+    inputs:
+      audit_trail.last_review_date: "ISO date, or null"
+      system.operational_since: "ISO date"
+      evaluation_date: "ISO date"
+    parameters:
+      audit_trail_review_interval_days: "integer 1..36500, company parameter, no default"
+    extra_outputs:
+      due_date: "ISO date or null"
+    rule: |
+      1. E1-E2.
+      2. operational_since > evaluation_date -> not_applicable.
+      3. last_review_date != null and last_review_date > evaluation_date -> invalid_input.
+      4. E3.
+      5. base = last_review_date if not null, otherwise operational_since (IC-06).
+      6. due_date = base + audit_trail_review_interval_days calendar days. If that date would be after 9999-12-31 -> invalid_input (value_ranges.date_arithmetic).
+      7. evaluation_date <= due_date -> compliant; otherwise non_compliant with findings = ["audit_trail.last_review_date"].
+      8. due_date is null on every outcome other than compliant and non_compliant.
+    interpretation: >
+      "Regularly reviewed" is made concrete as one system-level interval. Event-driven review (for example before batch release)
+      and the content of the review stay with QA.
+
+  # ===================== Time =====================
+
+  - id: CS-TM-01
+    title: "Time stamps are generated by the system clock, not by the client or the user"
+    source: {paragraph: "P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: timestamp_origin
+    inputs:
+      time.timestamp_source: "system_clock | client_clock | user_entered"
+    rule: |
+      1. E1-E3.
+      2. timestamp_source == system_clock -> compliant; otherwise non_compliant with findings = ["time.timestamp_source"].
+    interpretation: >
+      "Computer-generated" and "independently record" are read as: the server/system clock under the system's control.
+      A client workstation clock is computer-generated but can be changed by the user, so it is non_compliant.
+
+  - id: CS-TM-02
+    title: "Time stamps include the time zone or UTC offset"
+    source: {paragraph: "A11 12.4; A11 14(c); P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: recommendation
+    gate_decisions: [D2]
+    decision: timestamp_time_zone
+    inputs:
+      time.timestamps_include_utc_offset: "boolean"
+    rule: |
+      1. E1-E3.
+      2. timestamps_include_utc_offset == true -> compliant; otherwise recommendation_not_met with findings = ["time.timestamps_include_utc_offset"].
+    interpretation: >
+      Not forced by the 2011 texts: "date and time" is read as an unambiguous point in time, which needs a time zone when users or
+      servers are in different zones. The draft Annex 11 (2025) 12.2 and 13.4 require it (draft, not in force). Reported as a recommendation (D2 = B).
+
+  - id: CS-TM-03
+    title: "The system clock is synchronised with a reference time source"
+    source: {paragraph: "P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: recommendation
+    gate_decisions: [D1, D2]
+    decision: clock_synchronisation
+    inputs:
+      time.clock_synchronised: "boolean"
+    rule: |
+      1. E1-E3.
+      2. clock_synchronised == true -> compliant; otherwise recommendation_not_met with findings = ["time.clock_synchronised"].
+    interpretation: >
+      Not stated in the text: an accurate date and time in the audit trail is read as requiring a synchronised clock.
+      No maximum drift is defined (that would be a further company parameter).
+
+  # ===================== Change control, periodic evaluation =====================
+
+  - id: CS-CC-01
+    title: "Every configuration change in the system's change log refers to a change control"
+    source: {paragraph: "A11 10"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: change_control_reference
+    inputs:
+      change_log: "list of {change_id, change_control_ref}; may be empty"
+    rule: |
+      1. E1-E3.
+      2. findings = change_ids whose change_control_ref is null, or a string that is empty or consists only of whitespace
+         (space, tab, carriage return, line feed).
+      3. findings empty (including an empty change_log) -> compliant; otherwise non_compliant.
+    interpretation: >
+      Only the presence of a reference is checked; whether the referenced change control exists, was approved before the change
+      and covers it is a QA check (or a later cross-check against the change control system).
+
+  - id: CS-CC-02
+    title: "Changes to the system and its configuration follow a defined change control procedure"
+    source: {paragraph: "A11 10"}
+    type: process_requirement
+    executable: false
+    implementation_note: >
+      The existence and content of the change control procedure, the approval before implementation and the impact assessment
+      are QMS items checked by QA. CS-CC-01 only checks that each logged configuration change refers to a change control.
+
+  - id: CS-PR-01
+    title: "The system is periodically evaluated at least every periodic_review_interval_days"
+    source: {paragraph: "A11 11"}
+    type: open_norm_parameterised
+    form: interval
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D8]
+    decision: periodic_review_due
+    inputs:
+      periodic_review.last_date: "ISO date, or null"
+      system.operational_since: "ISO date"
+      evaluation_date: "ISO date"
+    parameters:
+      periodic_review_interval_days: "integer 1..36500, company parameter, no default"
+    extra_outputs:
+      due_date: "ISO date or null"
+    rule: |
+      1. E1-E2.
+      2. operational_since > evaluation_date -> not_applicable.
+      3. last_date != null and last_date > evaluation_date -> invalid_input.
+      4. E3.
+      5. base = last_date if not null, otherwise operational_since (IC-06).
+      6. due_date = base + periodic_review_interval_days calendar days. If that date would be after 9999-12-31 -> invalid_input (value_ranges.date_arithmetic).
+      7. evaluation_date <= due_date -> compliant; otherwise non_compliant with findings = ["periodic_review.last_date"].
+      8. due_date is null on every outcome other than compliant and non_compliant.
+    interpretation: >
+      Annex 11 section 11 gives no interval ("periodically evaluated"). It is made concrete by the company parameter
+      periodic_review_interval_days; days rather than months and the start at operational_since were decided at gate 2 (D8).
+
+  - id: CS-PR-02
+    title: "Content of the periodic evaluation"
+    source: {paragraph: "A11 11"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Where appropriate' leaves the content to the company. The report of this register's checks can be an input to the periodic evaluation."
+
+  # ===================== Access control =====================
+
+  - id: CS-AC-01
+    title: "Access requires authentication; no anonymous access"
+    source: {paragraph: "A11 12.1; P11 11.10(d)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    decision: authentication_enforced
+    inputs:
+      security.authentication_required: "boolean"
+      security.anonymous_access_enabled: "boolean"
+    rule: |
+      1. E1-E3.
+      2. findings = "security.authentication_required" if it is false, and "security.anonymous_access_enabled" if it is true.
+      3. findings empty -> compliant; otherwise non_compliant.
+
+  - id: CS-AC-02
+    title: "Active users hold only the roles approved for them"
+    source: {paragraph: "A11 12.1; P11 11.10(d); P11 11.10(g)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D7]
+    decision: access_matches_approval
+    inputs:
+      users: "list of {user_id, status, roles}"
+      roles: "list of {role_id}"
+      approved_access: "list of {user_id, roles}"
+    rule: |
+      1. E1-E3.
+      2. For each active user: E = the approved_access entry with the same user_id (exact), if any.
+      3. findings = user_ids of active users without E (whatever their roles, including none),
+         and of active users with E holding at least one role not in E.roles.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      "Authorised" is read as: matching the approved access records. Fewer roles than approved is compliant (subset, not equality).
+      approved_access entries for unknown or disabled users are ignored. Every active account needs an approval
+      record, also when it holds no roles (decided at gate 2, D7).
+
+  - id: CS-AC-03
+    title: "Shared accounts hold read-only permissions at most"
+    source: {paragraph: "A11 12.4; P11 11.10(e)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D4]
+    decision: shared_accounts
+    inputs:
+      users: "list of {user_id, status, shared, roles}"
+      roles: "list of {role_id, permissions}"
+    rule: |
+      1. E1-E3.
+      2. findings = user_ids of active users with shared == true whose effective permissions contain any value not in read_only_permissions.
+      3. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      The texts require the identity of the operator to be recorded (A11 12.4, 11.10(e)); a shared account cannot do that for any action
+      that creates or changes data or settings. Read-only shared accounts are not prohibited by the 2011 texts and are allowed here
+      (the draft Annex 11 (2025) 11.1 says the same, draft, not in force). Decided at gate 2, D4.
+
+  - id: CS-AC-04
+    title: "No active user is both administrator and GMP user (segregation of duties)"
+    source: {paragraph: "A11 12.1; P11 11.10(g)"}
+    type: configuration_check
+    executable: true
+    severity: recommendation
+    gate_decisions: [D2]
+    decision: segregation_of_duties
+    inputs:
+      users: "list of {user_id, status, roles}"
+      roles: "list of {role_id, permissions}"
+    rule: |
+      1. E1-E3.
+      2. findings = user_ids of active users whose effective permissions contain at least one value of admin_permissions
+         and at least one value of gmp_permissions.
+      3. findings empty -> compliant; otherwise recommendation_not_met.
+    interpretation: >
+      Not forced by the 2011 texts; the cited paragraphs require authorised access only. Included because the graph lists it as an
+      executable candidate and the draft Annex 11 (2025) 11.10 requires it (draft, not in force). Reported as a recommendation
+      (D2 = B). CS-AT-03 is a narrower subset.
+
+  - id: CS-AC-05
+    title: "Creation, change and cancellation of access authorisations are recorded"
+    source: {paragraph: "A11 12.3"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: access_changes_logged
+    inputs:
+      security.access_change_events_logged: "list of values from vocabularies.access_change_events"
+      security.account_deletion_possible: "boolean"
+    rule: |
+      1. E1-E3.
+      2. required = {account_created, authorisation_changed, account_disabled}; add account_deleted if account_deletion_possible == true.
+      3. findings = values of required that are not in access_change_events_logged.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "'Cancellation' is mapped to account_disabled and, where the system allows it, account_deleted."
+
+  - id: CS-AC-06
+    title: "Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this"
+    source: {paragraph: "A11 12.1; P11 11.10(d)"}
+    type: open_norm_parameterised
+    executable: true
+    severity: recommendation
+    gate_decisions: [D2]
+    decision: inactivity_timeout
+    inputs:
+      security.session_inactivity_timeout_minutes: "integer >= 1, or null = no time-out"
+      security.timeout_user_can_disable: "boolean"
+    parameters:
+      max_inactivity_timeout_minutes: "integer 1..525600, company parameter, no default"
+    rule: |
+      1. E1-E3.
+      2. "security.session_inactivity_timeout_minutes" is a finding if it is null or > max_inactivity_timeout_minutes.
+      3. "security.timeout_user_can_disable" is a finding if it is true.
+      4. findings empty -> compliant; otherwise recommendation_not_met.
+    interpretation: >
+      Not stated in the 2011 texts: an unattended open session is read as access by a person who is not authorised (A11 12.1, 11.10(d)),
+      and it bounds the "continuous period of controlled system access" of 11.200(a)(1)(i).
+
+  - id: CS-AC-07
+    title: "Physical security and the extent of security controls are proportionate to the criticality of the system"
+    source: {paragraph: "A11 12.1; A11 12.2"}
+    type: open_norm
+    executable: false
+    implementation_note: >
+      The extent of controls is expressed through the company parameters of CS-AC-06 and CS-PW-02 to CS-PW-05 (which may be
+      set per system criticality). Physical controls (keys, pass cards, server rooms) are checked on site, not in the export.
+
+  - id: CS-AC-08
+    title: "Operational system checks enforce permitted sequencing of steps and events"
+    source: {paragraph: "P11 11.10(f)"}
+    type: open_norm
+    executable: false
+    implementation_note: "'As appropriate'; process-specific (for example workflows, batch record steps). Verified in validation."
+
+  - id: CS-AC-09
+    title: "Device checks determine the validity of the source of data input"
+    source: {paragraph: "P11 11.10(h)"}
+    type: open_norm
+    executable: false
+    implementation_note: "'As appropriate'; system-specific (terminal or instrument binding). Verified in validation."
+
+  # ===================== Identification codes and passwords =====================
+
+  - id: CS-PW-01
+    title: "No two accounts have the same user id"
+    source: {paragraph: "P11 11.300(a)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D3]
+    decision: unique_user_ids
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      users: "list of {user_id}; all accounts, active and disabled"
+    rule: |
+      1. E1-E3, except that duplicate user_id values are not invalid_input here (V6).
+      2. Group the accounts by user_id_key. A group with more than one account is a collision.
+      3. findings = the user_id values (exact, as in the export, each value once) of every account in a collision.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      A unique user id makes every id/password combination unique, so the combination is checked through the id.
+      Applies within the 11.300 scope only (decided at gate 2, D3). Comparison per IC-09 (case-insensitive) and IC-08 (disabled accounts included).
+
+  - id: CS-PW-02
+    title: "Passwords expire after at most max_password_age_days, or never expire with a current periodic credential check"
+    source: {paragraph: "P11 11.300(b)"}
+    type: open_norm_parameterised
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D3, D6a, D8]
+    decision: password_age
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password and security.password_authentication == local"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      security.password_authentication: "local | external"
+      security.password_max_age_days: "integer >= 1, or null = never expires"
+      credential_review.last_date: "ISO date, or null"
+      system.operational_since: "ISO date"
+      evaluation_date: "ISO date"
+    parameters:
+      max_password_age_days: "integer 1..36500, company parameter, no default"
+      credential_review_interval_days: "integer 1..36500, company parameter, no default"
+    rule: |
+      1. E1-E2. credential_review.last_date != null and credential_review.last_date > evaluation_date -> invalid_input.
+      2. E3 (both parameters are required, also when only one of them decides the outcome).
+      3. password_max_age_days != null and password_max_age_days <= max_password_age_days -> compliant.
+      4. Otherwise (password_max_age_days == null, or password_max_age_days > max_password_age_days):
+         operational_since > evaluation_date -> not_applicable (IC-06).
+      5. base = credential_review.last_date if not null, otherwise operational_since;
+         due = base + credential_review_interval_days calendar days (after 9999-12-31 -> invalid_input).
+      6. evaluation_date <= due -> compliant.
+      7. Otherwise -> non_compliant with findings = ["credential_review.last_date", "security.password_max_age_days"].
+    interpretation: >
+      11.300(b) allows "periodically checked, recalled, or revised". Decided at gate 2 (D6a = B) and by Steven on 2026-12-17
+      (review round 4, finding 2): aging within the company maximum is compliant; otherwise a current periodic check of
+      identification codes and passwords (same interval as CS-PW-10) satisfies 11.300(b) whatever the expiry setting, so both
+      "never expires" and an expiry longer than max_password_age_days are compliant when the check is current. Days from operational_since (D8). Applies within the 11.300 scope only (D3).
+      Requiring both parameters in step 2 relies on CS-PW-10 always being in scope wherever CS-PW-02 is (same applies_if), so
+      credential_review_interval_days is needed for every in-scope system anyway.
+      No due_date output: CS-PW-02 is not an interval check (its main question is the password setting); the due date of the
+      periodic check is reported by CS-PW-10, which uses the same base and interval.
+
+  - id: CS-PW-03
+    title: "Passwords have at least min_password_length characters"
+    source: {paragraph: "A11 12.2; P11 11.300(d)"}
+    type: open_norm_parameterised
+    executable: true
+    severity: mandatory
+    gate_decisions: [D3]
+    decision: password_length
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password and security.password_authentication == local"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      security.password_authentication: "local | external"
+      security.password_min_length: "integer >= 0"
+    parameters:
+      min_password_length: "integer 1..1024, company parameter, no default"
+    rule: |
+      1. E1-E3.
+      2. password_min_length >= min_password_length -> compliant.
+      3. Otherwise -> non_compliant with findings = ["security.password_min_length"].
+    interpretation: "Neither text sets a password length; it is a transaction safeguard (11.300(d)) proportionate to criticality (A11 12.2). Applies within the 11.300 scope only (decided at gate 2, D3)."
+
+  - id: CS-PW-04
+    title: "Passwords require at least min_password_character_classes character classes"
+    source: {paragraph: "A11 12.2; P11 11.300(d)"}
+    type: open_norm_parameterised
+    executable: true
+    severity: mandatory
+    gate_decisions: [D3]
+    decision: password_complexity
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password and security.password_authentication == local"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      security.password_authentication: "local | external"
+      security.password_character_classes_required: "integer 0..4"
+    parameters:
+      min_password_character_classes: "integer 1..4, company parameter, no default"
+    rule: |
+      1. E1-E3.
+      2. password_character_classes_required >= min_password_character_classes -> compliant.
+      3. Otherwise -> non_compliant with findings = ["security.password_character_classes_required"].
+    interpretation: "As CS-PW-03. Complexity is expressed only as a number of character classes (upper, lower, digit, symbol); dictionary checks are not modelled. Applies within the 11.300 scope only (decided at gate 2, D3)."
+
+  - id: CS-PW-05
+    title: "Accounts lock after at most max_failed_login_attempts consecutive failed log-ins"
+    source: {paragraph: "P11 11.300(d)"}
+    type: open_norm_parameterised
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D3, D6b]
+    decision: account_lockout
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password and security.password_authentication == local"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      security.password_authentication: "local | external"
+      security.lockout_threshold: "integer >= 1, or null = no lockout"
+    parameters:
+      max_failed_login_attempts: "integer 1..1000, company parameter, no default"
+    rule: |
+      1. E1-E3.
+      2. lockout_threshold == null or lockout_threshold > max_failed_login_attempts -> non_compliant with findings = ["security.lockout_threshold"].
+      3. Otherwise -> compliant.
+    interpretation: "Lockout is read as the safeguard that 'prevents unauthorized use'; the text names no mechanism. Applies within the 11.300 scope only (decided at gate 2, D3)."
+
+  - id: CS-PW-06
+    title: "Failed log-in attempts are recorded"
+    source: {paragraph: "P11 11.300(d)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D3]
+    decision: failed_login_recording
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password and security.password_authentication == local"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      security.password_authentication: "local | external"
+      security.failed_logins_logged: "boolean"
+    rule: |
+      1. E1-E3.
+      2. failed_logins_logged == true -> compliant; otherwise non_compliant with findings = ["security.failed_logins_logged"].
+    interpretation: "'Detect' is read as: every failed attempt is recorded. Applies within the 11.300 scope only (decided at gate 2, D3)."
+
+  - id: CS-PW-07
+    title: "Attempted unauthorised use is reported automatically to the security function"
+    source: {paragraph: "P11 11.300(d)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D3, D6c]
+    decision: lockout_alert
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password and security.password_authentication == local"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      security.password_authentication: "local | external"
+      security.alert_on_lockout: "boolean"
+    rule: |
+      1. E1-E3.
+      2. alert_on_lockout == true -> compliant; otherwise non_compliant with findings = ["security.alert_on_lockout"].
+    interpretation: >
+      Applies within the 11.300 scope only (decided at gate 2, D3).
+      "Immediate and urgent" reporting is read as an automatic notification at lockout. Reporting to management "as appropriate"
+      stays procedural.
+
+  - id: CS-PW-08
+    title: "Loss management for tokens, cards and other devices"
+    source: {paragraph: "P11 11.300(c)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Procedure for deauthorising lost or compromised devices and issuing replacements. Applies only if such devices are used."
+
+  - id: CS-PW-09
+    title: "Initial and periodic testing of tokens and cards"
+    source: {paragraph: "P11 11.300(e)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Applies only if such devices are used. Could become an interval check with a company parameter in a later version."
+
+  - id: CS-PW-10
+    title: "Issued identification codes and passwords are periodically checked at least every credential_review_interval_days"
+    source: {paragraph: "P11 11.300(b)"}
+    type: open_norm_parameterised
+    form: interval
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D3, D6a, D8]
+    decision: credential_review
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password and security.password_authentication == local"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      security.password_authentication: "local | external"
+      credential_review.last_date: "ISO date, or null"
+      system.operational_since: "ISO date"
+      evaluation_date: "ISO date"
+    parameters:
+      credential_review_interval_days: "integer 1..36500, company parameter, no default"
+    extra_outputs:
+      due_date: "ISO date or null"
+    rule: |
+      1. E1-E2.
+      2. operational_since > evaluation_date -> not_applicable.
+      3. last_date != null and last_date > evaluation_date -> invalid_input.
+      4. E3.
+      5. base = last_date if not null, otherwise operational_since (IC-06).
+      6. due_date = base + credential_review_interval_days calendar days. If that date would be after 9999-12-31 -> invalid_input (value_ranges.date_arithmetic).
+      7. evaluation_date <= due_date -> compliant; otherwise non_compliant with findings = ["credential_review.last_date"].
+      8. due_date is null on every outcome other than compliant and non_compliant.
+    interpretation: >
+      The identification-code half of 11.300(b), made executable at gate 2 (D6a = B). credential_review.last_date is the date of the
+      last documented check that every issued user id and password still belongs to a person who needs it (for example a recurring
+      account review). What that review covers is checked by QA. Days from operational_since (D8). Applies within the 11.300 scope only (D3).
+
+  # ===================== Incidents, continuity, archiving, open systems, documentation =====================
+
+  - id: CS-IN-01
+    title: "Incidents are reported and assessed; root cause of critical incidents is the basis for CAPA"
+    source: {paragraph: "A11 13"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Incident management process (QMS). Failed log-in alerts (CS-PW-07) are one source of incidents."
+
+  - id: CS-BC-01
+    title: "Business continuity provisions for systems supporting critical processes, documented and tested"
+    source: {paragraph: "A11 16"}
+    type: open_norm
+    executable: false
+    implementation_note: "Switch-over time is risk-based (open norm). Could become an interval check on the last continuity test in a later version."
+
+  - id: CS-AR-01
+    title: "Archived data are checked for accessibility, readability and integrity, also after system changes"
+    source: {paragraph: "A11 17"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Archiving procedure; retrieval tests after relevant changes are part of change control."
+
+  - id: CS-OS-01
+    title: "Open systems: additional measures such as encryption and digital signatures"
+    source: {paragraph: "P11 11.30"}
+    type: open_norm
+    executable: false
+    implementation_note: "'As necessary under the circumstances'. The fixtures of this branch are closed systems; open systems need a separate assessment."
+
+  - id: CS-DC-01
+    title: "Controlled distribution, access and use of system operation and maintenance documentation"
+    source: {paragraph: "P11 11.10(k)(1)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Document management (QMS)."
+
+  - id: CS-DC-02
+    title: "Revision and change control of system documentation with a time-sequenced audit trail"
+    source: {paragraph: "P11 11.10(k)(2)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Document management (QMS)."
+
+  # ===================== Electronic signatures =====================
+
+  - id: CS-ES-01
+    title: "Signed records show the printed name of the signer"
+    source: {paragraph: "P11 11.50(a)(1)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: signature_name
+    applies_if: "system.electronic_signatures_used == true"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.display_fields: "list of values from vocabularies.signature_display_fields"
+    rule: |
+      1. E1-E3.
+      2. printed_name in display_fields -> compliant; otherwise non_compliant with findings = ["printed_name"].
+    interpretation: "user_id is not a printed name; a display with only the user id is non_compliant."
+
+  - id: CS-ES-02
+    title: "Signed records show the date and time of signing"
+    source: {paragraph: "A11 14(c); P11 11.50(a)(2)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    decision: signature_date_time
+    applies_if: "system.electronic_signatures_used == true"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.display_fields: "list of values from vocabularies.signature_display_fields"
+    rule: |
+      1. E1-E3.
+      2. findings = values of {date, time} that are not in display_fields.
+      3. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "time_zone is not required here; it is covered by CS-TM-02 (an interpretation in itself)."
+
+  - id: CS-ES-03
+    title: "Signed records show the meaning of the signature"
+    source: {paragraph: "P11 11.50(a)(3)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: signature_meaning
+    applies_if: "system.electronic_signatures_used == true"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.display_fields: "list of values from vocabularies.signature_display_fields"
+    rule: |
+      1. E1-E3.
+      2. meaning in display_fields -> compliant; otherwise non_compliant with findings = ["meaning"].
+
+  - id: CS-ES-04
+    title: "The signature manifestation appears on screen and on printouts of the record"
+    source: {paragraph: "P11 11.50(b)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: signature_display
+    applies_if: "system.electronic_signatures_used == true"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.shown_on_screen: "boolean"
+      signatures.shown_on_printout: "boolean"
+    rule: |
+      1. E1-E3.
+      2. findings = the paths of shown_on_screen and shown_on_printout that are false.
+      3. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      "Any human readable form" is reduced to two forms, screen and printout. "Subject to the same controls as the record"
+      is covered by the audit trail requirements and is not checked separately.
+
+  - id: CS-ES-05
+    title: "Signatures are permanently linked to their record and cannot be removed, copied or transferred"
+    source: {paragraph: "A11 14(b); P11 11.70"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: signature_link
+    applies_if: "system.electronic_signatures_used == true"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.can_be_removed: "boolean"
+      signatures.can_be_copied_or_transferred: "boolean"
+    rule: |
+      1. E1-E3.
+      2. findings = the paths of can_be_removed and can_be_copied_or_transferred that are true.
+      3. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "'By ordinary means' = through the application's functions (IC-03)."
+
+  - id: CS-ES-06
+    title: "Each electronic signature belongs to one person and is never reused or reassigned"
+    source: {paragraph: "P11 11.100(a)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D4]
+    decision: signature_uniqueness
+    applies_if: "system.electronic_signatures_used == true"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      users: "list of {user_id, person_ids, shared, status, roles}; all accounts, active and disabled"
+      roles: "list of {role_id, permissions}"
+    rule: |
+      1. E1-E3.
+      2. A = user_ids of accounts (any status) with shared == false whose person_ids contain more than one distinct value.
+         Shared accounts are excluded here: they have several persons by definition (D4 = A).
+      3. B = user_ids of active accounts with shared == true whose effective permissions contain sign.
+      4. findings = A union B.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      The signature is identified with the account. Reassignment is detected for every non-shared account, whether or not it can
+      sign today, because past signing rights are not in the export (IC-08). A shared account is a finding only if it is active and
+      can sign (step 3); read-only shared accounts are allowed (decided at gate 2, D4).
+
+  - id: CS-ES-07
+    title: "Non-biometric signatures use at least two distinct components"
+    source: {paragraph: "P11 11.200(a)(1)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D5]
+    decision: signature_component_count
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+    rule: |
+      1. E1-E3. (method == biometric gives not_applicable in E1; biometric signatures: CS-ES-12.)
+      2. Number of distinct values in components >= 2 -> compliant.
+      3. Otherwise -> non_compliant with findings = ["signatures.components"].
+    interpretation: >
+      Any two distinct components count (user_id + password is the text's own example). Biometric counts as one component
+      when combined with a non-biometric one, for example user_id + biometric (decided at gate 2, D5 = B).
+
+  - id: CS-ES-08
+    title: "The first signing in a session, and every signing outside a continuous session, uses all components"
+    source: {paragraph: "P11 11.200(a)(1)(i); P11 11.200(a)(1)(ii)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D5]
+    decision: signature_full_authentication
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      signatures.first_signing_components: "list of values from vocabularies.signature_components"
+      signatures.non_continuous_signing_components: "list of values from vocabularies.signature_components"
+    rule: |
+      1. E1-E2. A value in first_signing_components or non_continuous_signing_components that is not in components -> invalid_input.
+      2. E3.
+      3. findings = "signatures.first_signing_components" if it does not contain every value of components,
+         and "signatures.non_continuous_signing_components" if it does not contain every value of components.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "An empty components list makes this check compliant; that configuration fails CS-ES-07."
+
+  - id: CS-ES-09
+    title: "Subsequent signings in a continuous session use at least one component only the owner can execute"
+    source: {paragraph: "P11 11.200(a)(1)(i)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D5]
+    decision: signature_subsequent_component
+    applies_if: "system.electronic_signatures_used == true and signatures.method == non_biometric"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      signatures.method: "non_biometric | biometric"
+      signatures.components: "list of values from vocabularies.signature_components"
+      signatures.subsequent_signing_components: "list of values from vocabularies.signature_components"
+    rule: |
+      1. E1-E2. A value in subsequent_signing_components that is not in components -> invalid_input.
+      2. E3.
+      3. subsequent_signing_components contains at least one value of owner_only_components (password, pin, biometric) -> compliant.
+      4. Otherwise (including an empty list) -> non_compliant with findings = ["signatures.subsequent_signing_components"].
+    interpretation: >
+      "Executable only by, and designed to be used only by, the individual" is read as password, PIN or biometric
+      (decided at gate 2, D5 = B).
+      Possession components (token, smart card, one-time code device) and the user id can be used by another person.
+
+  - id: CS-ES-10
+    title: "Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords"
+    source: {paragraph: "P11 11.200(a)(2)"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: signature_owner_only
+    applies_if: "system.electronic_signatures_used == true"
+    inputs:
+      system.electronic_signatures_used: "boolean"
+      roles: "list of {role_id, permissions}"
+      security.passwords_retrievable: "boolean"
+    rule: |
+      1. E1-E3.
+      2. findings = role_ids of roles whose permissions contain sign_on_behalf, plus "security.passwords_retrievable" if it is true.
+      3. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      The two configuration properties that would let someone else use a signature are made checkable; the procedural part of
+      'used only by their genuine owners' stays with CS-ES-16 (accountability policy).
+
+  - id: CS-ES-11
+    title: "Misuse of a signature by someone else requires collaboration of two or more individuals"
+    source: {paragraph: "P11 11.200(a)(3)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Administration of credentials (for example password reset procedure). Verified in the procedure review and validation."
+
+  - id: CS-ES-12
+    title: "Biometric signatures cannot be used by anyone other than their owner"
+    source: {paragraph: "P11 11.200(b)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Design property of the biometric system; verified in validation."
+
+  - id: CS-ES-13
+    title: "Identity is verified before an electronic signature is issued"
+    source: {paragraph: "P11 11.100(b)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Access request and identity verification procedure."
+
+  - id: CS-ES-14
+    title: "Electronic signatures have the same effect as handwritten signatures within the company"
+    source: {paragraph: "A11 14; A11 14(a)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Company policy."
+
+  - id: CS-ES-15
+    title: "Certification to FDA that electronic signatures are the legal equivalent of handwritten signatures"
+    source: {paragraph: "P11 11.100(c)(1); P11 11.100(c)(2)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "One-time letter to FDA per organisation, and testimony on request. Applies only to companies under FDA jurisdiction."
+
+  - id: CS-ES-16
+    title: "Written policy holding individuals accountable for actions under their electronic signature"
+    source: {paragraph: "P11 11.10(j)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Company policy and training records."
+
+  - id: CS-ES-17
+    title: "Handwritten signatures executed to electronic records are linked to their records"
+    source: {paragraph: "P11 11.70"}
+    type: process_requirement
+    executable: false
+    gate_decisions: [D9]
+    implementation_note: >
+      The handwritten half of 11.70 (hybrid records: a wet-ink signature on a printout of an electronic record). The link
+      (for example a record identifier and version or checksum on the signed page) is defined in a procedure and verified by QA.
+      Not executable (D9 = A): the configuration model has no items for hybrid signing. CS-ES-05 covers electronic signatures.
+
+  # ===================== Batch release =====================
+
+  - id: CS-BR-01
+    title: "Only Qualified Persons can certify batch release"
+    source: {paragraph: "A11 15"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: batch_release_qp
+    applies_if: "system.used_for_batch_certification == true"
+    inputs:
+      system.used_for_batch_certification: "boolean"
+      users: "list of {user_id, status, roles, qualified_person}"
+      roles: "list of {role_id, permissions}"
+    rule: |
+      1. E1-E3.
+      2. findings = user_ids of active users whose effective permissions contain release_batch and whose qualified_person == false.
+      3. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "qualified_person is taken from the QP register of the site; the rule does not verify it."
+
+  - id: CS-BR-02
+    title: "Batch release is recorded with an electronic signature that identifies the releasing person"
+    source: {paragraph: "A11 15"}
+    type: configuration_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1]
+    decision: batch_release_signature
+    applies_if: "system.used_for_batch_certification == true"
+    inputs:
+      system.used_for_batch_certification: "boolean"
+      system.electronic_signatures_used: "boolean"
+      signatures.batch_release_requires_signature: "boolean"
+    rule: |
+      1. E1-E2. batch_release_requires_signature == true and electronic_signatures_used == false -> invalid_input (inconsistent export).
+      2. E3.
+      3. batch_release_requires_signature == true -> compliant; otherwise non_compliant with findings = ["signatures.batch_release_requires_signature"].

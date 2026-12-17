@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_cc_pr" name="CS-CC / CS-PR Change control reference and periodic evaluation" namespace="https://gmp-as-code/annex11/a11_cc_pr">
+  <description>Implements CS-CC-01, CS-PR-01 of register/annex11_part11.yaml v0.2.3 (decisions: change_control_reference, periodic_review_due). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. </description>
+  <decision id="cs_cc_01_item" name="CS-CC-01 per change">
+    <description>Step 2 of CS-CC-01. The glue passes whether change_control_ref is null and its visible length = number of characters other than space, tab, carriage return and line feed. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_cc_01_item__in_change_control_ref_is_null"><requiredInput href="#in_change_control_ref_is_null"/></informationRequirement>
+    <informationRequirement id="ir_cs_cc_01_item__in_change_control_ref_visible_length"><requiredInput href="#in_change_control_ref_visible_length"/></informationRequirement>
+    <decisionTable id="dt_cs_cc_01_item" hitPolicy="FIRST">
+      <input id="inp_1" label="change_control_ref_is_null"><inputExpression id="ie_2" typeRef="boolean"><text>change_control_ref_is_null</text></inputExpression></input>
+      <input id="inp_3" label="change_control_ref_visible_length"><inputExpression id="ie_4" typeRef="number"><text>change_control_ref_visible_length</text></inputExpression></input>
+      <output id="out_5" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_6">
+        <description>change_control_ref is null -&gt; finding</description>
+        <inputEntry id="ie_7"><text>true</text></inputEntry>
+        <inputEntry id="ie_8"><text>-</text></inputEntry>
+        <outputEntry id="oe_9"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_10">
+        <description>Empty or whitespace-only reference -&gt; finding</description>
+        <inputEntry id="ie_11"><text>-</text></inputEntry>
+        <inputEntry id="ie_12"><text>0</text></inputEntry>
+        <outputEntry id="oe_13"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_14">
+        <description>Reference present</description>
+        <inputEntry id="ie_15"><text>-</text></inputEntry>
+        <inputEntry id="ie_16"><text>-</text></inputEntry>
+        <outputEntry id="oe_17"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-PR-01_pre" name="CS-PR-01 pre-checks and base">
+    <description>Steps 2-5 of CS-PR-01: not yet in GMP use, date after the evaluation date, E3 for periodic_review_interval_days, base of the interval (IC-06). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-PR-01_pre__in_system_operational_since"><requiredInput href="#in_system_operational_since"/></informationRequirement>
+    <informationRequirement id="ir_CS-PR-01_pre__in_periodic_review_last_date"><requiredInput href="#in_periodic_review_last_date"/></informationRequirement>
+    <informationRequirement id="ir_CS-PR-01_pre__in_parameter_status"><requiredInput href="#in_parameter_status"/></informationRequirement>
+    <informationRequirement id="ir_CS-PR-01_pre__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
+    <decisionTable id="dt_CS-PR-01_pre" hitPolicy="FIRST">
+      <input id="inp_18" label="system_operational_since"><inputExpression id="ie_19" typeRef="date"><text>system_operational_since</text></inputExpression></input>
+      <input id="inp_20" label="periodic_review_last_date"><inputExpression id="ie_21" typeRef="date"><text>periodic_review_last_date</text></inputExpression></input>
+      <input id="inp_22" label="parameter_status"><inputExpression id="ie_23" typeRef="string"><text>parameter_status</text></inputExpression></input>
+      <output id="out_24" label="status" name="status" typeRef="string"/>
+      <output id="out_25" label="base_date" name="base_date" typeRef="date"/>
+      <rule id="rule_26">
+        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable</description>
+        <inputEntry id="ie_27"><text>&gt; evaluation_date</text></inputEntry>
+        <inputEntry id="ie_28"><text>-</text></inputEntry>
+        <inputEntry id="ie_29"><text>-</text></inputEntry>
+        <outputEntry id="oe_30"><text>"not_applicable"</text></outputEntry>
+        <outputEntry id="oe_31"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_32">
+        <description>Step 3: periodic_review.last_date after evaluation_date -&gt; invalid_input</description>
+        <inputEntry id="ie_33"><text>-</text></inputEntry>
+        <inputEntry id="ie_34"><text>&gt; evaluation_date</text></inputEntry>
+        <inputEntry id="ie_35"><text>-</text></inputEntry>
+        <outputEntry id="oe_36"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_37"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_38">
+        <description>Step 4 (E3): periodic_review_interval_days invalid</description>
+        <inputEntry id="ie_39"><text>-</text></inputEntry>
+        <inputEntry id="ie_40"><text>-</text></inputEntry>
+        <inputEntry id="ie_41"><text>"invalid"</text></inputEntry>
+        <outputEntry id="oe_42"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_43"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_44">
+        <description>Step 4 (E3): periodic_review_interval_days absent</description>
+        <inputEntry id="ie_45"><text>-</text></inputEntry>
+        <inputEntry id="ie_46"><text>-</text></inputEntry>
+        <inputEntry id="ie_47"><text>"missing"</text></inputEntry>
+        <outputEntry id="oe_48"><text>"parameter_missing"</text></outputEntry>
+        <outputEntry id="oe_49"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_50">
+        <description>Step 5: never done -&gt; base = operational_since (IC-06)</description>
+        <inputEntry id="ie_51"><text>-</text></inputEntry>
+        <inputEntry id="ie_52"><text>null</text></inputEntry>
+        <inputEntry id="ie_53"><text>-</text></inputEntry>
+        <outputEntry id="oe_54"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_55"><text>system_operational_since</text></outputEntry>
+      </rule>
+      <rule id="rule_56">
+        <description>Step 5: base = periodic_review.last_date</description>
+        <inputEntry id="ie_57"><text>-</text></inputEntry>
+        <inputEntry id="ie_58"><text>-</text></inputEntry>
+        <inputEntry id="ie_59"><text>-</text></inputEntry>
+        <outputEntry id="oe_60"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_61"><text>periodic_review_last_date</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-PR-01_status" name="CS-PR-01 status">
+    <description>Steps 6-8 of CS-PR-01. The glue computes computed_due_date = base_date + periodic_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.</description>
+    <informationRequirement id="ir_CS-PR-01_status__in_due_date_in_range"><requiredInput href="#in_due_date_in_range"/></informationRequirement>
+    <informationRequirement id="ir_CS-PR-01_status__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
+    <informationRequirement id="ir_CS-PR-01_status__in_computed_due_date"><requiredInput href="#in_computed_due_date"/></informationRequirement>
+    <decisionTable id="dt_CS-PR-01_status" hitPolicy="FIRST">
+      <input id="inp_62" label="due_date_in_range"><inputExpression id="ie_63" typeRef="boolean"><text>due_date_in_range</text></inputExpression></input>
+      <input id="inp_64" label="evaluation_date"><inputExpression id="ie_65" typeRef="date"><text>evaluation_date</text></inputExpression></input>
+      <output id="out_66" label="status" name="status" typeRef="string"/>
+      <output id="out_67" label="due_date" name="due_date" typeRef="date"/>
+      <output id="out_68" label="findings" name="findings"/>
+      <rule id="rule_69">
+        <description>Step 6: due date after 9999-12-31 -&gt; invalid_input</description>
+        <inputEntry id="ie_70"><text>false</text></inputEntry>
+        <inputEntry id="ie_71"><text>-</text></inputEntry>
+        <outputEntry id="oe_72"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_73"><text>null</text></outputEntry>
+        <outputEntry id="oe_74"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_75">
+        <description>Step 7: evaluation_date &lt;= due_date -&gt; compliant</description>
+        <inputEntry id="ie_76"><text>-</text></inputEntry>
+        <inputEntry id="ie_77"><text>&lt;= computed_due_date</text></inputEntry>
+        <outputEntry id="oe_78"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_79"><text>computed_due_date</text></outputEntry>
+        <outputEntry id="oe_80"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_81">
+        <description>Step 7: otherwise non_compliant, finding periodic_review.last_date</description>
+        <inputEntry id="ie_82"><text>-</text></inputEntry>
+        <inputEntry id="ie_83"><text>-</text></inputEntry>
+        <outputEntry id="oe_84"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_85"><text>computed_due_date</text></outputEntry>
+        <outputEntry id="oe_86"><text>["periodic_review.last_date"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_change_control_ref_is_null" name="change_control_ref_is_null"><variable id="var_change_control_ref_is_null" name="change_control_ref_is_null" typeRef="boolean"/></inputData>
+  <inputData id="in_change_control_ref_visible_length" name="change_control_ref_visible_length"><variable id="var_change_control_ref_visible_length" name="change_control_ref_visible_length" typeRef="number"/></inputData>
+  <inputData id="in_system_operational_since" name="system_operational_since"><variable id="var_system_operational_since" name="system_operational_since" typeRef="date"/></inputData>
+  <inputData id="in_evaluation_date" name="evaluation_date"><variable id="var_evaluation_date" name="evaluation_date" typeRef="date"/></inputData>
+  <inputData id="in_periodic_review_last_date" name="periodic_review_last_date"><variable id="var_periodic_review_last_date" name="periodic_review_last_date" typeRef="date"/></inputData>
+  <inputData id="in_parameter_status" name="parameter_status"><variable id="var_parameter_status" name="parameter_status" typeRef="string"/></inputData>
+  <inputData id="in_computed_due_date" name="computed_due_date"><variable id="var_computed_due_date" name="computed_due_date" typeRef="date"/></inputData>
+  <inputData id="in_due_date_in_range" name="due_date_in_range"><variable id="var_due_date_in_range" name="due_date_in_range" typeRef="boolean"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a11_cc_pr">
+      <dmndi:DMNShape id="shape_cs_cc_01_item" dmnElementRef="cs_cc_01_item"><dc:Bounds height="80" width="220" x="420" y="360"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-PR-01_pre" dmnElementRef="CS-PR-01_pre"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-PR-01_status" dmnElementRef="CS-PR-01_status"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_change_control_ref_is_null" dmnElementRef="in_change_control_ref_is_null"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_change_control_ref_visible_length" dmnElementRef="in_change_control_ref_visible_length"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_system_operational_since" dmnElementRef="in_system_operational_since"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_evaluation_date" dmnElementRef="in_evaluation_date"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_periodic_review_last_date" dmnElementRef="in_periodic_review_last_date"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_parameter_status" dmnElementRef="in_parameter_status"><dc:Bounds height="45" width="170" x="40" y="410"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_computed_due_date" dmnElementRef="in_computed_due_date"><dc:Bounds height="45" width="170" x="40" y="480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_due_date_in_range" dmnElementRef="in_due_date_in_range"><dc:Bounds height="45" width="170" x="40" y="550"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_cs_cc_01_item__in_change_control_ref_is_null" dmnElementRef="ir_cs_cc_01_item__in_change_control_ref_is_null"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_cc_01_item__in_change_control_ref_visible_length" dmnElementRef="ir_cs_cc_01_item__in_change_control_ref_visible_length"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-PR-01_pre__in_system_operational_since" dmnElementRef="ir_CS-PR-01_pre__in_system_operational_since"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-PR-01_pre__in_periodic_review_last_date" dmnElementRef="ir_CS-PR-01_pre__in_periodic_review_last_date"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-PR-01_pre__in_parameter_status" dmnElementRef="ir_CS-PR-01_pre__in_parameter_status"><di:waypoint x="210" y="432"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-PR-01_pre__in_evaluation_date" dmnElementRef="ir_CS-PR-01_pre__in_evaluation_date"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-PR-01_status__in_due_date_in_range" dmnElementRef="ir_CS-PR-01_status__in_due_date_in_range"><di:waypoint x="210" y="572"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-PR-01_status__in_evaluation_date" dmnElementRef="ir_CS-PR-01_status__in_evaluation_date"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-PR-01_status__in_computed_due_date" dmnElementRef="ir_CS-PR-01_status__in_computed_due_date"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

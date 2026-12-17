@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_br" name="CS-BR Batch release" namespace="https://gmp-as-code/annex11/a11_br">
+  <description>Implements CS-BR-01, CS-BR-02 of register/annex11_part11.yaml v0.2.3 (decisions: batch_release_qp, batch_release_signature). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. Applicability is in a11_applicability.dmn.</description>
+  <decision id="cs_br_01_item" name="CS-BR-01 per user">
+    <description>Step 2 of CS-BR-01: active user who can release batches and is not a Qualified Person. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_br_01_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
+    <informationRequirement id="ir_cs_br_01_item__in_user_effective_permissions"><requiredInput href="#in_user_effective_permissions"/></informationRequirement>
+    <informationRequirement id="ir_cs_br_01_item__in_user_qualified_person"><requiredInput href="#in_user_qualified_person"/></informationRequirement>
+    <decisionTable id="dt_cs_br_01_item" hitPolicy="FIRST">
+      <input id="inp_1" label="user_status"><inputExpression id="ie_2" typeRef="string"><text>user_status</text></inputExpression></input>
+      <input id="inp_3" label="user_effective_permissions"><inputExpression id="ie_4" typeRef="string"><text>user_effective_permissions</text></inputExpression></input>
+      <input id="inp_5" label="user_qualified_person"><inputExpression id="ie_6" typeRef="boolean"><text>user_qualified_person</text></inputExpression></input>
+      <output id="out_7" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_8">
+        <description>Active non-QP user with release_batch -&gt; finding</description>
+        <inputEntry id="ie_9"><text>"active"</text></inputEntry>
+        <inputEntry id="ie_10"><text>list contains(user_effective_permissions, "release_batch")</text></inputEntry>
+        <inputEntry id="ie_11"><text>false</text></inputEntry>
+        <outputEntry id="oe_12"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_13">
+        <description>No finding</description>
+        <inputEntry id="ie_14"><text>-</text></inputEntry>
+        <inputEntry id="ie_15"><text>-</text></inputEntry>
+        <inputEntry id="ie_16"><text>-</text></inputEntry>
+        <outputEntry id="oe_17"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_br_02" name="CS-BR-02 batch_release_signature">
+    <description>Steps 1-3 of CS-BR-02. Hit policy FIRST.</description>
+    <informationRequirement id="ir_cs_br_02__in_signatures_batch_release_requires_signature"><requiredInput href="#in_signatures_batch_release_requires_signature"/></informationRequirement>
+    <informationRequirement id="ir_cs_br_02__in_system_electronic_signatures_used"><requiredInput href="#in_system_electronic_signatures_used"/></informationRequirement>
+    <decisionTable id="dt_cs_br_02" hitPolicy="FIRST">
+      <input id="inp_18" label="signatures_batch_release_requires_signature"><inputExpression id="ie_19" typeRef="boolean"><text>signatures_batch_release_requires_signature</text></inputExpression></input>
+      <input id="inp_20" label="system_electronic_signatures_used"><inputExpression id="ie_21" typeRef="boolean"><text>system_electronic_signatures_used</text></inputExpression></input>
+      <output id="out_22" label="status" name="status" typeRef="string"/>
+      <output id="out_23" label="findings" name="findings"/>
+      <rule id="rule_24">
+        <description>Step 1: signature required but electronic signatures not used -&gt; invalid_input (inconsistent)</description>
+        <inputEntry id="ie_25"><text>true</text></inputEntry>
+        <inputEntry id="ie_26"><text>false</text></inputEntry>
+        <outputEntry id="oe_27"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_28"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_29">
+        <description>Step 3: batch release requires a signature -&gt; compliant</description>
+        <inputEntry id="ie_30"><text>true</text></inputEntry>
+        <inputEntry id="ie_31"><text>-</text></inputEntry>
+        <outputEntry id="oe_32"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_33"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_34">
+        <description>Step 3: otherwise finding signatures.batch_release_requires_signature</description>
+        <inputEntry id="ie_35"><text>-</text></inputEntry>
+        <inputEntry id="ie_36"><text>-</text></inputEntry>
+        <outputEntry id="oe_37"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_38"><text>["signatures.batch_release_requires_signature"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_user_status" name="user_status"><variable id="var_user_status" name="user_status" typeRef="string"/></inputData>
+  <inputData id="in_user_effective_permissions" name="user_effective_permissions"><variable id="var_user_effective_permissions" name="user_effective_permissions" typeRef="string"/></inputData>
+  <inputData id="in_user_qualified_person" name="user_qualified_person"><variable id="var_user_qualified_person" name="user_qualified_person" typeRef="boolean"/></inputData>
+  <inputData id="in_signatures_batch_release_requires_signature" name="signatures_batch_release_requires_signature"><variable id="var_signatures_batch_release_requires_signature" name="signatures_batch_release_requires_signature" typeRef="boolean"/></inputData>
+  <inputData id="in_system_electronic_signatures_used" name="system_electronic_signatures_used"><variable id="var_system_electronic_signatures_used" name="system_electronic_signatures_used" typeRef="boolean"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a11_br">
+      <dmndi:DMNShape id="shape_cs_br_01_item" dmnElementRef="cs_br_01_item"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_br_02" dmnElementRef="cs_br_02"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_status" dmnElementRef="in_user_status"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_effective_permissions" dmnElementRef="in_user_effective_permissions"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_qualified_person" dmnElementRef="in_user_qualified_person"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_signatures_batch_release_requires_signature" dmnElementRef="in_signatures_batch_release_requires_signature"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_system_electronic_signatures_used" dmnElementRef="in_system_electronic_signatures_used"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_cs_br_01_item__in_user_status" dmnElementRef="ir_cs_br_01_item__in_user_status"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_br_01_item__in_user_effective_permissions" dmnElementRef="ir_cs_br_01_item__in_user_effective_permissions"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_br_01_item__in_user_qualified_person" dmnElementRef="ir_cs_br_01_item__in_user_qualified_person"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_br_02__in_signatures_batch_release_requires_signature" dmnElementRef="ir_cs_br_02__in_signatures_batch_release_requires_signature"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_br_02__in_system_electronic_signatures_used" dmnElementRef="ir_cs_br_02__in_system_electronic_signatures_used"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

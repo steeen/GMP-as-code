@@ -1,0 +1,8 @@
+# Non-compliant variant for CS-AT-05 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AT-05
+description: Audit trail entries do not record the old value.
+patch:
+- op: replace
+  path: /audit_trail/fields
+  value: [user_id, full_name, date_time, record_id, action, new_value, reason]

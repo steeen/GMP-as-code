@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_es" name="CS-ES Electronic signatures" namespace="https://gmp-as-code/annex11/a11_es">
+  <description>Implements CS-ES-01, CS-ES-02, CS-ES-03, CS-ES-04, CS-ES-05, CS-ES-06, CS-ES-07, CS-ES-08, CS-ES-09, CS-ES-10 of register/annex11_part11.yaml v0.2.3 (decisions: signature_name, signature_date_time, signature_meaning, signature_display, signature_link, signature_uniqueness, signature_component_count, signature_full_authentication, signature_subsequent_component, signature_owner_only). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. Applicability is in a11_applicability.dmn.</description>
+  <decision id="CS-ES-01" name="CS-ES-01 signature_name">
+    <description>Rule of CS-ES-01 (Signed records show the printed name of the signer). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-ES-01__in_signatures_display_fields"><requiredInput href="#in_signatures_display_fields"/></informationRequirement>
+    <decisionTable id="dt_CS-ES-01" hitPolicy="FIRST">
+      <input id="inp_1" label="signatures_display_fields"><inputExpression id="ie_2" typeRef="string"><text>signatures_display_fields</text></inputExpression></input>
+      <output id="out_3" label="status" name="status" typeRef="string"/>
+      <output id="out_4" label="findings" name="findings"/>
+      <rule id="rule_5">
+        <description>Rule: compliant condition holds, no finding</description>
+        <inputEntry id="ie_6"><text>list contains(signatures_display_fields, "printed_name")</text></inputEntry>
+        <outputEntry id="oe_7"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_8"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_9">
+        <description>Otherwise finding printed_name</description>
+        <inputEntry id="ie_10"><text>-</text></inputEntry>
+        <outputEntry id="oe_11"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_12"><text>["printed_name"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-ES-03" name="CS-ES-03 signature_meaning">
+    <description>Rule of CS-ES-03 (Signed records show the meaning of the signature). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-ES-03__in_signatures_display_fields"><requiredInput href="#in_signatures_display_fields"/></informationRequirement>
+    <decisionTable id="dt_CS-ES-03" hitPolicy="FIRST">
+      <input id="inp_13" label="signatures_display_fields"><inputExpression id="ie_14" typeRef="string"><text>signatures_display_fields</text></inputExpression></input>
+      <output id="out_15" label="status" name="status" typeRef="string"/>
+      <output id="out_16" label="findings" name="findings"/>
+      <rule id="rule_17">
+        <description>Rule: compliant condition holds, no finding</description>
+        <inputEntry id="ie_18"><text>list contains(signatures_display_fields, "meaning")</text></inputEntry>
+        <outputEntry id="oe_19"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_20"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_21">
+        <description>Otherwise finding meaning</description>
+        <inputEntry id="ie_22"><text>-</text></inputEntry>
+        <outputEntry id="oe_23"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_24"><text>["meaning"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-ES-02" name="CS-ES-02 signature_date_time">
+    <description>Rule of CS-ES-02 (Signed records show the date and time of signing). Hit policy COLLECT: every matching rule adds its finding. Step 2: values of {date, time} not in display_fields.</description>
+    <informationRequirement id="ir_CS-ES-02__in_signatures_display_fields"><requiredInput href="#in_signatures_display_fields"/></informationRequirement>
+    <decisionTable id="dt_CS-ES-02" hitPolicy="COLLECT">
+      <input id="inp_25" label="signatures_display_fields"><inputExpression id="ie_26" typeRef="string"><text>signatures_display_fields</text></inputExpression></input>
+      <output id="out_27" label="finding" name="finding" typeRef="string"/>
+      <rule id="rule_28">
+        <description>date not displayed</description>
+        <inputEntry id="ie_29"><text>not(list contains(signatures_display_fields, "date"))</text></inputEntry>
+        <outputEntry id="oe_30"><text>"date"</text></outputEntry>
+      </rule>
+      <rule id="rule_31">
+        <description>time not displayed</description>
+        <inputEntry id="ie_32"><text>not(list contains(signatures_display_fields, "time"))</text></inputEntry>
+        <outputEntry id="oe_33"><text>"time"</text></outputEntry>
+      </rule>
+      <rule id="rule_34">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_35"><text>-</text></inputEntry>
+        <outputEntry id="oe_36"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-ES-04" name="CS-ES-04 signature_display">
+    <description>Rule of CS-ES-04 (The signature manifestation appears on screen and on printouts of the record). Hit policy COLLECT: every matching rule adds its finding. Findings are the paths of the failing inputs (step 2).</description>
+    <informationRequirement id="ir_CS-ES-04__in_signatures_shown_on_screen"><requiredInput href="#in_signatures_shown_on_screen"/></informationRequirement>
+    <informationRequirement id="ir_CS-ES-04__in_signatures_shown_on_printout"><requiredInput href="#in_signatures_shown_on_printout"/></informationRequirement>
+    <decisionTable id="dt_CS-ES-04" hitPolicy="COLLECT">
+      <input id="inp_37" label="signatures_shown_on_screen"><inputExpression id="ie_38" typeRef="boolean"><text>signatures_shown_on_screen</text></inputExpression></input>
+      <input id="inp_39" label="signatures_shown_on_printout"><inputExpression id="ie_40" typeRef="boolean"><text>signatures_shown_on_printout</text></inputExpression></input>
+      <output id="out_41" label="finding" name="finding" typeRef="string"/>
+      <rule id="rule_42">
+        <description>signatures.shown_on_screen is false</description>
+        <inputEntry id="ie_43"><text>false</text></inputEntry>
+        <inputEntry id="ie_44"><text>-</text></inputEntry>
+        <outputEntry id="oe_45"><text>"signatures.shown_on_screen"</text></outputEntry>
+      </rule>
+      <rule id="rule_46">
+        <description>signatures.shown_on_printout is false</description>
+        <inputEntry id="ie_47"><text>-</text></inputEntry>
+        <inputEntry id="ie_48"><text>false</text></inputEntry>
+        <outputEntry id="oe_49"><text>"signatures.shown_on_printout"</text></outputEntry>
+      </rule>
+      <rule id="rule_50">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_51"><text>-</text></inputEntry>
+        <inputEntry id="ie_52"><text>-</text></inputEntry>
+        <outputEntry id="oe_53"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-ES-05" name="CS-ES-05 signature_link">
+    <description>Rule of CS-ES-05 (Signatures are permanently linked to their record and cannot be removed, copied or transferred). Hit policy COLLECT: every matching rule adds its finding. Findings are the paths of the failing inputs (step 2).</description>
+    <informationRequirement id="ir_CS-ES-05__in_signatures_can_be_removed"><requiredInput href="#in_signatures_can_be_removed"/></informationRequirement>
+    <informationRequirement id="ir_CS-ES-05__in_signatures_can_be_copied_or_transferred"><requiredInput href="#in_signatures_can_be_copied_or_transferred"/></informationRequirement>
+    <decisionTable id="dt_CS-ES-05" hitPolicy="COLLECT">
+      <input id="inp_54" label="signatures_can_be_removed"><inputExpression id="ie_55" typeRef="boolean"><text>signatures_can_be_removed</text></inputExpression></input>
+      <input id="inp_56" label="signatures_can_be_copied_or_transferred"><inputExpression id="ie_57" typeRef="boolean"><text>signatures_can_be_copied_or_transferred</text></inputExpression></input>
+      <output id="out_58" label="finding" name="finding" typeRef="string"/>
+      <rule id="rule_59">
+        <description>signatures.can_be_removed is true</description>
+        <inputEntry id="ie_60"><text>true</text></inputEntry>
+        <inputEntry id="ie_61"><text>-</text></inputEntry>
+        <outputEntry id="oe_62"><text>"signatures.can_be_removed"</text></outputEntry>
+      </rule>
+      <rule id="rule_63">
+        <description>signatures.can_be_copied_or_transferred is true</description>
+        <inputEntry id="ie_64"><text>-</text></inputEntry>
+        <inputEntry id="ie_65"><text>true</text></inputEntry>
+        <outputEntry id="oe_66"><text>"signatures.can_be_copied_or_transferred"</text></outputEntry>
+      </rule>
+      <rule id="rule_67">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_68"><text>-</text></inputEntry>
+        <inputEntry id="ie_69"><text>-</text></inputEntry>
+        <outputEntry id="oe_70"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_es_06_item" name="CS-ES-06 per account">
+    <description>Steps 2-4 of CS-ES-06 (D4). The glue passes the number of distinct person_ids of the account. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_es_06_item__in_user_shared"><requiredInput href="#in_user_shared"/></informationRequirement>
+    <informationRequirement id="ir_cs_es_06_item__in_user_distinct_person_count"><requiredInput href="#in_user_distinct_person_count"/></informationRequirement>
+    <informationRequirement id="ir_cs_es_06_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
+    <informationRequirement id="ir_cs_es_06_item__in_user_effective_permissions"><requiredInput href="#in_user_effective_permissions"/></informationRequirement>
+    <decisionTable id="dt_cs_es_06_item" hitPolicy="FIRST">
+      <input id="inp_71" label="user_shared"><inputExpression id="ie_72" typeRef="boolean"><text>user_shared</text></inputExpression></input>
+      <input id="inp_73" label="user_distinct_person_count"><inputExpression id="ie_74" typeRef="number"><text>user_distinct_person_count</text></inputExpression></input>
+      <input id="inp_75" label="user_status"><inputExpression id="ie_76" typeRef="string"><text>user_status</text></inputExpression></input>
+      <input id="inp_77" label="user_effective_permissions"><inputExpression id="ie_78" typeRef="string"><text>user_effective_permissions</text></inputExpression></input>
+      <output id="out_79" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_80">
+        <description>Step 2 (A): non-shared account (any status) assigned to more than one person -&gt; finding</description>
+        <inputEntry id="ie_81"><text>false</text></inputEntry>
+        <inputEntry id="ie_82"><text>&gt; 1</text></inputEntry>
+        <inputEntry id="ie_83"><text>-</text></inputEntry>
+        <inputEntry id="ie_84"><text>-</text></inputEntry>
+        <outputEntry id="oe_85"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_86">
+        <description>Step 3 (B): active shared account that can sign -&gt; finding</description>
+        <inputEntry id="ie_87"><text>true</text></inputEntry>
+        <inputEntry id="ie_88"><text>-</text></inputEntry>
+        <inputEntry id="ie_89"><text>"active"</text></inputEntry>
+        <inputEntry id="ie_90"><text>list contains(user_effective_permissions, "sign")</text></inputEntry>
+        <outputEntry id="oe_91"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_92">
+        <description>No finding</description>
+        <inputEntry id="ie_93"><text>-</text></inputEntry>
+        <inputEntry id="ie_94"><text>-</text></inputEntry>
+        <inputEntry id="ie_95"><text>-</text></inputEntry>
+        <inputEntry id="ie_96"><text>-</text></inputEntry>
+        <outputEntry id="oe_97"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-ES-07" name="CS-ES-07 signature_component_count">
+    <description>Rule of CS-ES-07 (Non-biometric signatures use at least two distinct components). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-ES-07__in_signatures_distinct_component_count"><requiredInput href="#in_signatures_distinct_component_count"/></informationRequirement>
+    <decisionTable id="dt_CS-ES-07" hitPolicy="FIRST">
+      <input id="inp_98" label="signatures_distinct_component_count"><inputExpression id="ie_99" typeRef="number"><text>signatures_distinct_component_count</text></inputExpression></input>
+      <output id="out_100" label="status" name="status" typeRef="string"/>
+      <output id="out_101" label="findings" name="findings"/>
+      <rule id="rule_102">
+        <description>Step 2 (count computed by the glue): compliant condition holds, no finding</description>
+        <inputEntry id="ie_103"><text>&gt;= 2</text></inputEntry>
+        <outputEntry id="oe_104"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_105"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_106">
+        <description>Otherwise finding signatures.components</description>
+        <inputEntry id="ie_107"><text>-</text></inputEntry>
+        <outputEntry id="oe_108"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_109"><text>["signatures.components"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_es_08" name="CS-ES-08 signature_full_authentication">
+    <description>Steps 1-4 of CS-ES-08. The glue counts, per list, the values that are not in components (extra) and the values of components that are not in the list (missing). Hit policy FIRST.</description>
+    <informationRequirement id="ir_cs_es_08__in_first_signing_extra_count"><requiredInput href="#in_first_signing_extra_count"/></informationRequirement>
+    <informationRequirement id="ir_cs_es_08__in_first_signing_missing_count"><requiredInput href="#in_first_signing_missing_count"/></informationRequirement>
+    <informationRequirement id="ir_cs_es_08__in_non_continuous_signing_extra_count"><requiredInput href="#in_non_continuous_signing_extra_count"/></informationRequirement>
+    <informationRequirement id="ir_cs_es_08__in_non_continuous_signing_missing_count"><requiredInput href="#in_non_continuous_signing_missing_count"/></informationRequirement>
+    <decisionTable id="dt_cs_es_08" hitPolicy="FIRST">
+      <input id="inp_110" label="first_signing_extra_count"><inputExpression id="ie_111" typeRef="number"><text>first_signing_extra_count</text></inputExpression></input>
+      <input id="inp_112" label="first_signing_missing_count"><inputExpression id="ie_113" typeRef="number"><text>first_signing_missing_count</text></inputExpression></input>
+      <input id="inp_114" label="non_continuous_signing_extra_count"><inputExpression id="ie_115" typeRef="number"><text>non_continuous_signing_extra_count</text></inputExpression></input>
+      <input id="inp_116" label="non_continuous_signing_missing_count"><inputExpression id="ie_117" typeRef="number"><text>non_continuous_signing_missing_count</text></inputExpression></input>
+      <output id="out_118" label="status" name="status" typeRef="string"/>
+      <output id="out_119" label="findings" name="findings"/>
+      <rule id="rule_120">
+        <description>Step 1: first_signing_components has a value not in components -&gt; invalid_input</description>
+        <inputEntry id="ie_121"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="ie_122"><text>-</text></inputEntry>
+        <inputEntry id="ie_123"><text>-</text></inputEntry>
+        <inputEntry id="ie_124"><text>-</text></inputEntry>
+        <outputEntry id="oe_125"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_126"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_127">
+        <description>Step 1: non_continuous_signing_components has a value not in components -&gt; invalid_input</description>
+        <inputEntry id="ie_128"><text>-</text></inputEntry>
+        <inputEntry id="ie_129"><text>-</text></inputEntry>
+        <inputEntry id="ie_130"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="ie_131"><text>-</text></inputEntry>
+        <outputEntry id="oe_132"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_133"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_134">
+        <description>Step 3: both lists incomplete</description>
+        <inputEntry id="ie_135"><text>-</text></inputEntry>
+        <inputEntry id="ie_136"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="ie_137"><text>-</text></inputEntry>
+        <inputEntry id="ie_138"><text>&gt; 0</text></inputEntry>
+        <outputEntry id="oe_139"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_140"><text>["signatures.first_signing_components", "signatures.non_continuous_signing_components"]</text></outputEntry>
+      </rule>
+      <rule id="rule_141">
+        <description>Step 3: signatures.first_signing_components incomplete</description>
+        <inputEntry id="ie_142"><text>-</text></inputEntry>
+        <inputEntry id="ie_143"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="ie_144"><text>-</text></inputEntry>
+        <inputEntry id="ie_145"><text>-</text></inputEntry>
+        <outputEntry id="oe_146"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_147"><text>["signatures.first_signing_components"]</text></outputEntry>
+      </rule>
+      <rule id="rule_148">
+        <description>Step 3: signatures.non_continuous_signing_components incomplete</description>
+        <inputEntry id="ie_149"><text>-</text></inputEntry>
+        <inputEntry id="ie_150"><text>-</text></inputEntry>
+        <inputEntry id="ie_151"><text>-</text></inputEntry>
+        <inputEntry id="ie_152"><text>&gt; 0</text></inputEntry>
+        <outputEntry id="oe_153"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_154"><text>["signatures.non_continuous_signing_components"]</text></outputEntry>
+      </rule>
+      <rule id="rule_155">
+        <description>Step 4: compliant</description>
+        <inputEntry id="ie_156"><text>-</text></inputEntry>
+        <inputEntry id="ie_157"><text>-</text></inputEntry>
+        <inputEntry id="ie_158"><text>-</text></inputEntry>
+        <inputEntry id="ie_159"><text>-</text></inputEntry>
+        <outputEntry id="oe_160"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_161"><text>[]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_es_09" name="CS-ES-09 signature_subsequent_component">
+    <description>Steps 1-4 of CS-ES-09 (D5). owner_only_components = password, pin, biometric. Hit policy FIRST.</description>
+    <informationRequirement id="ir_cs_es_09__in_subsequent_signing_extra_count"><requiredInput href="#in_subsequent_signing_extra_count"/></informationRequirement>
+    <informationRequirement id="ir_cs_es_09__in_signatures_subsequent_signing_components"><requiredInput href="#in_signatures_subsequent_signing_components"/></informationRequirement>
+    <decisionTable id="dt_cs_es_09" hitPolicy="FIRST">
+      <input id="inp_162" label="subsequent_signing_extra_count"><inputExpression id="ie_163" typeRef="number"><text>subsequent_signing_extra_count</text></inputExpression></input>
+      <input id="inp_164" label="signatures_subsequent_signing_components"><inputExpression id="ie_165" typeRef="string"><text>signatures_subsequent_signing_components</text></inputExpression></input>
+      <output id="out_166" label="status" name="status" typeRef="string"/>
+      <output id="out_167" label="findings" name="findings"/>
+      <rule id="rule_168">
+        <description>Step 1: subsequent_signing_components has a value not in components -&gt; invalid_input</description>
+        <inputEntry id="ie_169"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="ie_170"><text>-</text></inputEntry>
+        <outputEntry id="oe_171"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_172"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_173">
+        <description>Step 3: at least one owner-only component -&gt; compliant</description>
+        <inputEntry id="ie_174"><text>-</text></inputEntry>
+        <inputEntry id="ie_175"><text>(list contains(signatures_subsequent_signing_components, "password") or list contains(signatures_subsequent_signing_components, "pin") or list contains(signatures_subsequent_signing_components, "biometric"))</text></inputEntry>
+        <outputEntry id="oe_176"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_177"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_178">
+        <description>Step 4: otherwise (also an empty list) -&gt; finding</description>
+        <inputEntry id="ie_179"><text>-</text></inputEntry>
+        <inputEntry id="ie_180"><text>-</text></inputEntry>
+        <outputEntry id="oe_181"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_182"><text>["signatures.subsequent_signing_components"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_es_10_item" name="CS-ES-10 per role">
+    <description>Step 2 of CS-ES-10: role whose permissions contain sign_on_behalf. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_es_10_item__in_role_permissions"><requiredInput href="#in_role_permissions"/></informationRequirement>
+    <decisionTable id="dt_cs_es_10_item" hitPolicy="FIRST">
+      <input id="inp_183" label="role_permissions"><inputExpression id="ie_184" typeRef="string"><text>role_permissions</text></inputExpression></input>
+      <output id="out_185" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_186">
+        <description>Role can sign on behalf of another user</description>
+        <inputEntry id="ie_187"><text>list contains(role_permissions, "sign_on_behalf")</text></inputEntry>
+        <outputEntry id="oe_188"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_189">
+        <description>No finding</description>
+        <inputEntry id="ie_190"><text>-</text></inputEntry>
+        <outputEntry id="oe_191"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-ES-10" name="CS-ES-10 signature_owner_only">
+    <description>Rule of CS-ES-10 (Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-ES-10__in_security_passwords_retrievable"><requiredInput href="#in_security_passwords_retrievable"/></informationRequirement>
+    <decisionTable id="dt_CS-ES-10" hitPolicy="FIRST">
+      <input id="inp_192" label="security_passwords_retrievable"><inputExpression id="ie_193" typeRef="boolean"><text>security_passwords_retrievable</text></inputExpression></input>
+      <output id="out_194" label="status" name="status" typeRef="string"/>
+      <output id="out_195" label="findings" name="findings"/>
+      <rule id="rule_196">
+        <description>Step 2 (system part): compliant condition holds, no finding</description>
+        <inputEntry id="ie_197"><text>false</text></inputEntry>
+        <outputEntry id="oe_198"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_199"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_200">
+        <description>Otherwise finding security.passwords_retrievable</description>
+        <inputEntry id="ie_201"><text>-</text></inputEntry>
+        <outputEntry id="oe_202"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_203"><text>["security.passwords_retrievable"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_signatures_display_fields" name="signatures_display_fields"><variable id="var_signatures_display_fields" name="signatures_display_fields" typeRef="string"/></inputData>
+  <inputData id="in_signatures_shown_on_screen" name="signatures_shown_on_screen"><variable id="var_signatures_shown_on_screen" name="signatures_shown_on_screen" typeRef="boolean"/></inputData>
+  <inputData id="in_signatures_shown_on_printout" name="signatures_shown_on_printout"><variable id="var_signatures_shown_on_printout" name="signatures_shown_on_printout" typeRef="boolean"/></inputData>
+  <inputData id="in_signatures_can_be_removed" name="signatures_can_be_removed"><variable id="var_signatures_can_be_removed" name="signatures_can_be_removed" typeRef="boolean"/></inputData>
+  <inputData id="in_signatures_can_be_copied_or_transferred" name="signatures_can_be_copied_or_transferred"><variable id="var_signatures_can_be_copied_or_transferred" name="signatures_can_be_copied_or_transferred" typeRef="boolean"/></inputData>
+  <inputData id="in_user_shared" name="user_shared"><variable id="var_user_shared" name="user_shared" typeRef="boolean"/></inputData>
+  <inputData id="in_user_distinct_person_count" name="user_distinct_person_count"><variable id="var_user_distinct_person_count" name="user_distinct_person_count" typeRef="number"/></inputData>
+  <inputData id="in_user_status" name="user_status"><variable id="var_user_status" name="user_status" typeRef="string"/></inputData>
+  <inputData id="in_user_effective_permissions" name="user_effective_permissions"><variable id="var_user_effective_permissions" name="user_effective_permissions" typeRef="string"/></inputData>
+  <inputData id="in_signatures_distinct_component_count" name="signatures_distinct_component_count"><variable id="var_signatures_distinct_component_count" name="signatures_distinct_component_count" typeRef="number"/></inputData>
+  <inputData id="in_first_signing_extra_count" name="first_signing_extra_count"><variable id="var_first_signing_extra_count" name="first_signing_extra_count" typeRef="number"/></inputData>
+  <inputData id="in_first_signing_missing_count" name="first_signing_missing_count"><variable id="var_first_signing_missing_count" name="first_signing_missing_count" typeRef="number"/></inputData>
+  <inputData id="in_non_continuous_signing_extra_count" name="non_continuous_signing_extra_count"><variable id="var_non_continuous_signing_extra_count" name="non_continuous_signing_extra_count" typeRef="number"/></inputData>
+  <inputData id="in_non_continuous_signing_missing_count" name="non_continuous_signing_missing_count"><variable id="var_non_continuous_signing_missing_count" name="non_continuous_signing_missing_count" typeRef="number"/></inputData>
+  <inputData id="in_subsequent_signing_extra_count" name="subsequent_signing_extra_count"><variable id="var_subsequent_signing_extra_count" name="subsequent_signing_extra_count" typeRef="number"/></inputData>
+  <inputData id="in_signatures_subsequent_signing_components" name="signatures_subsequent_signing_components"><variable id="var_signatures_subsequent_signing_components" name="signatures_subsequent_signing_components" typeRef="string"/></inputData>
+  <inputData id="in_role_permissions" name="role_permissions"><variable id="var_role_permissions" name="role_permissions" typeRef="string"/></inputData>
+  <inputData id="in_security_passwords_retrievable" name="security_passwords_retrievable"><variable id="var_security_passwords_retrievable" name="security_passwords_retrievable" typeRef="boolean"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a11_es">
+      <dmndi:DMNShape id="shape_CS-ES-01" dmnElementRef="CS-ES-01"><dc:Bounds height="80" width="220" x="420" y="1480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-ES-03" dmnElementRef="CS-ES-03"><dc:Bounds height="80" width="220" x="420" y="1340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-ES-02" dmnElementRef="CS-ES-02"><dc:Bounds height="80" width="220" x="420" y="1200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-ES-04" dmnElementRef="CS-ES-04"><dc:Bounds height="80" width="220" x="420" y="1060"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-ES-05" dmnElementRef="CS-ES-05"><dc:Bounds height="80" width="220" x="420" y="920"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_es_06_item" dmnElementRef="cs_es_06_item"><dc:Bounds height="80" width="220" x="420" y="780"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-ES-07" dmnElementRef="CS-ES-07"><dc:Bounds height="80" width="220" x="420" y="640"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_es_08" dmnElementRef="cs_es_08"><dc:Bounds height="80" width="220" x="420" y="500"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_es_09" dmnElementRef="cs_es_09"><dc:Bounds height="80" width="220" x="420" y="360"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_es_10_item" dmnElementRef="cs_es_10_item"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-ES-10" dmnElementRef="CS-ES-10"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_signatures_display_fields" dmnElementRef="in_signatures_display_fields"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_signatures_shown_on_screen" dmnElementRef="in_signatures_shown_on_screen"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_signatures_shown_on_printout" dmnElementRef="in_signatures_shown_on_printout"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_signatures_can_be_removed" dmnElementRef="in_signatures_can_be_removed"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_signatures_can_be_copied_or_transferred" dmnElementRef="in_signatures_can_be_copied_or_transferred"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_shared" dmnElementRef="in_user_shared"><dc:Bounds height="45" width="170" x="40" y="410"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_distinct_person_count" dmnElementRef="in_user_distinct_person_count"><dc:Bounds height="45" width="170" x="40" y="480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_status" dmnElementRef="in_user_status"><dc:Bounds height="45" width="170" x="40" y="550"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_effective_permissions" dmnElementRef="in_user_effective_permissions"><dc:Bounds height="45" width="170" x="40" y="620"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_signatures_distinct_component_count" dmnElementRef="in_signatures_distinct_component_count"><dc:Bounds height="45" width="170" x="40" y="690"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_first_signing_extra_count" dmnElementRef="in_first_signing_extra_count"><dc:Bounds height="45" width="170" x="40" y="760"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_first_signing_missing_count" dmnElementRef="in_first_signing_missing_count"><dc:Bounds height="45" width="170" x="40" y="830"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_non_continuous_signing_extra_count" dmnElementRef="in_non_continuous_signing_extra_count"><dc:Bounds height="45" width="170" x="40" y="900"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_non_continuous_signing_missing_count" dmnElementRef="in_non_continuous_signing_missing_count"><dc:Bounds height="45" width="170" x="40" y="970"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_subsequent_signing_extra_count" dmnElementRef="in_subsequent_signing_extra_count"><dc:Bounds height="45" width="170" x="40" y="1040"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_signatures_subsequent_signing_components" dmnElementRef="in_signatures_subsequent_signing_components"><dc:Bounds height="45" width="170" x="40" y="1110"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_role_permissions" dmnElementRef="in_role_permissions"><dc:Bounds height="45" width="170" x="40" y="1180"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_security_passwords_retrievable" dmnElementRef="in_security_passwords_retrievable"><dc:Bounds height="45" width="170" x="40" y="1250"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_CS-ES-01__in_signatures_display_fields" dmnElementRef="ir_CS-ES-01__in_signatures_display_fields"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="1520"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-ES-03__in_signatures_display_fields" dmnElementRef="ir_CS-ES-03__in_signatures_display_fields"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="1380"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-ES-02__in_signatures_display_fields" dmnElementRef="ir_CS-ES-02__in_signatures_display_fields"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="1240"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-ES-04__in_signatures_shown_on_screen" dmnElementRef="ir_CS-ES-04__in_signatures_shown_on_screen"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="1100"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-ES-04__in_signatures_shown_on_printout" dmnElementRef="ir_CS-ES-04__in_signatures_shown_on_printout"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="1100"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-ES-05__in_signatures_can_be_removed" dmnElementRef="ir_CS-ES-05__in_signatures_can_be_removed"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="960"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-ES-05__in_signatures_can_be_copied_or_transferred" dmnElementRef="ir_CS-ES-05__in_signatures_can_be_copied_or_transferred"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="960"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_06_item__in_user_shared" dmnElementRef="ir_cs_es_06_item__in_user_shared"><di:waypoint x="210" y="432"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_06_item__in_user_distinct_person_count" dmnElementRef="ir_cs_es_06_item__in_user_distinct_person_count"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_06_item__in_user_status" dmnElementRef="ir_cs_es_06_item__in_user_status"><di:waypoint x="210" y="572"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_06_item__in_user_effective_permissions" dmnElementRef="ir_cs_es_06_item__in_user_effective_permissions"><di:waypoint x="210" y="642"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-ES-07__in_signatures_distinct_component_count" dmnElementRef="ir_CS-ES-07__in_signatures_distinct_component_count"><di:waypoint x="210" y="712"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_08__in_first_signing_extra_count" dmnElementRef="ir_cs_es_08__in_first_signing_extra_count"><di:waypoint x="210" y="782"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_08__in_first_signing_missing_count" dmnElementRef="ir_cs_es_08__in_first_signing_missing_count"><di:waypoint x="210" y="852"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_08__in_non_continuous_signing_extra_count" dmnElementRef="ir_cs_es_08__in_non_continuous_signing_extra_count"><di:waypoint x="210" y="922"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_08__in_non_continuous_signing_missing_count" dmnElementRef="ir_cs_es_08__in_non_continuous_signing_missing_count"><di:waypoint x="210" y="992"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_09__in_subsequent_signing_extra_count" dmnElementRef="ir_cs_es_09__in_subsequent_signing_extra_count"><di:waypoint x="210" y="1062"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_09__in_signatures_subsequent_signing_components" dmnElementRef="ir_cs_es_09__in_signatures_subsequent_signing_components"><di:waypoint x="210" y="1132"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_es_10_item__in_role_permissions" dmnElementRef="ir_cs_es_10_item__in_role_permissions"><di:waypoint x="210" y="1202"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-ES-10__in_security_passwords_retrievable" dmnElementRef="ir_CS-ES-10__in_security_passwords_retrievable"><di:waypoint x="210" y="1272"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

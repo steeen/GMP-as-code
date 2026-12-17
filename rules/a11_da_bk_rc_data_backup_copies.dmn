@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_data" name="CS-DA / CS-BK / CS-RC Manual entry checks, backup and restore, record copies" namespace="https://gmp-as-code/annex11/a11_data">
+  <description>Implements CS-DA-02, CS-BK-01, CS-BK-02, CS-RC-01, CS-RC-02, CS-RC-03 of register/annex11_part11.yaml v0.2.3 (decisions: manual_entry_check, backup_schedule, restore_test, record_copy_human_readable, record_copy_electronic, printout_change_indicator). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. </description>
+  <decision id="cs_da_02_item" name="CS-DA-02 per record type">
+    <description>Steps 2 and 4 of CS-DA-02: in_scope = GMP-relevant record type with critical manual entry (set C); finding = in C and manual_entry_accuracy_check == none. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_da_02_item__in_record_gmp_relevant"><requiredInput href="#in_record_gmp_relevant"/></informationRequirement>
+    <informationRequirement id="ir_cs_da_02_item__in_record_critical_manual_entry"><requiredInput href="#in_record_critical_manual_entry"/></informationRequirement>
+    <informationRequirement id="ir_cs_da_02_item__in_record_manual_entry_accuracy_check"><requiredInput href="#in_record_manual_entry_accuracy_check"/></informationRequirement>
+    <decisionTable id="dt_cs_da_02_item" hitPolicy="FIRST">
+      <input id="inp_1" label="record_gmp_relevant"><inputExpression id="ie_2" typeRef="boolean"><text>record_gmp_relevant</text></inputExpression></input>
+      <input id="inp_3" label="record_critical_manual_entry"><inputExpression id="ie_4" typeRef="boolean"><text>record_critical_manual_entry</text></inputExpression></input>
+      <input id="inp_5" label="record_manual_entry_accuracy_check"><inputExpression id="ie_6" typeRef="string"><text>record_manual_entry_accuracy_check</text></inputExpression></input>
+      <output id="out_7" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <output id="out_8" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_9">
+        <description>Step 4: in C without accuracy check -&gt; finding</description>
+        <inputEntry id="ie_10"><text>true</text></inputEntry>
+        <inputEntry id="ie_11"><text>true</text></inputEntry>
+        <inputEntry id="ie_12"><text>"none"</text></inputEntry>
+        <outputEntry id="oe_13"><text>true</text></outputEntry>
+        <outputEntry id="oe_14"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_15">
+        <description>In C with second_person or electronic check</description>
+        <inputEntry id="ie_16"><text>true</text></inputEntry>
+        <inputEntry id="ie_17"><text>true</text></inputEntry>
+        <inputEntry id="ie_18"><text>-</text></inputEntry>
+        <outputEntry id="oe_19"><text>true</text></outputEntry>
+        <outputEntry id="oe_20"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_21">
+        <description>Not in C (not GMP-relevant or not critical; IC-04)</description>
+        <inputEntry id="ie_22"><text>-</text></inputEntry>
+        <inputEntry id="ie_23"><text>-</text></inputEntry>
+        <inputEntry id="ie_24"><text>-</text></inputEntry>
+        <outputEntry id="oe_25"><text>false</text></outputEntry>
+        <outputEntry id="oe_26"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-DA-02_scope" name="CS-DA-02 scope">
+    <description>Step 3 of CS-DA-02: C empty -&gt; not_applicable.</description>
+    <informationRequirement id="ir_CS-DA-02_scope__in_critical_record_type_count"><requiredInput href="#in_critical_record_type_count"/></informationRequirement>
+    <decisionTable id="dt_CS-DA-02_scope" hitPolicy="FIRST">
+      <input id="inp_27" label="critical_record_type_count"><inputExpression id="ie_28" typeRef="number"><text>critical_record_type_count</text></inputExpression></input>
+      <output id="out_29" label="status" name="status" typeRef="string"/>
+      <rule id="rule_30">
+        <description>No element in scope -&gt; not_applicable</description>
+        <inputEntry id="ie_31"><text>0</text></inputEntry>
+        <outputEntry id="oe_32"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_33">
+        <description>Continue: findings from the per-element table</description>
+        <inputEntry id="ie_34"><text>-</text></inputEntry>
+        <outputEntry id="oe_35"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_bk_01" name="CS-BK-01 backup_schedule">
+    <description>Steps 1-5 of CS-BK-01. Hit policy FIRST.</description>
+    <informationRequirement id="ir_cs_bk_01__in_backup_scheduled"><requiredInput href="#in_backup_scheduled"/></informationRequirement>
+    <informationRequirement id="ir_cs_bk_01__in_backup_interval_hours"><requiredInput href="#in_backup_interval_hours"/></informationRequirement>
+    <informationRequirement id="ir_cs_bk_01__in_parameter_status"><requiredInput href="#in_parameter_status"/></informationRequirement>
+    <informationRequirement id="ir_cs_bk_01__in_max_backup_interval_hours"><requiredInput href="#in_max_backup_interval_hours"/></informationRequirement>
+    <decisionTable id="dt_cs_bk_01" hitPolicy="FIRST">
+      <input id="inp_36" label="backup_scheduled"><inputExpression id="ie_37" typeRef="boolean"><text>backup_scheduled</text></inputExpression></input>
+      <input id="inp_38" label="backup_interval_hours"><inputExpression id="ie_39" typeRef="number"><text>backup_interval_hours</text></inputExpression></input>
+      <input id="inp_40" label="parameter_status"><inputExpression id="ie_41" typeRef="string"><text>parameter_status</text></inputExpression></input>
+      <output id="out_42" label="status" name="status" typeRef="string"/>
+      <output id="out_43" label="findings" name="findings"/>
+      <rule id="rule_44">
+        <description>Step 1: scheduled == true and interval_hours == null -&gt; invalid_input</description>
+        <inputEntry id="ie_45"><text>true</text></inputEntry>
+        <inputEntry id="ie_46"><text>null</text></inputEntry>
+        <inputEntry id="ie_47"><text>-</text></inputEntry>
+        <outputEntry id="oe_48"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_49"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_50">
+        <description>Step 2 (E3): max_backup_interval_hours invalid</description>
+        <inputEntry id="ie_51"><text>-</text></inputEntry>
+        <inputEntry id="ie_52"><text>-</text></inputEntry>
+        <inputEntry id="ie_53"><text>"invalid"</text></inputEntry>
+        <outputEntry id="oe_54"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_55"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_56">
+        <description>Step 2 (E3): max_backup_interval_hours absent</description>
+        <inputEntry id="ie_57"><text>-</text></inputEntry>
+        <inputEntry id="ie_58"><text>-</text></inputEntry>
+        <inputEntry id="ie_59"><text>"missing"</text></inputEntry>
+        <outputEntry id="oe_60"><text>"parameter_missing"</text></outputEntry>
+        <outputEntry id="oe_61"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_62">
+        <description>Step 3: not scheduled -&gt; finding backup.scheduled</description>
+        <inputEntry id="ie_63"><text>false</text></inputEntry>
+        <inputEntry id="ie_64"><text>-</text></inputEntry>
+        <inputEntry id="ie_65"><text>-</text></inputEntry>
+        <outputEntry id="oe_66"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_67"><text>["backup.scheduled"]</text></outputEntry>
+      </rule>
+      <rule id="rule_68">
+        <description>Step 4: interval_hours &lt;= max_backup_interval_hours -&gt; compliant</description>
+        <inputEntry id="ie_69"><text>-</text></inputEntry>
+        <inputEntry id="ie_70"><text>&lt;= max_backup_interval_hours</text></inputEntry>
+        <inputEntry id="ie_71"><text>-</text></inputEntry>
+        <outputEntry id="oe_72"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_73"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_74">
+        <description>Step 5: otherwise finding backup.interval_hours</description>
+        <inputEntry id="ie_75"><text>-</text></inputEntry>
+        <inputEntry id="ie_76"><text>-</text></inputEntry>
+        <inputEntry id="ie_77"><text>-</text></inputEntry>
+        <outputEntry id="oe_78"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_79"><text>["backup.interval_hours"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-BK-02_pre" name="CS-BK-02 pre-checks and base">
+    <description>Steps 2-5 of CS-BK-02: not yet in GMP use, date after the evaluation date, E3 for restore_test_interval_days, base of the interval (IC-06). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-BK-02_pre__in_system_operational_since"><requiredInput href="#in_system_operational_since"/></informationRequirement>
+    <informationRequirement id="ir_CS-BK-02_pre__in_backup_last_successful_restore_test_date"><requiredInput href="#in_backup_last_successful_restore_test_date"/></informationRequirement>
+    <informationRequirement id="ir_CS-BK-02_pre__in_parameter_status"><requiredInput href="#in_parameter_status"/></informationRequirement>
+    <informationRequirement id="ir_CS-BK-02_pre__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
+    <decisionTable id="dt_CS-BK-02_pre" hitPolicy="FIRST">
+      <input id="inp_80" label="system_operational_since"><inputExpression id="ie_81" typeRef="date"><text>system_operational_since</text></inputExpression></input>
+      <input id="inp_82" label="backup_last_successful_restore_test_date"><inputExpression id="ie_83" typeRef="date"><text>backup_last_successful_restore_test_date</text></inputExpression></input>
+      <input id="inp_84" label="parameter_status"><inputExpression id="ie_85" typeRef="string"><text>parameter_status</text></inputExpression></input>
+      <output id="out_86" label="status" name="status" typeRef="string"/>
+      <output id="out_87" label="base_date" name="base_date" typeRef="date"/>
+      <rule id="rule_88">
+        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable</description>
+        <inputEntry id="ie_89"><text>&gt; evaluation_date</text></inputEntry>
+        <inputEntry id="ie_90"><text>-</text></inputEntry>
+        <inputEntry id="ie_91"><text>-</text></inputEntry>
+        <outputEntry id="oe_92"><text>"not_applicable"</text></outputEntry>
+        <outputEntry id="oe_93"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_94">
+        <description>Step 3: backup.last_successful_restore_test_date after evaluation_date -&gt; invalid_input</description>
+        <inputEntry id="ie_95"><text>-</text></inputEntry>
+        <inputEntry id="ie_96"><text>&gt; evaluation_date</text></inputEntry>
+        <inputEntry id="ie_97"><text>-</text></inputEntry>
+        <outputEntry id="oe_98"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_99"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_100">
+        <description>Step 4 (E3): restore_test_interval_days invalid</description>
+        <inputEntry id="ie_101"><text>-</text></inputEntry>
+        <inputEntry id="ie_102"><text>-</text></inputEntry>
+        <inputEntry id="ie_103"><text>"invalid"</text></inputEntry>
+        <outputEntry id="oe_104"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_105"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_106">
+        <description>Step 4 (E3): restore_test_interval_days absent</description>
+        <inputEntry id="ie_107"><text>-</text></inputEntry>
+        <inputEntry id="ie_108"><text>-</text></inputEntry>
+        <inputEntry id="ie_109"><text>"missing"</text></inputEntry>
+        <outputEntry id="oe_110"><text>"parameter_missing"</text></outputEntry>
+        <outputEntry id="oe_111"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_112">
+        <description>Step 5: never done -&gt; base = operational_since (IC-06)</description>
+        <inputEntry id="ie_113"><text>-</text></inputEntry>
+        <inputEntry id="ie_114"><text>null</text></inputEntry>
+        <inputEntry id="ie_115"><text>-</text></inputEntry>
+        <outputEntry id="oe_116"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_117"><text>system_operational_since</text></outputEntry>
+      </rule>
+      <rule id="rule_118">
+        <description>Step 5: base = backup.last_successful_restore_test_date</description>
+        <inputEntry id="ie_119"><text>-</text></inputEntry>
+        <inputEntry id="ie_120"><text>-</text></inputEntry>
+        <inputEntry id="ie_121"><text>-</text></inputEntry>
+        <outputEntry id="oe_122"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_123"><text>backup_last_successful_restore_test_date</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-BK-02_status" name="CS-BK-02 status">
+    <description>Steps 6-8 of CS-BK-02. The glue computes computed_due_date = base_date + restore_test_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.</description>
+    <informationRequirement id="ir_CS-BK-02_status__in_due_date_in_range"><requiredInput href="#in_due_date_in_range"/></informationRequirement>
+    <informationRequirement id="ir_CS-BK-02_status__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
+    <informationRequirement id="ir_CS-BK-02_status__in_computed_due_date"><requiredInput href="#in_computed_due_date"/></informationRequirement>
+    <decisionTable id="dt_CS-BK-02_status" hitPolicy="FIRST">
+      <input id="inp_124" label="due_date_in_range"><inputExpression id="ie_125" typeRef="boolean"><text>due_date_in_range</text></inputExpression></input>
+      <input id="inp_126" label="evaluation_date"><inputExpression id="ie_127" typeRef="date"><text>evaluation_date</text></inputExpression></input>
+      <output id="out_128" label="status" name="status" typeRef="string"/>
+      <output id="out_129" label="due_date" name="due_date" typeRef="date"/>
+      <output id="out_130" label="findings" name="findings"/>
+      <rule id="rule_131">
+        <description>Step 6: due date after 9999-12-31 -&gt; invalid_input</description>
+        <inputEntry id="ie_132"><text>false</text></inputEntry>
+        <inputEntry id="ie_133"><text>-</text></inputEntry>
+        <outputEntry id="oe_134"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_135"><text>null</text></outputEntry>
+        <outputEntry id="oe_136"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_137">
+        <description>Step 7: evaluation_date &lt;= due_date -&gt; compliant</description>
+        <inputEntry id="ie_138"><text>-</text></inputEntry>
+        <inputEntry id="ie_139"><text>&lt;= computed_due_date</text></inputEntry>
+        <outputEntry id="oe_140"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_141"><text>computed_due_date</text></outputEntry>
+        <outputEntry id="oe_142"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_143">
+        <description>Step 7: otherwise non_compliant, finding backup.last_successful_restore_test_date</description>
+        <inputEntry id="ie_144"><text>-</text></inputEntry>
+        <inputEntry id="ie_145"><text>-</text></inputEntry>
+        <outputEntry id="oe_146"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_147"><text>computed_due_date</text></outputEntry>
+        <outputEntry id="oe_148"><text>["backup.last_successful_restore_test_date"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-RC-01" name="CS-RC-01 record_copy_human_readable">
+    <description>Rule of CS-RC-01 (Accurate and complete human-readable copies (printouts) of records can be produced). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-RC-01__in_records_export_human_readable"><requiredInput href="#in_records_export_human_readable"/></informationRequirement>
+    <decisionTable id="dt_CS-RC-01" hitPolicy="FIRST">
+      <input id="inp_149" label="records_export_human_readable"><inputExpression id="ie_150" typeRef="boolean"><text>records_export_human_readable</text></inputExpression></input>
+      <output id="out_151" label="status" name="status" typeRef="string"/>
+      <output id="out_152" label="findings" name="findings"/>
+      <rule id="rule_153">
+        <description>Rule: compliant condition holds, no finding</description>
+        <inputEntry id="ie_154"><text>true</text></inputEntry>
+        <outputEntry id="oe_155"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_156"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_157">
+        <description>Otherwise finding records_export.human_readable</description>
+        <inputEntry id="ie_158"><text>-</text></inputEntry>
+        <outputEntry id="oe_159"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_160"><text>["records_export.human_readable"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-RC-02" name="CS-RC-02 record_copy_electronic">
+    <description>Rule of CS-RC-02 (Accurate and complete electronic copies of records can be produced). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-RC-02__in_records_export_electronic"><requiredInput href="#in_records_export_electronic"/></informationRequirement>
+    <decisionTable id="dt_CS-RC-02" hitPolicy="FIRST">
+      <input id="inp_161" label="records_export_electronic"><inputExpression id="ie_162" typeRef="boolean"><text>records_export_electronic</text></inputExpression></input>
+      <output id="out_163" label="status" name="status" typeRef="string"/>
+      <output id="out_164" label="findings" name="findings"/>
+      <rule id="rule_165">
+        <description>Rule: compliant condition holds, no finding</description>
+        <inputEntry id="ie_166"><text>true</text></inputEntry>
+        <outputEntry id="oe_167"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_168"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_169">
+        <description>Otherwise finding records_export.electronic</description>
+        <inputEntry id="ie_170"><text>-</text></inputEntry>
+        <outputEntry id="oe_171"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_172"><text>["records_export.electronic"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-RC-03" name="CS-RC-03 printout_change_indicator">
+    <description>Rule of CS-RC-03 (Printouts of batch release records show whether data were changed since original entry). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-RC-03__in_records_export_printout_shows_changes"><requiredInput href="#in_records_export_printout_shows_changes"/></informationRequirement>
+    <decisionTable id="dt_CS-RC-03" hitPolicy="FIRST">
+      <input id="inp_173" label="records_export_printout_shows_changes"><inputExpression id="ie_174" typeRef="boolean"><text>records_export_printout_shows_changes</text></inputExpression></input>
+      <output id="out_175" label="status" name="status" typeRef="string"/>
+      <output id="out_176" label="findings" name="findings"/>
+      <rule id="rule_177">
+        <description>Rule: compliant condition holds, no finding</description>
+        <inputEntry id="ie_178"><text>true</text></inputEntry>
+        <outputEntry id="oe_179"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_180"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_181">
+        <description>Otherwise finding records_export.printout_shows_changes</description>
+        <inputEntry id="ie_182"><text>-</text></inputEntry>
+        <outputEntry id="oe_183"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_184"><text>["records_export.printout_shows_changes"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_record_gmp_relevant" name="record_gmp_relevant"><variable id="var_record_gmp_relevant" name="record_gmp_relevant" typeRef="boolean"/></inputData>
+  <inputData id="in_record_critical_manual_entry" name="record_critical_manual_entry"><variable id="var_record_critical_manual_entry" name="record_critical_manual_entry" typeRef="boolean"/></inputData>
+  <inputData id="in_record_manual_entry_accuracy_check" name="record_manual_entry_accuracy_check"><variable id="var_record_manual_entry_accuracy_check" name="record_manual_entry_accuracy_check" typeRef="string"/></inputData>
+  <inputData id="in_critical_record_type_count" name="critical_record_type_count"><variable id="var_critical_record_type_count" name="critical_record_type_count" typeRef="number"/></inputData>
+  <inputData id="in_backup_scheduled" name="backup_scheduled"><variable id="var_backup_scheduled" name="backup_scheduled" typeRef="boolean"/></inputData>
+  <inputData id="in_backup_interval_hours" name="backup_interval_hours"><variable id="var_backup_interval_hours" name="backup_interval_hours" typeRef="number"/></inputData>
+  <inputData id="in_parameter_status" name="parameter_status"><variable id="var_parameter_status" name="parameter_status" typeRef="string"/></inputData>
+  <inputData id="in_max_backup_interval_hours" name="max_backup_interval_hours"><variable id="var_max_backup_interval_hours" name="max_backup_interval_hours" typeRef="number"/></inputData>
+  <inputData id="in_system_operational_since" name="system_operational_since"><variable id="var_system_operational_since" name="system_operational_since" typeRef="date"/></inputData>
+  <inputData id="in_evaluation_date" name="evaluation_date"><variable id="var_evaluation_date" name="evaluation_date" typeRef="date"/></inputData>
+  <inputData id="in_backup_last_successful_restore_test_date" name="backup_last_successful_restore_test_date"><variable id="var_backup_last_successful_restore_test_date" name="backup_last_successful_restore_test_date" typeRef="date"/></inputData>
+  <inputData id="in_computed_due_date" name="computed_due_date"><variable id="var_computed_due_date" name="computed_due_date" typeRef="date"/></inputData>
+  <inputData id="in_due_date_in_range" name="due_date_in_range"><variable id="var_due_date_in_range" name="due_date_in_range" typeRef="boolean"/></inputData>
+  <inputData id="in_records_export_human_readable" name="records_export_human_readable"><variable id="var_records_export_human_readable" name="records_export_human_readable" typeRef="boolean"/></inputData>
+  <inputData id="in_records_export_electronic" name="records_export_electronic"><variable id="var_records_export_electronic" name="records_export_electronic" typeRef="boolean"/></inputData>
+  <inputData id="in_records_export_printout_shows_changes" name="records_export_printout_shows_changes"><variable id="var_records_export_printout_shows_changes" name="records_export_printout_shows_changes" typeRef="boolean"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a11_data">
+      <dmndi:DMNShape id="shape_cs_da_02_item" dmnElementRef="cs_da_02_item"><dc:Bounds height="80" width="220" x="420" y="1060"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-DA-02_scope" dmnElementRef="CS-DA-02_scope"><dc:Bounds height="80" width="220" x="420" y="920"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_bk_01" dmnElementRef="cs_bk_01"><dc:Bounds height="80" width="220" x="420" y="780"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-BK-02_pre" dmnElementRef="CS-BK-02_pre"><dc:Bounds height="80" width="220" x="420" y="640"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-BK-02_status" dmnElementRef="CS-BK-02_status"><dc:Bounds height="80" width="220" x="420" y="500"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-RC-01" dmnElementRef="CS-RC-01"><dc:Bounds height="80" width="220" x="420" y="360"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-RC-02" dmnElementRef="CS-RC-02"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-RC-03" dmnElementRef="CS-RC-03"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_record_gmp_relevant" dmnElementRef="in_record_gmp_relevant"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_record_critical_manual_entry" dmnElementRef="in_record_critical_manual_entry"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_record_manual_entry_accuracy_check" dmnElementRef="in_record_manual_entry_accuracy_check"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_critical_record_type_count" dmnElementRef="in_critical_record_type_count"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_backup_scheduled" dmnElementRef="in_backup_scheduled"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_backup_interval_hours" dmnElementRef="in_backup_interval_hours"><dc:Bounds height="45" width="170" x="40" y="410"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_parameter_status" dmnElementRef="in_parameter_status"><dc:Bounds height="45" width="170" x="40" y="480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_max_backup_interval_hours" dmnElementRef="in_max_backup_interval_hours"><dc:Bounds height="45" width="170" x="40" y="550"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_system_operational_since" dmnElementRef="in_system_operational_since"><dc:Bounds height="45" width="170" x="40" y="620"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_evaluation_date" dmnElementRef="in_evaluation_date"><dc:Bounds height="45" width="170" x="40" y="690"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_backup_last_successful_restore_test_date" dmnElementRef="in_backup_last_successful_restore_test_date"><dc:Bounds height="45" width="170" x="40" y="760"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_computed_due_date" dmnElementRef="in_computed_due_date"><dc:Bounds height="45" width="170" x="40" y="830"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_due_date_in_range" dmnElementRef="in_due_date_in_range"><dc:Bounds height="45" width="170" x="40" y="900"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_records_export_human_readable" dmnElementRef="in_records_export_human_readable"><dc:Bounds height="45" width="170" x="40" y="970"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_records_export_electronic" dmnElementRef="in_records_export_electronic"><dc:Bounds height="45" width="170" x="40" y="1040"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_records_export_printout_shows_changes" dmnElementRef="in_records_export_printout_shows_changes"><dc:Bounds height="45" width="170" x="40" y="1110"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_cs_da_02_item__in_record_gmp_relevant" dmnElementRef="ir_cs_da_02_item__in_record_gmp_relevant"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="1100"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_da_02_item__in_record_critical_manual_entry" dmnElementRef="ir_cs_da_02_item__in_record_critical_manual_entry"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="1100"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_da_02_item__in_record_manual_entry_accuracy_check" dmnElementRef="ir_cs_da_02_item__in_record_manual_entry_accuracy_check"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="1100"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-DA-02_scope__in_critical_record_type_count" dmnElementRef="ir_CS-DA-02_scope__in_critical_record_type_count"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="960"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_bk_01__in_backup_scheduled" dmnElementRef="ir_cs_bk_01__in_backup_scheduled"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_bk_01__in_backup_interval_hours" dmnElementRef="ir_cs_bk_01__in_backup_interval_hours"><di:waypoint x="210" y="432"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_bk_01__in_parameter_status" dmnElementRef="ir_cs_bk_01__in_parameter_status"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_bk_01__in_max_backup_interval_hours" dmnElementRef="ir_cs_bk_01__in_max_backup_interval_hours"><di:waypoint x="210" y="572"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-BK-02_pre__in_system_operational_since" dmnElementRef="ir_CS-BK-02_pre__in_system_operational_since"><di:waypoint x="210" y="642"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-BK-02_pre__in_backup_last_successful_restore_test_date" dmnElementRef="ir_CS-BK-02_pre__in_backup_last_successful_restore_test_date"><di:waypoint x="210" y="782"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-BK-02_pre__in_parameter_status" dmnElementRef="ir_CS-BK-02_pre__in_parameter_status"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-BK-02_pre__in_evaluation_date" dmnElementRef="ir_CS-BK-02_pre__in_evaluation_date"><di:waypoint x="210" y="712"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-BK-02_status__in_due_date_in_range" dmnElementRef="ir_CS-BK-02_status__in_due_date_in_range"><di:waypoint x="210" y="922"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-BK-02_status__in_evaluation_date" dmnElementRef="ir_CS-BK-02_status__in_evaluation_date"><di:waypoint x="210" y="712"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-BK-02_status__in_computed_due_date" dmnElementRef="ir_CS-BK-02_status__in_computed_due_date"><di:waypoint x="210" y="852"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-RC-01__in_records_export_human_readable" dmnElementRef="ir_CS-RC-01__in_records_export_human_readable"><di:waypoint x="210" y="992"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-RC-02__in_records_export_electronic" dmnElementRef="ir_CS-RC-02__in_records_export_electronic"><di:waypoint x="210" y="1062"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-RC-03__in_records_export_printout_shows_changes" dmnElementRef="ir_CS-RC-03__in_records_export_printout_shows_changes"><di:waypoint x="210" y="1132"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

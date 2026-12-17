@@ -39,7 +39,22 @@ Last updated: 2026-12-17
 
 ## Next step
 
-- Gate 1 for branch 2: Steven approves or changes `graphs/branch-2-annex11-part11.md`. Then N1 (source extraction) starts with the regulatory-analyst agent.
+- Branch 2: gate 1 passed (2026-12-17). N1–N2 done by the regulatory-analyst agent: `source/annex11_part11_extract.md` (72 paragraphs), `source/annex11_draft2025_map.md`, `register/annex11_part11.yaml` (86 requirements: 47 executable, 39 not; 9 company parameters without default; 10 cross-cutting interpretations), `checks/check_register_annex11.py` (added to CI). Now: qa-reviewer round 1; then gate 2.
 
 - Once the PDF is available: a check script that reads the tables from the PDF and compares them with `source/tables.yaml`.
 - Then branch 2 (proposal: Annex 11 and 21 CFR Part 11 as automated checks on a system configuration).
+
+### 2026-12-17 · Branch 2 after gate 2
+- QA round 4 on register v0.2.0: 2 major and 6 minor findings. All sent back to the regulatory analyst as one repair (attempt 1 of 3), target v0.2.1.
+- Steven's decision on CS-PW-02: a configured expiry longer than the maximum is compliant when the periodic credential review is on time (recorded in D6a).
+- GitHub Project "GMP as code — roadmap" (public): issues #1–#8 for B1–B8; B1 Done, B2 In Progress.
+- Next: verify v0.2.1 in code (check_register_annex11.py and mutation tests), then N3–N6 in parallel.
+- Register v0.2.1 verified in code (PASS, mutation test caught). N1–N2 done. Next: N3 (fixtures) and N4 (test cases), N5 (DMN) and N6 (reference) in parallel, isolated.
+- N3 done: tests/fixtures/annex11/ (schema.yaml, compliant_system.yaml, 48 variants), validator added to CI and README. Two variants (CS-AT-03, CS-PW-02) also fail a related requirement by construction (CS-AC-04, CS-PW-10); documented in the variants.
+- Register fix v0.2.2 in progress (interval list three vs four; where evaluation_date comes from). N4–N6 start after it.
+- Register v0.2.2 verified (PASS, mutation caught). N4 (test cases), N5 (DMN) and N6 (Python reference) started in parallel, isolated from each other. Next: N7 comparison and mutation test in code.
+- N4 done (1485 cases, coverage PASS, in CI). N6 done (567 tests). Preliminary: reference matches all 1485 expected outcomes. Waiting for N5 (DMN).
+- N5 done (222 tests). N7: 1485/1485 agree, mutation caught (attempt 1 invalid, logged). One divergence outside the cases: null company parameter. Steven decided parameter_missing (2026-12-17). Register v0.2.3 in progress; then new test cases (N4) and a reference repair (N6, attempt 1), then N7 again, then N8.
+- N7 done: 1510/1510 agree after register v0.2.3, N4 update and N6 repair; mutation caught on both DMN and reference. Next: N8 (report, traceability, documentation), then gate 3.
+- N8 done. DMN files regenerated (version string only). All checks pass. Awaiting gate 3 (Steven approves commit and push).
+- Gate 3 passed (Steven, 2026-12-17): branch 2 committed and pushed; roadmap B2 → done.

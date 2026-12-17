@@ -1,0 +1,16 @@
+# Non-compliant variant for CS-ES-07 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-ES-07
+description: 'Non-biometric signature with a single component (password). first_signing_components and non_continuous_signing_components
+  are reduced to match, so CS-ES-08 stays consistent (no invalid_input). Side effect: signatures.components no longer
+  contains user_id, so CS-PW-01 to CS-PW-07 and CS-PW-10 become not_applicable (D3).'
+patch:
+- op: replace
+  path: /signatures/components
+  value: [password]
+- op: replace
+  path: /signatures/first_signing_components
+  value: [password]
+- op: replace
+  path: /signatures/non_continuous_signing_components
+  value: [password]

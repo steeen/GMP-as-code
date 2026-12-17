@@ -1,6 +1,6 @@
 # Graph — Branch 2: computerised systems (EU GMP Annex 11 and 21 CFR Part 11)
 
-Status: **draft, awaiting gate 1** (Steven approves this graph before any node runs)
+Status: **gate 1 passed (Steven, 2026-12-17)** · gate 2 passed (2026-12-17) · N1–N8 done · gate 3 passed (Steven, 2026-12-17)
 Level: **Large** (several deliverables, multi-session, objectively verifiable)
 Workflow: `docs/agent-workflow.md`; the main session is the project manager (`CLAUDE.md`).
 

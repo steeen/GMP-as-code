@@ -1,0 +1,9 @@
+# Non-compliant variant for CS-AT-03 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AT-03
+description: 'Role operator gains change_system_time, so active GMP user op.anna can change the system time. Unavoidable
+  side effect: change_system_time is an admin permission, so the same user also fails CS-AC-04 (the register states
+  CS-AT-03 is a narrower subset of CS-AC-04).'
+patch:
+- {op: test, path: /roles/0/role_id, value: operator}
+- {op: add, path: /roles/0/permissions/-, value: change_system_time}

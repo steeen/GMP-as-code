@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-AC-01 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AC-01
+description: Anonymous access enabled.
+patch:
+- {op: replace, path: /security/anonymous_access_enabled, value: true}

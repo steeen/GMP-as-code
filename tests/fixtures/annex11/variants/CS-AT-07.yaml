@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-AT-07 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AT-07
+description: Audit trail retained 1825 days, shorter than batch_record (3650 days).
+patch:
+- {op: replace, path: /audit_trail/retention_days, value: 1825}

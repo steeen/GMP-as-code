@@ -6,6 +6,8 @@ This document explains what the project does. It covers three things: what Annex
 
 > Learning and demonstration project, not a validated GxP system. It does not replace the source text, the Contamination Control Strategy or the judgement of QA.
 
+Branch 2 (EU GMP Annex 11 and 21 CFR Part 11, checked against a system configuration export) has its own explanation: [explanation-annex11.md](explanation-annex11.md).
+
 ## 1. The legislation
 
 ### Legal position

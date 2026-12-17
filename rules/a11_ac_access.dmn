@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_ac" name="CS-AC Access control" namespace="https://gmp-as-code/annex11/a11_ac">
+  <description>Implements CS-AC-01, CS-AC-02, CS-AC-03, CS-AC-04, CS-AC-05, CS-AC-06 of register/annex11_part11.yaml v0.2.3 (decisions: authentication_enforced, access_matches_approval, shared_accounts, segregation_of_duties, access_changes_logged, inactivity_timeout). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. </description>
+  <decision id="CS-AC-01" name="CS-AC-01 authentication_enforced">
+    <description>Rule of CS-AC-01 (Access requires authentication; no anonymous access). Hit policy COLLECT: every matching rule adds its finding. </description>
+    <informationRequirement id="ir_CS-AC-01__in_security_authentication_required"><requiredInput href="#in_security_authentication_required"/></informationRequirement>
+    <informationRequirement id="ir_CS-AC-01__in_security_anonymous_access_enabled"><requiredInput href="#in_security_anonymous_access_enabled"/></informationRequirement>
+    <decisionTable id="dt_CS-AC-01" hitPolicy="COLLECT">
+      <input id="inp_1" label="security_authentication_required"><inputExpression id="ie_2" typeRef="boolean"><text>security_authentication_required</text></inputExpression></input>
+      <input id="inp_3" label="security_anonymous_access_enabled"><inputExpression id="ie_4" typeRef="boolean"><text>security_anonymous_access_enabled</text></inputExpression></input>
+      <output id="out_5" label="finding" name="finding" typeRef="string"/>
+      <rule id="rule_6">
+        <description>security.authentication_required is false</description>
+        <inputEntry id="ie_7"><text>false</text></inputEntry>
+        <inputEntry id="ie_8"><text>-</text></inputEntry>
+        <outputEntry id="oe_9"><text>"security.authentication_required"</text></outputEntry>
+      </rule>
+      <rule id="rule_10">
+        <description>security.anonymous_access_enabled is true</description>
+        <inputEntry id="ie_11"><text>-</text></inputEntry>
+        <inputEntry id="ie_12"><text>true</text></inputEntry>
+        <outputEntry id="oe_13"><text>"security.anonymous_access_enabled"</text></outputEntry>
+      </rule>
+      <rule id="rule_14">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_15"><text>-</text></inputEntry>
+        <inputEntry id="ie_16"><text>-</text></inputEntry>
+        <outputEntry id="oe_17"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_ac_02_item" name="CS-AC-02 per user">
+    <description>Steps 2-3 of CS-AC-02. The glue passes whether an approved_access entry with the same user_id (exact) exists and how many of the user's roles are not in that entry's roles. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_ac_02_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
+    <informationRequirement id="ir_cs_ac_02_item__in_user_has_approval_record"><requiredInput href="#in_user_has_approval_record"/></informationRequirement>
+    <informationRequirement id="ir_cs_ac_02_item__in_user_unapproved_role_count"><requiredInput href="#in_user_unapproved_role_count"/></informationRequirement>
+    <decisionTable id="dt_cs_ac_02_item" hitPolicy="FIRST">
+      <input id="inp_18" label="user_status"><inputExpression id="ie_19" typeRef="string"><text>user_status</text></inputExpression></input>
+      <input id="inp_20" label="user_has_approval_record"><inputExpression id="ie_21" typeRef="boolean"><text>user_has_approval_record</text></inputExpression></input>
+      <input id="inp_22" label="user_unapproved_role_count"><inputExpression id="ie_23" typeRef="number"><text>user_unapproved_role_count</text></inputExpression></input>
+      <output id="out_24" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_25">
+        <description>Active user without approval record (D7) -&gt; finding</description>
+        <inputEntry id="ie_26"><text>"active"</text></inputEntry>
+        <inputEntry id="ie_27"><text>false</text></inputEntry>
+        <inputEntry id="ie_28"><text>-</text></inputEntry>
+        <outputEntry id="oe_29"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_30">
+        <description>Active user holding a role that was not approved</description>
+        <inputEntry id="ie_31"><text>"active"</text></inputEntry>
+        <inputEntry id="ie_32"><text>true</text></inputEntry>
+        <inputEntry id="ie_33"><text>&gt; 0</text></inputEntry>
+        <outputEntry id="oe_34"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_35">
+        <description>No finding (subset of approved roles, or disabled account)</description>
+        <inputEntry id="ie_36"><text>-</text></inputEntry>
+        <inputEntry id="ie_37"><text>-</text></inputEntry>
+        <inputEntry id="ie_38"><text>-</text></inputEntry>
+        <outputEntry id="oe_39"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_ac_03_item" name="CS-AC-03 per user">
+    <description>Step 2 of CS-AC-03: active shared account whose effective permissions contain any value not in read_only_permissions (read_record, view_audit_trail). The list in the cell is vocabularies.permissions minus read_only_permissions. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_ac_03_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
+    <informationRequirement id="ir_cs_ac_03_item__in_user_shared"><requiredInput href="#in_user_shared"/></informationRequirement>
+    <informationRequirement id="ir_cs_ac_03_item__in_user_effective_permissions"><requiredInput href="#in_user_effective_permissions"/></informationRequirement>
+    <decisionTable id="dt_cs_ac_03_item" hitPolicy="FIRST">
+      <input id="inp_40" label="user_status"><inputExpression id="ie_41" typeRef="string"><text>user_status</text></inputExpression></input>
+      <input id="inp_42" label="user_shared"><inputExpression id="ie_43" typeRef="boolean"><text>user_shared</text></inputExpression></input>
+      <input id="inp_44" label="user_effective_permissions"><inputExpression id="ie_45" typeRef="string"><text>user_effective_permissions</text></inputExpression></input>
+      <output id="out_46" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_47">
+        <description>Active shared account with a permission beyond read-only (D4)</description>
+        <inputEntry id="ie_48"><text>"active"</text></inputEntry>
+        <inputEntry id="ie_49"><text>true</text></inputEntry>
+        <inputEntry id="ie_50"><text>(list contains(user_effective_permissions, "create_record") or list contains(user_effective_permissions, "modify_record") or list contains(user_effective_permissions, "delete_record") or list contains(user_effective_permissions, "approve_record") or list contains(user_effective_permissions, "sign") or list contains(user_effective_permissions, "release_batch") or list contains(user_effective_permissions, "manage_users") or list contains(user_effective_permissions, "manage_roles") or list contains(user_effective_permissions, "configure_system") or list contains(user_effective_permissions, "disable_audit_trail") or list contains(user_effective_permissions, "change_system_time") or list contains(user_effective_permissions, "edit_audit_trail") or list contains(user_effective_permissions, "delete_audit_trail") or list contains(user_effective_permissions, "sign_on_behalf"))</text></inputEntry>
+        <outputEntry id="oe_51"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_52">
+        <description>No finding</description>
+        <inputEntry id="ie_53"><text>-</text></inputEntry>
+        <inputEntry id="ie_54"><text>-</text></inputEntry>
+        <inputEntry id="ie_55"><text>-</text></inputEntry>
+        <outputEntry id="oe_56"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_ac_04_item" name="CS-AC-04 per user">
+    <description>Step 2 of CS-AC-04: active user with at least one admin_permissions value and at least one gmp_permissions value. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_ac_04_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
+    <informationRequirement id="ir_cs_ac_04_item__in_user_effective_permissions"><requiredInput href="#in_user_effective_permissions"/></informationRequirement>
+    <decisionTable id="dt_cs_ac_04_item" hitPolicy="FIRST">
+      <input id="inp_57" label="user_status"><inputExpression id="ie_58" typeRef="string"><text>user_status</text></inputExpression></input>
+      <input id="inp_59" label="user_effective_permissions"><inputExpression id="ie_60" typeRef="string"><text>user_effective_permissions</text></inputExpression></input>
+      <output id="out_61" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_62">
+        <description>Active user who is both administrator and GMP user (IC-07)</description>
+        <inputEntry id="ie_63"><text>"active"</text></inputEntry>
+        <inputEntry id="ie_64"><text>(list contains(user_effective_permissions, "manage_users") or list contains(user_effective_permissions, "manage_roles") or list contains(user_effective_permissions, "configure_system") or list contains(user_effective_permissions, "disable_audit_trail") or list contains(user_effective_permissions, "change_system_time")) and (list contains(user_effective_permissions, "create_record") or list contains(user_effective_permissions, "modify_record") or list contains(user_effective_permissions, "delete_record") or list contains(user_effective_permissions, "approve_record") or list contains(user_effective_permissions, "sign") or list contains(user_effective_permissions, "release_batch"))</text></inputEntry>
+        <outputEntry id="oe_65"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_66">
+        <description>No finding</description>
+        <inputEntry id="ie_67"><text>-</text></inputEntry>
+        <inputEntry id="ie_68"><text>-</text></inputEntry>
+        <outputEntry id="oe_69"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AC-05" name="CS-AC-05 access_changes_logged">
+    <description>Rule of CS-AC-05 (Creation, change and cancellation of access authorisations are recorded). Hit policy COLLECT: every matching rule adds its finding. Step 2: required = {account_created, authorisation_changed, account_disabled}, plus account_deleted if account_deletion_possible.</description>
+    <informationRequirement id="ir_CS-AC-05__in_security_access_change_events_logged"><requiredInput href="#in_security_access_change_events_logged"/></informationRequirement>
+    <informationRequirement id="ir_CS-AC-05__in_security_account_deletion_possible"><requiredInput href="#in_security_account_deletion_possible"/></informationRequirement>
+    <decisionTable id="dt_CS-AC-05" hitPolicy="COLLECT">
+      <input id="inp_70" label="security_access_change_events_logged"><inputExpression id="ie_71" typeRef="string"><text>security_access_change_events_logged</text></inputExpression></input>
+      <input id="inp_72" label="security_account_deletion_possible"><inputExpression id="ie_73" typeRef="boolean"><text>security_account_deletion_possible</text></inputExpression></input>
+      <output id="out_74" label="finding" name="finding" typeRef="string"/>
+      <rule id="rule_75">
+        <description>Required event account_created not logged</description>
+        <inputEntry id="ie_76"><text>not(list contains(security_access_change_events_logged, "account_created"))</text></inputEntry>
+        <inputEntry id="ie_77"><text>-</text></inputEntry>
+        <outputEntry id="oe_78"><text>"account_created"</text></outputEntry>
+      </rule>
+      <rule id="rule_79">
+        <description>Required event authorisation_changed not logged</description>
+        <inputEntry id="ie_80"><text>not(list contains(security_access_change_events_logged, "authorisation_changed"))</text></inputEntry>
+        <inputEntry id="ie_81"><text>-</text></inputEntry>
+        <outputEntry id="oe_82"><text>"authorisation_changed"</text></outputEntry>
+      </rule>
+      <rule id="rule_83">
+        <description>Required event account_disabled not logged</description>
+        <inputEntry id="ie_84"><text>not(list contains(security_access_change_events_logged, "account_disabled"))</text></inputEntry>
+        <inputEntry id="ie_85"><text>-</text></inputEntry>
+        <outputEntry id="oe_86"><text>"account_disabled"</text></outputEntry>
+      </rule>
+      <rule id="rule_87">
+        <description>account_deleted required because account deletion is possible, not logged</description>
+        <inputEntry id="ie_88"><text>not(list contains(security_access_change_events_logged, "account_deleted"))</text></inputEntry>
+        <inputEntry id="ie_89"><text>true</text></inputEntry>
+        <outputEntry id="oe_90"><text>"account_deleted"</text></outputEntry>
+      </rule>
+      <rule id="rule_91">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_92"><text>-</text></inputEntry>
+        <inputEntry id="ie_93"><text>-</text></inputEntry>
+        <outputEntry id="oe_94"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AC-06" name="CS-AC-06 inactivity_timeout">
+    <description>Rule of CS-AC-06 (Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this). Hit policy COLLECT: every matching rule adds its finding. E3 (parameter check) runs before, in a11_common.dmn.</description>
+    <informationRequirement id="ir_CS-AC-06__in_security_session_inactivity_timeout_minutes"><requiredInput href="#in_security_session_inactivity_timeout_minutes"/></informationRequirement>
+    <informationRequirement id="ir_CS-AC-06__in_security_timeout_user_can_disable"><requiredInput href="#in_security_timeout_user_can_disable"/></informationRequirement>
+    <informationRequirement id="ir_CS-AC-06__in_max_inactivity_timeout_minutes"><requiredInput href="#in_max_inactivity_timeout_minutes"/></informationRequirement>
+    <decisionTable id="dt_CS-AC-06" hitPolicy="COLLECT">
+      <input id="inp_95" label="security_session_inactivity_timeout_minutes"><inputExpression id="ie_96" typeRef="number"><text>security_session_inactivity_timeout_minutes</text></inputExpression></input>
+      <input id="inp_97" label="security_timeout_user_can_disable"><inputExpression id="ie_98" typeRef="boolean"><text>security_timeout_user_can_disable</text></inputExpression></input>
+      <output id="out_99" label="finding" name="finding" typeRef="string"/>
+      <rule id="rule_100">
+        <description>Step 2: no time-out -&gt; finding</description>
+        <inputEntry id="ie_101"><text>null</text></inputEntry>
+        <inputEntry id="ie_102"><text>-</text></inputEntry>
+        <outputEntry id="oe_103"><text>"security.session_inactivity_timeout_minutes"</text></outputEntry>
+      </rule>
+      <rule id="rule_104">
+        <description>Step 2: time-out &gt; max_inactivity_timeout_minutes -&gt; finding</description>
+        <inputEntry id="ie_105"><text>&gt; max_inactivity_timeout_minutes</text></inputEntry>
+        <inputEntry id="ie_106"><text>-</text></inputEntry>
+        <outputEntry id="oe_107"><text>"security.session_inactivity_timeout_minutes"</text></outputEntry>
+      </rule>
+      <rule id="rule_108">
+        <description>Step 3: users can disable the time-out -&gt; finding</description>
+        <inputEntry id="ie_109"><text>-</text></inputEntry>
+        <inputEntry id="ie_110"><text>true</text></inputEntry>
+        <outputEntry id="oe_111"><text>"security.timeout_user_can_disable"</text></outputEntry>
+      </rule>
+      <rule id="rule_112">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_113"><text>-</text></inputEntry>
+        <inputEntry id="ie_114"><text>-</text></inputEntry>
+        <outputEntry id="oe_115"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_security_authentication_required" name="security_authentication_required"><variable id="var_security_authentication_required" name="security_authentication_required" typeRef="boolean"/></inputData>
+  <inputData id="in_security_anonymous_access_enabled" name="security_anonymous_access_enabled"><variable id="var_security_anonymous_access_enabled" name="security_anonymous_access_enabled" typeRef="boolean"/></inputData>
+  <inputData id="in_user_status" name="user_status"><variable id="var_user_status" name="user_status" typeRef="string"/></inputData>
+  <inputData id="in_user_has_approval_record" name="user_has_approval_record"><variable id="var_user_has_approval_record" name="user_has_approval_record" typeRef="boolean"/></inputData>
+  <inputData id="in_user_unapproved_role_count" name="user_unapproved_role_count"><variable id="var_user_unapproved_role_count" name="user_unapproved_role_count" typeRef="number"/></inputData>
+  <inputData id="in_user_shared" name="user_shared"><variable id="var_user_shared" name="user_shared" typeRef="boolean"/></inputData>
+  <inputData id="in_user_effective_permissions" name="user_effective_permissions"><variable id="var_user_effective_permissions" name="user_effective_permissions" typeRef="string"/></inputData>
+  <inputData id="in_security_access_change_events_logged" name="security_access_change_events_logged"><variable id="var_security_access_change_events_logged" name="security_access_change_events_logged" typeRef="string"/></inputData>
+  <inputData id="in_security_account_deletion_possible" name="security_account_deletion_possible"><variable id="var_security_account_deletion_possible" name="security_account_deletion_possible" typeRef="boolean"/></inputData>
+  <inputData id="in_security_session_inactivity_timeout_minutes" name="security_session_inactivity_timeout_minutes"><variable id="var_security_session_inactivity_timeout_minutes" name="security_session_inactivity_timeout_minutes" typeRef="number"/></inputData>
+  <inputData id="in_security_timeout_user_can_disable" name="security_timeout_user_can_disable"><variable id="var_security_timeout_user_can_disable" name="security_timeout_user_can_disable" typeRef="boolean"/></inputData>
+  <inputData id="in_max_inactivity_timeout_minutes" name="max_inactivity_timeout_minutes"><variable id="var_max_inactivity_timeout_minutes" name="max_inactivity_timeout_minutes" typeRef="number"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a11_ac">
+      <dmndi:DMNShape id="shape_CS-AC-01" dmnElementRef="CS-AC-01"><dc:Bounds height="80" width="220" x="420" y="780"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_ac_02_item" dmnElementRef="cs_ac_02_item"><dc:Bounds height="80" width="220" x="420" y="640"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_ac_03_item" dmnElementRef="cs_ac_03_item"><dc:Bounds height="80" width="220" x="420" y="500"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_ac_04_item" dmnElementRef="cs_ac_04_item"><dc:Bounds height="80" width="220" x="420" y="360"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AC-05" dmnElementRef="CS-AC-05"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AC-06" dmnElementRef="CS-AC-06"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_security_authentication_required" dmnElementRef="in_security_authentication_required"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_security_anonymous_access_enabled" dmnElementRef="in_security_anonymous_access_enabled"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_status" dmnElementRef="in_user_status"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_has_approval_record" dmnElementRef="in_user_has_approval_record"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_unapproved_role_count" dmnElementRef="in_user_unapproved_role_count"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_shared" dmnElementRef="in_user_shared"><dc:Bounds height="45" width="170" x="40" y="410"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_effective_permissions" dmnElementRef="in_user_effective_permissions"><dc:Bounds height="45" width="170" x="40" y="480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_security_access_change_events_logged" dmnElementRef="in_security_access_change_events_logged"><dc:Bounds height="45" width="170" x="40" y="550"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_security_account_deletion_possible" dmnElementRef="in_security_account_deletion_possible"><dc:Bounds height="45" width="170" x="40" y="620"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_security_session_inactivity_timeout_minutes" dmnElementRef="in_security_session_inactivity_timeout_minutes"><dc:Bounds height="45" width="170" x="40" y="690"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_security_timeout_user_can_disable" dmnElementRef="in_security_timeout_user_can_disable"><dc:Bounds height="45" width="170" x="40" y="760"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_max_inactivity_timeout_minutes" dmnElementRef="in_max_inactivity_timeout_minutes"><dc:Bounds height="45" width="170" x="40" y="830"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_CS-AC-01__in_security_authentication_required" dmnElementRef="ir_CS-AC-01__in_security_authentication_required"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AC-01__in_security_anonymous_access_enabled" dmnElementRef="ir_CS-AC-01__in_security_anonymous_access_enabled"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_ac_02_item__in_user_status" dmnElementRef="ir_cs_ac_02_item__in_user_status"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_ac_02_item__in_user_has_approval_record" dmnElementRef="ir_cs_ac_02_item__in_user_has_approval_record"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_ac_02_item__in_user_unapproved_role_count" dmnElementRef="ir_cs_ac_02_item__in_user_unapproved_role_count"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_ac_03_item__in_user_status" dmnElementRef="ir_cs_ac_03_item__in_user_status"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_ac_03_item__in_user_shared" dmnElementRef="ir_cs_ac_03_item__in_user_shared"><di:waypoint x="210" y="432"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_ac_03_item__in_user_effective_permissions" dmnElementRef="ir_cs_ac_03_item__in_user_effective_permissions"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_ac_04_item__in_user_status" dmnElementRef="ir_cs_ac_04_item__in_user_status"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_ac_04_item__in_user_effective_permissions" dmnElementRef="ir_cs_ac_04_item__in_user_effective_permissions"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AC-05__in_security_access_change_events_logged" dmnElementRef="ir_CS-AC-05__in_security_access_change_events_logged"><di:waypoint x="210" y="572"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AC-05__in_security_account_deletion_possible" dmnElementRef="ir_CS-AC-05__in_security_account_deletion_possible"><di:waypoint x="210" y="642"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AC-06__in_security_session_inactivity_timeout_minutes" dmnElementRef="ir_CS-AC-06__in_security_session_inactivity_timeout_minutes"><di:waypoint x="210" y="712"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AC-06__in_security_timeout_user_can_disable" dmnElementRef="ir_CS-AC-06__in_security_timeout_user_can_disable"><di:waypoint x="210" y="782"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AC-06__in_max_inactivity_timeout_minutes" dmnElementRef="ir_CS-AC-06__in_max_inactivity_timeout_minutes"><di:waypoint x="210" y="852"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

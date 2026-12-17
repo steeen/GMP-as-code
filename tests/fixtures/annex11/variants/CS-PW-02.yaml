@@ -1,0 +1,9 @@
+# Non-compliant variant for CS-PW-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-PW-02
+description: 'Passwords never expire (password_max_age_days null) and the last credential review 2025-12-01 is overdue
+  (credential_review_interval_days 180, due 2026-05-30 before evaluation_date 2026-06-30). Unavoidable side effect:
+  CS-PW-10 uses the same base and interval and also fails; CS-PW-02 cannot fail alone (D6a).'
+patch:
+- {op: replace, path: /security/password_max_age_days, value: null}
+- {op: replace, path: /credential_review/last_date, value: '2025-12-01'}

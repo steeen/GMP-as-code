@@ -1,0 +1,7 @@
+# Non-compliant variant for CS-AT-08 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AT-08
+description: Audit trail cannot be exported in human-readable form (the mandatory half); the electronic export stays
+  available.
+patch:
+- {op: replace, path: /audit_trail/export_human_readable, value: false}

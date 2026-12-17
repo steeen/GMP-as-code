@@ -1,0 +1,7 @@
+# Non-compliant variant for CS-PR-01 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-PR-01
+description: Last periodic review 2024-06-01; with periodic_review_interval_days 730 the due date 2026-06-01 is
+  before evaluation_date 2026-06-30.
+patch:
+- {op: replace, path: /periodic_review/last_date, value: '2024-06-01'}

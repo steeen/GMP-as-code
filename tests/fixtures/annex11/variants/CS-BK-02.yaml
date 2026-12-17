@@ -1,0 +1,7 @@
+# Non-compliant variant for CS-BK-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-BK-02
+description: Last successful restore test 2025-06-01; with restore_test_interval_days 365 the due date 2026-06-01
+  is before evaluation_date 2026-06-30.
+patch:
+- {op: replace, path: /backup/last_successful_restore_test_date, value: '2025-06-01'}

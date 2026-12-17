@@ -1,0 +1,9 @@
+# Non-compliant variant for CS-ES-06 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-ES-06
+description: Non-shared disabled account op.former has been assigned to a second person (reassigned signature, IC-08).
+patch:
+- {op: test, path: /users/5/user_id, value: op.former}
+- op: replace
+  path: /users/5/person_ids
+  value: [P006, P021]

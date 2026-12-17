@@ -2,6 +2,7 @@
 
   docs/overview.pdf     = docs/overview.md + docs/agent-workflow.md
   docs/explanation.pdf  = docs/explanation.md
+  docs/explanation-annex11.pdf = docs/explanation-annex11.md
 
 Requires: python-markdown and a Chrome/Chromium binary (for printing to PDF).
 Usage:    python tools/build_pdfs.py
@@ -67,3 +68,4 @@ def render(parts, title, out):
 if __name__ == "__main__":
     render(["overview.md", "agent-workflow.md"], "GMP as code — overview", DOCS / "overview.pdf")
     render(["explanation.md"], "GMP as code — explanation of branch 1", DOCS / "explanation.pdf")
+    render(["explanation-annex11.md"], "GMP as code — explanation of branch 2", DOCS / "explanation-annex11.pdf")

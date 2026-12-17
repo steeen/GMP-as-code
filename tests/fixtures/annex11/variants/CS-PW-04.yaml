@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-PW-04 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-PW-04
+description: Two character classes required, below min_password_character_classes (3).
+patch:
+- {op: replace, path: /security/password_character_classes_required, value: 2}

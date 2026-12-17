@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-VA-01 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-VA-01
+description: Validation status validation_in_progress during GMP use (no conditional release in the 2011 text).
+patch:
+- {op: replace, path: /system/validation_status, value: validation_in_progress}

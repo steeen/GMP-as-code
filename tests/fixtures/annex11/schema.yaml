@@ -1,0 +1,269 @@
+# JSON Schema (draft 2020-12, written in YAML) of a computerised-system configuration export,
+# branch 2 (EU GMP Annex 11 (2011) and 21 CFR Part 11). Node N3.
+#
+# Source: register/annex11_part11.yaml v0.2.1 (conventions.config_model, vocabularies, company_parameters,
+# run_inputs). Identifiers, enums, types and bounds are copied from the register; nothing is added.
+#
+# What this schema describes: one COMPLETE, WELL-FORMED fixture = the configuration export (the sections of
+# conventions.config_model, at top level) plus the run input evaluation_date and the separately supplied
+# company_parameters. evaluation_date and company_parameters are NOT part of the export (register:
+# run_inputs, V8); they sit in the same file only so that one fixture is one complete run.
+#
+# What this schema does NOT do: replace the register's validation (V1-V8, E1-E3). Rules must validate their own
+# listed inputs as the register says (a missing key is null, unlisted inputs are ignored, parameters may be absent
+# -> parameter_missing). Test cases (node N4) deliberately violate this schema.
+#
+# Limits of JSON Schema, enforced in code by tests/validate_fixtures_annex11.py:
+#   - "integer" excludes floats such as 8.0 (V2); JSON Schema itself would accept 8.0.
+#   - format "date" is asserted (real calendar date, 0001-01-01..9999-12-31, value_ranges.date).
+#   - key uniqueness of lists of objects (V6), role references (V7), and the cross-field invalid_input
+#     conditions of rule steps (CS-BK-02, CS-AT-09, CS-PR-01, CS-PW-02, CS-PW-10 dates not after evaluation_date;
+#     CS-ES-08, CS-ES-09 component subsets; CS-BR-02 signature consistency).
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "tests/fixtures/annex11/schema.yaml"
+title: "Annex 11 / Part 11 configuration export with run input and company parameters (register v0.2.1)"
+type: object
+additionalProperties: false
+required: [system, record_types, roles, users, approved_access, audit_trail, time, security, signatures,
+           records_export, backup, periodic_review, credential_review, change_log, evaluation_date, company_parameters]
+
+$defs:
+  date:
+    description: "ISO date YYYY-MM-DD, a real calendar date in 0001-01-01..9999-12-31 (V2, value_ranges.date)"
+    type: string
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    format: date
+  date_or_null:
+    anyOf:
+      - $ref: "#/$defs/date"
+      - type: "null"
+  non_empty_string:
+    type: string
+    minLength: 1
+  permission:
+    enum: [read_record, create_record, modify_record, delete_record, approve_record, sign, release_batch,
+           view_audit_trail, manage_users, manage_roles, configure_system, disable_audit_trail,
+           change_system_time, edit_audit_trail, delete_audit_trail, sign_on_behalf]
+  audit_trail_event:
+    enum: [create, modify, delete, confirm, sign, login, logout, configuration_change]
+  audit_trail_field:
+    enum: [user_id, full_name, date_time, record_id, action, old_value, new_value, reason]
+  access_change_event:
+    enum: [account_created, authorisation_changed, account_disabled, account_deleted, password_reset]
+  signature_component:
+    enum: [user_id, password, pin, token, smart_card, one_time_code, biometric]
+  signature_display_field:
+    enum: [printed_name, user_id, date, time, time_zone, meaning, role]
+  role_reference:
+    description: "a role_id that exists in roles[].role_id (V7, checked in code)"
+    $ref: "#/$defs/non_empty_string"
+
+properties:
+
+  system:
+    type: object
+    additionalProperties: false
+    required: [validation_status, infrastructure_qualified, operational_since, electronic_signatures_used,
+               used_for_batch_certification, holds_batch_release_records]
+    properties:
+      validation_status: {enum: [validated, validation_in_progress, not_validated]}
+      infrastructure_qualified: {type: boolean}
+      operational_since: {$ref: "#/$defs/date", description: "start of GMP use"}
+      electronic_signatures_used: {type: boolean}
+      used_for_batch_certification: {type: boolean, description: "the system is used to certify and release batches (A11 15)"}
+      holds_batch_release_records: {type: boolean, description: "the system holds records that support batch release (A11 8.2)"}
+
+  record_types:
+    description: "at least one entry; name unique (V4, V6)"
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, gmp_relevant, audit_trail_enabled, reason_for_change_required, retention_days,
+                 critical_manual_entry, manual_entry_accuracy_check]
+      properties:
+        name: {$ref: "#/$defs/non_empty_string"}
+        gmp_relevant: {type: boolean, description: "company determination from the risk assessment (IC-04)"}
+        audit_trail_enabled: {type: boolean}
+        reason_for_change_required: {type: boolean}
+        retention_days: {type: [integer, "null"], minimum: 1, description: "null = retained indefinitely"}
+        critical_manual_entry: {type: boolean, description: "company determination (IC-04)"}
+        manual_entry_accuracy_check: {enum: [none, second_person, electronic]}
+
+  roles:
+    description: "role_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [role_id, permissions]
+      properties:
+        role_id: {$ref: "#/$defs/non_empty_string"}
+        permissions: {type: array, items: {$ref: "#/$defs/permission"}}
+
+  users:
+    description: "user_id unique by exact comparison (V6); CS-PW-01 compares case-insensitively (IC-09)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [user_id, person_ids, shared, status, roles, qualified_person]
+      properties:
+        user_id: {$ref: "#/$defs/non_empty_string"}
+        person_ids:
+          description: "every natural person this account has ever been assigned to; at least one (V4)"
+          type: array
+          minItems: 1
+          items: {$ref: "#/$defs/non_empty_string"}
+        shared: {type: boolean}
+        status: {enum: [active, disabled]}
+        roles: {type: array, items: {$ref: "#/$defs/role_reference"}}
+        qualified_person: {type: boolean}
+
+  approved_access:
+    description: "user_id unique (V6); the access approved by the system owner / QA"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [user_id, roles]
+      properties:
+        user_id: {$ref: "#/$defs/non_empty_string"}
+        roles: {type: array, items: {$ref: "#/$defs/role_reference"}}
+
+  audit_trail:
+    type: object
+    additionalProperties: false
+    required: [events, fields, retention_days, export_human_readable, export_electronic, last_review_date]
+    properties:
+      events: {type: array, items: {$ref: "#/$defs/audit_trail_event"}}
+      fields: {type: array, items: {$ref: "#/$defs/audit_trail_field"}}
+      retention_days: {type: [integer, "null"], minimum: 1, description: "null = retained indefinitely"}
+      export_human_readable: {type: boolean}
+      export_electronic: {type: boolean}
+      last_review_date: {$ref: "#/$defs/date_or_null", description: "null = never reviewed"}
+
+  time:
+    type: object
+    additionalProperties: false
+    required: [timestamp_source, timestamps_include_utc_offset, clock_synchronised]
+    properties:
+      timestamp_source: {enum: [system_clock, client_clock, user_entered]}
+      timestamps_include_utc_offset: {type: boolean}
+      clock_synchronised: {type: boolean}
+
+  security:
+    type: object
+    additionalProperties: false
+    required: [authentication_required, anonymous_access_enabled, access_change_events_logged, account_deletion_possible,
+               session_inactivity_timeout_minutes, timeout_user_can_disable, password_authentication, password_min_length,
+               password_character_classes_required, password_max_age_days, lockout_threshold, failed_logins_logged,
+               alert_on_lockout, passwords_retrievable]
+    properties:
+      authentication_required: {type: boolean}
+      anonymous_access_enabled: {type: boolean}
+      access_change_events_logged: {type: array, items: {$ref: "#/$defs/access_change_event"}}
+      account_deletion_possible: {type: boolean}
+      session_inactivity_timeout_minutes: {type: [integer, "null"], minimum: 1, description: "null = no time-out"}
+      timeout_user_can_disable: {type: boolean}
+      password_authentication: {enum: [local, external], description: "external = delegated to a directory or identity provider"}
+      password_min_length: {type: integer, minimum: 0}
+      password_character_classes_required: {type: integer, minimum: 0, maximum: 4}
+      password_max_age_days: {type: [integer, "null"], minimum: 1, description: "null = passwords never expire"}
+      lockout_threshold: {type: [integer, "null"], minimum: 1, description: "null = no lockout"}
+      failed_logins_logged: {type: boolean}
+      alert_on_lockout: {type: boolean}
+      passwords_retrievable: {type: boolean}
+
+  signatures:
+    type: object
+    additionalProperties: false
+    required: [method, components, first_signing_components, subsequent_signing_components,
+               non_continuous_signing_components, display_fields, shown_on_screen, shown_on_printout, can_be_removed,
+               can_be_copied_or_transferred, batch_release_requires_signature]
+    properties:
+      method: {enum: [non_biometric, biometric], description: "biometric = purely biometric; non_biometric = at least one non-biometric component"}
+      components: {type: array, items: {$ref: "#/$defs/signature_component"}}
+      first_signing_components: {type: array, items: {$ref: "#/$defs/signature_component"}}
+      subsequent_signing_components: {type: array, items: {$ref: "#/$defs/signature_component"}}
+      non_continuous_signing_components: {type: array, items: {$ref: "#/$defs/signature_component"}}
+      display_fields: {type: array, items: {$ref: "#/$defs/signature_display_field"}}
+      shown_on_screen: {type: boolean}
+      shown_on_printout: {type: boolean}
+      can_be_removed: {type: boolean}
+      can_be_copied_or_transferred: {type: boolean}
+      batch_release_requires_signature: {type: boolean}
+
+  records_export:
+    type: object
+    additionalProperties: false
+    required: [human_readable, electronic, printout_shows_changes]
+    properties:
+      human_readable: {type: boolean}
+      electronic: {type: boolean}
+      printout_shows_changes: {type: boolean}
+
+  backup:
+    type: object
+    additionalProperties: false
+    required: [scheduled, interval_hours, last_successful_restore_test_date]
+    properties:
+      scheduled: {type: boolean}
+      interval_hours: {type: [integer, "null"], minimum: 1, description: "null allowed only when scheduled is false"}
+      last_successful_restore_test_date: {$ref: "#/$defs/date_or_null", description: "null = never"}
+    # CS-BK-01 step 1: scheduled == true and interval_hours == null -> invalid_input
+    if:
+      properties: {scheduled: {const: true}}
+    then:
+      properties: {interval_hours: {type: integer}}
+
+  periodic_review:
+    type: object
+    additionalProperties: false
+    required: [last_date]
+    properties:
+      last_date: {$ref: "#/$defs/date_or_null", description: "null = never"}
+
+  credential_review:
+    type: object
+    additionalProperties: false
+    required: [last_date]
+    properties:
+      last_date:
+        $ref: "#/$defs/date_or_null"
+        description: "date of the last documented periodic check of all issued identification codes and passwords; null = never"
+
+  change_log:
+    description: "change_id unique (V6); may be empty"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [change_id, change_control_ref]
+      properties:
+        change_id: {$ref: "#/$defs/non_empty_string"}
+        change_control_ref: {type: [string, "null"]}
+
+  evaluation_date:
+    description: "run input (conventions.run_inputs): date on which the status is determined; not part of the export"
+    $ref: "#/$defs/date"
+
+  company_parameters:
+    description: "supplied separately from the export, no defaults (V8)"
+    type: object
+    additionalProperties: false
+    required: [max_password_age_days, min_password_length, min_password_character_classes, max_failed_login_attempts,
+               max_inactivity_timeout_minutes, max_backup_interval_hours, restore_test_interval_days,
+               audit_trail_review_interval_days, periodic_review_interval_days, credential_review_interval_days]
+    properties:
+      max_password_age_days:            {type: integer, minimum: 1, maximum: 36500}
+      min_password_length:              {type: integer, minimum: 1, maximum: 1024}
+      min_password_character_classes:   {type: integer, minimum: 1, maximum: 4}
+      max_failed_login_attempts:        {type: integer, minimum: 1, maximum: 1000}
+      max_inactivity_timeout_minutes:   {type: integer, minimum: 1, maximum: 525600}
+      max_backup_interval_hours:        {type: integer, minimum: 1, maximum: 876000}
+      restore_test_interval_days:       {type: integer, minimum: 1, maximum: 36500}
+      audit_trail_review_interval_days: {type: integer, minimum: 1, maximum: 36500}
+      periodic_review_interval_days:    {type: integer, minimum: 1, maximum: 36500}
+      credential_review_interval_days:  {type: integer, minimum: 1, maximum: 36500}

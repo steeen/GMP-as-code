@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_at" name="CS-AT Audit trail" namespace="https://gmp-as-code/annex11/a11_at">
+  <description>Implements CS-AT-01, CS-AT-02, CS-AT-03, CS-AT-04, CS-AT-05, CS-AT-06, CS-AT-07, CS-AT-08, CS-AT-09 of register/annex11_part11.yaml v0.2.3 (decisions: audit_trail_enabled, audit_trail_protected, audit_trail_settings_restricted, audit_trail_event_coverage, audit_trail_field_coverage, reason_for_change, audit_trail_retention, audit_trail_export, audit_trail_review). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. </description>
+  <decision id="cs_at_01_item" name="CS-AT-01 per record type">
+    <description>Steps 2-3 of CS-AT-01: in_scope = gmp_relevant; finding = gmp_relevant and audit trail disabled. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_at_01_item__in_record_gmp_relevant"><requiredInput href="#in_record_gmp_relevant"/></informationRequirement>
+    <informationRequirement id="ir_cs_at_01_item__in_record_audit_trail_enabled"><requiredInput href="#in_record_audit_trail_enabled"/></informationRequirement>
+    <decisionTable id="dt_cs_at_01_item" hitPolicy="FIRST">
+      <input id="inp_1" label="record_gmp_relevant"><inputExpression id="ie_2" typeRef="boolean"><text>record_gmp_relevant</text></inputExpression></input>
+      <input id="inp_3" label="record_audit_trail_enabled"><inputExpression id="ie_4" typeRef="boolean"><text>record_audit_trail_enabled</text></inputExpression></input>
+      <output id="out_5" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <output id="out_6" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_7">
+        <description>Step 3: GMP-relevant, audit trail disabled -&gt; finding</description>
+        <inputEntry id="ie_8"><text>true</text></inputEntry>
+        <inputEntry id="ie_9"><text>false</text></inputEntry>
+        <outputEntry id="oe_10"><text>true</text></outputEntry>
+        <outputEntry id="oe_11"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_12">
+        <description>GMP-relevant, audit trail enabled</description>
+        <inputEntry id="ie_13"><text>true</text></inputEntry>
+        <inputEntry id="ie_14"><text>-</text></inputEntry>
+        <outputEntry id="oe_15"><text>true</text></outputEntry>
+        <outputEntry id="oe_16"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_17">
+        <description>Not GMP-relevant: ignored (IC-04)</description>
+        <inputEntry id="ie_18"><text>-</text></inputEntry>
+        <inputEntry id="ie_19"><text>-</text></inputEntry>
+        <outputEntry id="oe_20"><text>false</text></outputEntry>
+        <outputEntry id="oe_21"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AT-01_scope" name="CS-AT-01 scope">
+    <description>Step 2 of CS-AT-01: no GMP-relevant record type -&gt; not_applicable.</description>
+    <informationRequirement id="ir_CS-AT-01_scope__in_gmp_relevant_record_type_count"><requiredInput href="#in_gmp_relevant_record_type_count"/></informationRequirement>
+    <decisionTable id="dt_CS-AT-01_scope" hitPolicy="FIRST">
+      <input id="inp_22" label="gmp_relevant_record_type_count"><inputExpression id="ie_23" typeRef="number"><text>gmp_relevant_record_type_count</text></inputExpression></input>
+      <output id="out_24" label="status" name="status" typeRef="string"/>
+      <rule id="rule_25">
+        <description>No element in scope -&gt; not_applicable</description>
+        <inputEntry id="ie_26"><text>0</text></inputEntry>
+        <outputEntry id="oe_27"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_28">
+        <description>Continue: findings from the per-element table</description>
+        <inputEntry id="ie_29"><text>-</text></inputEntry>
+        <outputEntry id="oe_30"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_at_02_item" name="CS-AT-02 per role">
+    <description>Step 2 of CS-AT-02: a role whose permissions contain edit_audit_trail or delete_audit_trail. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_at_02_item__in_role_permissions"><requiredInput href="#in_role_permissions"/></informationRequirement>
+    <decisionTable id="dt_cs_at_02_item" hitPolicy="FIRST">
+      <input id="inp_31" label="role_permissions"><inputExpression id="ie_32" typeRef="string"><text>role_permissions</text></inputExpression></input>
+      <output id="out_33" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_34">
+        <description>Role can edit or delete audit trail entries</description>
+        <inputEntry id="ie_35"><text>(list contains(role_permissions, "edit_audit_trail") or list contains(role_permissions, "delete_audit_trail"))</text></inputEntry>
+        <outputEntry id="oe_36"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_37">
+        <description>No finding</description>
+        <inputEntry id="ie_38"><text>-</text></inputEntry>
+        <outputEntry id="oe_39"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_at_03_item" name="CS-AT-03 per user">
+    <description>Step 2 of CS-AT-03: active user whose effective permissions contain (disable_audit_trail or change_system_time) and at least one value of gmp_permissions (create_record, modify_record, delete_record, approve_record, sign, release_batch). Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_at_03_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
+    <informationRequirement id="ir_cs_at_03_item__in_user_effective_permissions"><requiredInput href="#in_user_effective_permissions"/></informationRequirement>
+    <decisionTable id="dt_cs_at_03_item" hitPolicy="FIRST">
+      <input id="inp_40" label="user_status"><inputExpression id="ie_41" typeRef="string"><text>user_status</text></inputExpression></input>
+      <input id="inp_42" label="user_effective_permissions"><inputExpression id="ie_43" typeRef="string"><text>user_effective_permissions</text></inputExpression></input>
+      <output id="out_44" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_45">
+        <description>Active GMP user who can disable the audit trail or change the system time</description>
+        <inputEntry id="ie_46"><text>"active"</text></inputEntry>
+        <inputEntry id="ie_47"><text>(list contains(user_effective_permissions, "disable_audit_trail") or list contains(user_effective_permissions, "change_system_time")) and (list contains(user_effective_permissions, "create_record") or list contains(user_effective_permissions, "modify_record") or list contains(user_effective_permissions, "delete_record") or list contains(user_effective_permissions, "approve_record") or list contains(user_effective_permissions, "sign") or list contains(user_effective_permissions, "release_batch"))</text></inputEntry>
+        <outputEntry id="oe_48"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_49">
+        <description>No finding (disabled accounts are ignored, IC-08)</description>
+        <inputEntry id="ie_50"><text>-</text></inputEntry>
+        <inputEntry id="ie_51"><text>-</text></inputEntry>
+        <outputEntry id="oe_52"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AT-04" name="CS-AT-04 audit_trail_event_coverage">
+    <description>Rule of CS-AT-04 (The audit trail records create, modify, delete and confirm actions). Hit policy COLLECT: every matching rule adds its finding. Required = {create, modify, delete, confirm} (step 2); each missing value is a finding (step 3).</description>
+    <informationRequirement id="ir_CS-AT-04__in_audit_trail_events"><requiredInput href="#in_audit_trail_events"/></informationRequirement>
+    <decisionTable id="dt_CS-AT-04" hitPolicy="COLLECT">
+      <input id="inp_53" label="audit_trail_events"><inputExpression id="ie_54" typeRef="string"><text>audit_trail_events</text></inputExpression></input>
+      <output id="out_55" label="finding" name="finding" typeRef="string"/>
+      <rule id="rule_56">
+        <description>Required value create missing</description>
+        <inputEntry id="ie_57"><text>not(list contains(audit_trail_events, "create"))</text></inputEntry>
+        <outputEntry id="oe_58"><text>"create"</text></outputEntry>
+      </rule>
+      <rule id="rule_59">
+        <description>Required value modify missing</description>
+        <inputEntry id="ie_60"><text>not(list contains(audit_trail_events, "modify"))</text></inputEntry>
+        <outputEntry id="oe_61"><text>"modify"</text></outputEntry>
+      </rule>
+      <rule id="rule_62">
+        <description>Required value delete missing</description>
+        <inputEntry id="ie_63"><text>not(list contains(audit_trail_events, "delete"))</text></inputEntry>
+        <outputEntry id="oe_64"><text>"delete"</text></outputEntry>
+      </rule>
+      <rule id="rule_65">
+        <description>Required value confirm missing</description>
+        <inputEntry id="ie_66"><text>not(list contains(audit_trail_events, "confirm"))</text></inputEntry>
+        <outputEntry id="oe_67"><text>"confirm"</text></outputEntry>
+      </rule>
+      <rule id="rule_68">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_69"><text>-</text></inputEntry>
+        <outputEntry id="oe_70"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AT-05" name="CS-AT-05 audit_trail_field_coverage">
+    <description>Rule of CS-AT-05 (Each audit trail entry records who, when, which record, what action, old value and new value). Hit policy COLLECT: every matching rule adds its finding. Required = {user_id, date_time, record_id, action, old_value, new_value} (step 2); each missing value is a finding (step 3).</description>
+    <informationRequirement id="ir_CS-AT-05__in_audit_trail_fields"><requiredInput href="#in_audit_trail_fields"/></informationRequirement>
+    <decisionTable id="dt_CS-AT-05" hitPolicy="COLLECT">
+      <input id="inp_71" label="audit_trail_fields"><inputExpression id="ie_72" typeRef="string"><text>audit_trail_fields</text></inputExpression></input>
+      <output id="out_73" label="finding" name="finding" typeRef="string"/>
+      <rule id="rule_74">
+        <description>Required value user_id missing</description>
+        <inputEntry id="ie_75"><text>not(list contains(audit_trail_fields, "user_id"))</text></inputEntry>
+        <outputEntry id="oe_76"><text>"user_id"</text></outputEntry>
+      </rule>
+      <rule id="rule_77">
+        <description>Required value date_time missing</description>
+        <inputEntry id="ie_78"><text>not(list contains(audit_trail_fields, "date_time"))</text></inputEntry>
+        <outputEntry id="oe_79"><text>"date_time"</text></outputEntry>
+      </rule>
+      <rule id="rule_80">
+        <description>Required value record_id missing</description>
+        <inputEntry id="ie_81"><text>not(list contains(audit_trail_fields, "record_id"))</text></inputEntry>
+        <outputEntry id="oe_82"><text>"record_id"</text></outputEntry>
+      </rule>
+      <rule id="rule_83">
+        <description>Required value action missing</description>
+        <inputEntry id="ie_84"><text>not(list contains(audit_trail_fields, "action"))</text></inputEntry>
+        <outputEntry id="oe_85"><text>"action"</text></outputEntry>
+      </rule>
+      <rule id="rule_86">
+        <description>Required value old_value missing</description>
+        <inputEntry id="ie_87"><text>not(list contains(audit_trail_fields, "old_value"))</text></inputEntry>
+        <outputEntry id="oe_88"><text>"old_value"</text></outputEntry>
+      </rule>
+      <rule id="rule_89">
+        <description>Required value new_value missing</description>
+        <inputEntry id="ie_90"><text>not(list contains(audit_trail_fields, "new_value"))</text></inputEntry>
+        <outputEntry id="oe_91"><text>"new_value"</text></outputEntry>
+      </rule>
+      <rule id="rule_92">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_93"><text>-</text></inputEntry>
+        <outputEntry id="oe_94"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_at_06_item" name="CS-AT-06 per record type">
+    <description>Steps 2-3 of CS-AT-06: in_scope = gmp_relevant; finding = gmp_relevant and no enforced reason. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_at_06_item__in_record_gmp_relevant"><requiredInput href="#in_record_gmp_relevant"/></informationRequirement>
+    <informationRequirement id="ir_cs_at_06_item__in_record_reason_for_change_required"><requiredInput href="#in_record_reason_for_change_required"/></informationRequirement>
+    <decisionTable id="dt_cs_at_06_item" hitPolicy="FIRST">
+      <input id="inp_95" label="record_gmp_relevant"><inputExpression id="ie_96" typeRef="boolean"><text>record_gmp_relevant</text></inputExpression></input>
+      <input id="inp_97" label="record_reason_for_change_required"><inputExpression id="ie_98" typeRef="boolean"><text>record_reason_for_change_required</text></inputExpression></input>
+      <output id="out_99" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <output id="out_100" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_101">
+        <description>Step 3: GMP-relevant, reason not required -&gt; finding</description>
+        <inputEntry id="ie_102"><text>true</text></inputEntry>
+        <inputEntry id="ie_103"><text>false</text></inputEntry>
+        <outputEntry id="oe_104"><text>true</text></outputEntry>
+        <outputEntry id="oe_105"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_106">
+        <description>GMP-relevant, reason required</description>
+        <inputEntry id="ie_107"><text>true</text></inputEntry>
+        <inputEntry id="ie_108"><text>-</text></inputEntry>
+        <outputEntry id="oe_109"><text>true</text></outputEntry>
+        <outputEntry id="oe_110"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_111">
+        <description>Not GMP-relevant: ignored (IC-04)</description>
+        <inputEntry id="ie_112"><text>-</text></inputEntry>
+        <inputEntry id="ie_113"><text>-</text></inputEntry>
+        <outputEntry id="oe_114"><text>false</text></outputEntry>
+        <outputEntry id="oe_115"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AT-06_scope" name="CS-AT-06 scope">
+    <description>Step 2 of CS-AT-06: no GMP-relevant record type -&gt; not_applicable.</description>
+    <informationRequirement id="ir_CS-AT-06_scope__in_gmp_relevant_record_type_count"><requiredInput href="#in_gmp_relevant_record_type_count"/></informationRequirement>
+    <decisionTable id="dt_CS-AT-06_scope" hitPolicy="FIRST">
+      <input id="inp_116" label="gmp_relevant_record_type_count"><inputExpression id="ie_117" typeRef="number"><text>gmp_relevant_record_type_count</text></inputExpression></input>
+      <output id="out_118" label="status" name="status" typeRef="string"/>
+      <rule id="rule_119">
+        <description>No element in scope -&gt; not_applicable</description>
+        <inputEntry id="ie_120"><text>0</text></inputEntry>
+        <outputEntry id="oe_121"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_122">
+        <description>Continue: findings from the per-element table</description>
+        <inputEntry id="ie_123"><text>-</text></inputEntry>
+        <outputEntry id="oe_124"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="cs_at_07_item" name="CS-AT-07 per record type">
+    <description>Steps 3-4 of CS-AT-07. null retention = indefinite. A record type retained longer than the audit trail (or indefinitely while the audit trail is not) is a finding. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <informationRequirement id="ir_cs_at_07_item__in_record_gmp_relevant"><requiredInput href="#in_record_gmp_relevant"/></informationRequirement>
+    <informationRequirement id="ir_cs_at_07_item__in_audit_trail_retention_days"><requiredInput href="#in_audit_trail_retention_days"/></informationRequirement>
+    <informationRequirement id="ir_cs_at_07_item__in_record_retention_days"><requiredInput href="#in_record_retention_days"/></informationRequirement>
+    <decisionTable id="dt_cs_at_07_item" hitPolicy="FIRST">
+      <input id="inp_125" label="record_gmp_relevant"><inputExpression id="ie_126" typeRef="boolean"><text>record_gmp_relevant</text></inputExpression></input>
+      <input id="inp_127" label="audit_trail_retention_days"><inputExpression id="ie_128" typeRef="number"><text>audit_trail_retention_days</text></inputExpression></input>
+      <input id="inp_129" label="record_retention_days"><inputExpression id="ie_130" typeRef="number"><text>record_retention_days</text></inputExpression></input>
+      <output id="out_131" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <output id="out_132" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_133">
+        <description>Not GMP-relevant: ignored (IC-04)</description>
+        <inputEntry id="ie_134"><text>false</text></inputEntry>
+        <inputEntry id="ie_135"><text>-</text></inputEntry>
+        <inputEntry id="ie_136"><text>-</text></inputEntry>
+        <outputEntry id="oe_137"><text>false</text></outputEntry>
+        <outputEntry id="oe_138"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_139">
+        <description>Step 3: audit trail retained indefinitely -&gt; no finding</description>
+        <inputEntry id="ie_140"><text>true</text></inputEntry>
+        <inputEntry id="ie_141"><text>null</text></inputEntry>
+        <inputEntry id="ie_142"><text>-</text></inputEntry>
+        <outputEntry id="oe_143"><text>true</text></outputEntry>
+        <outputEntry id="oe_144"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_145">
+        <description>Step 4: record retained indefinitely -&gt; finding</description>
+        <inputEntry id="ie_146"><text>true</text></inputEntry>
+        <inputEntry id="ie_147"><text>-</text></inputEntry>
+        <inputEntry id="ie_148"><text>null</text></inputEntry>
+        <outputEntry id="oe_149"><text>true</text></outputEntry>
+        <outputEntry id="oe_150"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_151">
+        <description>Step 4: record retention &gt; audit trail retention -&gt; finding</description>
+        <inputEntry id="ie_152"><text>true</text></inputEntry>
+        <inputEntry id="ie_153"><text>-</text></inputEntry>
+        <inputEntry id="ie_154"><text>&gt; audit_trail_retention_days</text></inputEntry>
+        <outputEntry id="oe_155"><text>true</text></outputEntry>
+        <outputEntry id="oe_156"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_157">
+        <description>Record retention &lt;= audit trail retention</description>
+        <inputEntry id="ie_158"><text>true</text></inputEntry>
+        <inputEntry id="ie_159"><text>-</text></inputEntry>
+        <inputEntry id="ie_160"><text>-</text></inputEntry>
+        <outputEntry id="oe_161"><text>true</text></outputEntry>
+        <outputEntry id="oe_162"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AT-07_scope" name="CS-AT-07 scope">
+    <description>Step 2 of CS-AT-07: G (GMP-relevant record types) empty -&gt; not_applicable.</description>
+    <informationRequirement id="ir_CS-AT-07_scope__in_gmp_relevant_record_type_count"><requiredInput href="#in_gmp_relevant_record_type_count"/></informationRequirement>
+    <decisionTable id="dt_CS-AT-07_scope" hitPolicy="FIRST">
+      <input id="inp_163" label="gmp_relevant_record_type_count"><inputExpression id="ie_164" typeRef="number"><text>gmp_relevant_record_type_count</text></inputExpression></input>
+      <output id="out_165" label="status" name="status" typeRef="string"/>
+      <rule id="rule_166">
+        <description>No element in scope -&gt; not_applicable</description>
+        <inputEntry id="ie_167"><text>0</text></inputEntry>
+        <outputEntry id="oe_168"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_169">
+        <description>Continue: findings from the per-element table</description>
+        <inputEntry id="ie_170"><text>-</text></inputEntry>
+        <outputEntry id="oe_171"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AT-08" name="CS-AT-08 audit_trail_export">
+    <description>Rule of CS-AT-08 (The audit trail is available in human-readable form and as an electronic copy). Hit policy COLLECT: every matching rule adds its finding. Severity mixed: each finding carries its label (step 4, S3).</description>
+    <informationRequirement id="ir_CS-AT-08__in_audit_trail_export_human_readable"><requiredInput href="#in_audit_trail_export_human_readable"/></informationRequirement>
+    <informationRequirement id="ir_CS-AT-08__in_audit_trail_export_electronic"><requiredInput href="#in_audit_trail_export_electronic"/></informationRequirement>
+    <decisionTable id="dt_CS-AT-08" hitPolicy="COLLECT">
+      <input id="inp_172" label="audit_trail_export_human_readable"><inputExpression id="ie_173" typeRef="boolean"><text>audit_trail_export_human_readable</text></inputExpression></input>
+      <input id="inp_174" label="audit_trail_export_electronic"><inputExpression id="ie_175" typeRef="boolean"><text>audit_trail_export_electronic</text></inputExpression></input>
+      <output id="out_176" label="finding" name="finding" typeRef="string"/>
+      <output id="out_177" label="finding_label" name="finding_label" typeRef="string"/>
+      <rule id="rule_178">
+        <description>Step 2: audit_trail.export_human_readable false -&gt; mandatory finding</description>
+        <inputEntry id="ie_179"><text>false</text></inputEntry>
+        <inputEntry id="ie_180"><text>-</text></inputEntry>
+        <outputEntry id="oe_181"><text>"audit_trail.export_human_readable"</text></outputEntry>
+        <outputEntry id="oe_182"><text>"mandatory"</text></outputEntry>
+      </rule>
+      <rule id="rule_183">
+        <description>Step 3: audit_trail.export_electronic false -&gt; recommendation finding (D2)</description>
+        <inputEntry id="ie_184"><text>-</text></inputEntry>
+        <inputEntry id="ie_185"><text>false</text></inputEntry>
+        <outputEntry id="oe_186"><text>"audit_trail.export_electronic"</text></outputEntry>
+        <outputEntry id="oe_187"><text>"recommendation"</text></outputEntry>
+      </rule>
+      <rule id="rule_188">
+        <description>Always matches; its null finding is dropped (no finding)</description>
+        <inputEntry id="ie_189"><text>-</text></inputEntry>
+        <inputEntry id="ie_190"><text>-</text></inputEntry>
+        <outputEntry id="oe_191"><text>null</text></outputEntry>
+        <outputEntry id="oe_192"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AT-09_pre" name="CS-AT-09 pre-checks and base">
+    <description>Steps 2-5 of CS-AT-09: not yet in GMP use, date after the evaluation date, E3 for audit_trail_review_interval_days, base of the interval (IC-06). Hit policy FIRST.</description>
+    <informationRequirement id="ir_CS-AT-09_pre__in_system_operational_since"><requiredInput href="#in_system_operational_since"/></informationRequirement>
+    <informationRequirement id="ir_CS-AT-09_pre__in_audit_trail_last_review_date"><requiredInput href="#in_audit_trail_last_review_date"/></informationRequirement>
+    <informationRequirement id="ir_CS-AT-09_pre__in_parameter_status"><requiredInput href="#in_parameter_status"/></informationRequirement>
+    <informationRequirement id="ir_CS-AT-09_pre__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
+    <decisionTable id="dt_CS-AT-09_pre" hitPolicy="FIRST">
+      <input id="inp_193" label="system_operational_since"><inputExpression id="ie_194" typeRef="date"><text>system_operational_since</text></inputExpression></input>
+      <input id="inp_195" label="audit_trail_last_review_date"><inputExpression id="ie_196" typeRef="date"><text>audit_trail_last_review_date</text></inputExpression></input>
+      <input id="inp_197" label="parameter_status"><inputExpression id="ie_198" typeRef="string"><text>parameter_status</text></inputExpression></input>
+      <output id="out_199" label="status" name="status" typeRef="string"/>
+      <output id="out_200" label="base_date" name="base_date" typeRef="date"/>
+      <rule id="rule_201">
+        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable</description>
+        <inputEntry id="ie_202"><text>&gt; evaluation_date</text></inputEntry>
+        <inputEntry id="ie_203"><text>-</text></inputEntry>
+        <inputEntry id="ie_204"><text>-</text></inputEntry>
+        <outputEntry id="oe_205"><text>"not_applicable"</text></outputEntry>
+        <outputEntry id="oe_206"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_207">
+        <description>Step 3: audit_trail.last_review_date after evaluation_date -&gt; invalid_input</description>
+        <inputEntry id="ie_208"><text>-</text></inputEntry>
+        <inputEntry id="ie_209"><text>&gt; evaluation_date</text></inputEntry>
+        <inputEntry id="ie_210"><text>-</text></inputEntry>
+        <outputEntry id="oe_211"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_212"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_213">
+        <description>Step 4 (E3): audit_trail_review_interval_days invalid</description>
+        <inputEntry id="ie_214"><text>-</text></inputEntry>
+        <inputEntry id="ie_215"><text>-</text></inputEntry>
+        <inputEntry id="ie_216"><text>"invalid"</text></inputEntry>
+        <outputEntry id="oe_217"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_218"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_219">
+        <description>Step 4 (E3): audit_trail_review_interval_days absent</description>
+        <inputEntry id="ie_220"><text>-</text></inputEntry>
+        <inputEntry id="ie_221"><text>-</text></inputEntry>
+        <inputEntry id="ie_222"><text>"missing"</text></inputEntry>
+        <outputEntry id="oe_223"><text>"parameter_missing"</text></outputEntry>
+        <outputEntry id="oe_224"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_225">
+        <description>Step 5: never done -&gt; base = operational_since (IC-06)</description>
+        <inputEntry id="ie_226"><text>-</text></inputEntry>
+        <inputEntry id="ie_227"><text>null</text></inputEntry>
+        <inputEntry id="ie_228"><text>-</text></inputEntry>
+        <outputEntry id="oe_229"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_230"><text>system_operational_since</text></outputEntry>
+      </rule>
+      <rule id="rule_231">
+        <description>Step 5: base = audit_trail.last_review_date</description>
+        <inputEntry id="ie_232"><text>-</text></inputEntry>
+        <inputEntry id="ie_233"><text>-</text></inputEntry>
+        <inputEntry id="ie_234"><text>-</text></inputEntry>
+        <outputEntry id="oe_235"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_236"><text>audit_trail_last_review_date</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="CS-AT-09_status" name="CS-AT-09 status">
+    <description>Steps 6-8 of CS-AT-09. The glue computes computed_due_date = base_date + audit_trail_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.</description>
+    <informationRequirement id="ir_CS-AT-09_status__in_due_date_in_range"><requiredInput href="#in_due_date_in_range"/></informationRequirement>
+    <informationRequirement id="ir_CS-AT-09_status__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
+    <informationRequirement id="ir_CS-AT-09_status__in_computed_due_date"><requiredInput href="#in_computed_due_date"/></informationRequirement>
+    <decisionTable id="dt_CS-AT-09_status" hitPolicy="FIRST">
+      <input id="inp_237" label="due_date_in_range"><inputExpression id="ie_238" typeRef="boolean"><text>due_date_in_range</text></inputExpression></input>
+      <input id="inp_239" label="evaluation_date"><inputExpression id="ie_240" typeRef="date"><text>evaluation_date</text></inputExpression></input>
+      <output id="out_241" label="status" name="status" typeRef="string"/>
+      <output id="out_242" label="due_date" name="due_date" typeRef="date"/>
+      <output id="out_243" label="findings" name="findings"/>
+      <rule id="rule_244">
+        <description>Step 6: due date after 9999-12-31 -&gt; invalid_input</description>
+        <inputEntry id="ie_245"><text>false</text></inputEntry>
+        <inputEntry id="ie_246"><text>-</text></inputEntry>
+        <outputEntry id="oe_247"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_248"><text>null</text></outputEntry>
+        <outputEntry id="oe_249"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_250">
+        <description>Step 7: evaluation_date &lt;= due_date -&gt; compliant</description>
+        <inputEntry id="ie_251"><text>-</text></inputEntry>
+        <inputEntry id="ie_252"><text>&lt;= computed_due_date</text></inputEntry>
+        <outputEntry id="oe_253"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_254"><text>computed_due_date</text></outputEntry>
+        <outputEntry id="oe_255"><text>[]</text></outputEntry>
+      </rule>
+      <rule id="rule_256">
+        <description>Step 7: otherwise non_compliant, finding audit_trail.last_review_date</description>
+        <inputEntry id="ie_257"><text>-</text></inputEntry>
+        <inputEntry id="ie_258"><text>-</text></inputEntry>
+        <outputEntry id="oe_259"><text>"findings"</text></outputEntry>
+        <outputEntry id="oe_260"><text>computed_due_date</text></outputEntry>
+        <outputEntry id="oe_261"><text>["audit_trail.last_review_date"]</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_record_gmp_relevant" name="record_gmp_relevant"><variable id="var_record_gmp_relevant" name="record_gmp_relevant" typeRef="boolean"/></inputData>
+  <inputData id="in_record_audit_trail_enabled" name="record_audit_trail_enabled"><variable id="var_record_audit_trail_enabled" name="record_audit_trail_enabled" typeRef="boolean"/></inputData>
+  <inputData id="in_record_reason_for_change_required" name="record_reason_for_change_required"><variable id="var_record_reason_for_change_required" name="record_reason_for_change_required" typeRef="boolean"/></inputData>
+  <inputData id="in_record_retention_days" name="record_retention_days"><variable id="var_record_retention_days" name="record_retention_days" typeRef="number"/></inputData>
+  <inputData id="in_audit_trail_retention_days" name="audit_trail_retention_days"><variable id="var_audit_trail_retention_days" name="audit_trail_retention_days" typeRef="number"/></inputData>
+  <inputData id="in_gmp_relevant_record_type_count" name="gmp_relevant_record_type_count"><variable id="var_gmp_relevant_record_type_count" name="gmp_relevant_record_type_count" typeRef="number"/></inputData>
+  <inputData id="in_role_permissions" name="role_permissions"><variable id="var_role_permissions" name="role_permissions" typeRef="string"/></inputData>
+  <inputData id="in_user_status" name="user_status"><variable id="var_user_status" name="user_status" typeRef="string"/></inputData>
+  <inputData id="in_user_effective_permissions" name="user_effective_permissions"><variable id="var_user_effective_permissions" name="user_effective_permissions" typeRef="string"/></inputData>
+  <inputData id="in_audit_trail_events" name="audit_trail_events"><variable id="var_audit_trail_events" name="audit_trail_events" typeRef="string"/></inputData>
+  <inputData id="in_audit_trail_fields" name="audit_trail_fields"><variable id="var_audit_trail_fields" name="audit_trail_fields" typeRef="string"/></inputData>
+  <inputData id="in_audit_trail_export_human_readable" name="audit_trail_export_human_readable"><variable id="var_audit_trail_export_human_readable" name="audit_trail_export_human_readable" typeRef="boolean"/></inputData>
+  <inputData id="in_audit_trail_export_electronic" name="audit_trail_export_electronic"><variable id="var_audit_trail_export_electronic" name="audit_trail_export_electronic" typeRef="boolean"/></inputData>
+  <inputData id="in_system_operational_since" name="system_operational_since"><variable id="var_system_operational_since" name="system_operational_since" typeRef="date"/></inputData>
+  <inputData id="in_evaluation_date" name="evaluation_date"><variable id="var_evaluation_date" name="evaluation_date" typeRef="date"/></inputData>
+  <inputData id="in_audit_trail_last_review_date" name="audit_trail_last_review_date"><variable id="var_audit_trail_last_review_date" name="audit_trail_last_review_date" typeRef="date"/></inputData>
+  <inputData id="in_parameter_status" name="parameter_status"><variable id="var_parameter_status" name="parameter_status" typeRef="string"/></inputData>
+  <inputData id="in_computed_due_date" name="computed_due_date"><variable id="var_computed_due_date" name="computed_due_date" typeRef="date"/></inputData>
+  <inputData id="in_due_date_in_range" name="due_date_in_range"><variable id="var_due_date_in_range" name="due_date_in_range" typeRef="boolean"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a11_at">
+      <dmndi:DMNShape id="shape_cs_at_01_item" dmnElementRef="cs_at_01_item"><dc:Bounds height="80" width="220" x="420" y="1760"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AT-01_scope" dmnElementRef="CS-AT-01_scope"><dc:Bounds height="80" width="220" x="420" y="1620"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_at_02_item" dmnElementRef="cs_at_02_item"><dc:Bounds height="80" width="220" x="420" y="1480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_at_03_item" dmnElementRef="cs_at_03_item"><dc:Bounds height="80" width="220" x="420" y="1340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AT-04" dmnElementRef="CS-AT-04"><dc:Bounds height="80" width="220" x="420" y="1200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AT-05" dmnElementRef="CS-AT-05"><dc:Bounds height="80" width="220" x="420" y="1060"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_at_06_item" dmnElementRef="cs_at_06_item"><dc:Bounds height="80" width="220" x="420" y="920"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AT-06_scope" dmnElementRef="CS-AT-06_scope"><dc:Bounds height="80" width="220" x="420" y="780"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_cs_at_07_item" dmnElementRef="cs_at_07_item"><dc:Bounds height="80" width="220" x="420" y="640"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AT-07_scope" dmnElementRef="CS-AT-07_scope"><dc:Bounds height="80" width="220" x="420" y="500"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AT-08" dmnElementRef="CS-AT-08"><dc:Bounds height="80" width="220" x="420" y="360"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AT-09_pre" dmnElementRef="CS-AT-09_pre"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_CS-AT-09_status" dmnElementRef="CS-AT-09_status"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_record_gmp_relevant" dmnElementRef="in_record_gmp_relevant"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_record_audit_trail_enabled" dmnElementRef="in_record_audit_trail_enabled"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_record_reason_for_change_required" dmnElementRef="in_record_reason_for_change_required"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_record_retention_days" dmnElementRef="in_record_retention_days"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_audit_trail_retention_days" dmnElementRef="in_audit_trail_retention_days"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_gmp_relevant_record_type_count" dmnElementRef="in_gmp_relevant_record_type_count"><dc:Bounds height="45" width="170" x="40" y="410"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_role_permissions" dmnElementRef="in_role_permissions"><dc:Bounds height="45" width="170" x="40" y="480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_status" dmnElementRef="in_user_status"><dc:Bounds height="45" width="170" x="40" y="550"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_user_effective_permissions" dmnElementRef="in_user_effective_permissions"><dc:Bounds height="45" width="170" x="40" y="620"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_audit_trail_events" dmnElementRef="in_audit_trail_events"><dc:Bounds height="45" width="170" x="40" y="690"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_audit_trail_fields" dmnElementRef="in_audit_trail_fields"><dc:Bounds height="45" width="170" x="40" y="760"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_audit_trail_export_human_readable" dmnElementRef="in_audit_trail_export_human_readable"><dc:Bounds height="45" width="170" x="40" y="830"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_audit_trail_export_electronic" dmnElementRef="in_audit_trail_export_electronic"><dc:Bounds height="45" width="170" x="40" y="900"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_system_operational_since" dmnElementRef="in_system_operational_since"><dc:Bounds height="45" width="170" x="40" y="970"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_evaluation_date" dmnElementRef="in_evaluation_date"><dc:Bounds height="45" width="170" x="40" y="1040"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_audit_trail_last_review_date" dmnElementRef="in_audit_trail_last_review_date"><dc:Bounds height="45" width="170" x="40" y="1110"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_parameter_status" dmnElementRef="in_parameter_status"><dc:Bounds height="45" width="170" x="40" y="1180"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_computed_due_date" dmnElementRef="in_computed_due_date"><dc:Bounds height="45" width="170" x="40" y="1250"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_due_date_in_range" dmnElementRef="in_due_date_in_range"><dc:Bounds height="45" width="170" x="40" y="1320"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_cs_at_01_item__in_record_gmp_relevant" dmnElementRef="ir_cs_at_01_item__in_record_gmp_relevant"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="1800"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_01_item__in_record_audit_trail_enabled" dmnElementRef="ir_cs_at_01_item__in_record_audit_trail_enabled"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="1800"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-01_scope__in_gmp_relevant_record_type_count" dmnElementRef="ir_CS-AT-01_scope__in_gmp_relevant_record_type_count"><di:waypoint x="210" y="432"/><di:waypoint x="420" y="1660"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_02_item__in_role_permissions" dmnElementRef="ir_cs_at_02_item__in_role_permissions"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="1520"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_03_item__in_user_status" dmnElementRef="ir_cs_at_03_item__in_user_status"><di:waypoint x="210" y="572"/><di:waypoint x="420" y="1380"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_03_item__in_user_effective_permissions" dmnElementRef="ir_cs_at_03_item__in_user_effective_permissions"><di:waypoint x="210" y="642"/><di:waypoint x="420" y="1380"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-04__in_audit_trail_events" dmnElementRef="ir_CS-AT-04__in_audit_trail_events"><di:waypoint x="210" y="712"/><di:waypoint x="420" y="1240"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-05__in_audit_trail_fields" dmnElementRef="ir_CS-AT-05__in_audit_trail_fields"><di:waypoint x="210" y="782"/><di:waypoint x="420" y="1100"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_06_item__in_record_gmp_relevant" dmnElementRef="ir_cs_at_06_item__in_record_gmp_relevant"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="960"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_06_item__in_record_reason_for_change_required" dmnElementRef="ir_cs_at_06_item__in_record_reason_for_change_required"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="960"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-06_scope__in_gmp_relevant_record_type_count" dmnElementRef="ir_CS-AT-06_scope__in_gmp_relevant_record_type_count"><di:waypoint x="210" y="432"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_07_item__in_record_gmp_relevant" dmnElementRef="ir_cs_at_07_item__in_record_gmp_relevant"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_07_item__in_audit_trail_retention_days" dmnElementRef="ir_cs_at_07_item__in_audit_trail_retention_days"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_cs_at_07_item__in_record_retention_days" dmnElementRef="ir_cs_at_07_item__in_record_retention_days"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-07_scope__in_gmp_relevant_record_type_count" dmnElementRef="ir_CS-AT-07_scope__in_gmp_relevant_record_type_count"><di:waypoint x="210" y="432"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-08__in_audit_trail_export_human_readable" dmnElementRef="ir_CS-AT-08__in_audit_trail_export_human_readable"><di:waypoint x="210" y="852"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-08__in_audit_trail_export_electronic" dmnElementRef="ir_CS-AT-08__in_audit_trail_export_electronic"><di:waypoint x="210" y="922"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-09_pre__in_system_operational_since" dmnElementRef="ir_CS-AT-09_pre__in_system_operational_since"><di:waypoint x="210" y="992"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-09_pre__in_audit_trail_last_review_date" dmnElementRef="ir_CS-AT-09_pre__in_audit_trail_last_review_date"><di:waypoint x="210" y="1132"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-09_pre__in_parameter_status" dmnElementRef="ir_CS-AT-09_pre__in_parameter_status"><di:waypoint x="210" y="1202"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-09_pre__in_evaluation_date" dmnElementRef="ir_CS-AT-09_pre__in_evaluation_date"><di:waypoint x="210" y="1062"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-09_status__in_due_date_in_range" dmnElementRef="ir_CS-AT-09_status__in_due_date_in_range"><di:waypoint x="210" y="1342"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-09_status__in_evaluation_date" dmnElementRef="ir_CS-AT-09_status__in_evaluation_date"><di:waypoint x="210" y="1062"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_CS-AT-09_status__in_computed_due_date" dmnElementRef="ir_CS-AT-09_status__in_computed_due_date"><di:waypoint x="210" y="1272"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

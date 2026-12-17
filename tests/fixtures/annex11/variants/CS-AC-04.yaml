@@ -1,0 +1,8 @@
+# Non-compliant variant for CS-AC-04 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AC-04
+description: Role operator gains manage_users, so active GMP user op.anna is also an administrator (no disable_audit_trail
+  or change_system_time, so CS-AT-03 is not touched).
+patch:
+- {op: test, path: /roles/0/role_id, value: operator}
+- {op: add, path: /roles/0/permissions/-, value: manage_users}

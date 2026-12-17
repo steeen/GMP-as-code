@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-TM-01 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-TM-01
+description: Time stamps come from the client clock.
+patch:
+- {op: replace, path: /time/timestamp_source, value: client_clock}

@@ -1,0 +1,8 @@
+# Non-compliant variant for CS-AC-03 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AC-03
+description: Role viewer gains create_record, so the active shared account lab.viewer holds a permission that is
+  not read-only (no sign, no admin permission, so CS-ES-06, CS-AT-03 and CS-AC-04 are not touched).
+patch:
+- {op: test, path: /roles/4/role_id, value: viewer}
+- {op: add, path: /roles/4/permissions/-, value: create_record}

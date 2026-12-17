@@ -1,0 +1,8 @@
+# Non-compliant variant for CS-AC-05 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AC-05
+description: Authorisation changes are not logged.
+patch:
+- op: replace
+  path: /security/access_change_events_logged
+  value: [account_created, account_disabled, account_deleted, password_reset]

@@ -5,7 +5,7 @@ Each branch has its own graph in `graphs/`. The main session acts as project man
 | Branch | Graph | Status |
 |---|---|---|
 | B1 Cleanrooms and environmental monitoring (Annex 1) | [graphs/branch-1-annex1.md](graphs/branch-1-annex1.md) | executed |
-| B2 Computerised systems (Annex 11, 21 CFR Part 11) | [graphs/branch-2-annex11-part11.md](graphs/branch-2-annex11-part11.md) | draft, awaiting gate 1 |
+| B2 Computerised systems (Annex 11, 21 CFR Part 11) | [graphs/branch-2-annex11-part11.md](graphs/branch-2-annex11-part11.md) | N1–N8 done · gate 3 passed (Steven, 2026-12-17) |
 
 ## Confirmed rules for every branch
 

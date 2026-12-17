@@ -1,6 +1,7 @@
 """Generates the project overviews from their sources, so they never drift from the project.
 
-Sources : docs/roadmap.yaml, register/*.yaml, tests/cases.yaml, checks/comparison.csv, checks.md
+Sources : docs/roadmap.yaml, register/*.yaml, tests/cases.yaml, tests/annex11_cases.yaml,
+          checks/comparison.csv, checks/comparison_annex11.csv, checks.md
 Outputs : docs/status.svg            dashboard with live numbers
           docs/regulatory-map.svg    which GMP regulation covers which part of production, and project status
           docs/landscape.svg         regulatory hierarchy and where each project layer sits
@@ -34,6 +35,12 @@ LIFECYCLE = [
     ("production", "Production"),
     ("qc", "QC laboratory"),
     ("qms", "Quality system"),
+]
+
+
+CASE_FILES = [  # (test cases, comparison) per branch
+    ("tests/cases.yaml", "checks/comparison.csv"),
+    ("tests/annex11_cases.yaml", "checks/comparison_annex11.csv"),
 ]
 
 
@@ -74,8 +81,10 @@ def load():
     requirements = []
     for f in sorted((ROOT / "register").glob("*.yaml")):
         requirements += yaml.safe_load(f.read_text(encoding="utf-8"))["requirements"]
-    cases = yaml.safe_load((ROOT / "tests/cases.yaml").read_text(encoding="utf-8"))["cases"]
-    comparison = list(csv.DictReader((ROOT / "checks/comparison.csv").open(encoding="utf-8")))
+    cases, comparison = [], []
+    for case_file, comparison_file in CASE_FILES:  # every branch: its test cases and its comparison
+        cases += yaml.safe_load((ROOT / case_file).read_text(encoding="utf-8"))["cases"]
+        comparison += list(csv.DictReader((ROOT / comparison_file).open(encoding="utf-8")))
     checks_md = (ROOT / "checks.md").read_text(encoding="utf-8")
     first_table = checks_md.split("\n## ")[0]
     verdicts = Counter(m.lower() for m in re.findall(r"\|\s*\**(pass|fail|unresolved)\**\s*\|", first_table, flags=re.I))
@@ -103,7 +112,7 @@ def status_svg(roadmap, m):
     tiles = [
         ("GMP domains covered", f"{n_done} / {len(domains)}", "branches done / planned"),
         ("Requirements", str(m["requirements"]), f"{m['executable']} executable · {m['open_norms']} for QA judgement"),
-        ("Test cases", str(m["cases"]), "every limit below, at and above"),
+        ("Test cases", str(m["cases"]), "boundaries, edge cases, invalid input"),
         ("Implementations agree", f"{m['passed']} / {m['compared']}", "DMN = Python = expected"),
         ("Checks", f"{m['checks_pass']} pass", f"{m['checks_open']} open (see checks.md)"),
     ]
@@ -231,7 +240,8 @@ def overview_md(roadmap, requirements, m):
         "|---|---|---|---|---|---|---|",
     ]
     for d in roadmap["domains"]:
-        out.append(f"| {d['id']} | {d['name']} | {STATUS_STYLE[d['status']][2]} | {', '.join(d['disciplines'])} | "
+        status = STATUS_STYLE[d["status"]][2] + (f": {d['note']}" if d.get("note") else "")
+        out.append(f"| {d['id']} | {d['name']} | {status} | {', '.join(d['disciplines'])} | "
                    f"{'<br>'.join(d['eu'])} | {'<br>'.join(d['us'])} | {'<br>'.join(d['guidance']) or '—'} |")
     out += ["", "## Requirements implemented so far", "",
             "| Requirement | Title | Source | Type | Executable |", "|---|---|---|---|---|"]

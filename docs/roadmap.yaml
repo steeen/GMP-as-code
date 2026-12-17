@@ -23,12 +23,14 @@ domains:
   - id: B2
     name: "Computerised systems and electronic records"
     lifecycle: systems
-    status: next
+    status: done
+    note: "N1-N8 done and verified (90 requirements, 48 executable, 1510 cases, 1510/1510 agree); gate 3 passed (Steven, 2026-12-17)"
     disciplines: [csv, qa, verification]
     eu: ["Annex 11 (2011; revision drafted 2025)", "Chapter 4 (2011; revision drafted 2025)"]
     us: ["21 CFR Part 11", "FDA CSA guidance (Feb 2026)"]
     guidance: ["GAMP 5 (2nd ed.)", "PIC/S PI 041 data integrity"]
     what: "Audit trail, e-signatures, access control, backup, periodic review: checked automatically against a system configuration export"
+    register: register/annex11_part11.yaml
 
   - id: B3
     name: "Qualification and validation"

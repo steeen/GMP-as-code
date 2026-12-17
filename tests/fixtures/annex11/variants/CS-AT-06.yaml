@@ -1,0 +1,7 @@
+# Non-compliant variant for CS-AT-06 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-AT-06
+description: No reason for change enforced for the GMP-relevant record type batch_record.
+patch:
+- {op: test, path: /record_types/0/name, value: batch_record}
+- {op: replace, path: /record_types/0/reason_for_change_required, value: false}

@@ -16,6 +16,22 @@ jobs:
         run: pip install -r requirements.txt
       - name: N1 + N2 — tables and register
         run: python checks/check_register.py
+      - name: Branch 2 — Annex 11 / Part 11 register
+        run: python checks/check_register_annex11.py
+      - name: Branch 2 N3 — fixtures match the schema and the register
+        run: python tests/validate_fixtures_annex11.py
+      - name: Branch 2 N4 — test cases reproducible and covering
+        run: python checks/check_annex11_cases.py
+      - name: Branch 2 N7 — DMN, reference and expected outcomes agree
+        run: |
+          python checks/compare_annex11.py
+          git diff --exit-code checks/comparison_annex11.csv
+      - name: Branch 2 N8 — traceability matrix (paragraph, requirement, DMN, reference, cases)
+        run: |
+          python checks/traceability_annex11.py
+          git diff --exit-code traceability_annex11.csv
+      - name: Branch 2 N8 — verification report complete and up to date
+        run: python tools/verification_report.py --check
       - name: N3 — test cases are generated from the source
         run: |
           python tests/generate_cases.py

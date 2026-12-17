@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-VA-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-VA-02
+description: IT infrastructure not qualified.
+patch:
+- {op: replace, path: /system/infrastructure_qualified, value: false}

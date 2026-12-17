@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-BR-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-BR-02
+description: Batch release does not require an electronic signature.
+patch:
+- {op: replace, path: /signatures/batch_release_requires_signature, value: false}

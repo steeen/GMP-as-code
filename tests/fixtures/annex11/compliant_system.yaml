@@ -1,0 +1,189 @@
+# Fictitious system "LIMS-DEMO" (node N3, branch 2). Meant to be compliant for every executable requirement of
+# register/annex11_part11.yaml v0.2.1, read by hand from the register (no implementation was run).
+#
+# Design notes (what each part is meant to exercise):
+# - Every applies_if condition of the register is true (electronic signatures used, method non_biometric with
+#   user_id + password, local passwords, batch certification and batch release records), so every executable
+#   requirement reaches its rule steps; nothing is not_applicable.
+# - record type "training_material" has gmp_relevant == false and would fail CS-AT-01, CS-AT-06, CS-AT-07 and CS-DA-02
+#   if it were considered; IC-04 says it is ignored.
+# - record type "equipment_log" is GMP-relevant without critical manual entry (accuracy check none is allowed there).
+# - "lab.viewer" is an active shared account with read-only permissions (allowed, D4 = A).
+# - "op.former" is a disabled account (ignored by access checks, included in uniqueness checks, IC-08); it has no
+#   approved_access entry, which is allowed for a disabled account.
+# - "it.admin" holds admin permissions including disable_audit_trail and change_system_time but no GMP permission
+#   (allowed by CS-AT-03 and CS-AC-04).
+# - "qa.reviewer" holds fewer roles than approved (subset is compliant, CS-AC-02).
+# - Company parameters are fictitious test values, not recommendations.
+# Dates are quoted so that YAML keeps them as strings (the schema requires strings).
+
+system:
+  validation_status: validated
+  infrastructure_qualified: true
+  operational_since: "2024-01-15"
+  electronic_signatures_used: true
+  used_for_batch_certification: true
+  holds_batch_release_records: true
+
+record_types:
+  - name: batch_record
+    gmp_relevant: true
+    audit_trail_enabled: true
+    reason_for_change_required: true
+    retention_days: 3650
+    critical_manual_entry: true
+    manual_entry_accuracy_check: second_person
+  - name: equipment_log
+    gmp_relevant: true
+    audit_trail_enabled: true
+    reason_for_change_required: true
+    retention_days: 1825
+    critical_manual_entry: false
+    manual_entry_accuracy_check: none
+  - name: training_material
+    gmp_relevant: false
+    audit_trail_enabled: false
+    reason_for_change_required: false
+    retention_days: null
+    critical_manual_entry: true
+    manual_entry_accuracy_check: none
+
+roles:
+  - role_id: operator
+    permissions: [read_record, create_record, modify_record, sign]
+  - role_id: qa_reviewer
+    permissions: [read_record, view_audit_trail, approve_record, sign]
+  - role_id: qp
+    permissions: [read_record, view_audit_trail, approve_record, sign, release_batch]
+  - role_id: it_admin
+    permissions: [read_record, manage_users, manage_roles, configure_system, disable_audit_trail, change_system_time]
+  - role_id: viewer
+    permissions: [read_record, view_audit_trail]
+
+users:
+  - user_id: op.anna
+    person_ids: [P001]
+    shared: false
+    status: active
+    roles: [operator]
+    qualified_person: false
+  - user_id: qa.reviewer
+    person_ids: [P002]
+    shared: false
+    status: active
+    roles: [qa_reviewer]
+    qualified_person: false
+  - user_id: qp.marc
+    person_ids: [P003]
+    shared: false
+    status: active
+    roles: [qp]
+    qualified_person: true
+  - user_id: it.admin
+    person_ids: [P004]
+    shared: false
+    status: active
+    roles: [it_admin]
+    qualified_person: false
+  - user_id: lab.viewer
+    person_ids: [P010, P011]
+    shared: true
+    status: active
+    roles: [viewer]
+    qualified_person: false
+  - user_id: op.former
+    person_ids: [P006]
+    shared: false
+    status: disabled
+    roles: [operator]
+    qualified_person: false
+
+approved_access:
+  - user_id: op.anna
+    roles: [operator]
+  - user_id: qa.reviewer
+    roles: [qa_reviewer, viewer]
+  - user_id: qp.marc
+    roles: [qp]
+  - user_id: it.admin
+    roles: [it_admin]
+  - user_id: lab.viewer
+    roles: [viewer]
+
+audit_trail:
+  events: [create, modify, delete, confirm, sign, login, logout, configuration_change]
+  fields: [user_id, full_name, date_time, record_id, action, old_value, new_value, reason]
+  retention_days: 3650
+  export_human_readable: true
+  export_electronic: true
+  last_review_date: "2026-05-01"
+
+time:
+  timestamp_source: system_clock
+  timestamps_include_utc_offset: true
+  clock_synchronised: true
+
+security:
+  authentication_required: true
+  anonymous_access_enabled: false
+  access_change_events_logged: [account_created, authorisation_changed, account_disabled, account_deleted, password_reset]
+  account_deletion_possible: true
+  session_inactivity_timeout_minutes: 10
+  timeout_user_can_disable: false
+  password_authentication: local
+  password_min_length: 12
+  password_character_classes_required: 3
+  password_max_age_days: 60
+  lockout_threshold: 3
+  failed_logins_logged: true
+  alert_on_lockout: true
+  passwords_retrievable: false
+
+signatures:
+  method: non_biometric
+  components: [user_id, password]
+  first_signing_components: [user_id, password]
+  subsequent_signing_components: [password]
+  non_continuous_signing_components: [user_id, password]
+  display_fields: [printed_name, user_id, date, time, time_zone, meaning]
+  shown_on_screen: true
+  shown_on_printout: true
+  can_be_removed: false
+  can_be_copied_or_transferred: false
+  batch_release_requires_signature: true
+
+records_export:
+  human_readable: true
+  electronic: true
+  printout_shows_changes: true
+
+backup:
+  scheduled: true
+  interval_hours: 24
+  last_successful_restore_test_date: "2026-03-01"
+
+periodic_review:
+  last_date: "2025-11-01"
+
+credential_review:
+  last_date: "2026-04-01"
+
+change_log:
+  - change_id: CHG-001
+    change_control_ref: CC-2025-014
+  - change_id: CHG-002
+    change_control_ref: CC-2026-003
+
+evaluation_date: "2026-06-30"
+
+company_parameters:
+  max_password_age_days: 90
+  min_password_length: 10
+  min_password_character_classes: 3
+  max_failed_login_attempts: 5
+  max_inactivity_timeout_minutes: 15
+  max_backup_interval_hours: 24
+  restore_test_interval_days: 365
+  audit_trail_review_interval_days: 90
+  periodic_review_interval_days: 730
+  credential_review_interval_days: 180

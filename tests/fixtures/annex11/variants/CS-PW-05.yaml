@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-PW-05 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-PW-05
+description: Account locks after 10 failed log-ins, above max_failed_login_attempts (5).
+patch:
+- {op: replace, path: /security/lockout_threshold, value: 10}

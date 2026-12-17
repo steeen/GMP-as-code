@@ -1,0 +1,8 @@
+# Non-compliant variant for CS-ES-09 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-ES-09
+description: Subsequent signings use only the user id, which is not an owner-only component.
+patch:
+- op: replace
+  path: /signatures/subsequent_signing_components
+  value: [user_id]

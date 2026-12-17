@@ -1,0 +1,6 @@
+# Non-compliant variant for CS-PW-07 (node N3). RFC 6902 JSON Patch applied to ../compliant_system.yaml.
+# 'test' operations guard the list index they rely on. No expected outcome is stated here (node N4).
+requirement: CS-PW-07
+description: No automatic alert at lockout.
+patch:
+- {op: replace, path: /security/alert_on_lockout, value: false}
