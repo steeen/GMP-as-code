@@ -25,7 +25,10 @@ Last updated: 2026-12-17
 
 - Added `docs/overview.md` (one-minute summary, intuitive explanation, GMP hierarchy, regulatory map), generated pictures and tables (`tools/build_overview.py`, driven by `docs/roadmap.yaml`), PDFs (`tools/build_pdfs.py`) and `CLAUDE.md` with the rule to keep the overviews current.
 - CI (`.github/workflows/checks.yml`) reruns every check on each push and fails if the generated overviews or check outputs are out of date.
-- `docs/agent-workflow.md`: proposed multi-agent workflow (project manager, specialist agents, deterministic verifier, three human gates) and the route choice. **Awaiting Steven's approval.**
+- `docs/agent-workflow.md`: multi-agent workflow (project manager, specialist agents, deterministic verifier, three human gates) and the route choice. **Approved by Steven on 2026-12-17.**
+- Subagents in `.claude/agents/`; project manager role in `CLAUDE.md`; `graph.md` is now an index, branch graphs live in `graphs/`.
+- Weekly regulatory watch set up as a scheduled task (Mondays 13:39 Brussels time, read-only, reports to Steven).
+- Branch 2 graph drafted: `graphs/branch-2-annex11-part11.md`, **waiting at gate 1**.
 
 ## Open issues
 
@@ -36,7 +39,7 @@ Last updated: 2026-12-17
 
 ## Next step
 
-- Steven's decision on `docs/agent-workflow.md`; if approved, branch 2 starts at gate 1 (its graph comes to Steven first).
+- Gate 1 for branch 2: Steven approves or changes `graphs/branch-2-annex11-part11.md`. Then N1 (source extraction) starts with the regulatory-analyst agent.
 
 - Once the PDF is available: a check script that reads the tables from the PDF and compares them with `source/tables.yaml`.
 - Then branch 2 (proposal: Annex 11 and 21 CFR Part 11 as automated checks on a system configuration).

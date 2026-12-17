@@ -1,16 +1,26 @@
 # Instructions for Claude sessions in this repository
 
-This repository turns GMP regulations into executable, tested and traceable rules. Read `graph.md` and `progress.md` before starting work.
+This repository turns GMP regulations into executable, tested and traceable rules. Read `graph.md` (index of branch graphs) and `progress.md` before starting work.
 
 ## Working method
 
-- Follow the graph workflow: plan the work as nodes (one input, one output, one check) in `graph.md`, get Steven's approval before executing a new graph, and log status in `progress.md` and evidence in `checks.md`.
+- Follow the graph workflow: plan the work as nodes (one input, one output, one check) in a branch graph under `graphs/`, listed in `graph.md`, get Steven's approval before executing a new graph, and log status in `progress.md` and evidence in `checks.md`.
 - The register (`register/*.yaml`) is the only specification. Implementations read nothing else.
 - Every executable requirement gets two independent implementations (DMN in `rules/`, Python in `reference/`), built without seeing each other or the test cases.
 - Steps with one right answer (comparing, counting, generating matrices) run in code, never by model judgement.
 - Every comparison gets a mutation test. Never weaken a check to make it pass.
 - Company parameters and open norms are never filled in silently.
 - The roles and the loop for multi-agent work are described in `docs/agent-workflow.md`.
+
+## The main session is the project manager
+
+Subagents cannot start other subagents, so the main session coordinates every branch:
+
+1. Read `graph.md` (index), the branch graph in `graphs/`, `progress.md` and `checks.md`.
+2. Respect the gates: gate 1 (Steven approves the branch graph), gate 2 (Steven approves the register), gate 3 (Steven approves the merge/push). Do not start work behind a gate that is not passed.
+3. Delegate each node to its subagent in `.claude/agents/` with only the context that node needs. Run `test-designer`, `rule-author` and `independent-implementer` in parallel and never give one of them another's output.
+4. The verifier is code: run the checks, the comparison and a mutation test yourself. Send a failing node back with the failing cases as evidence, at most 3 times, then escalate to Steven.
+5. After each node, update `progress.md` and `checks.md` (including failed attempts). Never write rules, tests or interpretations yourself.
 
 ## Keep the overviews current
 

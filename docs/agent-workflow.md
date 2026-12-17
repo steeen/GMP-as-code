@@ -1,6 +1,6 @@
 # Agent workflow
 
-**Status: proposal, awaiting Steven's approval.** Nothing below runs automatically yet; branch 1 was built with this pattern by hand (one main session plus two subagents).
+**Status: approved by Steven on 2026-12-17.** Subagents are defined in `.claude/agents/`; the main session acts as project manager (`CLAUDE.md`). Branch 2 is the first branch run this way; its graph is in `graphs/branch-2-annex11-part11.md`.
 
 ## Goal
 
@@ -29,14 +29,14 @@ This follows from GMP itself. A rule set that decides whether a cleanroom result
 | Independent implementer | agent | Writes the Python reference | See the DMN or the tests |
 | Verifier | code | Runs all checks, compares both implementations with the expected outcomes, runs the mutation test | Use a model |
 | Documentation | agent + code | Regenerates the overviews, updates the narrative | Change rules |
-| Regulatory watch | agent, scheduled | Scans for changes in the regulations in scope, opens an issue when something moves | Change the register itself |
+| Regulatory watch | agent, scheduled | Scans official sources weekly for changes in the regulations in scope and reports them to Steven | Change the repository |
 | Steven (QA) | human | Approves the plan (gate 1), the interpretation (gate 2) and the release (gate 3) | — |
 
 ## Loops
 
 - **Review loop (register):** analyst drafts, reviewer raises findings, analyst revises. At most 3 rounds; anything still open goes to gate 2 as an explicit question.
 - **Repair loop (implementation):** when the verifier fails, only the failing node is sent back, with the failing cases as evidence. At most 3 attempts, then the project manager escalates to Steven. A check is never weakened to pass.
-- **Watch loop (regulation):** a weekly scheduled run compares the regulations in scope with `docs/roadmap.yaml` and opens an issue for changes, for example the final Annex 11 or Annex 22.
+- **Watch loop (regulation):** a scheduled run every Monday compares the regulations in scope with `docs/roadmap.yaml` and reports changes to Steven, for example the final Annex 11 or Annex 22. It never changes the repository; a change of scope goes through the gates like any other.
 
 ## Which route: research summary
 
@@ -62,7 +62,7 @@ Branch 2 is the natural test of the workflow, because it is where CSV and CSA ga
 
 | Node | Owner | Output |
 |---|---|---|
-| Plan | project manager | `graph.md` for branch 2 → gate 1 |
+| Plan | project manager | `graphs/branch-2-annex11-part11.md` → gate 1 |
 | Source + register | regulatory analyst ⇄ QA reviewer | `register/annex11_part11.yaml`: Annex 11 (2011, with the 2025 draft as a watch item) and Part 11 requirements, typed and referenced → gate 2 |
 | System model | test designer | A fictitious configuration export of a GxP system (users, roles, audit trail settings, signature settings, backup), with compliant and non-compliant variants |
 | Rules | rule author | DMN tables for the deterministic requirements (audit trail on and protected, signature components, password policy, role separation, periodic review due) |
@@ -70,10 +70,11 @@ Branch 2 is the natural test of the workflow, because it is where CSV and CSA ga
 | Verify | verifier | Comparison, mutation test, coverage |
 | Report | documentation | An automatically generated "configuration verification report": in effect the evidence for a large part of an OQ |
 
-## What approval means
+## Approval (2026-12-17)
 
-Approving this proposal allows the following:
+Steven approved this workflow. Done as a result:
 
-- creating the subagent files in `.claude/agents/`;
-- running branch 2 with this workflow, starting at gate 1 (the plan for branch 2 comes to Steven before any work starts);
-- setting up the weekly regulatory watch as a scheduled task.
+- subagent files in `.claude/agents/`: `regulatory-analyst`, `qa-reviewer`, `test-designer`, `rule-author`, `independent-implementer`, `documentation`;
+- the project manager role in `CLAUDE.md`;
+- the plan for branch 2 in `graphs/branch-2-annex11-part11.md`, waiting at gate 1;
+- a weekly regulatory watch as a scheduled task (Mondays, read-only, reports to Steven).

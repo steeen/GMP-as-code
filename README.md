@@ -50,7 +50,8 @@ checks/        check scripts and the comparison of both implementations
 docs/          overview, explanation, agent workflow, glossary; roadmap.yaml drives the generated pictures
 tools/         generators for the overviews and diagrams
 .github/       CI: every push reruns all checks and verifies the overviews are current
-graph.md       work plan as a graph of nodes with checks
+graph.md       index of the branch graphs in graphs/ (work plans as nodes with checks)
+.claude/agents/ subagent definitions for the agent workflow
 checks.md      verdict and evidence per check
 progress.md    progress, decisions and open items
 ```
