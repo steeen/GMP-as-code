@@ -102,3 +102,8 @@ The Python reference and the test generator both read `source/tables.yaml`. An e
 | N3 → N2 | Steven's decisions on N3 questions: V17 initial cycle only; first_commercial_release excludes only concurrent PPQ releases; CC-08 uses the same change's concurrent decision | decided | AskUserQuestion 2026-12-17 → register v0.4.1 (D29–D31) |
 | sources | Verbatim official texts for B3: Annex 15, EMA HBEL guideline and Q&A, FDA PV 2011, 21 CFR 211 sections | pass | SHA-256 computed in the browser equals the workspace copy for all 5; check_official_texts.py PASS; mutation (one character changed) caught |
 | N6 | B3 Python reference (27 requirements) | reported pass, to verify in N7 | reference pytest 1094 passed (agent report); 9 ambiguities flagged |
+| N5 | B3 DMN rules (27 requirements, 8 files, generated prose next to every row) | pass (pre-N7) | rules pytest 315 passed; regeneration byte-identical; 7 choices flagged (V8 unneeded null key differs from N6 → probe in N7) |
+| N4 | B3 case repair, attempt 1 (3 cases violated V11/V10; generator now self-validates inputs) | pass | check_annex15_cases.py PASS: 2643 cases, 1098 coverage items |
+| N7 | B3 DMN vs reference vs expected | pass | compare_annex15.py: 2643/2643 (first run 2639/2642: 3 test-case errors, both implementations agreed) |
+| N7 | Mutation test: reference recovery cap (D13) removed | pass (caught) | 34 fails; file restored, rerun 2643/2643 |
+| N7 | Probe: mapping parameter with an unneeded key set to null | fail (divergence) | DMN compliant, reference invalid_input; register V8 ambiguous → D33 open for Steven (recommended: ignore) |

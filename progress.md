@@ -70,3 +70,5 @@ Last updated: 2026-12-17
 - B3 register v0.4.1 verified (D32 open, current behaviour C). N4, N5, N6 started in parallel. docs/ambiguities.md (generated overview of all vague points) in progress.
 - Principle added to CLAUDE.md (Steven, 2026-12-17): prose next to code — every DMN rule and reference function carries paragraph id, extract text and decision ids, generated and tested. Applied to B3 N5/N6 now; B1 and B2 to be retrofitted in a separate PR.
 - Verbatim official texts for B3 stored in source/official/ (Steven approved extraction via his Chrome). N6 done. Waiting for N4 and N5. Annex 1, Annex 11 and Part 11 still to fetch for B1/B2.
+- B3 N5 done. Waiting for N4 (cases), then N7 comparison and probes.
+- B3 N7: 2643/2643 agree, mutation caught. One open divergence outside the cases (D33). Next: D33 decision, N8 report and docs, then PR.

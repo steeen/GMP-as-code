@@ -508,7 +508,7 @@ def test_qs01_sequence():
     assert out(r, e) == (C, [])
     # missing lower level in the initial cycle (no IQ at all)
     e = ex(("items.0.stages.0", _DEL))
-    assert out(r, e) == (NC, ["EQ1/OQ1"])
+    assert out(r, e) == (NC, ["EQ1/OQ1", "EQ1/PQ1"])
     # partial requalification cycle: OQ only, no IQ in the cycle -> satisfied (D20)
     e = ex(("items.0.stages", BASE["items"][0]["stages"] + [
         _stage("RQ-OQ", ["oq"], "2026-05-01", "2026-05-02", None, None, cycle="R1", ctype="requalification")]))
@@ -584,6 +584,9 @@ def test_qs04_qualified_before_use():
     assert out(r, e)[0] == C        # first commercial release is then B3 (2026-07-20)
     # without a concurrent decision B1 counts as the first commercial release
     assert out(r, ex(("items.1.stages.1.report_approved_date", "2025-05-20")))[0] == C
+    # D30 boundary: a PPQ batch released on the day of the PV report approval counts
+    assert out(r, ex(("batches.1.released_on", "2025-06-01"),
+                     ("items.1.stages.1.report_approved_date", "2025-06-02"))) == (NC, ["EQ2"])
     assert out(r, ex(("items.1.stages.1.report_approved_date", "2025-05-20"),
                      ("processes.0.concurrent_validation_approved_date", None))) == (NC, ["EQ2"])
     assert out(r, ex(("items.0.gmp_use_since", None), ("items.1.gmp_use_since", "2027-01-01"))) == (NA, [])
@@ -697,13 +700,15 @@ def test_cleaning():
     assert out("A15-CL-03", ex(("cleaning_events.0.clean_hold_minutes", 4321),
                                ("cleaning_events.0.clean_hold_ended_by", "reclean")))[0] == NA   # D24
     assert out("A15-CL-03", ex(("cleaning_events.0.clean_hold_ended_by", None)))[0] == INV     # V13
+    assert out("A15-CL-03", ex(("cleaning_events", [BASE["cleaning_events"][1]]))) == (NA, [])  # hold not ended
     assert out("A15-CL-04", ex(("cleaning_events.1.campaign_batches", 11))) == (NC, ["E2"])
     assert out("A15-CL-04", ex(("cleaning_events", [BASE["cleaning_events"][2]]))) == (NA, [])
     assert out("A15-CL-05", params={**PARAMS, "min_cleaning_validation_runs": 4}) == (NC, ["CP1"])
     assert out("A15-CL-05", ex(("cleaning_procedures.0.validation_report_approved_date", None)), params={})[0] == NA
     assert out("A15-CL-05", params={"min_cleaning_validation_runs": 101})[0] == INV
     assert out("A15-CL-06", params={**PARAMS, "min_recovery_percent": 81}) == (RNM, ["R1"])
-    assert out("A15-CL-06", ex(("residue_results.0.recovery_percent", "79.999999"))) == (RNM, ["R1"])
+    assert out("A15-CL-06", ex(("residue_results.0.recovery_percent", "79.999999")),
+               params={**PARAMS, "min_recovery_percent": 80}) == (RNM, ["R1"])
     assert out("A15-CL-06", params={**PARAMS, "min_recovery_percent": 80})[0] == C
     assert out("A15-CL-06", ex(("residue_results", [])), params={}) == (NA, [])
     assert out("A15-CL-06", ex(("residue_results.0.recovery_percent", 80)))[0] == INV            # V11 JSON number

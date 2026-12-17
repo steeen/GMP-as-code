@@ -30,6 +30,12 @@ jobs:
         run: |
           python checks/compare_annex11.py
           git diff --exit-code checks/comparison_annex11.csv
+      - name: Branch 3 — fixtures, cases and comparison
+        run: |
+          python tests/validate_fixtures_annex15.py
+          python checks/check_annex15_cases.py
+          python checks/compare_annex15.py
+          git diff --exit-code checks/comparison_annex15.csv
       - name: Branch 2 N8 — traceability matrix (paragraph, requirement, DMN, reference, cases)
         run: |
           python checks/traceability_annex11.py
