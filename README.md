@@ -1,6 +1,6 @@
 # GMP as code — GMP regulations as executable rules
 
-This project turns defined parts of the GMP regulations into a requirements register, executable decision rules and test cases. Every outcome can be traced back to the paragraph it comes from. **Branch 1** covers cleanroom classification and environmental monitoring (EU GMP Annex 1). **Branch 2** checks a computerised system's configuration export against EU GMP Annex 11 and 21 CFR Part 11 (built and verified, awaiting release at gate 3).
+This project turns defined parts of the GMP regulations into a requirements register, executable decision rules and test cases. Every outcome can be traced back to the paragraph it comes from. **Branch 1** covers cleanroom classification and environmental monitoring (EU GMP Annex 1). **Branch 2** checks a computerised system's configuration export against EU GMP Annex 11 and 21 CFR Part 11 (built, verified and released on 2026-12-17).
 
 [![checks](https://github.com/steeen/GMP-as-code/actions/workflows/checks.yml/badge.svg)](https://github.com/steeen/GMP-as-code/actions/workflows/checks.yml)
 
@@ -15,6 +15,7 @@ This project turns defined parts of the GMP regulations into a requirements regi
 | [Explanation of branch 1](docs/explanation.md) | Annex 1, interpretation choices, technical design ([PDF](docs/explanation.pdf)) |
 | [Explanation of branch 2](docs/explanation-annex11.md) | Annex 11 and Part 11, checking a configuration export, gate decisions, limits ([PDF](docs/explanation-annex11.pdf)) |
 | [Branch 2 verification report](docs/annex11-verification-report.md) | Generated: per requirement the paragraph, severity, cases, comparison result and gate decisions |
+| [Legislation guide](docs/legislation.md) | The GMP laws, rules and guidance covered, current status and coming changes |
 | [Agent workflow](docs/agent-workflow.md) | How branches are built by AI agents under a project manager, with human gates |
 | [Glossary](docs/glossary.md) | Every identifier used in the code |
 

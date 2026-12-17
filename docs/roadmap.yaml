@@ -35,12 +35,12 @@ domains:
   - id: B3
     name: "Qualification and validation"
     lifecycle: equipment
-    status: planned
+    status: in_progress
     disciplines: [validation, qa]
     eu: ["Annex 15 (2015)"]
     us: ["21 CFR 211.63-211.68", "FDA Process Validation Guidance (2011)"]
-    guidance: ["ASTM E2500", "ISPE baseline guides"]
-    what: "URS-DQ-IQ-OQ-PQ lifecycle, process validation stages, cleaning validation, requalification and change triggers"
+    guidance: ["EMA HBEL guideline (2014)", "ASTM E2500", "ISPE baseline guides"]
+    what: "URS-DQ-IQ-OQ-PQ lifecycle, process validation stages, cleaning validation and cleaning limit (MACO) calculation, requalification and change triggers"
 
   - id: B4
     name: "Batch record review and release"
@@ -113,8 +113,14 @@ layers:
 # Regulatory status notes (checked on as_of; sources in docs/overview.md)
 regulatory_watch:
   - item: "EU GMP Annex 11, Chapter 4 and new Annex 22 (AI)"
-    status: "Drafts published July 2025, consultation closed October 2025; 2011 texts still in force; final texts expected around end 2026"
+    status: "Drafts published July 2025, consultation closed October 2025; 2011 texts still in force; no official adoption date published (checked 2026-12-17)"
   - item: "FDA Computer Software Assurance"
     status: "Final guidance September 2025, superseded by an updated version on 3 February 2026 (device QMS, used as reference in pharma)"
   - item: "EU GMP Chapter 1"
-    status: "Revision to reflect ICH Q9(R1) in progress"
+    status: "Revision to reflect ICH Q9(R1): consultation 3 September to 3 December 2025, closed; final text not verified (checked 2026-12-17)"
+  - item: "EU GMP Annex 15"
+    status: "EMA concept paper 19 January 2026, consulted February to April 2026; draft consultation planned December 2026, publication planned April 2028 (affects branch 3)"
+  - item: "New EU pharmaceutical legislation: Regulation (EU) 2026/2648 and Directive (EU) 2026/2649"
+    status: "Enter into force 23 December 2026, apply from December 2028 with some earlier exceptions; effect on GMP texts not yet assessed"
+  - item: "EU GMP Annex 19"
+    status: "Revised version applicable from 24 September 2026 (C(2026) 4135); branch 7 must use it"

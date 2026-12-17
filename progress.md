@@ -58,3 +58,7 @@ Last updated: 2026-12-17
 - N7 done: 1510/1510 agree after register v0.2.3, N4 update and N6 repair; mutation caught on both DMN and reference. Next: N8 (report, traceability, documentation), then gate 3.
 - N8 done. DMN files regenerated (version string only). All checks pass. Awaiting gate 3 (Steven approves commit and push).
 - Gate 3 passed (Steven, 2026-12-17): branch 2 committed and pushed; roadmap B2 → done.
+- 2026-12-17: branch 3 graph drafted (graphs/branch-3-annex15.md), awaiting gate 1. docs/legislation.md in progress.
+- Gate 1 for branch 3 passed (Steven, 2026-12-17) with a scope addition: cleaning limit calculation module (MACO from PDE). N1–N2 started.
+- docs/legislation.md added. roadmap regulatory_watch corrected (no official adoption date for Annex 11/Ch. 4/Annex 22) and extended (Annex 15 revision, new EU pharma legislation, Annex 19 revised).
+- B3 N1–N2 first draft done (register v0.1.0). Key finding: no regulation gives a MACO formula; treated as company method CM-1 (decision D12). Checker in CI. Next: QA review round 1, then gate 2.
