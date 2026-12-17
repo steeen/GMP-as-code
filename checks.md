@@ -34,7 +34,7 @@ Last run: 2026-12-17, after the translation to English.
 | Node | Requirement | Verdict | Evidence |
 |---|---|---|---|
 | N1 | Every paragraph in scope has a row in the extract | pass | `python checks/check_register_annex11.py` → PASS (72 of 72) |
-| N1 | Extract matches the verbatim official texts | pass (ids, quote) · review open | `check_extracts_official.py` PASS: all 72 ids exist in `annex11_2011.txt` / `cfr21_11.txt`, the 11.100(c)(1) quote is verbatim. Summaries read against the text: 10 deviations, none in a value, awaiting Steven (`checks/extract_review.md`) |
+| N1 | Extract matches the verbatim official texts | pass | `check_extracts_official.py` PASS: all 72 ids exist in `annex11_2011.txt` / `cfr21_11.txt`, the 11.100(c)(1) quote is verbatim. Summaries read against the text: 10 deviations, none in a value; Steven approved all 10, applied 2026-12-17 (`checks/extract_review.md`); all checks re-run PASS except the pre-existing Annex 15 DMN tests on the base |
 | N2 | Schema, ids, types, complete executable requirements | pass | same → PASS (90 requirements: 47 executable, 43 not) |
 | N2 | Every cited paragraph exists and every extract paragraph is cited | pass | same |
 | N2 | Company parameters: no default, bounded range, origin traceable to the branch graph | pass | same (9 parameters) |

@@ -19,7 +19,7 @@ Coverage (information): every Annex 11 paragraph has a row. Part 11 lead-ins wit
 
 ## Part 2 — summaries read against the official paragraph (judgement, for Steven)
 
-No summary contradicts its paragraph and no limit value differs. These are the deviations found; nothing has been changed yet.
+No summary contradicts its paragraph and no limit value differs. Steven approved all 10 proposals on 2026-12-17; the regulatory analyst applied them (4.29 type became "process requirement + guidance value"). The table keeps the text as found, for the record.
 
 | # | File · paragraph | Official text | Extract | Proposal |
 |---|---|---|---|---|
@@ -35,3 +35,5 @@ No summary contradicts its paragraph and no limit value differs. These are the d
 | 10 | both extracts, tables.yaml · source links and status | Current links are `health.ec.europa.eu/document/download/...`; eCFR "up to date as of 12/15/2026" (Part 11 last amended 2023) | Old `system/files/...` links; eCFR date 2026-07-16; status "verbatim check open" | Update links, date and status lines |
 
 Changing an extract row changes the generated prose in `rules/` and `reference/` (prose-next-to-code rule), so those files are regenerated after Steven's decision.
+
+Open points raised while applying (not part of the 10, for a later decision): 4.32 could be typed `interval + process requirement + open norm`; the 11.10(k) lead-in ("appropriate controls") could add `open norm` to 11.10(k)(1).

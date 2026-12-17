@@ -52,7 +52,7 @@ How to read the columns:
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: qualification_sequence` |
+| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_01_stage_in_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_preceding_stage`, `rules/a15_qs_qualification.dmn: a15_qs_01_lower_level`; reference `reference/annex15.py: qualification_sequence` |
 
 <a id="b1"></a>
 
@@ -601,7 +601,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: qualification_sequence` |
+| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_01_stage_in_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_preceding_stage`, `rules/a15_qs_qualification.dmn: a15_qs_01_lower_level`; reference `reference/annex15.py: qualification_sequence` |
 
 #### B3 D2: Final qualification level: is PQ required for every item?
 
@@ -624,8 +624,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: qualified_before_use` |
-| [A15-PV-02](../register/annex15.yaml#L1148) | [A15 5.9](../source/annex15_extract.md?plain=1#L86), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: validation_items_qualified` |
+| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_qs_qualification.dmn: a15_qs_04_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_04_scope`; reference `reference/annex15.py: qualified_before_use` |
+| [A15-PV-02](../register/annex15.yaml#L1148) | [A15 5.9](../source/annex15_extract.md?plain=1#L86), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_scope`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_per_item_of_a_process`; reference `reference/annex15.py: validation_items_qualified` |
 
 #### B3 D3: Which open deviations block GMP use of a qualified item?
 
@@ -640,7 +640,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-05](../register/annex15.yaml#L995) | [A15 2.8](../source/annex15_extract.md?plain=1#L57), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: no_open_critical_deviation` |
+| [A15-QS-05](../register/annex15.yaml#L995) | [A15 2.8](../source/annex15_extract.md?plain=1#L57), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_05_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_05_scope`, `rules/a15_qs_qualification.dmn: a15_qs_05_per_deviation`; reference `reference/annex15.py: no_open_critical_deviation` |
 
 #### B3 D4: Deviations raised during a qualification stage at report approval
 
@@ -655,7 +655,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-03](../register/annex15.yaml#L946) | [A15 2.8](../source/annex15_extract.md?plain=1#L57), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: stage_deviations_resolved` |
+| [A15-QS-03](../register/annex15.yaml#L946) | [A15 2.8](../source/annex15_extract.md?plain=1#L57), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_03_per_deviation`, `rules/a15_qs_qualification.dmn: a15_qs_03_scope`; reference `reference/annex15.py: stage_deviations_resolved` |
 
 #### B3 D5: Requalification: what resets the interval, and which base without a previous one?
 
@@ -673,7 +673,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-RQ-01](../register/annex15.yaml#L1084) | [A15 4.1](../source/annex15_extract.md?plain=1#L74), [A15 4.2](../source/annex15_extract.md?plain=1#L75), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: requalification_due` |
+| [A15-RQ-01](../register/annex15.yaml#L1084) | [A15 4.1](../source/annex15_extract.md?plain=1#L74), [A15 4.2](../source/annex15_extract.md?plain=1#L75), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_rq_requalification.dmn: a15_rq_01_per_item`, `rules/a15_rq_requalification.dmn: a15_rq_01_scope`, `rules/a15_rq_requalification.dmn: a15_rq_01_due_date`; reference `reference/annex15.py: requalification_due` |
 
 #### B3 D6: Change approval: who approves, and before implementation?
 
@@ -692,9 +692,9 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CC-01](../register/annex15.yaml#L1741) | [A15 P](../source/annex15_extract.md?plain=1#L40), [A15 11.4](../source/annex15_extract.md?plain=1#L142) | DMN not yet implemented; reference `reference/annex15.py: change_assessed_before_implementation` |
-| [A15-CC-02](../register/annex15.yaml#L1760) | [A15 11.5](../source/annex15_extract.md?plain=1#L143) | DMN not yet implemented; reference `reference/annex15.py: change_approved_before_implementation` |
-| [A15-CC-09](../register/annex15.yaml#L1864) | [P211 211.100(a)](../source/annex15_extract.md?plain=1#L198) | DMN not yet implemented; reference `reference/annex15.py: quality_unit_approval_of_procedure_change` |
+| [A15-CC-01](../register/annex15.yaml#L1741) | [A15 P](../source/annex15_extract.md?plain=1#L40), [A15 11.4](../source/annex15_extract.md?plain=1#L142) | DMN `rules/a15_cc_change_control.dmn: a15_cc_01_impact_concluded`, `rules/a15_cc_change_control.dmn: a15_cc_01_per_change`, `rules/a15_cc_change_control.dmn: a15_cc_01_scope`; reference `reference/annex15.py: change_assessed_before_implementation` |
+| [A15-CC-02](../register/annex15.yaml#L1760) | [A15 11.5](../source/annex15_extract.md?plain=1#L143) | DMN `rules/a15_cc_change_control.dmn: a15_cc_02_per_change`, `rules/a15_cc_change_control.dmn: a15_cc_02_scope`; reference `reference/annex15.py: change_approved_before_implementation` |
+| [A15-CC-09](../register/annex15.yaml#L1864) | [P211 211.100(a)](../source/annex15_extract.md?plain=1#L198) | DMN `rules/a15_cc_change_control.dmn: a15_cc_09_per_change`, `rules/a15_cc_change_control.dmn: a15_cc_09_scope`; reference `reference/annex15.py: quality_unit_approval_of_procedure_change` |
 
 #### B3 D7: Is the need for requalification/revalidation recorded per affected object or once per change?
 
@@ -723,10 +723,10 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CC-01](../register/annex15.yaml#L1741) | [A15 P](../source/annex15_extract.md?plain=1#L40), [A15 11.4](../source/annex15_extract.md?plain=1#L142) | DMN not yet implemented; reference `reference/annex15.py: change_assessed_before_implementation` |
-| [A15-CC-03](../register/annex15.yaml#L1781) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 5.16](../source/annex15_extract.md?plain=1#L93), [FDA-PV V](../source/annex15_extract.md?plain=1#L215) | DMN not yet implemented; reference `reference/annex15.py: revalidation_before_release` |
-| [A15-CC-04](../register/annex15.yaml#L1807) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 10.10](../source/annex15_extract.md?plain=1#L133) | DMN not yet implemented; reference `reference/annex15.py: cleaning_revalidation_after_change` |
-| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: requalification_before_use_after_change` |
+| [A15-CC-01](../register/annex15.yaml#L1741) | [A15 P](../source/annex15_extract.md?plain=1#L40), [A15 11.4](../source/annex15_extract.md?plain=1#L142) | DMN `rules/a15_cc_change_control.dmn: a15_cc_01_impact_concluded`, `rules/a15_cc_change_control.dmn: a15_cc_01_per_change`, `rules/a15_cc_change_control.dmn: a15_cc_01_scope`; reference `reference/annex15.py: change_assessed_before_implementation` |
+| [A15-CC-03](../register/annex15.yaml#L1781) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 5.16](../source/annex15_extract.md?plain=1#L93), [FDA-PV V](../source/annex15_extract.md?plain=1#L215) | DMN `rules/a15_cc_change_control.dmn: a15_cc_03_per_batch_after_change`, `rules/a15_cc_change_control.dmn: a15_cc_03_scope`; reference `reference/annex15.py: revalidation_before_release` |
+| [A15-CC-04](../register/annex15.yaml#L1807) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 10.10](../source/annex15_extract.md?plain=1#L133) | DMN `rules/a15_cc_change_control.dmn: a15_cc_04_per_cleaning_after_change`, `rules/a15_cc_change_control.dmn: a15_cc_04_scope`; reference `reference/annex15.py: cleaning_revalidation_after_change` |
+| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_cc_change_control.dmn: a15_cc_08_concurrent_decision_of_the_change`, `rules/a15_cc_change_control.dmn: a15_cc_08_element`, `rules/a15_cc_change_control.dmn: a15_cc_08_scope`, `rules/a15_cc_change_control.dmn: a15_cc_08_anchor`, `rules/a15_cc_change_control.dmn: a15_cc_08_requalification_approved`; reference `reference/annex15.py: requalification_before_use_after_change` |
 
 #### B3 D8: Concurrent validation: by when must the decision be approved for a batch released before the validation report?
 
@@ -756,7 +756,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-PV-01](../register/annex15.yaml#L1123) | [A15 5.3](../source/annex15_extract.md?plain=1#L80), [A15 5.14](../source/annex15_extract.md?plain=1#L91), [A15 5.16](../source/annex15_extract.md?plain=1#L93), [FDA-PV IV.C](../source/annex15_extract.md?plain=1#L209), [FDA-PV IV.C.2](../source/annex15_extract.md?plain=1#L211), [FDA-PV IV.C.4](../source/annex15_extract.md?plain=1#L213), [FDA-PV V](../source/annex15_extract.md?plain=1#L215) | DMN not yet implemented; reference `reference/annex15.py: validated_before_release` |
+| [A15-PV-01](../register/annex15.yaml#L1123) | [A15 5.3](../source/annex15_extract.md?plain=1#L80), [A15 5.14](../source/annex15_extract.md?plain=1#L91), [A15 5.16](../source/annex15_extract.md?plain=1#L93), [FDA-PV IV.C](../source/annex15_extract.md?plain=1#L209), [FDA-PV IV.C.2](../source/annex15_extract.md?plain=1#L211), [FDA-PV IV.C.4](../source/annex15_extract.md?plain=1#L213), [FDA-PV V](../source/annex15_extract.md?plain=1#L215) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_pv_01_per_batch`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_01_scope`; reference `reference/annex15.py: validated_before_release` |
 
 #### B3 D9: Continued process verification plan: required by when?
 
@@ -774,8 +774,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-OV-01](../register/annex15.yaml#L1289) | [A15 5.31](../source/annex15_extract.md?plain=1#L108), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: cpv_plan_approved` |
-| [A15-OV-02](../register/annex15.yaml#L1312) | [A15 5.29](../source/annex15_extract.md?plain=1#L106), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: cpv_review_due` |
+| [A15-OV-01](../register/annex15.yaml#L1289) | [A15 5.31](../source/annex15_extract.md?plain=1#L108), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_ov_01_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_ov_01_scope`; reference `reference/annex15.py: cpv_plan_approved` |
+| [A15-OV-02](../register/annex15.yaml#L1312) | [A15 5.29](../source/annex15_extract.md?plain=1#L106), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_scope`, `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_due_date`; reference `reference/annex15.py: cpv_review_due` |
 
 #### B3 D10: Instruments used in qualification: what counts as 'in calibration'?
 
@@ -791,7 +791,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-06](../register/annex15.yaml#L1018) | [A15 3.9](../source/annex15_extract.md?plain=1#L68), [P211 211.68(a)](../source/annex15_extract.md?plain=1#L195) | DMN not yet implemented; reference `reference/annex15.py: instruments_in_calibration` |
+| [A15-QS-06](../register/annex15.yaml#L1018) | [A15 3.9](../source/annex15_extract.md?plain=1#L68), [P211 211.68(a)](../source/annex15_extract.md?plain=1#L195) | DMN `rules/a15_qs_qualification.dmn: a15_qs_06_stage_in_scope`, `rules/a15_qs_qualification.dmn: a15_qs_06_scope`, `rules/a15_qs_qualification.dmn: a15_qs_06_calibration_covers`, `rules/a15_qs_qualification.dmn: a15_qs_06_calibration_after_end`, `rules/a15_qs_qualification.dmn: a15_qs_06_calibration_in_doubt`, `rules/a15_qs_qualification.dmn: a15_qs_06_per_pair`; reference `reference/annex15.py: instruments_in_calibration` |
 
 #### B3 D11: Validated hold times and campaign length of a cleaning procedure: company parameters or export fields?
 
@@ -808,9 +808,9 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CL-02](../register/annex15.yaml#L1426) | [A15 10.8](../source/annex15_extract.md?plain=1#L131) | DMN not yet implemented; reference `reference/annex15.py: dirty_hold_time` |
-| [A15-CL-03](../register/annex15.yaml#L1445) | [A15 10.8](../source/annex15_extract.md?plain=1#L131), [P211 211.67(b)(5)](../source/annex15_extract.md?plain=1#L192) | DMN not yet implemented; reference `reference/annex15.py: clean_hold_time` |
-| [A15-CL-04](../register/annex15.yaml#L1466) | [A15 10.9](../source/annex15_extract.md?plain=1#L132) | DMN not yet implemented; reference `reference/annex15.py: campaign_length` |
+| [A15-CL-02](../register/annex15.yaml#L1426) | [A15 10.8](../source/annex15_extract.md?plain=1#L131) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_02_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_02_scope`; reference `reference/annex15.py: dirty_hold_time` |
+| [A15-CL-03](../register/annex15.yaml#L1445) | [A15 10.8](../source/annex15_extract.md?plain=1#L131), [P211 211.67(b)(5)](../source/annex15_extract.md?plain=1#L192) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_03_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_03_scope`; reference `reference/annex15.py: clean_hold_time` |
+| [A15-CL-04](../register/annex15.yaml#L1466) | [A15 10.9](../source/annex15_extract.md?plain=1#L132) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_04_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_04_scope`; reference `reference/annex15.py: campaign_length` |
 
 #### B3 D12: Cleaning limit formulas: no source in scope states a MACO or per-area/per-sample formula. Implement them as a company method?
 
@@ -845,8 +845,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
 
 #### B3 D13: Recovery correction of a residue result
 
@@ -876,7 +876,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
 
 #### B3 D14: Rounding of cleaning limits
 
@@ -910,8 +910,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
 
 #### B3 D15: Representation of decimal inputs
 
@@ -944,9 +944,9 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
-| [A15-CL-06](../register/annex15.yaml#L1508) | [A15 10.12](../source/annex15_extract.md?plain=1#L135) | DMN not yet implemented; reference `reference/annex15.py: sampling_recovery` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CL-06](../register/annex15.yaml#L1508) | [A15 10.12](../source/annex15_extract.md?plain=1#L135) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_06_scope`, `rules/a15_cl_cleaning.dmn: a15_cl_06_per_result`; reference `reference/annex15.py: sampling_recovery` |
 
 #### B3 D16: When is a cleaning limit set complete after a product is added to a shared train?
 
@@ -964,7 +964,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-03](../register/annex15.yaml#L1694) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [HBEL-QA Q1](../source/annex15_extract.md?plain=1#L240) | DMN not yet implemented; reference `reference/annex15.py: limit_matrix_complete` |
+| [A15-CM-03](../register/annex15.yaml#L1694) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [HBEL-QA Q1](../source/annex15_extract.md?plain=1#L240) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_03_per_pair`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_03_scope`; reference `reference/annex15.py: limit_matrix_complete` |
 
 #### B3 D17: Macromolecules and peptides inactivated by cleaning (A15 10.6.1, HBEL 5.3)
 
@@ -999,8 +999,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
 
 #### B3 D18: Cleaning events of the validation itself
 
@@ -1031,11 +1031,11 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CL-01](../register/annex15.yaml#L1398) | [A15 10.1](../source/annex15_extract.md?plain=1#L122), [A15 10.3](../source/annex15_extract.md?plain=1#L124), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [P211 211.67(b)](../source/annex15_extract.md?plain=1#L187) | DMN not yet implemented; reference `reference/annex15.py: cleaning_procedure_validated` |
-| [A15-CL-02](../register/annex15.yaml#L1426) | [A15 10.8](../source/annex15_extract.md?plain=1#L131) | DMN not yet implemented; reference `reference/annex15.py: dirty_hold_time` |
-| [A15-CL-03](../register/annex15.yaml#L1445) | [A15 10.8](../source/annex15_extract.md?plain=1#L131), [P211 211.67(b)(5)](../source/annex15_extract.md?plain=1#L192) | DMN not yet implemented; reference `reference/annex15.py: clean_hold_time` |
-| [A15-CL-04](../register/annex15.yaml#L1466) | [A15 10.9](../source/annex15_extract.md?plain=1#L132) | DMN not yet implemented; reference `reference/annex15.py: campaign_length` |
-| [A15-CC-04](../register/annex15.yaml#L1807) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 10.10](../source/annex15_extract.md?plain=1#L133) | DMN not yet implemented; reference `reference/annex15.py: cleaning_revalidation_after_change` |
+| [A15-CL-01](../register/annex15.yaml#L1398) | [A15 10.1](../source/annex15_extract.md?plain=1#L122), [A15 10.3](../source/annex15_extract.md?plain=1#L124), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [P211 211.67(b)](../source/annex15_extract.md?plain=1#L187) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_01_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_01_scope`; reference `reference/annex15.py: cleaning_procedure_validated` |
+| [A15-CL-02](../register/annex15.yaml#L1426) | [A15 10.8](../source/annex15_extract.md?plain=1#L131) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_02_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_02_scope`; reference `reference/annex15.py: dirty_hold_time` |
+| [A15-CL-03](../register/annex15.yaml#L1445) | [A15 10.8](../source/annex15_extract.md?plain=1#L131), [P211 211.67(b)(5)](../source/annex15_extract.md?plain=1#L192) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_03_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_03_scope`; reference `reference/annex15.py: clean_hold_time` |
+| [A15-CL-04](../register/annex15.yaml#L1466) | [A15 10.9](../source/annex15_extract.md?plain=1#L132) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_04_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_04_scope`; reference `reference/annex15.py: campaign_length` |
+| [A15-CC-04](../register/annex15.yaml#L1807) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 10.10](../source/annex15_extract.md?plain=1#L133) | DMN `rules/a15_cc_change_control.dmn: a15_cc_04_per_cleaning_after_change`, `rules/a15_cc_change_control.dmn: a15_cc_04_scope`; reference `reference/annex15.py: cleaning_revalidation_after_change` |
 
 #### B3 D19: Severity: which executable checks report non-compliance, and which only a recommendation (as branch 2, D2 = B)?
 
@@ -1091,13 +1091,13 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-05](../register/annex15.yaml#L995) | [A15 2.8](../source/annex15_extract.md?plain=1#L57), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: no_open_critical_deviation` |
-| [A15-QS-06](../register/annex15.yaml#L1018) | [A15 3.9](../source/annex15_extract.md?plain=1#L68), [P211 211.68(a)](../source/annex15_extract.md?plain=1#L195) | DMN not yet implemented; reference `reference/annex15.py: instruments_in_calibration` |
-| [A15-CL-06](../register/annex15.yaml#L1508) | [A15 10.12](../source/annex15_extract.md?plain=1#L135) | DMN not yet implemented; reference `reference/annex15.py: sampling_recovery` |
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
-| [A15-CM-03](../register/annex15.yaml#L1694) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [HBEL-QA Q1](../source/annex15_extract.md?plain=1#L240) | DMN not yet implemented; reference `reference/annex15.py: limit_matrix_complete` |
-| [A15-OV-01](../register/annex15.yaml#L1289) | [A15 5.31](../source/annex15_extract.md?plain=1#L108), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: cpv_plan_approved` |
+| [A15-QS-05](../register/annex15.yaml#L995) | [A15 2.8](../source/annex15_extract.md?plain=1#L57), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_05_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_05_scope`, `rules/a15_qs_qualification.dmn: a15_qs_05_per_deviation`; reference `reference/annex15.py: no_open_critical_deviation` |
+| [A15-QS-06](../register/annex15.yaml#L1018) | [A15 3.9](../source/annex15_extract.md?plain=1#L68), [P211 211.68(a)](../source/annex15_extract.md?plain=1#L195) | DMN `rules/a15_qs_qualification.dmn: a15_qs_06_stage_in_scope`, `rules/a15_qs_qualification.dmn: a15_qs_06_scope`, `rules/a15_qs_qualification.dmn: a15_qs_06_calibration_covers`, `rules/a15_qs_qualification.dmn: a15_qs_06_calibration_after_end`, `rules/a15_qs_qualification.dmn: a15_qs_06_calibration_in_doubt`, `rules/a15_qs_qualification.dmn: a15_qs_06_per_pair`; reference `reference/annex15.py: instruments_in_calibration` |
+| [A15-CL-06](../register/annex15.yaml#L1508) | [A15 10.12](../source/annex15_extract.md?plain=1#L135) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_06_scope`, `rules/a15_cl_cleaning.dmn: a15_cl_06_per_result`; reference `reference/annex15.py: sampling_recovery` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-03](../register/annex15.yaml#L1694) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [HBEL-QA Q1](../source/annex15_extract.md?plain=1#L240) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_03_per_pair`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_03_scope`; reference `reference/annex15.py: limit_matrix_complete` |
+| [A15-OV-01](../register/annex15.yaml#L1289) | [A15 5.31](../source/annex15_extract.md?plain=1#L108), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_ov_01_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_ov_01_scope`; reference `reference/annex15.py: cpv_plan_approved` |
 
 #### B3 D20: Qualification cycles: how are requalification, post-change and repeated stages separated from the initial qualification?
 
@@ -1130,9 +1130,9 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: qualification_sequence` |
-| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: qualified_before_use` |
-| [A15-PV-02](../register/annex15.yaml#L1148) | [A15 5.9](../source/annex15_extract.md?plain=1#L86), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: validation_items_qualified` |
+| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_01_stage_in_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_preceding_stage`, `rules/a15_qs_qualification.dmn: a15_qs_01_lower_level`; reference `reference/annex15.py: qualification_sequence` |
+| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_qs_qualification.dmn: a15_qs_04_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_04_scope`; reference `reference/annex15.py: qualified_before_use` |
+| [A15-PV-02](../register/annex15.yaml#L1148) | [A15 5.9](../source/annex15_extract.md?plain=1#L86), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_scope`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_per_item_of_a_process`; reference `reference/annex15.py: validation_items_qualified` |
 
 #### B3 D21: PQ performed together with process validation (A15 3.13): what must be complete when process validation starts?
 
@@ -1166,9 +1166,9 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-PV-02](../register/annex15.yaml#L1148) | [A15 5.9](../source/annex15_extract.md?plain=1#L86), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: validation_items_qualified` |
-| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: qualified_before_use` |
-| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: requalification_before_use_after_change` |
+| [A15-PV-02](../register/annex15.yaml#L1148) | [A15 5.9](../source/annex15_extract.md?plain=1#L86), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_scope`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_per_item_of_a_process`; reference `reference/annex15.py: validation_items_qualified` |
+| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_qs_qualification.dmn: a15_qs_04_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_04_scope`; reference `reference/annex15.py: qualified_before_use` |
+| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_cc_change_control.dmn: a15_cc_08_concurrent_decision_of_the_change`, `rules/a15_cc_change_control.dmn: a15_cc_08_element`, `rules/a15_cc_change_control.dmn: a15_cc_08_scope`, `rules/a15_cc_change_control.dmn: a15_cc_08_anchor`, `rules/a15_cc_change_control.dmn: a15_cc_08_requalification_approved`; reference `reference/annex15.py: requalification_before_use_after_change` |
 
 #### B3 D22: Requalification of an item after a change: approved before what?
 
@@ -1186,7 +1186,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: requalification_before_use_after_change` |
+| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_cc_change_control.dmn: a15_cc_08_concurrent_decision_of_the_change`, `rules/a15_cc_change_control.dmn: a15_cc_08_element`, `rules/a15_cc_change_control.dmn: a15_cc_08_scope`, `rules/a15_cc_change_control.dmn: a15_cc_08_anchor`, `rules/a15_cc_change_control.dmn: a15_cc_08_requalification_approved`; reference `reference/annex15.py: requalification_before_use_after_change` |
 
 #### B3 D23: May revalidation batches after a change be released concurrently (before the revalidation is approved)?
 
@@ -1204,7 +1204,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CC-03](../register/annex15.yaml#L1781) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 5.16](../source/annex15_extract.md?plain=1#L93), [FDA-PV V](../source/annex15_extract.md?plain=1#L215) | DMN not yet implemented; reference `reference/annex15.py: revalidation_before_release` |
+| [A15-CC-03](../register/annex15.yaml#L1781) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 5.16](../source/annex15_extract.md?plain=1#L93), [FDA-PV V](../source/annex15_extract.md?plain=1#L215) | DMN `rules/a15_cc_change_control.dmn: a15_cc_03_per_batch_after_change`, `rules/a15_cc_change_control.dmn: a15_cc_03_scope`; reference `reference/annex15.py: revalidation_before_release` |
 
 #### B3 D24: Clean hold time exceeded and the equipment cleaned again (not used): finding or not?
 
@@ -1220,7 +1220,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CL-03](../register/annex15.yaml#L1445) | [A15 10.8](../source/annex15_extract.md?plain=1#L131), [P211 211.67(b)(5)](../source/annex15_extract.md?plain=1#L192) | DMN not yet implemented; reference `reference/annex15.py: clean_hold_time` |
+| [A15-CL-03](../register/annex15.yaml#L1445) | [A15 10.8](../source/annex15_extract.md?plain=1#L131), [P211 211.67(b)(5)](../source/annex15_extract.md?plain=1#L192) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_03_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_03_scope`; reference `reference/annex15.py: clean_hold_time` |
 
 #### B3 D25: Cleaning verification instead of validation (A15 10.3); equipment scope of the validation
 
@@ -1242,8 +1242,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CL-01](../register/annex15.yaml#L1398) | [A15 10.1](../source/annex15_extract.md?plain=1#L122), [A15 10.3](../source/annex15_extract.md?plain=1#L124), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [P211 211.67(b)](../source/annex15_extract.md?plain=1#L187) | DMN not yet implemented; reference `reference/annex15.py: cleaning_procedure_validated` |
-| [A15-CC-04](../register/annex15.yaml#L1807) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 10.10](../source/annex15_extract.md?plain=1#L133) | DMN not yet implemented; reference `reference/annex15.py: cleaning_revalidation_after_change` |
+| [A15-CL-01](../register/annex15.yaml#L1398) | [A15 10.1](../source/annex15_extract.md?plain=1#L122), [A15 10.3](../source/annex15_extract.md?plain=1#L124), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [P211 211.67(b)](../source/annex15_extract.md?plain=1#L187) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_01_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_01_scope`; reference `reference/annex15.py: cleaning_procedure_validated` |
+| [A15-CC-04](../register/annex15.yaml#L1807) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 10.10](../source/annex15_extract.md?plain=1#L133) | DMN `rules/a15_cc_change_control.dmn: a15_cc_04_per_cleaning_after_change`, `rules/a15_cc_change_control.dmn: a15_cc_04_scope`; reference `reference/annex15.py: cleaning_revalidation_after_change` |
 
 #### B3 D26: No recorded limit for a PDE-based product pair
 
@@ -1278,8 +1278,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
 
 #### B3 D27: Where do PDE, batch size and daily dose live?
 
@@ -1317,9 +1317,9 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
-| [A15-CM-03](../register/annex15.yaml#L1694) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [HBEL-QA Q1](../source/annex15_extract.md?plain=1#L240) | DMN not yet implemented; reference `reference/annex15.py: limit_matrix_complete` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-03](../register/annex15.yaml#L1694) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [HBEL-QA Q1](../source/annex15_extract.md?plain=1#L240) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_03_per_pair`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_03_scope`; reference `reference/annex15.py: limit_matrix_complete` |
 
 #### B3 D28: Residue results below the limit of quantitation
 
@@ -1349,7 +1349,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
 
 #### B3 D29: Does V17 (no combined OQ+PQ stage for an item whose PQ is done with process validation) apply to every cycle?
 
@@ -1372,8 +1372,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: qualified_before_use` |
-| [A15-PV-02](../register/annex15.yaml#L1148) | [A15 5.9](../source/annex15_extract.md?plain=1#L86), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: validation_items_qualified` |
+| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_qs_qualification.dmn: a15_qs_04_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_04_scope`; reference `reference/annex15.py: qualified_before_use` |
+| [A15-PV-02](../register/annex15.yaml#L1148) | [A15 5.9](../source/annex15_extract.md?plain=1#L86), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_scope`, `rules/a15_pv_ov_process_validation.dmn: a15_pv_02_per_item_of_a_process`; reference `reference/annex15.py: validation_items_qualified` |
 
 #### B3 D30: Which PPQ batches does first_commercial_release exclude?
 
@@ -1395,7 +1395,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: qualified_before_use` |
+| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_qs_qualification.dmn: a15_qs_04_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_04_scope`; reference `reference/annex15.py: qualified_before_use` |
 
 #### B3 D31: In A15-CC-08, which concurrent decision lets a PPQ batch of an item with PQ done in process validation be skipped?
 
@@ -1413,7 +1413,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: requalification_before_use_after_change` |
+| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_cc_change_control.dmn: a15_cc_08_concurrent_decision_of_the_change`, `rules/a15_cc_change_control.dmn: a15_cc_08_element`, `rules/a15_cc_change_control.dmn: a15_cc_08_scope`, `rules/a15_cc_change_control.dmn: a15_cc_08_anchor`, `rules/a15_cc_change_control.dmn: a15_cc_08_requalification_approved`; reference `reference/annex15.py: requalification_before_use_after_change` |
 
 ### B3 cross-cutting interpretations
 
@@ -1441,8 +1441,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
 | [A15-SC-02](../register/annex15.yaml#L747) | [A15 G](../source/annex15_extract.md?plain=1#L41) | not executable (no implementation; QA) |
-| [A15-QS-05](../register/annex15.yaml#L995) | [A15 2.8](../source/annex15_extract.md?plain=1#L57), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: no_open_critical_deviation` |
-| [A15-CL-01](../register/annex15.yaml#L1398) | [A15 10.1](../source/annex15_extract.md?plain=1#L122), [A15 10.3](../source/annex15_extract.md?plain=1#L124), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [P211 211.67(b)](../source/annex15_extract.md?plain=1#L187) | DMN not yet implemented; reference `reference/annex15.py: cleaning_procedure_validated` |
+| [A15-QS-05](../register/annex15.yaml#L995) | [A15 2.8](../source/annex15_extract.md?plain=1#L57), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_05_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_05_scope`, `rules/a15_qs_qualification.dmn: a15_qs_05_per_deviation`; reference `reference/annex15.py: no_open_critical_deviation` |
+| [A15-CL-01](../register/annex15.yaml#L1398) | [A15 10.1](../source/annex15_extract.md?plain=1#L122), [A15 10.3](../source/annex15_extract.md?plain=1#L124), [A15 10.10](../source/annex15_extract.md?plain=1#L133), [P211 211.67(b)](../source/annex15_extract.md?plain=1#L187) | DMN `rules/a15_cl_cleaning.dmn: a15_cl_01_per_event`, `rules/a15_cl_cleaning.dmn: a15_cl_01_scope`; reference `reference/annex15.py: cleaning_procedure_validated` |
 
 #### B3 [IC-05](../register/annex15.yaml#L440)
 
@@ -1455,8 +1455,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-RQ-01](../register/annex15.yaml#L1084) | [A15 4.1](../source/annex15_extract.md?plain=1#L74), [A15 4.2](../source/annex15_extract.md?plain=1#L75), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: requalification_due` |
-| [A15-OV-02](../register/annex15.yaml#L1312) | [A15 5.29](../source/annex15_extract.md?plain=1#L106), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: cpv_review_due` |
+| [A15-RQ-01](../register/annex15.yaml#L1084) | [A15 4.1](../source/annex15_extract.md?plain=1#L74), [A15 4.2](../source/annex15_extract.md?plain=1#L75), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_rq_requalification.dmn: a15_rq_01_per_item`, `rules/a15_rq_requalification.dmn: a15_rq_01_scope`, `rules/a15_rq_requalification.dmn: a15_rq_01_due_date`; reference `reference/annex15.py: requalification_due` |
+| [A15-OV-02](../register/annex15.yaml#L1312) | [A15 5.29](../source/annex15_extract.md?plain=1#L106), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_scope`, `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_due_date`; reference `reference/annex15.py: cpv_review_due` |
 
 #### B3 [IC-07](../register/annex15.yaml#L445)
 
@@ -1469,8 +1469,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
 | [A15-DO-05](../register/annex15.yaml#L861) | [A15 2.5](../source/annex15_extract.md?plain=1#L54) | not executable (no implementation; QA) |
-| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: qualification_sequence` |
-| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: qualified_before_use` |
+| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_01_stage_in_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_preceding_stage`, `rules/a15_qs_qualification.dmn: a15_qs_01_lower_level`; reference `reference/annex15.py: qualification_sequence` |
+| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_qs_qualification.dmn: a15_qs_04_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_04_scope`; reference `reference/annex15.py: qualified_before_use` |
 
 #### B3 [IC-08](../register/annex15.yaml#L449)
 
@@ -1478,8 +1478,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
 
 #### B3 [IC-09](../register/annex15.yaml#L452)
 
@@ -1506,8 +1506,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN not yet implemented; reference `reference/annex15.py: qualification_sequence` |
-| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN not yet implemented; reference `reference/annex15.py: qualified_before_use` |
+| [A15-QS-01](../register/annex15.yaml#L898) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.10](../source/annex15_extract.md?plain=1#L69), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 2.10](../source/annex15_extract.md?plain=1#L59) | DMN `rules/a15_qs_qualification.dmn: a15_qs_01_stage_in_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_scope`, `rules/a15_qs_qualification.dmn: a15_qs_01_preceding_stage`, `rules/a15_qs_qualification.dmn: a15_qs_01_lower_level`; reference `reference/annex15.py: qualification_sequence` |
+| [A15-QS-04](../register/annex15.yaml#L967) | [A15 3.8](../source/annex15_extract.md?plain=1#L67), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [A15 7.1](../source/annex15_extract.md?plain=1#L114), [A15 8.1](../source/annex15_extract.md?plain=1#L116), [FDA-PV IV.C.1](../source/annex15_extract.md?plain=1#L210) | DMN `rules/a15_qs_qualification.dmn: a15_qs_04_per_item`, `rules/a15_qs_qualification.dmn: a15_qs_04_scope`; reference `reference/annex15.py: qualified_before_use` |
 
 #### B3 [IC-13](../register/annex15.yaml#L467)
 
@@ -1515,8 +1515,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CC-01](../register/annex15.yaml#L1741) | [A15 P](../source/annex15_extract.md?plain=1#L40), [A15 11.4](../source/annex15_extract.md?plain=1#L142) | DMN not yet implemented; reference `reference/annex15.py: change_assessed_before_implementation` |
-| [A15-CC-03](../register/annex15.yaml#L1781) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 5.16](../source/annex15_extract.md?plain=1#L93), [FDA-PV V](../source/annex15_extract.md?plain=1#L215) | DMN not yet implemented; reference `reference/annex15.py: revalidation_before_release` |
+| [A15-CC-01](../register/annex15.yaml#L1741) | [A15 P](../source/annex15_extract.md?plain=1#L40), [A15 11.4](../source/annex15_extract.md?plain=1#L142) | DMN `rules/a15_cc_change_control.dmn: a15_cc_01_impact_concluded`, `rules/a15_cc_change_control.dmn: a15_cc_01_per_change`, `rules/a15_cc_change_control.dmn: a15_cc_01_scope`; reference `reference/annex15.py: change_assessed_before_implementation` |
+| [A15-CC-03](../register/annex15.yaml#L1781) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 5.16](../source/annex15_extract.md?plain=1#L93), [FDA-PV V](../source/annex15_extract.md?plain=1#L215) | DMN `rules/a15_cc_change_control.dmn: a15_cc_03_per_batch_after_change`, `rules/a15_cc_change_control.dmn: a15_cc_03_scope`; reference `reference/annex15.py: revalidation_before_release` |
 
 #### B3 [IC-14](../register/annex15.yaml#L470)
 
@@ -1524,7 +1524,7 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN not yet implemented; reference `reference/annex15.py: requalification_before_use_after_change` |
+| [A15-CC-08](../register/annex15.yaml#L1829) | [A15 11.4](../source/annex15_extract.md?plain=1#L142), [A15 3.13](../source/annex15_extract.md?plain=1#L72), [FDA-PV IV.D](../source/annex15_extract.md?plain=1#L214) | DMN `rules/a15_cc_change_control.dmn: a15_cc_08_concurrent_decision_of_the_change`, `rules/a15_cc_change_control.dmn: a15_cc_08_element`, `rules/a15_cc_change_control.dmn: a15_cc_08_scope`, `rules/a15_cc_change_control.dmn: a15_cc_08_anchor`, `rules/a15_cc_change_control.dmn: a15_cc_08_requalification_approved`; reference `reference/annex15.py: requalification_before_use_after_change` |
 
 ### B3 company methods
 
@@ -1566,8 +1566,8 @@ Register: [`register/annex15.yaml`](../register/annex15.yaml) v0.4.1. Source tex
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN not yet implemented; reference `reference/annex15.py: cleaning_limit_calculation` |
-| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN not yet implemented; reference `reference/annex15.py: residue_within_limit` |
+| [A15-CM-01](../register/annex15.yaml#L1628) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.11](../source/annex15_extract.md?plain=1#L134), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231), [HBEL-QA Q6](../source/annex15_extract.md?plain=1#L245) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_01_per_limit`; reference `reference/annex15.py: cleaning_limit_calculation` |
+| [A15-CM-02](../register/annex15.yaml#L1659) | [A15 10.6](../source/annex15_extract.md?plain=1#L127), [A15 10.6.1](../source/annex15_extract.md?plain=1#L128), [A15 10.2](../source/annex15_extract.md?plain=1#L123), [A15 10.12](../source/annex15_extract.md?plain=1#L135), [A15 9.1](../source/annex15_extract.md?plain=1#L119), [HBEL 1](../source/annex15_extract.md?plain=1#L223), [HBEL 5.3](../source/annex15_extract.md?plain=1#L231) | DMN `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sampled_area`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_scope`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_applied_limit_f3`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_sample_limit_formula`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_corrected_value_basis`, `rules/a15_cm_cleaning_limits.dmn: a15_cm_02_per_result`; reference `reference/annex15.py: residue_within_limit` |
 
 ### B3 open norms left to the company
 
@@ -1612,10 +1612,10 @@ No parameter has a default value. Without it, the check does not pass: it gives 
 
 | Parameter | Type | What the text leaves open | Used by | Source text (summary, not verified verbatim) | Implemented in |
 |---|---|---|---|---|---|
-| [`requalification_interval_days_by_class`](../register/annex15.yaml#L419) | mapping of non-empty string to integer 1..36500 | requalification interval per equipment class (origin: acceptance_criterion_3) | [A15-RQ-01](../register/annex15.yaml#L1084) | A15 4.1: Equipment, facilities, utilities and systems are evaluated at an appropriate frequency to confirm they remain in a state of control / A15 4.2: Where requalification is performed at a specific time period, the period is justified and the criteria for evaluation defined; small changes over time are assessed / FDA-PV IV.D: Stage 3 continued process verification: an ongoing program collects and analyses product and process data to keep the process in control; data are statistically trended and reviewed by trained personnel (a statistician is recommended for the data collection plan); monitoring is maintained at the PPQ level until variability is understood; qualification status of equipment and utilities is maintained through monitoring, maintenance and calibration and assessed periodically to determine whether requalification is needed | A15-RQ-01: DMN not yet implemented; reference `reference/annex15.py: requalification_due` |
-| [`cpv_review_interval_days`](../register/annex15.yaml#L420) | integer 1..36500 | Continued process verification row: 'last review is within the company interval' (origin: candidate_table) | [A15-OV-02](../register/annex15.yaml#L1312) | A15 5.29: Manufacturers monitor product quality to ensure a state of control is maintained throughout the life cycle, with relevant process trends evaluated / FDA-PV IV.D: Stage 3 continued process verification: an ongoing program collects and analyses product and process data to keep the process in control; data are statistically trended and reviewed by trained personnel (a statistician is recommended for the data collection plan); monitoring is maintained at the PPQ level until variability is understood; qualification status of equipment and utilities is maintained through monitoring, maintenance and calibration and assessed periodically to determine whether requalification is needed | A15-OV-02: DMN not yet implemented; reference `reference/annex15.py: cpv_review_due` |
-| [`min_cleaning_validation_runs`](../register/annex15.yaml#L421) | integer 1..100 | number of consecutive cleaning runs, if the company sets one (origin: acceptance_criterion_3) | [A15-CL-05](../register/annex15.yaml#L1485) | A15 10.13: The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated | A15-CL-05: DMN not yet implemented; reference `reference/annex15.py: cleaning_validation_runs` |
-| [`min_recovery_percent`](../register/annex15.yaml#L422) | integer 1..100 | makes 'recovery should be shown' (A15 10.12) concrete (origin: added_by_analyst) | [A15-CL-06](../register/annex15.yaml#L1508) | A15 10.12: Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used | A15-CL-06: DMN not yet implemented; reference `reference/annex15.py: sampling_recovery` |
+| [`requalification_interval_days_by_class`](../register/annex15.yaml#L419) | mapping of non-empty string to integer 1..36500 | requalification interval per equipment class (origin: acceptance_criterion_3) | [A15-RQ-01](../register/annex15.yaml#L1084) | A15 4.1: Equipment, facilities, utilities and systems are evaluated at an appropriate frequency to confirm they remain in a state of control / A15 4.2: Where requalification is performed at a specific time period, the period is justified and the criteria for evaluation defined; small changes over time are assessed / FDA-PV IV.D: Stage 3 continued process verification: an ongoing program collects and analyses product and process data to keep the process in control; data are statistically trended and reviewed by trained personnel (a statistician is recommended for the data collection plan); monitoring is maintained at the PPQ level until variability is understood; qualification status of equipment and utilities is maintained through monitoring, maintenance and calibration and assessed periodically to determine whether requalification is needed | A15-RQ-01: DMN `rules/a15_rq_requalification.dmn: a15_rq_01_per_item`, `rules/a15_rq_requalification.dmn: a15_rq_01_scope`, `rules/a15_rq_requalification.dmn: a15_rq_01_due_date`; reference `reference/annex15.py: requalification_due` |
+| [`cpv_review_interval_days`](../register/annex15.yaml#L420) | integer 1..36500 | Continued process verification row: 'last review is within the company interval' (origin: candidate_table) | [A15-OV-02](../register/annex15.yaml#L1312) | A15 5.29: Manufacturers monitor product quality to ensure a state of control is maintained throughout the life cycle, with relevant process trends evaluated / FDA-PV IV.D: Stage 3 continued process verification: an ongoing program collects and analyses product and process data to keep the process in control; data are statistically trended and reviewed by trained personnel (a statistician is recommended for the data collection plan); monitoring is maintained at the PPQ level until variability is understood; qualification status of equipment and utilities is maintained through monitoring, maintenance and calibration and assessed periodically to determine whether requalification is needed | A15-OV-02: DMN `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_per_process`, `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_scope`, `rules/a15_pv_ov_process_validation.dmn: a15_ov_02_due_date`; reference `reference/annex15.py: cpv_review_due` |
+| [`min_cleaning_validation_runs`](../register/annex15.yaml#L421) | integer 1..100 | number of consecutive cleaning runs, if the company sets one (origin: acceptance_criterion_3) | [A15-CL-05](../register/annex15.yaml#L1485) | A15 10.13: The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated | A15-CL-05: DMN `rules/a15_cl_cleaning.dmn: a15_cl_05_per_procedure`, `rules/a15_cl_cleaning.dmn: a15_cl_05_scope`, `rules/a15_cl_cleaning.dmn: a15_cl_05_runs`; reference `reference/annex15.py: cleaning_validation_runs` |
+| [`min_recovery_percent`](../register/annex15.yaml#L422) | integer 1..100 | makes 'recovery should be shown' (A15 10.12) concrete (origin: added_by_analyst) | [A15-CL-06](../register/annex15.yaml#L1508) | A15 10.12: Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used | A15-CL-06: DMN `rules/a15_cl_cleaning.dmn: a15_cl_06_scope`, `rules/a15_cl_cleaning.dmn: a15_cl_06_per_result`; reference `reference/annex15.py: sampling_recovery` |
 
 ### B3 deliberate non-checks
 
