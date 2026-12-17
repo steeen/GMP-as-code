@@ -1,0 +1,8 @@
+# Non-compliant variant for A15-PV-03 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-PV-03
+description: 'Non-compliant: P-BUF validation protocol approved 2025-04-02, one day after validation start 2025-04-01. Side
+  effects: none intended.'
+patch:
+- {op: test, path: /processes/1/process_id, value: P-BUF}
+- {op: replace, path: /processes/1/validation_protocol_approved_date, value: '2025-04-02'}

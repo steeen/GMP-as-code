@@ -1,6 +1,6 @@
 # Graph — Branch 3: qualification and validation (EU GMP Annex 15, 21 CFR 211 and FDA process validation)
 
-Status: **gate 1 passed (Steven, 2026-12-17), with cleaning limit calculation added to scope** · N1–N2 in progress
+Status: **gate 1 passed (Steven, 2026-12-17), with cleaning limit calculation added to scope** · gate 2 passed (Steven, 2026-12-17, all recommended options) · N3–N6 next
 Level: **Large** (several deliverables, multi-session, objectively verifiable)
 Workflow: `docs/agent-workflow.md`; the main session is the project manager (`CLAUDE.md`).
 
@@ -34,8 +34,8 @@ Qualification and validation take much of a QA and validation team's time: is th
 
 1. Every requirement cites an existing paragraph of Annex 15, 21 CFR 211 or the FDA guidance, and the extract covers every paragraph in scope (checked in code).
 2. Every requirement has a type; open norms ("appropriate", "justified", "based on risk", statistical adequacy) are marked as not executable with an implementation note, never filled in silently.
-3. Company choices (requalification interval per equipment class, revalidation triggers, cleaning dirty and clean hold times, number of consecutive cleaning runs if the company sets one) are input parameters with no default.
-8. Cleaning limit calculations: every formula cites its source, every result is checked against hand-calculated cases with exact decimal arithmetic (rounding rules stated in the register), and DMN and reference agree to the stated precision.
+3. Company choices (requalification interval per equipment class, revalidation triggers, number of cleaning validation runs if the company sets one) are input parameters with no default. Validated hold times and campaign length are export fields taken from the validation report, never defaulted; null means not established and is a finding (amended at gate 2, G2 with D11 = B).
+8. Cleaning limit calculations: every formula cites its source or is labelled a company method (amended at gate 2, G1: no regulation states the MACO formula), every result is checked against hand-calculated cases with exact decimal arithmetic (rounding rules stated in the register), and DMN and reference agree to the stated precision.
 4. At least 3 test cases per executable requirement, every rule step reached, every `invalid_input` and `parameter_missing` path covered, null parameter included (checked in code).
 5. DMN, Python reference and expected outcome agree on 100% of the cases; a mutation test on each implementation shows the comparison catches a changed rule.
 6. A generated verification report lists per requirement: source paragraph, result, and the export items it looked at; plus a traceability matrix paragraph → requirement → DMN decision → reference function → cases.

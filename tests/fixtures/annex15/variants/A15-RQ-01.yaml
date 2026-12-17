@@ -1,0 +1,8 @@
+# Non-compliant variant for A15-RQ-01 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-RQ-01
+description: 'Non-compliant: WFI-01 last periodic evaluation 2025-06-29; due 2025-06-29 + 365 = 2026-06-29, one day before evaluation_date.
+  Side effects: none intended.'
+patch:
+- {op: test, path: /items/2/item_id, value: WFI-01}
+- {op: replace, path: /items/2/last_requalification_date, value: '2025-06-29'}

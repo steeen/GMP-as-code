@@ -1,0 +1,8 @@
+# Non-compliant variant for A15-PV-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-PV-02
+description: 'Non-compliant: BR-500 (IQ still in execution) is listed as an item of P-MAB1, whose validation started 2024-02-01.
+  Side effects: none intended (BR-500 is not in GMP use; no change impact names it in an implemented change).'
+patch:
+- {op: test, path: /processes/0/process_id, value: P-MAB1}
+- {op: add, path: /processes/0/item_ids/-, value: BR-500}

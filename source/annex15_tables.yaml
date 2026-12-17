@@ -1,0 +1,28 @@
+# Numeric values for branch 3 (register/annex15.yaml). Single place for numbers used by the rules.
+#
+# Annex 15, 21 CFR 211.63-211.68 / 211.100(a), the FDA process validation guidance and the EMA HBEL guideline contain
+# NO numeric limits or intervals that this register executes:
+#   - requalification interval, CPV review interval, number of validation runs, minimum recovery: company parameters (no default)
+#   - validated hold times and campaign length: export fields from the cleaning validation report (D11 = B, gate 2, 2026-12-17)
+#   - "a minimum of three consecutive batches" (A15 5.20): open norm, not checked (A15-PV-12)
+#   - TTC 1.5 µg/person/day (HBEL 5.1): used to derive a limit, which is an input here, never computed
+#   - PDE adjustment factors F1-F5 (HBEL 4.1): PDE derivation is out of scope
+# What remains are unit conversions and the rounding rules of the company method CM-1 (approved at gate 2, 2026-12-17: D12 = A, D14 = A).
+# Validated hold times and campaign lengths are export fields (D11 = B), not numbers here.
+
+source_note: "No regulatory numbers. Unit conversions are exact SI definitions; rounding is a register convention (D14)."
+
+unit_conversions:
+  mg_per_kg: 1000000      # F1: products[].min_batch_size_kg -> mg
+  ug_per_mg: 1000         # F2: maco_mg -> µg
+  percent: 100            # F6, F7: recovery_percent -> fraction
+
+rounding:
+  reported_limits: {method: round_down, significant_figures: 3}   # conventions.arithmetic R2, applied to F2 and again to F4/F5 (D14 = A)
+  corrected_results: exact                                          # F6, F7: decisions on exact values (R4)
+  corrected_results_display: {method: round_up, significant_figures: 3}   # R5, outputs.evaluated_results only
+  exact_arithmetic: {normative: rational, decimal_minimum_digits: 100, decimal_rounding_mode: ROUND_HALF_EVEN, numerator_below: 1e50, denominator_below: 1e45}   # R1
+
+input_decimals:                 # conventions.validation V11 (D15 = A)
+  max_integer_digits: 9
+  max_fraction_digits: 6

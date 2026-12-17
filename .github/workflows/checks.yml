@@ -18,6 +18,10 @@ jobs:
         run: python checks/check_register.py
       - name: Branch 2 — Annex 11 / Part 11 register
         run: python checks/check_register_annex11.py
+      - name: Official texts match their recorded checksums
+        run: python checks/check_official_texts.py
+      - name: Branch 3 N2 — Annex 15 register
+        run: python checks/check_register_annex15.py
       - name: Branch 2 N3 — fixtures match the schema and the register
         run: python tests/validate_fixtures_annex11.py
       - name: Branch 2 N4 — test cases reproducible and covering
@@ -48,5 +52,7 @@ jobs:
         run: |
           python checks/traceability.py
           git diff --exit-code traceability.csv checks/comparison.csv
+      - name: Ambiguities document is up to date
+        run: python tools/build_ambiguities.py --check
       - name: Overviews are up to date
         run: python tools/build_overview.py --check

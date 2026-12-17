@@ -1,0 +1,9 @@
+# Non-compliant variant for A15-CC-08 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CC-08
+description: 'Non-compliant: CHG-01 requalification of BR-2000 approved 2025-11-20, after batch MAB1-25-005 was manufactured
+  with it on 2025-11-15. Side effects: none intended.'
+patch:
+- {op: test, path: /changes/0/change_id, value: CHG-01}
+- {op: test, path: /changes/0/impacts/0/object_id, value: BR-2000}
+- {op: replace, path: /changes/0/impacts/0/revalidation_approved_date, value: '2025-11-20'}

@@ -1,0 +1,8 @@
+# Non-compliant variant for A15-QS-03 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-QS-03
+description: 'Non-compliant: critical deviation DEV-01 on BR-2000 OQ closed 2022-12-05, after the OQ report approval 2022-12-01.
+  Side effects: none intended.'
+patch:
+- {op: test, path: /deviations/0/deviation_id, value: DEV-01}
+- {op: replace, path: /deviations/0/closed_date, value: '2022-12-05'}

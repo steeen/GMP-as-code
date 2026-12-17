@@ -1,0 +1,8 @@
+# Recommendation-not-met variant for A15-CM-03 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CM-03
+description: 'Recommendation not met: MAB-B added to TRAIN-FILL; L-OLD covers MAB-B -> MAB-A but no limit exists for MAB-A
+  -> MAB-B on that train. Side effects: none intended.'
+patch:
+- {op: test, path: /equipment_trains/1/train_id, value: TRAIN-FILL}
+- {op: add, path: /equipment_trains/1/products/-, value: MAB-B}

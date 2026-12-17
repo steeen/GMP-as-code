@@ -1,0 +1,8 @@
+# Non-compliant variant for A15-OV-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-OV-02
+description: 'Non-compliant: P-MAB1 last CPV review 2025-12-31; due 2025-12-31 + 180 = 2026-06-29, before evaluation_date.
+  Side effects: none intended.'
+patch:
+- {op: test, path: /processes/0/process_id, value: P-MAB1}
+- {op: replace, path: /processes/0/last_cpv_review_date, value: '2025-12-31'}

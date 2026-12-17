@@ -1,0 +1,7 @@
+# Non-compliant variant for A15-CC-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CC-02
+description: 'Non-compliant: CHG-02 authorised 2026-02-11, one day after implementation 2026-02-10. Side effects: none intended.'
+patch:
+- {op: test, path: /changes/1/change_id, value: CHG-02}
+- {op: replace, path: /changes/1/change_approval_date, value: '2026-02-11'}

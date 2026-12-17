@@ -62,3 +62,11 @@ Last updated: 2026-12-17
 - Gate 1 for branch 3 passed (Steven, 2026-12-17) with a scope addition: cleaning limit calculation module (MACO from PDE). N1–N2 started.
 - docs/legislation.md added. roadmap regulatory_watch corrected (no official adoption date for Annex 11/Ch. 4/Annex 22) and extended (Annex 15 revision, new EU pharma legislation, Annex 19 revised).
 - B3 N1–N2 first draft done (register v0.1.0). Key finding: no regulation gives a MACO formula; treated as company method CM-1 (decision D12). Checker in CI. Next: QA review round 1, then gate 2.
+- B3 QA round 2: not ready for gate 2 (partial requalification cycles, PQ with process validation vs QS-04). Repair attempt 2 → v0.3.0.
+- B3 QA round 3: no blockers; one rule error (R3-1) fixed in repair attempt 3 (v0.3.1), then gate 2.
+- B3 register v0.3.1 verified. Gate 2 put to Steven (28 decisions, G1–G6, Q1).
+- B3 register v0.4.0 approved_gate_2 (no rule change verified). N3 started.
+- B3 N3 done (schema, SITE-DEMO, 27 variants). Steven decided D29–D31; register v0.4.1 in progress; then N4–N6 in parallel.
+- B3 register v0.4.1 verified (D32 open, current behaviour C). N4, N5, N6 started in parallel. docs/ambiguities.md (generated overview of all vague points) in progress.
+- Principle added to CLAUDE.md (Steven, 2026-12-17): prose next to code — every DMN rule and reference function carries paragraph id, extract text and decision ids, generated and tested. Applied to B3 N5/N6 now; B1 and B2 to be retrofitted in a separate PR.
+- Verbatim official texts for B3 stored in source/official/ (Steven approved extraction via his Chrome). N6 done. Waiting for N4 and N5. Annex 1, Annex 11 and Part 11 still to fetch for B1/B2.

@@ -1,0 +1,8 @@
+# Recommendation-not-met variant for A15-CM-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CM-02
+description: 'Recommendation not met: R-01 measured 3100 ug per swab; corrected 3100 * 100 / 85 = 3647.05... above the swab
+  limit 3610. Side effects: none intended.'
+patch:
+- {op: test, path: /residue_results/0/result_id, value: R-01}
+- {op: replace, path: /residue_results/0/measured, value: '3100'}

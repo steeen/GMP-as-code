@@ -1,0 +1,8 @@
+# Non-compliant variant for A15-QS-04 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-QS-04
+description: 'Non-compliant: TANK-05 in GMP use from 2025-03-01, before its IQ/OQ report approval 2025-03-10. Side effects:
+  A15-RQ-01 due date moves to 2029-02-28 (still met).'
+patch:
+- {op: test, path: /items/3/item_id, value: TANK-05}
+- {op: replace, path: /items/3/gmp_use_since, value: '2025-03-01'}

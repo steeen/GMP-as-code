@@ -80,3 +80,25 @@ The Python reference and the test generator both read `source/tables.yaml`. An e
 | N8 | Verification report, traceability, explanation, overviews | pass | verification_report.py --check PASS (90 reqs, 1510 cases); traceability_annex11.py PASS (121 rows); documentation mutations M1–M6 caught (one invalid sed attempt, redone) |
 | N8 | DMN files regenerated after register v0.2.3 (version string only) | pass | rules pytest 222 passed; compare_annex11 1510/1510 |
 | all | Full check run before gate 3 | pass | every README check PASS; reference 568, rules 222, branch 1 241/241 |
+| docs | docs/legislation.md (layered summary, status per text with official sources) | pass | written by regulatory-analyst; unverified items marked "not verified"; build_overview --check PASS |
+
+### Branch 3 · Annex 15 (2026-12-17)
+
+| Node | Requirement | Verdict | Evidence |
+|---|---|---|---|
+| N1 | Extract covers every paragraph in scope (188) | pass, verbatim open | check_register_annex15.py PASS; every row "not verified verbatim" (hosts blocked) |
+| N2 | Register v0.1.0 (99 requirements, 25 executable, 7 parameters, 19 decisions) | pass (pre-QA) | checker PASS; analyst mutations 10/10 caught |
+| N2 | Own mutation test, attempts 1–2 (pattern did not match: invalid) | invalid attempt | no change applied |
+| N2 | Own mutation test, attempt 3: citation A15 6.1 → 6.9 | pass (caught) | 2 errors, exit 1 |
+| N2 | QA round 1 on v0.1.0: 3 blockers, 15 major, 12 minor | fail → sent back (attempt 1) | qa-reviewer round 1 report |
+| N2 | Register v0.2.0 (103 reqs, 27 executable, 4 params, 28 decisions + G1–G5, Q1) | pass (pre-QA round 2) | checker PASS; analyst mutations 34/34 caught (2 survived first, checks tightened); own mutation (clean_hold_ended_by renamed) see run |
+| N2 | QA round 2 on v0.2.0: 19/30 resolved, 5 → decisions, 6 partly; new: 2 blockers, 4 major, 6 minor | fail → sent back (attempt 2) | qa-reviewer round 2 report |
+| N2 | Register v0.3.0 (repair attempt 2) | pass (pre-QA round 3) | checker PASS; analyst mutations 59 caught (2 survived first, tightened); own mutation (as_left → as_found) see run |
+| N2 | QA round 3 on v0.3.0: N1–N12 resolved or decisions; new R3-1 (rule error, first_commercial_release scope), R3-2 (decision), R3-3–R3-5 minor | fail → repair attempt 3 (last) | qa-reviewer round 3 report |
+| N2 | Register v0.3.1 (repair attempt 3, last) | pass | checker PASS; analyst mutations all caught (N10 tightened); own mutation (R3-1 comparison flipped) → exit 1. Loop limit reached: remaining minor items R3-3 (→ N3), O1 (verbatim) go to Steven with gate 2 |
+| gate 2 | B3 register approved by Steven: all recommended options, G1–G6, Q1 (highest dose on one day of administration) | pass | AskUserQuestion 2026-12-17; graph criteria 3 and 8 amended (G1, G2) |
+| N2 | Gate 2 recorded in register v0.4.0 (approved_gate_2) | pass | checker PASS; requirements identical to v0.3.1 (parsed compare); analyst mutations 9/9 + 24 re-run caught |
+| N3 | Export schema, compliant site, 27 variants, validator | pass | validate_fixtures_annex15.py OK; test-designer mutations 15/15 caught; own mutation (QS-04 variant deleted) see run. O7 confirmed: V17 at item level rejects a realistic later combined OQ/PQ cycle → Steven |
+| N3 → N2 | Steven's decisions on N3 questions: V17 initial cycle only; first_commercial_release excludes only concurrent PPQ releases; CC-08 uses the same change's concurrent decision | decided | AskUserQuestion 2026-12-17 → register v0.4.1 (D29–D31) |
+| sources | Verbatim official texts for B3: Annex 15, EMA HBEL guideline and Q&A, FDA PV 2011, 21 CFR 211 sections | pass | SHA-256 computed in the browser equals the workspace copy for all 5; check_official_texts.py PASS; mutation (one character changed) caught |
+| N6 | B3 Python reference (27 requirements) | reported pass, to verify in N7 | reference pytest 1094 passed (agent report); 9 ambiguities flagged |

@@ -1,0 +1,9 @@
+# Non-compliant variant for A15-QS-02 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-QS-02
+description: 'Non-compliant: the superseded BR-2000 stage OQ-A was started without an approved protocol (superseded stages
+  are still read). Side effects: none intended.'
+patch:
+- {op: test, path: /items/0/item_id, value: BR-2000}
+- {op: test, path: /items/0/stages/1/stage_id, value: OQ-A}
+- {op: replace, path: /items/0/stages/1/protocol_approved_date, value: null}

@@ -1,0 +1,7 @@
+# Non-compliant variant for A15-CC-09 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CC-09
+description: 'Non-compliant: procedure change CHG-01 implemented without quality unit approval. Side effects: none intended.'
+patch:
+- {op: test, path: /changes/0/change_id, value: CHG-01}
+- {op: replace, path: /changes/0/quality_unit_approval_date, value: null}

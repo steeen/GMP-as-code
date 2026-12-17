@@ -1,0 +1,9 @@
+# Recommendation-not-met variant for A15-QS-06 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-QS-06
+description: 'Recommendation not met: the as-found fail of FM-301 on 2024-11-06 was not impact-assessed; it is the first calibration
+  after CHR-01 IQOQ and PQ, so both pairs are in doubt. Side effects: none intended.'
+patch:
+- {op: test, path: /instruments/2/instrument_id, value: FM-301}
+- {op: test, path: /instruments/2/calibrations/2/calibrated_on, value: '2024-11-06'}
+- {op: replace, path: /instruments/2/calibrations/2/impact_assessed, value: false}

@@ -1,0 +1,8 @@
+# Recommendation-not-met variant for A15-CL-06 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CL-06
+description: 'Recommendation not met: R-04 recovery 69.9 %, below min_recovery_percent (70). Side effects: A15-CM-02 corrected
+  value of R-04 becomes 180.4 * 100 / 69.9 = 258.08... (still <= 400).'
+patch:
+- {op: test, path: /residue_results/3/result_id, value: R-04}
+- {op: replace, path: /residue_results/3/recovery_percent, value: '69.9'}

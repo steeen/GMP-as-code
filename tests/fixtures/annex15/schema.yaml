@@ -1,0 +1,397 @@
+# JSON Schema (draft 2020-12, written in YAML) of a validation status export, branch 3 (EU GMP Annex 15 (2015),
+# 21 CFR 211.63-211.68 / 211.100(a), FDA process validation (2011), EMA HBEL (2014)). Node N3.
+#
+# Source: register/annex15.yaml v0.4.0 (conventions.export_model, vocabularies, validation V1-V17, company_parameters,
+# run_inputs, evaluation_call). Identifiers, enums, types and bounds are copied from the register; nothing is added.
+#
+# What this schema describes: one COMPLETE, WELL-FORMED fixture = the validation status export (the twelve sections of
+# conventions.export_model, at top level) plus the run input evaluation_date and the separately supplied
+# company_parameters. Per conventions.evaluation_call, evaluation_date and company_parameters are NOT part of the
+# export (an export containing keys with these names does not supply them); they sit in the same file only so that
+# one fixture is one complete run. A harness must split them off before handing the export to a rule.
+#
+# What this schema does NOT do: replace the register's validation (V1-V17, E1-E3). Rules validate only the inputs
+# they list (V1), a missing key is null (V3), parameters may be absent (-> parameter_missing, V8). Test cases (node N4)
+# deliberately violate this schema. Here every key is required and every listed field must be present, so a fixture
+# is unambiguous.
+#
+# Types (V2, V11, V14):
+#   - date: string YYYY-MM-DD, a real calendar date (format "date" asserted in code, value_ranges.date).
+#   - id string (V14): non-empty, no "/".
+#   - decimal (V11, decision D15 = A): JSON STRING matching the V11 pattern; a JSON number is invalid.
+#     "decimal > 0" additionally excludes every spelling of zero ("0", "0.0", ... "0.000000").
+#   - integer: JSON integer only; floats such as 8.0 and booleans are rejected by the validator's type checker.
+#   - String lists are sets (V5): duplicates allowed, so no uniqueItems.
+#
+# Expressed here with if/then/else (also checked in code, parsed from the register text): the "not null exactly when"
+# and "not null only if" constraints of V13 whose condition is an enum, a boolean or another field being null.
+#
+# Limits of JSON Schema, enforced in code by tests/validate_fixtures_annex15.py:
+#   - key uniqueness (V6: list keys, stage_id within an item, (object_type, object_id) within the impacts of a change,
+#     the (train_id, previous_product, next_product) triple of cleaning_limits);
+#   - references (V10), including deviations[].stage_id among the stages of the referenced item;
+#   - (event) dates not after evaluation_date (V12);
+#   - order constraints "(order a <= b)", "differs from", "(order loq <= measured) when below_loq == false" and
+#     "within an item, all stages of one cycle_id have the same cycle_type" (V13);
+#   - contiguous covers (V15), at most one initial cycle_id per item (V16), no active oq+pq stage on an item with
+#     pq_required and pq_with_process_validation (V17);
+#   - rule-step invalid_input conditions: A15-CM-02 step 1 (sampled_area_cm2 <= shared_surface_area_cm2), interval due
+#     dates within 9999-12-31 (A15-RQ-01, A15-OV-02);
+#   - needed keys of requalification_interval_days_by_class (A15-RQ-01 step 3; a missing key would be parameter_missing).
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "tests/fixtures/annex15/schema.yaml"
+title: "Annex 15 validation status export with run input and company parameters (register v0.4.0)"
+type: object
+additionalProperties: false
+required: [items, instruments, deviations, processes, batches, changes, products, cleaning_procedures, cleaning_events,
+           equipment_trains, cleaning_limits, residue_results, evaluation_date, company_parameters]
+
+$defs:
+  date:
+    description: "ISO date YYYY-MM-DD, a real calendar date in 0001-01-01..9999-12-31 (V2, value_ranges.date)"
+    type: string
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    format: date
+  date_or_null:
+    anyOf:
+      - $ref: "#/$defs/date"
+      - type: "null"
+  non_empty_string:
+    type: string
+    minLength: 1
+  id_string:
+    description: "V14: non-empty string that does not contain '/'"
+    type: string
+    minLength: 1
+    pattern: "^[^/]+$"
+  id_string_or_null:
+    anyOf:
+      - $ref: "#/$defs/id_string"
+      - type: "null"
+  decimal:
+    description: "V11: decimal >= 0 as a JSON string, at most 9 digits before and 6 after the point; a JSON number is invalid"
+    type: string
+    pattern: "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,6})?$"
+  decimal_or_null:
+    anyOf:
+      - $ref: "#/$defs/decimal"
+      - type: "null"
+  decimal_positive:
+    description: "V11 'decimal > 0': a decimal that is not zero in any spelling"
+    allOf:
+      - $ref: "#/$defs/decimal"
+      - not: {pattern: "^0(\\.0{1,6})?$"}
+  decimal_positive_or_null:
+    anyOf:
+      - $ref: "#/$defs/decimal_positive"
+      - type: "null"
+  qualification_level:
+    enum: [iq, oq, pq]
+
+properties:
+
+  items:
+    description: "facilities, equipment, utilities and systems subject to qualification; item_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [item_id, item_class, gmp_use_since, pq_required, pq_with_process_validation, last_requalification_date, stages]
+      properties:
+        item_id: {$ref: "#/$defs/id_string"}
+        item_class: {$ref: "#/$defs/non_empty_string", description: "key of requalification_interval_days_by_class"}
+        gmp_use_since: {$ref: "#/$defs/date_or_null", description: "may be after evaluation_date (planned); null = not intended for GMP use yet"}
+        pq_required: {type: boolean}
+        pq_with_process_validation: {type: boolean, description: "only read when pq_required == true"}
+        last_requalification_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        stages:
+          description: "stage_id unique within the item (V6); may be empty"
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [stage_id, cycle_id, cycle_type, superseded, covers, protocol_approved_date, execution_start_date,
+                       execution_end_date, report_approved_date, conditional_release_date, instrument_ids]
+            properties:
+              stage_id: {$ref: "#/$defs/id_string"}
+              cycle_id: {$ref: "#/$defs/id_string", description: "scope: within the item; same cycle_type per cycle_id (V13); at most one initial cycle_id (V16)"}
+              cycle_type: {enum: [initial, requalification, post_change]}
+              superseded: {type: boolean}
+              covers:
+                description: "at least one; contiguous (V15); V17 checked in code"
+                type: array
+                minItems: 1
+                items: {$ref: "#/$defs/qualification_level"}
+              protocol_approved_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+              execution_start_date: {$ref: "#/$defs/date_or_null", description: "(event); null = not started"}
+              execution_end_date: {$ref: "#/$defs/date_or_null", description: "(event); null = not finished"}
+              report_approved_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+              conditional_release_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+              instrument_ids:
+                description: "each must exist in instruments[].instrument_id (V10)"
+                type: array
+                items: {$ref: "#/$defs/id_string"}
+            allOf:
+              - if: {properties: {execution_start_date: {type: "null"}}}
+                then: {properties: {execution_end_date: {type: "null"}}}
+              - if: {properties: {execution_end_date: {type: "null"}}}
+                then: {properties: {report_approved_date: {type: "null"}}}
+
+  instruments:
+    description: "instrument_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [instrument_id, calibrations]
+      properties:
+        instrument_id: {$ref: "#/$defs/id_string"}
+        calibrations:
+          description: "may be empty"
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [calibrated_on, valid_until, as_found_result, as_left_result, impact_assessed]
+            properties:
+              calibrated_on: {$ref: "#/$defs/date", description: "(event)"}
+              valid_until: {$ref: "#/$defs/date", description: "may be after evaluation_date"}
+              as_found_result: {enum: [pass, fail]}
+              as_left_result: {enum: [pass, fail]}
+              impact_assessed: {type: boolean}
+
+  deviations:
+    description: "deviation_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [deviation_id, object_type, object_id, stage_id, classification, status, closed_date, justified_in_report]
+      properties:
+        deviation_id: {$ref: "#/$defs/id_string"}
+        object_type: {enum: [item, process, cleaning_procedure]}
+        object_id: {$ref: "#/$defs/id_string", description: "resolves in the list named by object_type (V10)"}
+        stage_id: {$ref: "#/$defs/id_string_or_null", description: "a stage of the referenced item; not null only if object_type == item"}
+        classification: {enum: [critical, major, minor]}
+        status: {enum: [open, closed]}
+        closed_date: {$ref: "#/$defs/date_or_null", description: "(event); not null exactly when status == closed"}
+        justified_in_report: {type: boolean}
+      allOf:
+        - if: {not: {properties: {object_type: {const: item}}}}
+          then: {properties: {stage_id: {type: "null"}}}
+        - if: {properties: {status: {const: closed}}}
+          then: {properties: {closed_date: {$ref: "#/$defs/date"}}}
+          else: {properties: {closed_date: {type: "null"}}}
+
+  processes:
+    description: "process_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [process_id, validation_approach, item_ids, validation_protocol_approved_date, validation_start_date,
+                 validation_report_approved_date, concurrent_validation_approved_date, commercial_since,
+                 cpv_plan_approved_date, last_cpv_review_date]
+      properties:
+        process_id: {$ref: "#/$defs/id_string"}
+        validation_approach: {enum: [traditional, continuous, hybrid]}
+        item_ids:
+          description: "each must exist in items[].item_id (V10)"
+          type: array
+          items: {$ref: "#/$defs/id_string"}
+        validation_protocol_approved_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        validation_start_date: {$ref: "#/$defs/date_or_null", description: "(event); null = not started"}
+        validation_report_approved_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        concurrent_validation_approved_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        commercial_since: {$ref: "#/$defs/date_or_null", description: "may be after evaluation_date"}
+        cpv_plan_approved_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        last_cpv_review_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+
+  batches:
+    description: "batch_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [batch_id, process_id, manufactured_on, released_on, ppq_batch]
+      properties:
+        batch_id: {$ref: "#/$defs/id_string"}
+        process_id: {$ref: "#/$defs/id_string", description: "must exist in processes[].process_id (V10)"}
+        manufactured_on: {$ref: "#/$defs/date", description: "(event)"}
+        released_on: {$ref: "#/$defs/date_or_null", description: "(event); (order manufactured_on <= released_on)"}
+        ppq_batch: {type: boolean}
+
+  changes:
+    description: "change_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [change_id, procedure_change, assessment_date, change_approval_date, quality_unit_approval_date,
+                 implementation_date, impacts]
+      properties:
+        change_id: {$ref: "#/$defs/id_string"}
+        procedure_change: {type: boolean}
+        assessment_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        change_approval_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        quality_unit_approval_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        implementation_date: {$ref: "#/$defs/date_or_null", description: "may be after evaluation_date (planned); null = not scheduled"}
+        impacts:
+          description: "(object_type, object_id) unique within the change (V6); may be empty"
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [object_type, object_id, revalidation_required, revalidation_approved_date,
+                       concurrent_validation_approved_date]
+            properties:
+              object_type: {enum: [item, process, cleaning_procedure]}
+              object_id: {$ref: "#/$defs/id_string", description: "resolves in the list named by object_type (V10)"}
+              revalidation_required: {type: [boolean, "null"], description: "null = not concluded"}
+              revalidation_approved_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+              concurrent_validation_approved_date: {$ref: "#/$defs/date_or_null", description: "(event); not null only if object_type == process"}
+            allOf:
+              - if: {not: {properties: {object_type: {const: process}}}}
+                then: {properties: {concurrent_validation_approved_date: {type: "null"}}}
+
+  products:
+    description: "product_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [product_id, hbel_basis, pde_mg_per_day, min_batch_size_kg, max_daily_dose_mg]
+      properties:
+        product_id: {$ref: "#/$defs/id_string"}
+        hbel_basis: {enum: [pde, inactivation_justified]}
+        pde_mg_per_day: {$ref: "#/$defs/decimal_positive_or_null", description: "mg/day; not null exactly when hbel_basis == pde"}
+        min_batch_size_kg: {$ref: "#/$defs/decimal_positive"}
+        max_daily_dose_mg: {$ref: "#/$defs/decimal_positive"}
+      allOf:
+        - if: {properties: {hbel_basis: {const: pde}}}
+          then: {properties: {pde_mg_per_day: {$ref: "#/$defs/decimal_positive"}}}
+          else: {properties: {pde_mg_per_day: {type: "null"}}}
+
+  cleaning_procedures:
+    description: "procedure_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [procedure_id, validated_products, validated_item_ids, validation_report_approved_date,
+                 validation_runs_passed, validated_max_dirty_hold_minutes, validated_max_clean_hold_minutes,
+                 validated_max_campaign_batches]
+      properties:
+        procedure_id: {$ref: "#/$defs/id_string"}
+        validated_products:
+          description: "product ids (products[].product_id, V10)"
+          type: array
+          items: {$ref: "#/$defs/id_string"}
+        validated_item_ids:
+          description: "item ids (items[].item_id); see the validator for the V10 reading"
+          type: array
+          items: {$ref: "#/$defs/id_string"}
+        validation_report_approved_date: {$ref: "#/$defs/date_or_null", description: "(event)"}
+        validation_runs_passed: {type: integer, minimum: 0}
+        validated_max_dirty_hold_minutes: {type: [integer, "null"], minimum: 0, description: "null = not established"}
+        validated_max_clean_hold_minutes: {type: [integer, "null"], minimum: 0, description: "null = not established"}
+        validated_max_campaign_batches: {type: [integer, "null"], minimum: 1, description: "null = not established"}
+
+  cleaning_events:
+    description: "event_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [event_id, procedure_id, item_id, previous_product, cleaned_on, validation_run, cleaning_verified,
+                 dirty_hold_minutes, clean_hold_minutes, clean_hold_ended_by, campaign_batches]
+      properties:
+        event_id: {$ref: "#/$defs/id_string"}
+        procedure_id: {$ref: "#/$defs/id_string", description: "must exist in cleaning_procedures[].procedure_id (V10)"}
+        item_id: {$ref: "#/$defs/id_string", description: "must exist in items[].item_id (V10)"}
+        previous_product: {$ref: "#/$defs/id_string", description: "product id (V10)"}
+        cleaned_on: {$ref: "#/$defs/date", description: "(event)"}
+        validation_run: {type: boolean}
+        cleaning_verified: {type: boolean}
+        dirty_hold_minutes: {type: integer, minimum: 0}
+        clean_hold_minutes: {type: [integer, "null"], minimum: 0, description: "null = hold not yet ended"}
+        clean_hold_ended_by: {enum: [use, reclean, null], description: "not null exactly when clean_hold_minutes is not null"}
+        campaign_batches: {type: integer, minimum: 1}
+      allOf:
+        - if: {properties: {clean_hold_minutes: {type: "null"}}}
+          then: {properties: {clean_hold_ended_by: {type: "null"}}}
+          else: {properties: {clean_hold_ended_by: {enum: [use, reclean]}}}
+
+  equipment_trains:
+    description: "train_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [train_id, products]
+      properties:
+        train_id: {$ref: "#/$defs/id_string"}
+        products:
+          description: "product ids (products[].product_id, V10)"
+          type: array
+          items: {$ref: "#/$defs/id_string"}
+
+  cleaning_limits:
+    description: "limit_id unique; (train_id, previous_product, next_product) unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [limit_id, train_id, previous_product, next_product, shared_surface_area_cm2, recorded_limit_ug_per_cm2]
+      properties:
+        limit_id: {$ref: "#/$defs/id_string"}
+        train_id: {$ref: "#/$defs/id_string", description: "must exist in equipment_trains[].train_id (V10)"}
+        previous_product: {$ref: "#/$defs/id_string", description: "product id (V10)"}
+        next_product: {$ref: "#/$defs/id_string", description: "product id (V10); differs from previous_product (V13)"}
+        shared_surface_area_cm2: {$ref: "#/$defs/decimal_positive"}
+        recorded_limit_ug_per_cm2: {$ref: "#/$defs/decimal_positive_or_null", description: "null = none recorded"}
+
+  residue_results:
+    description: "result_id unique (V6)"
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [result_id, limit_id, sample_type, sampled_area_cm2, rinse_volume_ml, below_loq, measured, loq,
+                 recovery_percent]
+      properties:
+        result_id: {$ref: "#/$defs/id_string"}
+        limit_id: {$ref: "#/$defs/id_string", description: "must exist in cleaning_limits[].limit_id (V10)"}
+        sample_type: {enum: [swab, rinse]}
+        sampled_area_cm2: {$ref: "#/$defs/decimal_positive"}
+        rinse_volume_ml: {$ref: "#/$defs/decimal_positive_or_null", description: "not null exactly when sample_type == rinse"}
+        below_loq: {type: boolean}
+        measured: {$ref: "#/$defs/decimal_or_null", description: "decimal >= 0; not null exactly when below_loq == false; loq <= measured (code)"}
+        loq: {$ref: "#/$defs/decimal_positive"}
+        recovery_percent: {$ref: "#/$defs/decimal_positive", description: "may exceed 100"}
+      allOf:
+        - if: {properties: {sample_type: {const: rinse}}}
+          then: {properties: {rinse_volume_ml: {$ref: "#/$defs/decimal_positive"}}}
+          else: {properties: {rinse_volume_ml: {type: "null"}}}
+        - if: {properties: {below_loq: {const: false}}}
+          then: {properties: {measured: {$ref: "#/$defs/decimal"}}}
+          else: {properties: {measured: {type: "null"}}}
+
+  evaluation_date:
+    description: "run input (conventions.run_inputs, evaluation_call): date on which the status is determined; NOT part of the export"
+    $ref: "#/$defs/date"
+
+  company_parameters:
+    description: "supplied by the company per site, separately from the export (evaluation_call); no defaults (V8)"
+    type: object
+    additionalProperties: false
+    required: [requalification_interval_days_by_class, cpv_review_interval_days, min_cleaning_validation_runs,
+               min_recovery_percent]
+    properties:
+      requalification_interval_days_by_class:
+        type: object
+        propertyNames: {$ref: "#/$defs/non_empty_string"}
+        additionalProperties: {type: integer, minimum: 1, maximum: 36500}
+      cpv_review_interval_days:     {type: integer, minimum: 1, maximum: 36500}
+      min_cleaning_validation_runs: {type: integer, minimum: 1, maximum: 100}
+      min_recovery_percent:         {type: integer, minimum: 1, maximum: 100}

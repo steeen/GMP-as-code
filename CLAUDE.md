@@ -10,6 +10,7 @@ This repository turns GMP regulations into executable, tested and traceable rule
 - Steps with one right answer (comparing, counting, generating matrices) run in code, never by model judgement.
 - Every comparison gets a mutation test. Never weaken a check to make it pass.
 - Company parameters and open norms are never filled in silently.
+- The regulatory prose stays next to the code, because authorities implement and inspect that way. Every DMN decision and rule row, and every reference function, carries its source paragraph id, the extract text of that paragraph, and the ids of the decisions, interpretations or company methods that shaped it, flagged as such. This is generated from the register and the extract, never hand-typed, and a test fails if it is missing. Every ambiguous point is also listed with its prose in the generated `docs/ambiguities.md`.
 - The roles and the loop for multi-agent work are described in `docs/agent-workflow.md`.
 
 ## The main session is the project manager
@@ -35,4 +36,5 @@ After any change to a register, the rules, the tests or the roadmap:
 
 - All text and identifiers in English; names follow `docs/glossary.md`. Write "GMP" in capitals.
 - Commit messages: no `Claude-Session:` line or other link to a Claude session. A `Co-Authored-By` line is fine.
-- Do not push, publish or change repository settings without Steven's approval.
+- Do not push, publish or change repository settings without Steven's approval. `main` is not branch-protected; do not add protection.
+- Pull requests only where a review is relevant: a gate 3 release, or any change to a register, rules, reference, tests or cases. Work on a branch, open the PR with a summary of the checks and gate decisions, and let Steven merge it himself; his merge is the gate 3 approval. Small documentation or log updates go to `main` directly after Steven approves them in chat.

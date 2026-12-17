@@ -15,6 +15,7 @@ This project turns defined parts of the GMP regulations into a requirements regi
 | [Explanation of branch 1](docs/explanation.md) | Annex 1, interpretation choices, technical design ([PDF](docs/explanation.pdf)) |
 | [Explanation of branch 2](docs/explanation-annex11.md) | Annex 11 and Part 11, checking a configuration export, gate decisions, limits ([PDF](docs/explanation-annex11.pdf)) |
 | [Branch 2 verification report](docs/annex11-verification-report.md) | Generated: per requirement the paragraph, severity, cases, comparison result and gate decisions |
+| [Ambiguities](docs/ambiguities.md) | Generated: every point where the regulations are vague, silent or open to interpretation, with the source paragraph, the decision or interpretation taken, and where it is implemented |
 | [Legislation guide](docs/legislation.md) | The GMP laws, rules and guidance covered, current status and coming changes |
 | [Agent workflow](docs/agent-workflow.md) | How branches are built by AI agents under a project manager, with human gates |
 | [Glossary](docs/glossary.md) | Every identifier used in the code |
@@ -93,6 +94,8 @@ pip install -r requirements.txt
 
 python checks/check_register.py        # N1 + N2: tables and register
 python checks/check_register_annex11.py  # branch 2: Annex 11 / Part 11 register
+python checks/check_register_annex15.py  # branch 3: Annex 15 register
+python checks/check_official_texts.py     # verbatim official texts: checksums
 python tests/validate_fixtures_annex11.py  # branch 2 N3: configuration fixtures
 python checks/check_annex11_cases.py      # branch 2 N4: test cases and coverage
 python checks/compare_annex11.py          # branch 2 N7: DMN vs reference vs expected
@@ -102,6 +105,7 @@ python tests/generate_cases.py         # N3: regenerate the test cases
 python checks/check_cases.py           # N3: coverage of the test cases
 python checks/compare.py               # N6: DMN vs reference vs expected
 python checks/traceability.py          # N7: traceability matrix
+python tools/build_ambiguities.py --check  # ambiguities document current with the registers and implementations
 python tools/build_overview.py         # regenerate the overviews (CI checks they are current)
 ```
 
