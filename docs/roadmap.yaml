@@ -1,0 +1,118 @@
+# Single source for the project overview, the regulatory map and the roadmap.
+# tools/build_overview.py generates docs/overview-status.md, docs/regulatory-map.svg and docs/status.svg
+# from this file, the register and the check results. Edit this file, then run the generator.
+
+as_of: "2026-12-17"
+focus: "Pharmaceutical production (EU GMP / PIC/S first, US 21 CFR alongside)"
+
+# Status values: done | in_progress | next | planned
+# Disciplines: production, qa, validation, csv, qc, verification
+
+domains:
+  - id: B1
+    name: "Cleanrooms and environmental monitoring"
+    lifecycle: facility
+    status: done
+    disciplines: [production, qa, verification]
+    eu: ["Annex 1 (2022) §4, §9"]
+    us: ["21 CFR 211.42, 211.46", "FDA Aseptic Processing Guidance (2004)"]
+    guidance: ["ISO 14644-1"]
+    what: "Room classification, alert and action limits, excursion follow-up, requalification intervals"
+    register: register/annex1.yaml
+
+  - id: B2
+    name: "Computerised systems and electronic records"
+    lifecycle: systems
+    status: next
+    disciplines: [csv, qa, verification]
+    eu: ["Annex 11 (2011; revision drafted 2025)", "Chapter 4 (2011; revision drafted 2025)"]
+    us: ["21 CFR Part 11", "FDA CSA guidance (Feb 2026)"]
+    guidance: ["GAMP 5 (2nd ed.)", "PIC/S PI 041 data integrity"]
+    what: "Audit trail, e-signatures, access control, backup, periodic review: checked automatically against a system configuration export"
+
+  - id: B3
+    name: "Qualification and validation"
+    lifecycle: equipment
+    status: planned
+    disciplines: [validation, qa]
+    eu: ["Annex 15 (2015)"]
+    us: ["21 CFR 211.63-211.68", "FDA Process Validation Guidance (2011)"]
+    guidance: ["ASTM E2500", "ISPE baseline guides"]
+    what: "URS-DQ-IQ-OQ-PQ lifecycle, process validation stages, cleaning validation, requalification and change triggers"
+
+  - id: B4
+    name: "Batch record review and release"
+    lifecycle: production
+    status: planned
+    disciplines: [production, qa]
+    eu: ["Chapter 5", "Annex 16 (QP certification)"]
+    us: ["21 CFR 211.186-211.192"]
+    guidance: ["Review by exception (ISPE)"]
+    what: "Review-by-exception rules on electronic batch records; release prerequisites"
+
+  - id: B5
+    name: "Deviations, CAPA and change control"
+    lifecycle: qms
+    status: planned
+    disciplines: [qa]
+    eu: ["Chapter 1", "Part III: ICH Q9(R1), ICH Q10"]
+    us: ["21 CFR 211.100, 211.192"]
+    guidance: ["ICH Q9(R1) quality risk management"]
+    what: "Classification and routing of deviations and changes, impact assessment via the traceability graph"
+
+  - id: B6
+    name: "Documentation and data integrity"
+    lifecycle: qms
+    status: planned
+    disciplines: [qa, csv]
+    eu: ["Chapter 4", "Annex 11"]
+    us: ["21 CFR 211.180-211.198", "FDA Data Integrity Q&A (2018)"]
+    guidance: ["PIC/S PI 041", "ALCOA+"]
+    what: "Record requirements, retention periods, ALCOA+ checks on records"
+
+  - id: B7
+    name: "Quality control laboratory"
+    lifecycle: qc
+    status: planned
+    disciplines: [qc, qa]
+    eu: ["Chapter 6", "Annex 19"]
+    us: ["21 CFR 211.160-211.176", "FDA OOS Guidance (2022)"]
+    guidance: ["ICH Q1A stability", "ICH Q2(R2) method validation"]
+    what: "OOS/OOT logic, stability schedules, reference and retention samples"
+
+  - id: B8
+    name: "Personnel and training"
+    lifecycle: qms
+    status: planned
+    disciplines: [qa, production]
+    eu: ["Chapter 2"]
+    us: ["21 CFR 211.25"]
+    guidance: []
+    what: "Role-to-SOP training matrix, qualification of personnel, expiry of training"
+
+# Legal and guidance layers, top (binding) to bottom (evidence), for the regulatory landscape picture.
+layers:
+  - name: "Law"
+    examples: "EU Directive 2001/83/EC · EU Directive 2017/1572 · US FD&C Act · 21 CFR 210/211 and Part 11"
+    project: "—"
+  - name: "GMP guidelines"
+    examples: "EudraLex Vol. 4 Part I–III and Annexes · PIC/S PE 009 · ICH Q7, Q9(R1), Q10"
+    project: "register/ — requirements with paragraph references"
+  - name: "Industry guidance"
+    examples: "GAMP 5 · FDA CSA · PIC/S PI 041 · ISPE guides · ISO 14644"
+    project: "register/ — interpretation choices, documented"
+  - name: "Company QMS"
+    examples: "Quality manual · SOPs · CCS · validation master plan"
+    project: "rules/ — decision tables; company choices as inputs"
+  - name: "Evidence"
+    examples: "Batch records · EM data · audit trails · validation reports"
+    project: "tests/ + checks/ — test results, traceability matrix"
+
+# Regulatory status notes (checked on as_of; sources in docs/overview.md)
+regulatory_watch:
+  - item: "EU GMP Annex 11, Chapter 4 and new Annex 22 (AI)"
+    status: "Drafts published July 2025, consultation closed October 2025; 2011 texts still in force; final texts expected around end 2026"
+  - item: "FDA Computer Software Assurance"
+    status: "Final guidance September 2025, superseded by an updated version on 3 February 2026 (device QMS, used as reference in pharma)"
+  - item: "EU GMP Chapter 1"
+    status: "Revision to reflect ICH Q9(R1) in progress"

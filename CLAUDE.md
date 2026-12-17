@@ -1,0 +1,28 @@
+# Instructions for Claude sessions in this repository
+
+This repository turns GMP regulations into executable, tested and traceable rules. Read `graph.md` and `progress.md` before starting work.
+
+## Working method
+
+- Follow the graph workflow: plan the work as nodes (one input, one output, one check) in `graph.md`, get Steven's approval before executing a new graph, and log status in `progress.md` and evidence in `checks.md`.
+- The register (`register/*.yaml`) is the only specification. Implementations read nothing else.
+- Every executable requirement gets two independent implementations (DMN in `rules/`, Python in `reference/`), built without seeing each other or the test cases.
+- Steps with one right answer (comparing, counting, generating matrices) run in code, never by model judgement.
+- Every comparison gets a mutation test. Never weaken a check to make it pass.
+- Company parameters and open norms are never filled in silently.
+- The roles and the loop for multi-agent work are described in `docs/agent-workflow.md`.
+
+## Keep the overviews current
+
+After any change to a register, the rules, the tests or the roadmap:
+
+1. Update `docs/roadmap.yaml` if a branch changed status or scope (also its `as_of` date).
+2. Run `python tools/build_overview.py`.
+3. Update `docs/overview.md` and `docs/explanation.md` if the narrative changed.
+4. Run all checks (see `README.md`). CI fails if the generated overviews are out of date.
+
+## Conventions
+
+- All text and identifiers in English; names follow `docs/glossary.md`. Write "GMP" in capitals.
+- Commit messages: no `Claude-Session:` line or other link to a Claude session. A `Co-Authored-By` line is fine.
+- Do not push, publish or change repository settings without Steven's approval.

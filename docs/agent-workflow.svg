@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 836" width="1040" height="836" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" role="img" aria-label="Agent workflow per branch"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect width="1040" height="836" fill="#fff"/><text x="24" y="36" font-size="20" font-weight="700" fill="#111" text-anchor="start">GMP as code — agent workflow per branch</text>
+<text x="24" y="58" font-size="12.5" font-weight="400" fill="#555" text-anchor="start">Agents write and propose; deterministic code verifies; a human (QA) approves at three gates.</text>
+<rect x="35.0" y="89.0" width="250" height="62" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+<text x="160" y="116" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Roadmap + regulatory watch</text>
+<text x="160" y="132" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">docs/roadmap.yaml · weekly scan</text>
+<rect x="345.0" y="89.0" width="250" height="62" rx="9" fill="#e8f0fe" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="470" y="116" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Project manager agent</text>
+<text x="470" y="132" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">plans the branch graph, assigns nodes</text>
+<polygon points="704,120 800,84 896,120 800,156" fill="#fff4e5" stroke="#b45309" stroke-width="2"/>
+<text x="800" y="118" font-size="12.5" font-weight="700" fill="#111" text-anchor="middle">Gate 1 · plan</text>
+<text x="800" y="134" font-size="10.5" font-weight="400" fill="#7c2d12" text-anchor="middle">Steven approves</text>
+<path d="M285 120H340" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M595 120H700" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<rect x="195.0" y="219.0" width="270" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="330" y="246" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Regulatory analyst agent</text>
+<text x="330" y="262" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">source extract + register (N1, N2)</text>
+<rect x="555.0" y="219.0" width="250" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="680" y="246" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">QA reviewer agent</text>
+<text x="680" y="262" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">challenges each interpretation</text>
+<polygon points="804,370 900,334 996,370 900,406" fill="#fff4e5" stroke="#b45309" stroke-width="2"/>
+<text x="900" y="368" font-size="12.5" font-weight="700" fill="#111" text-anchor="middle">Gate 2 · register</text>
+<text x="900" y="384" font-size="10.5" font-weight="400" fill="#7c2d12" text-anchor="middle">Steven approves</text>
+<path d="M800 154V190H330V216" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<text x="560" y="184" font-size="11" font-weight="400" fill="#555" text-anchor="middle">approved</text>
+<path d="M465 238H550" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<text x="507" y="230" font-size="11" font-weight="400" fill="#555" text-anchor="middle">draft</text>
+<path d="M555 262H470" fill="none" stroke="#b91c1c" stroke-width="1.5"  marker-end="url(#a)"/>
+<text x="507" y="302" font-size="11" font-weight="400" fill="#b91c1c" text-anchor="middle">findings (≤ 3 rounds)</text>
+<path d="M805 250H900V331" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<text x="910" y="292" font-size="11" font-weight="400" fill="#555" text-anchor="start">no open findings</text>
+<rect x="50.0" y="449.0" width="240" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="170" y="476" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Test designer agent</text>
+<text x="170" y="492" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">cases from register only (N3)</text>
+<rect x="350.0" y="449.0" width="240" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="470" y="476" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Rule author agent</text>
+<text x="470" y="492" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">DMN decision tables (N4)</text>
+<rect x="645.0" y="449.0" width="250" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="770" y="476" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Independent implementer</text>
+<text x="770" y="492" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">Python reference, isolated (N5)</text>
+<path d="M900 406V428H170V446" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M470 428V446" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M770 428V446" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<text x="470" y="420" font-size="11" font-weight="400" fill="#555" text-anchor="middle">run in parallel, without seeing each other&#x27;s work</text>
+<rect x="260.0" y="579.0" width="420" height="62" rx="9" fill="#e7f6ec" stroke="#15803d" stroke-width="1.6"/>
+<text x="470" y="606" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Verifier (code, no model)</text>
+<text x="470" y="622" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">checks · comparison · mutation test · coverage (N6, N7)</text>
+<path d="M170 514V560H330V576" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M470 514V576" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M770 514V560H610V576" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M680 610H880V514" fill="none" stroke="#b91c1c" stroke-width="1.5"  marker-end="url(#a)"/>
+<text x="870" y="575" font-size="11" font-weight="400" fill="#b91c1c" text-anchor="end">fail: back to that node only</text>
+<text x="870" y="591" font-size="11" font-weight="400" fill="#b91c1c" text-anchor="end">(at most 3 tries)</text>
+<rect x="120.0" y="699.0" width="260" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="250" y="726" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Documentation agent</text>
+<text x="250" y="742" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">overviews, explanation (generated)</text>
+<rect x="450.0" y="699.0" width="220" height="62" rx="9" fill="#e7f6ec" stroke="#15803d" stroke-width="1.6"/>
+<text x="560" y="726" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">CI on GitHub</text>
+<text x="560" y="742" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">all checks rerun</text>
+<polygon points="764,730 860,694 956,730 860,766" fill="#fff4e5" stroke="#b45309" stroke-width="2"/>
+<text x="860" y="728" font-size="12.5" font-weight="700" fill="#111" text-anchor="middle">Gate 3 · release</text>
+<text x="860" y="744" font-size="10.5" font-weight="400" fill="#7c2d12" text-anchor="middle">Steven merges</text>
+<path d="M470 644V680H250V696" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<text x="360" y="674" font-size="11" font-weight="400" fill="#555" text-anchor="middle">pass</text>
+<path d="M380 730H446" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<path d="M670 730H762" fill="none" stroke="#555" stroke-width="1.5"  marker-end="url(#a)"/>
+<rect x="20.0" y="573.0" width="190" height="74" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+<text x="115" y="598" font-size="13.5" font-weight="700" fill="#111" text-anchor="middle">Shared state (git)</text>
+<text x="115" y="614" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">graph.md · progress.md</text>
+<text x="115" y="630" font-size="11.5" font-weight="400" fill="#444" text-anchor="middle">checks.md · register</text>
+<path d="M470 154V170H40V573" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="48" y="560" font-size="11" font-weight="400" fill="#1d4ed8" text-anchor="start">PM tracks every node</text>
+<rect x="24" y="800" width="16" height="16" rx="4" fill="#e8f0fe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="46" y="813" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">project manager</text>
+<rect x="179" y="800" width="16" height="16" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="201" y="813" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">AI agent (proposes)</text>
+<rect x="362" y="800" width="16" height="16" rx="4" fill="#e7f6ec" stroke="#15803d" stroke-width="1.5"/>
+<text x="384" y="813" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">deterministic code (decides pass/fail)</text>
+<rect x="678" y="800" width="16" height="16" rx="4" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+<text x="700" y="813" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">human gate (QA approval)</text>
+<rect x="896" y="800" width="16" height="16" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="918" y="813" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">shared state</text></svg>

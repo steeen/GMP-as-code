@@ -21,6 +21,12 @@ Last updated: 2026-12-17
 - Storage: GitHub, repository `steeen/GMP-as-code` (renamed from `gmp-als-code` on 2026-12-17), public.
 - 2026-12-17: the whole project was translated to English, including folders, file names and identifiers (Steven's request). Names follow `docs/glossary.md`. The logic is unchanged: the 241 test cases map one-to-one onto the Dutch ones (one test value, 'onbekend', became 'unknown'), and the comparison and mutation test were run again after the translation (see checks.md).
 
+## Overviews and agent workflow (2026-12-17)
+
+- Added `docs/overview.md` (one-minute summary, intuitive explanation, GMP hierarchy, regulatory map), generated pictures and tables (`tools/build_overview.py`, driven by `docs/roadmap.yaml`), PDFs (`tools/build_pdfs.py`) and `CLAUDE.md` with the rule to keep the overviews current.
+- CI (`.github/workflows/checks.yml`) reruns every check on each push and fails if the generated overviews or check outputs are out of date.
+- `docs/agent-workflow.md`: proposed multi-agent workflow (project manager, specialist agents, deterministic verifier, three human gates) and the route choice. **Awaiting Steven's approval.**
+
 ## Open issues
 
 1. **N1 check against the PDF:** `health.ec.europa.eu` is blocked. Needed: the PDF as an attachment, or the domain allowed.
@@ -29,6 +35,8 @@ Last updated: 2026-12-17
 4. **Difference between the implementations outside the test set:** the DMN engine raises `ValueError` for an unknown `decision`; the reference does not necessarily. Outside the register; possibly add a case.
 
 ## Next step
+
+- Steven's decision on `docs/agent-workflow.md`; if approved, branch 2 starts at gate 1 (its graph comes to Steven first).
 
 - Once the PDF is available: a check script that reads the tables from the PDF and compares them with `source/tables.yaml`.
 - Then branch 2 (proposal: Annex 11 and 21 CFR Part 11 as automated checks on a system configuration).

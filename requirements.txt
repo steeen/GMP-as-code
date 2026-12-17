@@ -1,0 +1,3 @@
+pyDMNrules==1.4.5
+PyYAML==6.0.3
+pytest==9.1.1

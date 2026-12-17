@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 822" width="1180" height="822" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" role="img" aria-label="Regulatory map of GMP as code">
+<rect width="1180" height="822" fill="#ffffff"/>
+<text x="24" y="36" font-size="20" font-weight="700" fill="#111" text-anchor="start">Which GMP rules cover which part of pharmaceutical production</text>
+<text x="24" y="58" font-size="12.5" font-weight="400" fill="#555" text-anchor="start">Colour = project status. Generated from docs/roadmap.yaml · as of 2026-12-17</text>
+<text x="190" y="92" font-size="12" font-weight="700" fill="#444" text-anchor="start">Domain and what the project makes executable</text>
+<text x="590" y="92" font-size="12" font-weight="700" fill="#444" text-anchor="start">EU / PIC/S GMP</text>
+<text x="820" y="92" font-size="12" font-weight="700" fill="#444" text-anchor="start">US FDA</text>
+<text x="1060" y="92" font-size="12" font-weight="700" fill="#444" text-anchor="start">Status</text>
+<rect x="178" y="104" width="978" height="70" rx="8" fill="#e7f6ec" stroke="#15803d" stroke-width="1.3"/>
+<text x="190" y="124" font-size="13.5" font-weight="700" fill="#111" text-anchor="start">B1 · Cleanrooms and environmental monitoring</text>
+<text x="190" y="140" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">Room classification, alert and action limits, excursion</text>
+<text x="190" y="156" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">follow-up, requalification intervals</text>
+<text x="590" y="124" font-size="12" font-weight="400" fill="#111" text-anchor="start">Annex 1 (2022) §4, §9</text>
+<text x="820" y="124" font-size="12" font-weight="400" fill="#111" text-anchor="start">21 CFR 211.42, 211.46</text>
+<text x="820" y="140" font-size="12" font-weight="400" fill="#111" text-anchor="start">FDA Aseptic Processing</text>
+<text x="820" y="156" font-size="12" font-weight="400" fill="#111" text-anchor="start">Guidance (2004)</text>
+<rect x="1060" y="113" width="92" height="22" rx="11" fill="#fff" stroke="#15803d" stroke-width="1.3"/>
+<text x="1106" y="128" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle">done</text>
+<text x="1060" y="152" font-size="10.5" font-weight="400" fill="#666" text-anchor="start">production</text>
+<rect x="24" y="104" width="140" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="94" y="143.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Facility</text>
+<rect x="178" y="188" width="978" height="70" rx="8" fill="#f5f5f5" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="190" y="208" font-size="13.5" font-weight="700" fill="#111" text-anchor="start">B3 · Qualification and validation</text>
+<text x="190" y="224" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">URS-DQ-IQ-OQ-PQ lifecycle, process validation stages,</text>
+<text x="190" y="240" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">cleaning validation, requalification and change triggers</text>
+<text x="590" y="208" font-size="12" font-weight="400" fill="#111" text-anchor="start">Annex 15 (2015)</text>
+<text x="820" y="208" font-size="12" font-weight="400" fill="#111" text-anchor="start">21 CFR 211.63-211.68</text>
+<text x="820" y="224" font-size="12" font-weight="400" fill="#111" text-anchor="start">FDA Process Validation</text>
+<text x="820" y="240" font-size="12" font-weight="400" fill="#111" text-anchor="start">Guidance (2011)</text>
+<rect x="1060" y="197" width="92" height="22" rx="11" fill="#fff" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="1106" y="212" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">planned</text>
+<text x="1060" y="236" font-size="10.5" font-weight="400" fill="#666" text-anchor="start">validation · qa</text>
+<rect x="24" y="188" width="140" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="94" y="227.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Equipment</text>
+<rect x="178" y="272" width="978" height="86" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.3"/>
+<text x="190" y="292" font-size="13.5" font-weight="700" fill="#111" text-anchor="start">B2 · Computerised systems and electronic records</text>
+<text x="190" y="308" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">Audit trail, e-signatures, access control, backup, periodic</text>
+<text x="190" y="324" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">review: checked automatically against a system configuration</text>
+<text x="190" y="340" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">export</text>
+<text x="590" y="292" font-size="12" font-weight="400" fill="#111" text-anchor="start">Annex 11 (2011; revision</text>
+<text x="590" y="308" font-size="12" font-weight="400" fill="#111" text-anchor="start">drafted 2025)</text>
+<text x="590" y="324" font-size="12" font-weight="400" fill="#111" text-anchor="start">Chapter 4 (2011; revision</text>
+<text x="590" y="340" font-size="12" font-weight="400" fill="#111" text-anchor="start">drafted 2025)</text>
+<text x="820" y="292" font-size="12" font-weight="400" fill="#111" text-anchor="start">21 CFR Part 11</text>
+<text x="820" y="308" font-size="12" font-weight="400" fill="#111" text-anchor="start">FDA CSA guidance (Feb 2026)</text>
+<rect x="1060" y="281" width="92" height="22" rx="11" fill="#fff" stroke="#b45309" stroke-width="1.3"/>
+<text x="1106" y="296" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle">next</text>
+<text x="1060" y="320" font-size="10.5" font-weight="400" fill="#666" text-anchor="start">csv</text>
+<rect x="24" y="272" width="140" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="94" y="311.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Computerised</text>
+<text x="94" y="327.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">systems</text>
+<rect x="178" y="372" width="978" height="70" rx="8" fill="#f5f5f5" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="190" y="392" font-size="13.5" font-weight="700" fill="#111" text-anchor="start">B4 · Batch record review and release</text>
+<text x="190" y="408" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">Review-by-exception rules on electronic batch records;</text>
+<text x="190" y="424" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">release prerequisites</text>
+<text x="590" y="392" font-size="12" font-weight="400" fill="#111" text-anchor="start">Chapter 5</text>
+<text x="590" y="408" font-size="12" font-weight="400" fill="#111" text-anchor="start">Annex 16 (QP certification)</text>
+<text x="820" y="392" font-size="12" font-weight="400" fill="#111" text-anchor="start">21 CFR 211.186-211.192</text>
+<rect x="1060" y="381" width="92" height="22" rx="11" fill="#fff" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="1106" y="396" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">planned</text>
+<text x="1060" y="420" font-size="10.5" font-weight="400" fill="#666" text-anchor="start">production · qa</text>
+<rect x="24" y="372" width="140" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="94" y="411.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Production</text>
+<rect x="178" y="456" width="978" height="70" rx="8" fill="#f5f5f5" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="190" y="476" font-size="13.5" font-weight="700" fill="#111" text-anchor="start">B7 · Quality control laboratory</text>
+<text x="190" y="492" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">OOS/OOT logic, stability schedules, reference and retention</text>
+<text x="190" y="508" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">samples</text>
+<text x="590" y="476" font-size="12" font-weight="400" fill="#111" text-anchor="start">Chapter 6</text>
+<text x="590" y="492" font-size="12" font-weight="400" fill="#111" text-anchor="start">Annex 19</text>
+<text x="820" y="476" font-size="12" font-weight="400" fill="#111" text-anchor="start">21 CFR 211.160-211.176</text>
+<text x="820" y="492" font-size="12" font-weight="400" fill="#111" text-anchor="start">FDA OOS Guidance (2022)</text>
+<rect x="1060" y="465" width="92" height="22" rx="11" fill="#fff" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="1106" y="480" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">planned</text>
+<text x="1060" y="504" font-size="10.5" font-weight="400" fill="#666" text-anchor="start">qc · qa</text>
+<rect x="24" y="456" width="140" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="94" y="495.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">QC laboratory</text>
+<rect x="178" y="540" width="978" height="70" rx="8" fill="#f5f5f5" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="190" y="560" font-size="13.5" font-weight="700" fill="#111" text-anchor="start">B5 · Deviations, CAPA and change control</text>
+<text x="190" y="576" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">Classification and routing of deviations and changes, impact</text>
+<text x="190" y="592" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">assessment via the traceability graph</text>
+<text x="590" y="560" font-size="12" font-weight="400" fill="#111" text-anchor="start">Chapter 1</text>
+<text x="590" y="576" font-size="12" font-weight="400" fill="#111" text-anchor="start">Part III: ICH Q9(R1), ICH Q10</text>
+<text x="820" y="560" font-size="12" font-weight="400" fill="#111" text-anchor="start">21 CFR 211.100, 211.192</text>
+<rect x="1060" y="549" width="92" height="22" rx="11" fill="#fff" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="1106" y="564" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">planned</text>
+<text x="1060" y="588" font-size="10.5" font-weight="400" fill="#666" text-anchor="start">qa</text>
+<rect x="178" y="618" width="978" height="70" rx="8" fill="#f5f5f5" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="190" y="638" font-size="13.5" font-weight="700" fill="#111" text-anchor="start">B6 · Documentation and data integrity</text>
+<text x="190" y="654" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">Record requirements, retention periods, ALCOA+ checks on</text>
+<text x="190" y="670" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">records</text>
+<text x="590" y="638" font-size="12" font-weight="400" fill="#111" text-anchor="start">Chapter 4</text>
+<text x="590" y="654" font-size="12" font-weight="400" fill="#111" text-anchor="start">Annex 11</text>
+<text x="820" y="638" font-size="12" font-weight="400" fill="#111" text-anchor="start">21 CFR 211.180-211.198</text>
+<text x="820" y="654" font-size="12" font-weight="400" fill="#111" text-anchor="start">FDA Data Integrity Q&amp;A (2018)</text>
+<rect x="1060" y="627" width="92" height="22" rx="11" fill="#fff" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="1106" y="642" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">planned</text>
+<text x="1060" y="666" font-size="10.5" font-weight="400" fill="#666" text-anchor="start">qa · csv</text>
+<rect x="178" y="696" width="978" height="70" rx="8" fill="#f5f5f5" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="190" y="716" font-size="13.5" font-weight="700" fill="#111" text-anchor="start">B8 · Personnel and training</text>
+<text x="190" y="732" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">Role-to-SOP training matrix, qualification of personnel,</text>
+<text x="190" y="748" font-size="11.5" font-weight="400" fill="#444" text-anchor="start">expiry of training</text>
+<text x="590" y="716" font-size="12" font-weight="400" fill="#111" text-anchor="start">Chapter 2</text>
+<text x="820" y="716" font-size="12" font-weight="400" fill="#111" text-anchor="start">21 CFR 211.25</text>
+<rect x="1060" y="705" width="92" height="22" rx="11" fill="#fff" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="1106" y="720" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">planned</text>
+<text x="1060" y="744" font-size="10.5" font-weight="400" fill="#666" text-anchor="start">qa · production</text>
+<rect x="24" y="540" width="140" height="226" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="94" y="657.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Quality system</text>
+<rect x="24" y="788" width="16" height="16" rx="4" fill="#e7f6ec" stroke="#15803d" stroke-width="1.3"/>
+<text x="46" y="801" font-size="12" font-weight="400" fill="#444" text-anchor="start">done</text>
+<rect x="144" y="788" width="16" height="16" rx="4" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.3"/>
+<text x="166" y="801" font-size="12" font-weight="400" fill="#444" text-anchor="start">in progress</text>
+<rect x="264" y="788" width="16" height="16" rx="4" fill="#fff4e5" stroke="#b45309" stroke-width="1.3"/>
+<text x="286" y="801" font-size="12" font-weight="400" fill="#444" text-anchor="start">next</text>
+<rect x="384" y="788" width="16" height="16" rx="4" fill="#f5f5f5" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="406" y="801" font-size="12" font-weight="400" fill="#444" text-anchor="start">planned</text>
+<text x="524" y="801" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">References are the main texts; each branch lists the exact paragraphs in its register.</text>
+</svg>

@@ -1,0 +1,36 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: N1 + N2 — tables and register
+        run: python checks/check_register.py
+      - name: N3 — test cases are generated from the source
+        run: |
+          python tests/generate_cases.py
+          git diff --exit-code tests/cases.yaml
+      - name: N3 — coverage of the test cases
+        run: python checks/check_cases.py
+      - name: N4 — DMN smoke tests
+        run: cd rules && python -m pytest -q
+      - name: N5 — reference tests
+        run: cd reference && python -m pytest -q
+      - name: N6 — DMN vs reference vs expected
+        run: python checks/compare.py
+      - name: N7 — traceability matrix
+        run: |
+          python checks/traceability.py
+          git diff --exit-code traceability.csv checks/comparison.csv
+      - name: Overviews are up to date
+        run: python tools/build_overview.py --check

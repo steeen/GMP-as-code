@@ -2,9 +2,21 @@
 
 This project turns a defined part of EU GMP Annex 1 (2022) into a requirements register, executable decision rules and test cases. Every outcome can be traced back to the paragraph it comes from. This is **branch 1**: cleanroom classification and environmental monitoring.
 
-![Project overview](docs/overview.svg)
+[![checks](https://github.com/steeen/GMP-as-code/actions/workflows/checks.yml/badge.svg)](https://github.com/steeen/GMP-as-code/actions/workflows/checks.yml)
 
-The legislation, the interpretation choices and the technical design are explained in [docs/explanation.md](docs/explanation.md) (also as [PDF](docs/explanation.pdf)). All identifiers are listed in [docs/glossary.md](docs/glossary.md).
+![Project status](docs/status.svg)
+
+**Start here:** [docs/overview.md](docs/overview.md) explains the project in one minute, with an intuitive picture, the GMP hierarchy and a map of which regulation covers which part of pharmaceutical production (also as [PDF](docs/overview.pdf)).
+
+| Document | Contents |
+|---|---|
+| [Overview](docs/overview.md) | Summary, intuitive explanation, regulatory map, roadmap |
+| [Status tables](docs/overview-status.md) | Generated: domains, references, requirements, regulatory watch |
+| [Explanation of branch 1](docs/explanation.md) | Annex 1, interpretation choices, technical design ([PDF](docs/explanation.pdf)) |
+| [Agent workflow](docs/agent-workflow.md) | How branches are built by AI agents under a project manager, with human gates |
+| [Glossary](docs/glossary.md) | Every identifier used in the code |
+
+![Project structure](docs/overview.svg)
 
 > This is a learning and demonstration project, not a validated GxP system. It does not replace the source text, the Contamination Control Strategy or the judgement of QA.
 
@@ -35,7 +47,9 @@ rules/         DMN 1.3 decision tables, run with pyDMNrules       (implementatio
 reference/     independent implementation in plain Python          (implementation 2)
 tests/         generator and 241 test cases with expected outcome
 checks/        check scripts and the comparison of both implementations
-docs/          explanation (Markdown and PDF), overview diagram and glossary
+docs/          overview, explanation, agent workflow, glossary; roadmap.yaml drives the generated pictures
+tools/         generators for the overviews and diagrams
+.github/       CI: every push reruns all checks and verifies the overviews are current
 graph.md       work plan as a graph of nodes with checks
 checks.md      verdict and evidence per check
 progress.md    progress, decisions and open items
@@ -52,13 +66,14 @@ The DMN rules and the Python reference were built independently of each other, e
 Requires Python 3.11 or later.
 
 ```bash
-pip install pyyaml pyDMNrules pytest
+pip install -r requirements.txt
 
 python checks/check_register.py        # N1 + N2: tables and register
 python tests/generate_cases.py         # N3: regenerate the test cases
 python checks/check_cases.py           # N3: coverage of the test cases
 python checks/compare.py               # N6: DMN vs reference vs expected
 python checks/traceability.py          # N7: traceability matrix
+python tools/build_overview.py         # regenerate the overviews (CI checks they are current)
 ```
 
 Calling a decision:
