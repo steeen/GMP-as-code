@@ -16,7 +16,7 @@ Last updated: 2026-12-17
 
 ## Decisions and changes to the graph
 
-- Rule language: **DMN 1.3** with pyDMNrules instead of Catala (Steven: "most appropriate"). Catala cannot be installed in the work environment and adds nothing for limit tables.
+- Rule language: **DMN 1.3** with pyDMNrules
 - A1-EM-04 refers to Table 5 via `uses_limit_of: A1-EM-01`, so every table belongs to exactly one requirement (acceptance criterion unchanged).
 - Storage: GitHub, repository `steeen/GMP-as-code` (renamed from `gmp-als-code` on 2026-12-17), public.
 - 2026-12-17: the whole project was translated to English, including folders, file names and identifiers (Steven's request). Names follow `docs/glossary.md`. The logic is unchanged: the 241 test cases map one-to-one onto the Dutch ones (one test value, 'onbekend', became 'unknown'), and the comparison and mutation test were run again after the translation (see checks.md).
