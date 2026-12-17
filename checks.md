@@ -6,8 +6,8 @@ Last run: 2026-12-17, after the translation to English.
 |---|---|---|---|
 | N1 | Tables complete: every cell is a number or an empty cell with a note | pass | `python checks/check_register.py` → PASS |
 | N1 | Internal consistency (0.5 µm equal in tables 1 and 5; table 2 = table 6 for B–D) | pass | same |
-| N1 | Values identical to the official PDF | **unresolved** | PDF not reachable from the work environment (`health.ec.europa.eu` blocked in the cloud and on the laptop). The values come from web access to the same PDF |
-| N1 | Grade A row of tables 2 and 6 (all cells 'no growth') | **unresolved** | Only 'No growth' is legible in the text layer; to be verified on a rendering of the page |
+| N1 | Values identical to the official PDF | pass | `python checks/check_extracts_official.py` → PASS against `source/official/annex1_2022.txt` (verbatim, SHA-256 checked); mutation 11/11 caught (2026-12-17) |
+| N1 | Grade A row of tables 2 and 6 (all cells 'no growth') | pass | Rendering of PDF pages 14 and 47: one merged 'No growth' cell across every column (2026-12-17); see `checks/extract_review.md` |
 | N2 | Schema valid, unique ids, known types | pass | `python checks/check_register.py` → PASS (11 requirements, 8 executable) |
 | N2 | Every source paragraph is in the source extract | pass | same |
 | N2 | Every table and interval belongs to exactly one requirement | pass | same |
@@ -34,7 +34,7 @@ Last run: 2026-12-17, after the translation to English.
 | Node | Requirement | Verdict | Evidence |
 |---|---|---|---|
 | N1 | Every paragraph in scope has a row in the extract | pass | `python checks/check_register_annex11.py` → PASS (72 of 72) |
-| N1 | Extract matches the verbatim official texts | **unresolved** | Web access returns paraphrases only; `health.ec.europa.eu` and `www.ecfr.gov` are blocked in the work environment (open item 26) |
+| N1 | Extract matches the verbatim official texts | pass (ids, quote) · review open | `check_extracts_official.py` PASS: all 72 ids exist in `annex11_2011.txt` / `cfr21_11.txt`, the 11.100(c)(1) quote is verbatim. Summaries read against the text: 10 deviations, none in a value, awaiting Steven (`checks/extract_review.md`) |
 | N2 | Schema, ids, types, complete executable requirements | pass | same → PASS (90 requirements: 47 executable, 43 not) |
 | N2 | Every cited paragraph exists and every extract paragraph is cited | pass | same |
 | N2 | Company parameters: no default, bounded range, origin traceable to the branch graph | pass | same (9 parameters) |
@@ -102,3 +102,4 @@ The Python reference and the test generator both read `source/tables.yaml`. An e
 | N3 → N2 | Steven's decisions on N3 questions: V17 initial cycle only; first_commercial_release excludes only concurrent PPQ releases; CC-08 uses the same change's concurrent decision | decided | AskUserQuestion 2026-12-17 → register v0.4.1 (D29–D31) |
 | sources | Verbatim official texts for B3: Annex 15, EMA HBEL guideline and Q&A, FDA PV 2011, 21 CFR 211 sections | pass | SHA-256 computed in the browser equals the workspace copy for all 5; check_official_texts.py PASS; mutation (one character changed) caught |
 | N6 | B3 Python reference (27 requirements) | reported pass, to verify in N7 | reference pytest 1094 passed (agent report); 9 ambiguities flagged |
+| sources | Verbatim official texts for B1/B2: Annex 1 (2022), Annex 11 (2011), 21 CFR Part 11 | pass | Taken in the Claude desktop browser (pdf.js text layer, eCFR page text); SHA-256 in the browser equals the workspace copy for all 3; check_official_texts.py PASS (8 files); mutation (one word changed in cfr21_11.txt) caught |

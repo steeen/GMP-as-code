@@ -96,6 +96,7 @@ python checks/check_register.py        # N1 + N2: tables and register
 python checks/check_register_annex11.py  # branch 2: Annex 11 / Part 11 register
 python checks/check_register_annex15.py  # branch 3: Annex 15 register
 python checks/check_official_texts.py     # verbatim official texts: checksums
+python checks/check_extracts_official.py  # extracts and Annex 1 tables against the verbatim texts
 python tests/validate_fixtures_annex11.py  # branch 2 N3: configuration fixtures
 python checks/check_annex11_cases.py      # branch 2 N4: test cases and coverage
 python checks/compare_annex11.py          # branch 2 N7: DMN vs reference vs expected

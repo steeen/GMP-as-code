@@ -20,6 +20,8 @@ jobs:
         run: python checks/check_register_annex11.py
       - name: Official texts match their recorded checksums
         run: python checks/check_official_texts.py
+      - name: Extracts against official texts
+        run: python checks/check_extracts_official.py
       - name: Branch 3 N2 — Annex 15 register
         run: python checks/check_register_annex15.py
       - name: Branch 2 N3 — fixtures match the schema and the register
