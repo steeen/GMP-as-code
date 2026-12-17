@@ -103,3 +103,8 @@ The Python reference and the test generator both read `source/tables.yaml`. An e
 | sources | Verbatim official texts for B3: Annex 15, EMA HBEL guideline and Q&A, FDA PV 2011, 21 CFR 211 sections | pass | SHA-256 computed in the browser equals the workspace copy for all 5; check_official_texts.py PASS; mutation (one character changed) caught |
 | N6 | B3 Python reference (27 requirements) | reported pass, to verify in N7 | reference pytest 1094 passed (agent report); 9 ambiguities flagged |
 | sources | Verbatim official texts for B1/B2: Annex 1 (2022), Annex 11 (2011), 21 CFR Part 11 | pass | Taken in the Claude desktop browser (pdf.js text layer, eCFR page text); SHA-256 in the browser equals the workspace copy for all 3; check_official_texts.py PASS (8 files); mutation (one word changed in cfr21_11.txt) caught |
+| N5 | B3 DMN rules (27 requirements, 8 files, generated prose next to every row) | pass (pre-N7) | rules pytest 315 passed; regeneration byte-identical; 7 choices flagged (V8 unneeded null key differs from N6 → probe in N7) |
+| N4 | B3 case repair, attempt 1 (3 cases violated V11/V10; generator now self-validates inputs) | pass | check_annex15_cases.py PASS: 2643 cases, 1098 coverage items |
+| N7 | B3 DMN vs reference vs expected | pass | compare_annex15.py: 2643/2643 (first run 2639/2642: 3 test-case errors, both implementations agreed) |
+| N7 | Mutation test: reference recovery cap (D13) removed | pass (caught) | 34 fails; file restored, rerun 2643/2643 |
+| N7 | Probe: mapping parameter with an unneeded key set to null | fail (divergence) | DMN compliant, reference invalid_input; register V8 ambiguous → D33 open for Steven (recommended: ignore) |
