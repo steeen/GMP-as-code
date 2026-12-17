@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a1_req_01" name="A1-REQ-01 Maximum requalification interval" namespace="https://gmp-as-code/annex1/a1_req_01">
+  <description>Requirement A1-REQ-01 from register/annex1.yaml. Decision 'requalification'. Two steps: the engine first reads the interval (months) from the table; the Python glue adds that number of calendar months to last_date (last day of the month if the day does not exist) and passes the result to the status table as computed_due_date.</description>
+  <decision id="requalification_interval" name="Maximum requalification interval">
+    <description>Paragraph 4.32: maximum interval between (re)qualifications, in calendar months.</description>
+    <informationRequirement id="ir_requalification_interval__in_grade"><requiredInput href="#in_grade"/></informationRequirement>
+    <decisionTable id="dt_requalification_interval" hitPolicy="UNIQUE">
+      <input id="inp_1" label="grade"><inputExpression id="ie_2" typeRef="string"><text>grade</text></inputExpression></input>
+      <output id="out_3" label="max_interval_months" name="max_interval_months" typeRef="number"/>
+      <rule id="rule_4">
+        <description>Grade A: 6 months</description>
+        <inputEntry id="ie_5"><text>"A"</text></inputEntry>
+        <outputEntry id="oe_6"><text>6</text></outputEntry>
+      </rule>
+      <rule id="rule_7">
+        <description>Grade B: 6 months</description>
+        <inputEntry id="ie_8"><text>"B"</text></inputEntry>
+        <outputEntry id="oe_9"><text>6</text></outputEntry>
+      </rule>
+      <rule id="rule_10">
+        <description>Grade C: 12 months</description>
+        <inputEntry id="ie_11"><text>"C"</text></inputEntry>
+        <outputEntry id="oe_12"><text>12</text></outputEntry>
+      </rule>
+      <rule id="rule_13">
+        <description>Grade D: 12 months</description>
+        <inputEntry id="ie_14"><text>"D"</text></inputEntry>
+        <outputEntry id="oe_15"><text>12</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="requalification_status" name="Requalification status (A1-REQ-01)">
+    <description>Steps 1 (date order), 3 and 4 of A1-REQ-01. Hit policy FIRST. On the due date itself the qualification is still valid.</description>
+    <informationRequirement id="ir_requalification_status__requalification_interval"><requiredDecision href="#requalification_interval"/></informationRequirement>
+    <informationRequirement id="ir_requalification_status__in_last_date"><requiredInput href="#in_last_date"/></informationRequirement>
+    <informationRequirement id="ir_requalification_status__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
+    <informationRequirement id="ir_requalification_status__in_computed_due_date"><requiredInput href="#in_computed_due_date"/></informationRequirement>
+    <decisionTable id="dt_requalification_status" hitPolicy="FIRST">
+      <input id="inp_16" label="evaluation_date"><inputExpression id="ie_17" typeRef="date"><text>evaluation_date</text></inputExpression></input>
+      <output id="out_18" label="outcome" name="outcome" typeRef="string"/>
+      <output id="out_19" label="due_date" name="due_date" typeRef="date"/>
+      <rule id="rule_20">
+        <description>Step 1: evaluation date before the last qualification; due_date empty (step 4)</description>
+        <inputEntry id="ie_21"><text>&lt; last_date</text></inputEntry>
+        <outputEntry id="oe_22"><text>"invalid_input"</text></outputEntry>
+        <outputEntry id="oe_23"><text>null</text></outputEntry>
+      </rule>
+      <rule id="rule_24">
+        <description>Step 3: on or before the due date</description>
+        <inputEntry id="ie_25"><text>&lt;= computed_due_date</text></inputEntry>
+        <outputEntry id="oe_26"><text>"valid"</text></outputEntry>
+        <outputEntry id="oe_27"><text>computed_due_date</text></outputEntry>
+      </rule>
+      <rule id="rule_28">
+        <description>Step 3: after the due date</description>
+        <inputEntry id="ie_29"><text>-</text></inputEntry>
+        <outputEntry id="oe_30"><text>"expired"</text></outputEntry>
+        <outputEntry id="oe_31"><text>computed_due_date</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_grade" name="grade"><variable id="var_grade" name="grade" typeRef="string"/></inputData>
+  <inputData id="in_last_date" name="last_date"><variable id="var_last_date" name="last_date" typeRef="date"/></inputData>
+  <inputData id="in_evaluation_date" name="evaluation_date"><variable id="var_evaluation_date" name="evaluation_date" typeRef="date"/></inputData>
+  <inputData id="in_computed_due_date" name="computed_due_date"><variable id="var_computed_due_date" name="computed_due_date" typeRef="date"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a1_req_01">
+      <dmndi:DMNShape id="shape_requalification_interval" dmnElementRef="requalification_interval"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_requalification_status" dmnElementRef="requalification_status"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_grade" dmnElementRef="in_grade"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_last_date" dmnElementRef="in_last_date"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_evaluation_date" dmnElementRef="in_evaluation_date"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_computed_due_date" dmnElementRef="in_computed_due_date"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_requalification_interval__in_grade" dmnElementRef="ir_requalification_interval__in_grade"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_requalification_status__requalification_interval" dmnElementRef="ir_requalification_status__requalification_interval"><di:waypoint x="530" y="220"/><di:waypoint x="530" y="160"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_requalification_status__in_last_date" dmnElementRef="ir_requalification_status__in_last_date"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_requalification_status__in_evaluation_date" dmnElementRef="ir_requalification_status__in_evaluation_date"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_requalification_status__in_computed_due_date" dmnElementRef="ir_requalification_status__in_computed_due_date"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

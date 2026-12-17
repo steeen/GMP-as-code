@@ -1,7 +1,7 @@
-"""Controle N1 + N2: structuur van de tabellen en het eisenregister.
+"""Check N1 + N2: structure of the source tables and the requirements register.
 
-Gebruik: python checks/check_register.py   (vanuit de projectmap)
-Exitcode 0 = alle controles geslaagd.
+Usage: python checks/check_register.py   (from the project folder)
+Exit code 0 = all checks passed.
 """
 import re
 import sys
@@ -10,103 +10,104 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-fouten = []
+errors = []
 
 
-def fout(msg):
-    fouten.append(msg)
+def error(msg):
+    errors.append(msg)
 
 
-tabellen = yaml.safe_load((ROOT / "bron/tabellen.yaml").read_text(encoding="utf-8"))
+tables = yaml.safe_load((ROOT / "source/tables.yaml").read_text(encoding="utf-8"))
 register = yaml.safe_load((ROOT / "register/annex1.yaml").read_text(encoding="utf-8"))
-extract = (ROOT / "bron/annex1_extract.md").read_text(encoding="utf-8")
+extract = (ROOT / "source/annex1_extract.md").read_text(encoding="utf-8")
 
-# --- N1: tabellen volledig en consistent -------------------------------------------
-GRADEN = ["A", "B", "C", "D"]
-KOLOMMEN = {
-    "tabel_1": ["rust_0_5", "operatie_0_5", "rust_5_0", "operatie_5_0"],
-    "tabel_5": ["rust_0_5", "operatie_0_5", "rust_5_0", "operatie_5_0"],
-    "tabel_2": ["lucht_cfu_m3", "bezinkplaat_cfu_4u", "contactplaat_cfu_plaat"],
-    "tabel_6": ["lucht_cfu_m3", "bezinkplaat_cfu_4u", "contactplaat_cfu_plaat", "handschoen_cfu_handschoen"],
+# --- N1: tables complete and consistent ---------------------------------------------
+GRADES = ["A", "B", "C", "D"]
+COLUMNS = {
+    "table_1": ["at_rest_0_5", "in_operation_0_5", "at_rest_5_0", "in_operation_5_0"],
+    "table_5": ["at_rest_0_5", "in_operation_0_5", "at_rest_5_0", "in_operation_5_0"],
+    "table_2": ["air_cfu_m3", "settle_plate_cfu_4h", "contact_plate_cfu_plate"],
+    "table_6": ["air_cfu_m3", "settle_plate_cfu_4h", "contact_plate_cfu_plate", "glove_print_cfu_glove"],
 }
-for t, kols in KOLOMMEN.items():
-    w = tabellen[t]["waarden"]
-    if sorted(w) != GRADEN:
-        fout(f"{t}: graden {sorted(w)} != {GRADEN}")
-    for g in GRADEN:
-        for k in kols:
-            if k not in w[g]:
-                fout(f"{t}.{g}: kolom {k} ontbreekt")
+for t, cols in COLUMNS.items():
+    values = tables[t]["values"]
+    if sorted(values) != GRADES:
+        error(f"{t}: grades {sorted(values)} != {GRADES}")
+    for g in GRADES:
+        for c in cols:
+            if c not in values[g]:
+                error(f"{t}.{g}: column {c} missing")
                 continue
-            v = w[g][k]
+            v = values[g][c]
             if v is None:
-                if f"{g}.{k}" not in tabellen[t].get("toelichting", {}):
-                    fout(f"{t}.{g}.{k}: lege cel zonder toelichting")
+                if f"{g}.{c}" not in tables[t].get("notes", {}):
+                    error(f"{t}.{g}.{c}: empty cell without a note")
             elif not (isinstance(v, int) and v >= 0):
-                fout(f"{t}.{g}.{k}: geen geheel getal >= 0 ({v!r})")
-        extra = set(w[g]) - set(kols)
+                error(f"{t}.{g}.{c}: not an integer >= 0 ({v!r})")
+        extra = set(values[g]) - set(cols)
         if extra:
-            fout(f"{t}.{g}: onbekende kolommen {extra}")
+            error(f"{t}.{g}: unknown columns {extra}")
 
-# Interne consistentie die uit de tekst van Annex 1 volgt:
-t1, t5 = tabellen["tabel_1"]["waarden"], tabellen["tabel_5"]["waarden"]
-for g in GRADEN:
-    for k in ["rust_0_5", "operatie_0_5"]:
-        if t1[g][k] != t5[g][k]:
-            fout(f"0,5 um-limiet van {g}.{k} verschilt tussen tabel 1 en 5")
-    for k in ["rust_5_0", "operatie_5_0"]:
-        if t1[g][k] is not None and t1[g][k] != t5[g][k]:
-            fout(f"5 um-limiet van {g}.{k} verschilt tussen tabel 1 en 5")
+# Internal consistency that follows from the text of Annex 1:
+t1, t5 = tables["table_1"]["values"], tables["table_5"]["values"]
+for g in GRADES:
+    for c in ["at_rest_0_5", "in_operation_0_5"]:
+        if t1[g][c] != t5[g][c]:
+            error(f"0.5 um limit of {g}.{c} differs between table 1 and 5")
+    for c in ["at_rest_5_0", "in_operation_5_0"]:
+        if t1[g][c] is not None and t1[g][c] != t5[g][c]:
+            error(f"5 um limit of {g}.{c} differs between table 1 and 5")
 for g in ["B", "C", "D"]:
-    for k in KOLOMMEN["tabel_2"]:
-        if tabellen["tabel_2"]["waarden"][g][k] != tabellen["tabel_6"]["waarden"][g][k]:
-            fout(f"tabel 2 en 6 verschillen voor {g}.{k}")
+    for c in COLUMNS["table_2"]:
+        if tables["table_2"]["values"][g][c] != tables["table_6"]["values"][g][c]:
+            error(f"table 2 and 6 differ for {g}.{c}")
 
 # --- N2: register --------------------------------------------------------------------
-VERPLICHT = {"id", "titel", "bron", "type", "uitvoerbaar"}
-TYPES = {"numerieke_limiet", "termijn", "richtwaarde", "beslislogica", "procesvereiste",
-         "open_norm", "open_norm_geparametriseerd"}
-paragrafen_extract = set(re.findall(r"^\| (\d+\.\d+) \|", extract, flags=re.M))
+REQUIRED = {"id", "title", "source", "type", "executable"}
+TYPES = {"numeric_limit", "interval", "guidance_value", "decision_logic", "process_requirement",
+         "open_norm", "open_norm_parameterised"}
+extract_paragraphs = set(re.findall(r"^\| (\d+\.\d+) \|", extract, flags=re.M))
+all_ids = {r["id"] for r in register["requirements"]}
 
 ids = set()
-tabel_gebruik = {}
-for e in register["eisen"]:
-    eid = e.get("id", "?")
-    ontbreekt = VERPLICHT - set(e)
-    if ontbreekt:
-        fout(f"{eid}: velden ontbreken {ontbreekt}")
-    if eid in ids:
-        fout(f"{eid}: dubbel id")
-    ids.add(eid)
-    if e.get("type") not in TYPES:
-        fout(f"{eid}: onbekend type {e.get('type')}")
-    if e.get("uitvoerbaar") and not {"beslissing", "regel", "invoer"} <= set(e):
-        fout(f"{eid}: uitvoerbare eis zonder beslissing/regel/invoer")
-    if not e.get("uitvoerbaar") and "invulling" not in e:
-        fout(f"{eid}: niet-uitvoerbare eis zonder invulling")
-    for p in re.findall(r"\b\d+\.\d+\b", str(e.get("bron", {}).get("paragraaf", ""))):
-        if p not in paragrafen_extract:
-            fout(f"{eid}: paragraaf {p} staat niet in bron/annex1_extract.md")
-    tabel = e.get("bron", {}).get("tabel")
-    if tabel:
-        top = tabel.split(".")[0]
-        if top not in tabellen:
-            fout(f"{eid}: tabel {tabel} bestaat niet")
-        tabel_gebruik.setdefault(tabel, []).append(eid)
-    ref = e.get("gebruikt_limiet_van")
-    if ref and ref not in {x["id"] for x in register["eisen"]}:
-        fout(f"{eid}: verwijst naar onbekende eis {ref}")
+table_use = {}
+for r in register["requirements"]:
+    rid = r.get("id", "?")
+    missing = REQUIRED - set(r)
+    if missing:
+        error(f"{rid}: fields missing {missing}")
+    if rid in ids:
+        error(f"{rid}: duplicate id")
+    ids.add(rid)
+    if r.get("type") not in TYPES:
+        error(f"{rid}: unknown type {r.get('type')}")
+    if r.get("executable") and not {"decision", "rule", "inputs"} <= set(r):
+        error(f"{rid}: executable requirement without decision/rule/inputs")
+    if not r.get("executable") and "implementation_note" not in r:
+        error(f"{rid}: non-executable requirement without implementation_note")
+    for p in re.findall(r"\b\d+\.\d+\b", str(r.get("source", {}).get("paragraph", ""))):
+        if p not in extract_paragraphs:
+            error(f"{rid}: paragraph {p} is not in source/annex1_extract.md")
+    table = r.get("source", {}).get("table")
+    if table:
+        top = table.split(".")[0]
+        if top not in tables:
+            error(f"{rid}: table {table} does not exist")
+        table_use.setdefault(table, []).append(rid)
+    ref = r.get("uses_limit_of")
+    if ref and ref not in all_ids:
+        error(f"{rid}: refers to unknown requirement {ref}")
 
-for t in ["tabel_1", "tabel_2", "tabel_5", "tabel_6", "termijnen.requalificatie", "termijnen.clean_up"]:
-    n = len(tabel_gebruik.get(t, []))
+for t in ["table_1", "table_2", "table_5", "table_6", "intervals.requalification", "intervals.clean_up"]:
+    n = len(table_use.get(t, []))
     if n != 1:
-        fout(f"{t} wordt door {n} eisen gebruikt (verwacht precies 1): {tabel_gebruik.get(t)}")
+        error(f"{t} is used by {n} requirements (expected exactly 1): {table_use.get(t)}")
 
-print(f"Tabellen: {len(KOLOMMEN)} gecontroleerd. Eisen: {len(ids)}, "
-      f"waarvan uitvoerbaar: {sum(1 for e in register['eisen'] if e.get('uitvoerbaar'))}.")
-if fouten:
-    print(f"FAIL — {len(fouten)} fout(en):")
-    for f in fouten:
-        print("  -", f)
+print(f"Tables: {len(COLUMNS)} checked. Requirements: {len(ids)}, "
+      f"of which executable: {sum(1 for r in register['requirements'] if r.get('executable'))}.")
+if errors:
+    print(f"FAIL — {len(errors)} error(s):")
+    for e in errors:
+        print("  -", e)
     sys.exit(1)
 print("PASS")

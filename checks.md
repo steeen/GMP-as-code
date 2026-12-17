@@ -1,31 +1,40 @@
-# Controles — Tak 1: Annex 1
+# Checks — Branch 1: Annex 1
 
-Laatst uitgevoerd: 2026-12-15
+Last run: 2026-12-17, after the translation to English.
 
-| Node | Eis | Oordeel | Bewijs |
+| Node | Requirement | Verdict | Evidence |
 |---|---|---|---|
-| N1 | Tabellen volledig: elke cel een getal of een lege cel met toelichting | pass | `python checks/check_register.py` → PASS |
-| N1 | Interne consistentie (0,5 µm gelijk in tabel 1 en 5; tabel 2 = tabel 6 voor B–D) | pass | idem |
-| N1 | Waarden identiek aan de officiële PDF | **unresolved** | PDF niet bereikbaar vanuit de werkomgeving (`health.ec.europa.eu` geblokkeerd in de cloud en op de laptop). De waarden komen uit webtoegang tot dezelfde PDF |
-| N1 | Grade A-rij van tabel 2 en tabel 6 (alle cellen 'no growth') | **unresolved** | Alleen 'No growth' leesbaar in de tekstlaag; te verifiëren op een render van de pagina |
-| N2 | Schema geldig, unieke id's, types bekend | pass | `python checks/check_register.py` → PASS (11 eisen, 8 uitvoerbaar) |
-| N2 | Elke bronparagraaf staat in de bronextractie | pass | idem |
-| N2 | Elke tabel en termijn hoort bij precies één eis | pass | idem |
-| N3 | ≥ 3 cases per uitvoerbare eis | pass | `python checks/check_cases.py` → PASS (241 cases) |
-| N3 | Elke numerieke cel: case onder (indien > 0), op en boven de limiet | pass | idem |
-| N4 | DMN laadt en draait | pass | `regels/`: `pytest -q test_smoke.py` → 30 passed; de smoke-test controleert ook dat de getallen in de DMN gelijk zijn aan `bron/tabellen.yaml` |
-| N4 | DMN opent in Camunda Modeler / dmn-js | **unresolved** | Alleen XML-geldigheid, namespace en laden in pyDMNrules gecontroleerd; niet geopend in een modeler |
-| N5 | Referentie draait | pass | `referentie/`: `pytest -q` → 101 passed |
-| N6 | 0 verschillen tussen DMN, referentie en verwacht | pass | `python checks/vergelijk.py` → 241 pass, 0 fail; details in `checks/vergelijking.csv` |
-| N6 | De vergelijking vangt echte fouten op (mutatietest) | pass | Mutatie 1: één DMN-uitvoercel 352000 → 352500 → 1 fail (A1-CLS-01-012). Mutatie 2: tabel 6 C lucht 100 → 101 in `tabellen.yaml` → 2 fails (A1-EM-02-022, -043). Beide in een wegwerpkopie |
-| N7 | Traceerbaarheidsmatrix zonder lege cellen | pass | `python checks/traceerbaarheid.py` → PASS (11 eisen) |
+| N1 | Tables complete: every cell is a number or an empty cell with a note | pass | `python checks/check_register.py` → PASS |
+| N1 | Internal consistency (0.5 µm equal in tables 1 and 5; table 2 = table 6 for B–D) | pass | same |
+| N1 | Values identical to the official PDF | **unresolved** | PDF not reachable from the work environment (`health.ec.europa.eu` blocked in the cloud and on the laptop). The values come from web access to the same PDF |
+| N1 | Grade A row of tables 2 and 6 (all cells 'no growth') | **unresolved** | Only 'No growth' is legible in the text layer; to be verified on a rendering of the page |
+| N2 | Schema valid, unique ids, known types | pass | `python checks/check_register.py` → PASS (11 requirements, 8 executable) |
+| N2 | Every source paragraph is in the source extract | pass | same |
+| N2 | Every table and interval belongs to exactly one requirement | pass | same |
+| N3 | ≥ 3 cases per executable requirement | pass | `python checks/check_cases.py` → PASS (241 cases) |
+| N3 | Every numeric cell: a case below (if > 0), at and above the limit | pass | same |
+| N4 | DMN loads and runs | pass | `rules/`: `pytest -q` → 30 passed; the smoke test also checks that the numbers in the DMN equal `source/tables.yaml` |
+| N4 | DMN opens in Camunda Modeler / dmn-js | **unresolved** | Only XML validity, namespace and loading in pyDMNrules checked; not yet opened in a modeler |
+| N5 | Reference runs | pass | `reference/`: `pytest -q` → 101 passed |
+| N6 | 0 differences between DMN, reference and expected | pass | `python checks/compare.py` → 241 pass, 0 fail; details in `checks/comparison.csv` |
+| N6 | The comparison catches real errors (mutation test) | pass | Mutation A: one DMN output cell 352000 → 352500 → 1 fail (A1-CLS-01-012). Mutation B: table 6 C air 100 → 101 in `tables.yaml` → 2 fails (A1-EM-02-022, -043). Both in a throwaway copy |
+| N7 | Traceability matrix without empty cells | pass | `python checks/traceability.py` → PASS (11 requirements) |
 
-## Bekende zwakte in de controleketen
+## Translation to English (2026-12-17)
 
-De Python-referentie en de testgenerator lezen allebei `bron/tabellen.yaml`. Een fout in die brontabel wordt in N6 alleen opgemerkt omdat de DMN een eigen kopie van de waarden heeft (mutatie 2). Is de DMN gegenereerd uit dezelfde foute tabel, dan ziet N6 de fout niet. De enige echte bescherming tegen een foute bronwaarde is de open N1-controle tegen de PDF.
+| Check | Verdict | Evidence |
+|---|---|---|
+| Test cases unchanged in content | pass | All 241 English cases map one-to-one onto the Dutch cases (same order, inputs and expected outcomes after renaming); one test value, 'onbekend', became 'unknown' |
+| DMN rules unchanged | pass | Old Dutch generator reproduced the old .dmn files byte for byte; the new files are structurally identical after renaming (17 decision tables, 114 rules); old and new engine agree on 6,000 random inputs |
+| Python reference unchanged | pass | Same 101 tests pass with translated names |
+| No Dutch left in text or identifiers | pass | Whole-word grep over all .py, .md, .yaml, .dmn, .svg and .csv files |
 
-## Mislukte pogingen
+## Known weakness in the check chain
 
-- N1, poging 1: PDF downloaden vanuit de cloud-werkruimte → geweigerd door de netwerkproxy (403).
-- N1, poging 2: PDF downloaden vanuit de omgeving op de laptop → ook geweigerd (domein niet op de allowlist).
-- N6, eerste mutatietest: beide mutaties raakten niets (één kwam in een `<description>`, de andere vond haar doeltekst niet). Na correctie gaven ze de verwachte fails.
+The Python reference and the test generator both read `source/tables.yaml`. An error in that source table is only caught in N6 because the DMN holds its own copy of the values (mutation B). If the DMN is regenerated from the same wrong table, N6 does not see the error. The only real protection against a wrong source value is the open N1 check against the PDF.
+
+## Failed attempts
+
+- N1, attempt 1: downloading the PDF from the cloud workspace → refused by the network proxy (403).
+- N1, attempt 2: downloading the PDF from the environment on the laptop → also refused (domain not on the allowlist).
+- N6, first mutation test: neither mutation hit anything (one landed in a `<description>`, the other did not find its target text). After correction they produced the expected failures.

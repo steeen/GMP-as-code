@@ -1,51 +1,52 @@
-# Graaf — Tak 1: Annex 1, cleanroomclassificatie en environmental monitoring
+# Graph — Branch 1: Annex 1, cleanroom classification and environmental monitoring
 
-Status: **uitgevoerd** (akkoord Steven 2026-12-13; zie progress.md en checks.md)
+Status: **executed** (approved by Steven on 2026-12-13; see progress.md and checks.md). Translated to English on 2026-12-17.
+Level: **Large** (several deliverables, several sessions, objectively verifiable)
 
-## Bevestigde regels voor volgende takken
+## Confirmed rules for later branches
 
-- Het register is de enige specificatie; implementaties lezen niets anders.
-- Twee onafhankelijke implementaties (DMN + Python), gebouwd zonder elkaars code of de testcases te zien.
-- Limietwaarden staan op één plek (`bron/`); DMN-waarden worden in een test tegen die bron gecontroleerd.
-- Elke vergelijking krijgt een mutatietest: een opzettelijke fout moet een fail opleveren.
-- Bedrijfsparameters en open normen worden nooit stil ingevuld.
-Niveau: **Groot** (meerdere deliverables, meerdere sessies, objectief controleerbaar)
+- The register is the only specification; the implementations read nothing else.
+- Two independent implementations (DMN + Python), built without seeing each other's code or the test cases.
+- Limit values live in one place (`source/`); the DMN values are checked against that source in a test.
+- Every comparison gets a mutation test: a deliberate error must produce a failure.
+- Company parameters and open norms are never filled in silently.
+- All text and identifiers are in English; names follow `docs/glossary.md`.
 
-## Invoer
+## Inputs
 
-| Veld | Invulling |
+| Field | Value |
 |---|---|
-| Taak | Een afgebakend stuk van EU GMP Annex 1 (2022) omzetten naar een eisenregister, uitvoerbare regels en testcases, met volledige traceerbaarheid naar de brontekst |
-| Scope | §4.27–4.32 (classificatie, Tabel 1 en 2, requalificatie-intervallen) en §9.9–9.17 + §9.30 (alert- en actielimieten, Tabel 5 en 6, reactie op excursies) |
-| Buiten scope | Rest van Annex 1, CCS-inhoud, de bepaling van bedrijfseigen alertniveaus (blijft invoerparameter) |
-| Deliverable | Map `gmp-als-code/` met register, regels, referentie-implementatie, testcases, traceerbaarheidsmatrix en README |
-| Locatie | GitHub: `steeen/gmp-als-code` |
-| Bron | EudraLex Vol. 4, Annex 1, versie 22-08-2022: https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf |
-| Toegestane wijzigingen | Alleen bestanden binnen `gmp-als-code/`. Niets publiceren of naar GitHub pushen zonder akkoord |
-| Limiet | Maximaal 3 herstelpogingen per node; stopt de run, dan status en resterende stappen in progress.md |
+| Task | Turn a defined part of EU GMP Annex 1 (2022) into a requirements register, executable rules and test cases, fully traceable to the source text |
+| Scope | §4.27–4.32 (classification, Tables 1 and 2, requalification intervals) and §9.9–9.17 + §9.30 (alert and action limits, Tables 5 and 6, response to excursions) |
+| Out of scope | The rest of Annex 1, the content of the CCS, setting company alert levels (remains an input parameter) |
+| Deliverable | Repository with register, rules, reference implementation, test cases, traceability matrix and README |
+| Location | GitHub: `steeen/GMP-as-code` |
+| Source | EudraLex Vol. 4, Annex 1, version 22-08-2022: https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf |
+| Allowed changes | Files in this repository only. Publishing to GitHub with Steven's approval |
+| Limit | At most 3 repair attempts per node; if the run stops, status and remaining steps go into progress.md |
 
-## Acceptatiecriteria
+## Acceptance criteria
 
-1. Elke limietwaarde in het register is identiek aan de officiële PDF (gecontroleerd in code tegen de tekst uit de PDF zelf).
-2. Elke eis heeft een type (numerieke limiet, termijn, beslislogica, procesvereiste, open norm) en verwijst naar een paragraaf die in de bronextractie voorkomt.
-3. Elke uitvoerbare eis heeft minstens 3 testcases: onder, op en boven de grens.
-4. Twee onafhankelijke implementaties (DMN en Python) geven op 100 % van de testcases dezelfde uitkomst.
-5. De traceerbaarheidsmatrix (eis → paragraaf → regel → testcases) wordt gegenereerd uit code en heeft geen lege cellen.
-6. Open normen en bedrijfsparameters (alertniveaus, grade D in operation, strengere CCS-limieten) staan expliciet als niet-uitvoerbaar of als invoerparameter, nooit stil ingevuld.
+1. Every limit value in the register is identical to the official PDF (checked in code against text extracted from the PDF itself).
+2. Every requirement has a type (numeric limit, interval, decision logic, process requirement, open norm) and refers to a paragraph present in the source extract.
+3. Every executable requirement has at least 3 test cases: below, at and above the limit.
+4. Two independent implementations (DMN and Python) give the same outcome on 100% of the test cases.
+5. The traceability matrix (requirement → paragraph → rule → test cases) is generated in code and has no empty cells.
+6. Open norms and company parameters (alert levels, grade D in operation, stricter CCS limits) are explicitly marked as non-executable or as input parameters, never filled in silently.
 
 ## Nodes
 
-| Node | Invoer | Uitvoer | Controle |
+| Node | Input | Output | Check |
 |---|---|---|---|
-| **N1 Bronextractie** | Officiële PDF | `bron/annex1_extract.md` (letterlijke paragrafen in scope) en `bron/tabellen.yaml` (Tabel 1, 2, 5, 6 met voetnoten) | Code haalt de tekst opnieuw uit de PDF en vergelijkt elke waarde; onleesbare cellen (grade A in Tabel 6) worden via een render van de pagina geverifieerd en anders als `unresolved` gemarkeerd |
-| **N2 Eisenregister** | N1 | `register/annex1.yaml` met atomaire eisen (schema volgens de OSCAL-structuur: catalogus → controle → parameter) | Schemavalidatie in code; elke `bron`-verwijzing bestaat in N1; elke tabelcel uit N1 komt in precies één eis terecht |
-| **N3 Testcases** | N2 | `tests/cases.yaml` met fictieve meetdata en verwachte uitkomst per eis | Code telt: ≥3 cases per uitvoerbare eis, inclusief grenswaarden en randgevallen (grade D in operation, ≥5 µm in grade A, groei in grade A) |
-| **N4 DMN-regels** | N2 | `regels/*.dmn` + `regels/dmn_engine.py` (pyDMNrules) | Laadt; draait alle cases uit N3; DMN-waarden gelijk aan `bron/` |
-| **N5 Python-referentie** | N2 | `referentie/annex1.py` + pytest | Gebouwd zonder N4 te zien; pytest draait alle cases uit N3 |
-| **N6 Vergelijking** | N3, N4, N5 | `checks/vergelijking.csv` | Diff in code: 0 verschillen tussen N4, N5 en de verwachte uitkomst |
-| **N7 Traceerbaarheid en README** | N2, N4, N6 | `traceerbaarheid.csv`, `README.md` | Matrix gegenereerd in code, geen lege cellen; README beschrijft gebruik en grenzen |
+| **N1 Source extraction** | Official PDF | `source/annex1_extract.md` (paragraphs in scope) and `source/tables.yaml` (Tables 1, 2, 5, 6 with footnotes) | Code extracts the text from the PDF again and compares every value; illegible cells (grade A in Table 6) are verified on a rendering of the page, otherwise marked `unresolved` |
+| **N2 Requirements register** | N1 | `register/annex1.yaml` with atomic requirements (schema based on the OSCAL structure: catalog → control → parameter) | Schema validation in code; every `source` reference exists in N1; every table from N1 belongs to exactly one requirement |
+| **N3 Test cases** | N2 | `tests/cases.yaml` with fictitious measurements and the expected outcome per requirement | Code counts: ≥ 3 cases per executable requirement, including boundaries and edge cases (grade D in operation, ≥ 5 µm in grade A, growth in grade A) |
+| **N4 DMN rules** | N2 | `rules/*.dmn` + `rules/dmn_engine.py` (pyDMNrules) | Loads; runs every case from N3; DMN values equal to `source/` |
+| **N5 Python reference** | N2 | `reference/annex1.py` + pytest | Built without seeing N4; pytest runs every case from N3 |
+| **N6 Comparison** | N3, N4, N5 | `checks/comparison.csv` | Diff in code: 0 differences between N4, N5 and the expected outcome |
+| **N7 Traceability and README** | N2, N4, N6 | `traceability.csv`, `README.md` | Matrix generated in code, no empty cells; README describes use and limitations |
 
-## Verbindingen
+## Dependencies
 
 ```
 N1 → N2 → N3 ─┐
@@ -53,18 +54,18 @@ N1 → N2 → N3 ─┐
          └→ N5 ─┘
 ```
 
-N4 en N5 lopen parallel en zien elkaars code niet: zo is N5 een echte onafhankelijke controle op N4.
+N4 and N5 run in parallel and do not see each other's code, so N5 is a genuinely independent check on N4.
 
-## Deterministisch in code (geen modeloordeel)
+## Deterministic in code (no model judgement)
 
-- Waarden uit de PDF vergelijken met het register
-- Verwijzingen en schema valideren
-- Testcases tellen
-- Uitkomsten van N4 en N5 vergelijken
-- De traceerbaarheidsmatrix opbouwen
+- Comparing values from the PDF with the register
+- Validating references and schema
+- Counting test cases
+- Comparing the outcomes of N4 and N5
+- Building the traceability matrix
 
-## Beslist bij akkoord (2026-12-13)
+## Decided at approval (2026-12-13)
 
-1. Locatie: direct op GitHub.
-2. Regeltaal: DMN (Catala niet installeerbaar in de werkomgeving, geen meerwaarde voor limiettabellen).
-3. Graaf goedgekeurd, inclusief subagents voor N4 en N5.
+1. Location: directly on GitHub.
+2. Rule language: DMN (Catala cannot be installed in the work environment and adds nothing for limit tables).
+3. Graph approved, including subagents for N4 and N5.

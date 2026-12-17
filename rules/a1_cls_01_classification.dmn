@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a1_cls_01" name="A1-CLS-01 Classification by total particles (Table 1)" namespace="https://gmp-as-code/annex1/a1_cls_01">
+  <description>Requirement A1-CLS-01 from register/annex1.yaml. Decision 'classification'.</description>
+  <decision id="table_1" name="Table 1 - classification limit">
+    <description>Table 1 of EU GMP Annex 1 (paragraph 4.27). Values taken from source/tables.yaml. cell_status 'limit' = the cell holds a number; otherwise the cell is empty and the status says why.</description>
+    <informationRequirement id="ir_table_1__in_grade"><requiredInput href="#in_grade"/></informationRequirement>
+    <informationRequirement id="ir_table_1__in_state"><requiredInput href="#in_state"/></informationRequirement>
+    <informationRequirement id="ir_table_1__in_size"><requiredInput href="#in_size"/></informationRequirement>
+    <decisionTable id="dt_table_1" hitPolicy="UNIQUE">
+      <input id="inp_1" label="grade"><inputExpression id="ie_2" typeRef="string"><text>grade</text></inputExpression></input>
+      <input id="inp_3" label="state"><inputExpression id="ie_4" typeRef="string"><text>state</text></inputExpression></input>
+      <input id="inp_5" label="size"><inputExpression id="ie_6" typeRef="string"><text>size</text></inputExpression></input>
+      <output id="out_7" label="table_limit" name="table_limit" typeRef="number"/>
+      <output id="out_8" label="cell_status" name="cell_status" typeRef="string"/>
+      <rule id="rule_9">
+        <description>Table 1 (4.27): 3520 particles/m3</description>
+        <inputEntry id="ie_10"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_11"><text>"at_rest"</text></inputEntry>
+        <inputEntry id="ie_12"><text>"0.5"</text></inputEntry>
+        <outputEntry id="oe_13"><text>3520</text></outputEntry>
+        <outputEntry id="oe_14"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_15">
+        <description>Table 1 (4.27): empty cell, 'not specified (a)'</description>
+        <inputEntry id="ie_16"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_17"><text>"at_rest"</text></inputEntry>
+        <inputEntry id="ie_18"><text>"5.0"</text></inputEntry>
+        <outputEntry id="oe_19"><text>null</text></outputEntry>
+        <outputEntry id="oe_20"><text>"not_specified_a"</text></outputEntry>
+      </rule>
+      <rule id="rule_21">
+        <description>Table 1 (4.27): 3520 particles/m3</description>
+        <inputEntry id="ie_22"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_23"><text>"in_operation"</text></inputEntry>
+        <inputEntry id="ie_24"><text>"0.5"</text></inputEntry>
+        <outputEntry id="oe_25"><text>3520</text></outputEntry>
+        <outputEntry id="oe_26"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_27">
+        <description>Table 1 (4.27): empty cell, 'not specified (a)'</description>
+        <inputEntry id="ie_28"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_29"><text>"in_operation"</text></inputEntry>
+        <inputEntry id="ie_30"><text>"5.0"</text></inputEntry>
+        <outputEntry id="oe_31"><text>null</text></outputEntry>
+        <outputEntry id="oe_32"><text>"not_specified_a"</text></outputEntry>
+      </rule>
+      <rule id="rule_33">
+        <description>Table 1 (4.27): 3520 particles/m3</description>
+        <inputEntry id="ie_34"><text>"B"</text></inputEntry>
+        <inputEntry id="ie_35"><text>"at_rest"</text></inputEntry>
+        <inputEntry id="ie_36"><text>"0.5"</text></inputEntry>
+        <outputEntry id="oe_37"><text>3520</text></outputEntry>
+        <outputEntry id="oe_38"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_39">
+        <description>Table 1 (4.27): empty cell, 'not specified (a)'</description>
+        <inputEntry id="ie_40"><text>"B"</text></inputEntry>
+        <inputEntry id="ie_41"><text>"at_rest"</text></inputEntry>
+        <inputEntry id="ie_42"><text>"5.0"</text></inputEntry>
+        <outputEntry id="oe_43"><text>null</text></outputEntry>
+        <outputEntry id="oe_44"><text>"not_specified_a"</text></outputEntry>
+      </rule>
+      <rule id="rule_45">
+        <description>Table 1 (4.27): 352000 particles/m3</description>
+        <inputEntry id="ie_46"><text>"B"</text></inputEntry>
+        <inputEntry id="ie_47"><text>"in_operation"</text></inputEntry>
+        <inputEntry id="ie_48"><text>"0.5"</text></inputEntry>
+        <outputEntry id="oe_49"><text>352000</text></outputEntry>
+        <outputEntry id="oe_50"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_51">
+        <description>Table 1 (4.27): 2930 particles/m3</description>
+        <inputEntry id="ie_52"><text>"B"</text></inputEntry>
+        <inputEntry id="ie_53"><text>"in_operation"</text></inputEntry>
+        <inputEntry id="ie_54"><text>"5.0"</text></inputEntry>
+        <outputEntry id="oe_55"><text>2930</text></outputEntry>
+        <outputEntry id="oe_56"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_57">
+        <description>Table 1 (4.27): 352000 particles/m3</description>
+        <inputEntry id="ie_58"><text>"C"</text></inputEntry>
+        <inputEntry id="ie_59"><text>"at_rest"</text></inputEntry>
+        <inputEntry id="ie_60"><text>"0.5"</text></inputEntry>
+        <outputEntry id="oe_61"><text>352000</text></outputEntry>
+        <outputEntry id="oe_62"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_63">
+        <description>Table 1 (4.27): 2930 particles/m3</description>
+        <inputEntry id="ie_64"><text>"C"</text></inputEntry>
+        <inputEntry id="ie_65"><text>"at_rest"</text></inputEntry>
+        <inputEntry id="ie_66"><text>"5.0"</text></inputEntry>
+        <outputEntry id="oe_67"><text>2930</text></outputEntry>
+        <outputEntry id="oe_68"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_69">
+        <description>Table 1 (4.27): 3520000 particles/m3</description>
+        <inputEntry id="ie_70"><text>"C"</text></inputEntry>
+        <inputEntry id="ie_71"><text>"in_operation"</text></inputEntry>
+        <inputEntry id="ie_72"><text>"0.5"</text></inputEntry>
+        <outputEntry id="oe_73"><text>3520000</text></outputEntry>
+        <outputEntry id="oe_74"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_75">
+        <description>Table 1 (4.27): 29300 particles/m3</description>
+        <inputEntry id="ie_76"><text>"C"</text></inputEntry>
+        <inputEntry id="ie_77"><text>"in_operation"</text></inputEntry>
+        <inputEntry id="ie_78"><text>"5.0"</text></inputEntry>
+        <outputEntry id="oe_79"><text>29300</text></outputEntry>
+        <outputEntry id="oe_80"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_81">
+        <description>Table 1 (4.27): 3520000 particles/m3</description>
+        <inputEntry id="ie_82"><text>"D"</text></inputEntry>
+        <inputEntry id="ie_83"><text>"at_rest"</text></inputEntry>
+        <inputEntry id="ie_84"><text>"0.5"</text></inputEntry>
+        <outputEntry id="oe_85"><text>3520000</text></outputEntry>
+        <outputEntry id="oe_86"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_87">
+        <description>Table 1 (4.27): 29300 particles/m3</description>
+        <inputEntry id="ie_88"><text>"D"</text></inputEntry>
+        <inputEntry id="ie_89"><text>"at_rest"</text></inputEntry>
+        <inputEntry id="ie_90"><text>"5.0"</text></inputEntry>
+        <outputEntry id="oe_91"><text>29300</text></outputEntry>
+        <outputEntry id="oe_92"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_93">
+        <description>Table 1 (4.27): empty cell, 'not predetermined (b)'</description>
+        <inputEntry id="ie_94"><text>"D"</text></inputEntry>
+        <inputEntry id="ie_95"><text>"in_operation"</text></inputEntry>
+        <inputEntry id="ie_96"><text>"0.5"</text></inputEntry>
+        <outputEntry id="oe_97"><text>null</text></outputEntry>
+        <outputEntry id="oe_98"><text>"not_predetermined_b"</text></outputEntry>
+      </rule>
+      <rule id="rule_99">
+        <description>Table 1 (4.27): empty cell, 'not predetermined (b)'</description>
+        <inputEntry id="ie_100"><text>"D"</text></inputEntry>
+        <inputEntry id="ie_101"><text>"in_operation"</text></inputEntry>
+        <inputEntry id="ie_102"><text>"5.0"</text></inputEntry>
+        <outputEntry id="oe_103"><text>null</text></outputEntry>
+        <outputEntry id="oe_104"><text>"not_predetermined_b"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="classification" name="Classification (A1-CLS-01)">
+    <description>Steps 3-5 of the rule of A1-CLS-01. Hit policy FIRST: the first matching rule from top to bottom applies. Equal to the limit is compliant. Input validation (step 1) happens beforehand.</description>
+    <informationRequirement id="ir_classification__table_1"><requiredDecision href="#table_1"/></informationRequirement>
+    <informationRequirement id="ir_classification__in_concentration"><requiredInput href="#in_concentration"/></informationRequirement>
+    <informationRequirement id="ir_classification__in_company_limit"><requiredInput href="#in_company_limit"/></informationRequirement>
+    <decisionTable id="dt_classification" hitPolicy="FIRST">
+      <input id="inp_105" label="cell_status"><inputExpression id="ie_106" typeRef="string"><text>cell_status</text></inputExpression></input>
+      <input id="inp_107" label="concentration"><inputExpression id="ie_108" typeRef="number"><text>concentration</text></inputExpression></input>
+      <input id="inp_109" label="company_limit"><inputExpression id="ie_110" typeRef="number"><text>company_limit</text></inputExpression></input>
+      <output id="out_111" label="outcome" name="outcome" typeRef="string"/>
+      <rule id="rule_112">
+        <description>Step 3: number in the table; any company_limit is ignored</description>
+        <inputEntry id="ie_113"><text>"limit"</text></inputEntry>
+        <inputEntry id="ie_114"><text>&lt;= table_limit</text></inputEntry>
+        <inputEntry id="ie_115"><text>-</text></inputEntry>
+        <outputEntry id="oe_116"><text>"compliant"</text></outputEntry>
+      </rule>
+      <rule id="rule_117">
+        <description>Step 3: above the table limit</description>
+        <inputEntry id="ie_118"><text>"limit"</text></inputEntry>
+        <inputEntry id="ie_119"><text>-</text></inputEntry>
+        <inputEntry id="ie_120"><text>-</text></inputEntry>
+        <outputEntry id="oe_121"><text>"non_compliant"</text></outputEntry>
+      </rule>
+      <rule id="rule_122">
+        <description>Step 4: 'not specified (a)' - classification at 5 um only according to CCS/trends</description>
+        <inputEntry id="ie_123"><text>"not_specified_a"</text></inputEntry>
+        <inputEntry id="ie_124"><text>-</text></inputEntry>
+        <inputEntry id="ie_125"><text>-</text></inputEntry>
+        <outputEntry id="oe_126"><text>"no_limit_ccs"</text></outputEntry>
+      </rule>
+      <rule id="rule_127">
+        <description>Step 5: 'not predetermined (b)' without company_limit</description>
+        <inputEntry id="ie_128"><text>"not_predetermined_b"</text></inputEntry>
+        <inputEntry id="ie_129"><text>-</text></inputEntry>
+        <inputEntry id="ie_130"><text>null</text></inputEntry>
+        <outputEntry id="oe_131"><text>"limit_not_set"</text></outputEntry>
+      </rule>
+      <rule id="rule_132">
+        <description>Step 5: comparison with the company_limit</description>
+        <inputEntry id="ie_133"><text>"not_predetermined_b"</text></inputEntry>
+        <inputEntry id="ie_134"><text>&lt;= company_limit</text></inputEntry>
+        <inputEntry id="ie_135"><text>-</text></inputEntry>
+        <outputEntry id="oe_136"><text>"compliant"</text></outputEntry>
+      </rule>
+      <rule id="rule_137">
+        <description>Step 5: above the company_limit</description>
+        <inputEntry id="ie_138"><text>"not_predetermined_b"</text></inputEntry>
+        <inputEntry id="ie_139"><text>-</text></inputEntry>
+        <inputEntry id="ie_140"><text>-</text></inputEntry>
+        <outputEntry id="oe_141"><text>"non_compliant"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_grade" name="grade"><variable id="var_grade" name="grade" typeRef="string"/></inputData>
+  <inputData id="in_state" name="state"><variable id="var_state" name="state" typeRef="string"/></inputData>
+  <inputData id="in_size" name="size"><variable id="var_size" name="size" typeRef="string"/></inputData>
+  <inputData id="in_concentration" name="concentration"><variable id="var_concentration" name="concentration" typeRef="number"/></inputData>
+  <inputData id="in_company_limit" name="company_limit"><variable id="var_company_limit" name="company_limit" typeRef="number"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a1_cls_01">
+      <dmndi:DMNShape id="shape_table_1" dmnElementRef="table_1"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_classification" dmnElementRef="classification"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_grade" dmnElementRef="in_grade"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_state" dmnElementRef="in_state"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_size" dmnElementRef="in_size"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_concentration" dmnElementRef="in_concentration"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_company_limit" dmnElementRef="in_company_limit"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_table_1__in_grade" dmnElementRef="ir_table_1__in_grade"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_table_1__in_state" dmnElementRef="ir_table_1__in_state"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_table_1__in_size" dmnElementRef="ir_table_1__in_size"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_classification__table_1" dmnElementRef="ir_classification__table_1"><di:waypoint x="530" y="220"/><di:waypoint x="530" y="160"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_classification__in_concentration" dmnElementRef="ir_classification__in_concentration"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_classification__in_company_limit" dmnElementRef="ir_classification__in_company_limit"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

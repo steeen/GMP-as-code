@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a1_em_03" name="A1-EM-03 Follow-up after a monitoring result" namespace="https://gmp-as-code/annex1/a1_em_03">
+  <description>Requirement A1-EM-03 from register/annex1.yaml. Decision 'follow_up'. The actions are in the fixed order of the register.</description>
+  <decision id="follow_up" name="Follow-up (A1-EM-03)">
+    <description>Required actions per monitoring outcome (9.13, Table 6 footnote c, Table 5 footnote a). Any other value -&gt; invalid_input.</description>
+    <informationRequirement id="ir_follow_up__in_outcome"><requiredInput href="#in_outcome"/></informationRequirement>
+    <decisionTable id="dt_follow_up" hitPolicy="FIRST">
+      <input id="inp_1" label="outcome"><inputExpression id="ie_2" typeRef="string"><text>outcome</text></inputExpression></input>
+      <output id="out_3" label="actions" name="actions"/>
+      <output id="out_4" label="result" name="result" typeRef="string"/>
+      <rule id="rule_5">
+        <description>Action excursion</description>
+        <inputEntry id="ie_6"><text>"action_excursion"</text></inputEntry>
+        <outputEntry id="oe_7"><text>["root_cause_investigation", "batch_impact_assessment", "capa"]</text></outputEntry>
+        <outputEntry id="oe_8"><text>"actions"</text></outputEntry>
+      </rule>
+      <rule id="rule_9">
+        <description>Series of low counts</description>
+        <inputEntry id="ie_10"><text>"investigate"</text></inputEntry>
+        <outputEntry id="oe_11"><text>["root_cause_investigation"]</text></outputEntry>
+        <outputEntry id="oe_12"><text>"actions"</text></outputEntry>
+      </rule>
+      <rule id="rule_13">
+        <description>Alert excursion</description>
+        <inputEntry id="ie_14"><text>"alert_excursion"</text></inputEntry>
+        <outputEntry id="oe_15"><text>["review_and_follow_up"]</text></outputEntry>
+        <outputEntry id="oe_16"><text>"actions"</text></outputEntry>
+      </rule>
+      <rule id="rule_17">
+        <description>Grade D in operation without a limit</description>
+        <inputEntry id="ie_18"><text>"limit_not_set"</text></inputEntry>
+        <outputEntry id="oe_19"><text>["set_limit_by_risk_assessment"]</text></outputEntry>
+        <outputEntry id="oe_20"><text>"actions"</text></outputEntry>
+      </rule>
+      <rule id="rule_21">
+        <description>No action</description>
+        <inputEntry id="ie_22"><text>"within_limits"</text></inputEntry>
+        <outputEntry id="oe_23"><text>[]</text></outputEntry>
+        <outputEntry id="oe_24"><text>"actions"</text></outputEntry>
+      </rule>
+      <rule id="rule_25">
+        <description>No action</description>
+        <inputEntry id="ie_26"><text>"no_signal"</text></inputEntry>
+        <outputEntry id="oe_27"><text>[]</text></outputEntry>
+        <outputEntry id="oe_28"><text>"actions"</text></outputEntry>
+      </rule>
+      <rule id="rule_29">
+        <description>No action</description>
+        <inputEntry id="ie_30"><text>"no_limit"</text></inputEntry>
+        <outputEntry id="oe_31"><text>[]</text></outputEntry>
+        <outputEntry id="oe_32"><text>"actions"</text></outputEntry>
+      </rule>
+      <rule id="rule_33">
+        <description>Any other value</description>
+        <inputEntry id="ie_34"><text>-</text></inputEntry>
+        <outputEntry id="oe_35"><text>null</text></outputEntry>
+        <outputEntry id="oe_36"><text>"invalid_input"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_outcome" name="outcome"><variable id="var_outcome" name="outcome" typeRef="string"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a1_em_03">
+      <dmndi:DMNShape id="shape_follow_up" dmnElementRef="follow_up"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_outcome" dmnElementRef="in_outcome"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_follow_up__in_outcome" dmnElementRef="ir_follow_up__in_outcome"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

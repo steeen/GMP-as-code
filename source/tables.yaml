@@ -1,0 +1,87 @@
+# Tables from EU GMP Annex 1 (version 22-08-2022)
+# Source: https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf
+# Status: values taken via web access to the official PDF.
+#         Check in code against the PDF itself: OPEN (PDF not yet available in the work environment).
+# Convention: null = "not specified" / "not predetermined" (see `notes` per cell).
+#             0 for microbiology = "no growth".
+
+source:
+  document: "EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products"
+  version: "2022-08-22"
+  url: "https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf"
+
+table_1:
+  title: "Maximum permitted total particle concentration for classification"
+  paragraph: "4.27"
+  unit: "particles per m3"
+  values:
+    A: {at_rest_0_5: 3520,    in_operation_0_5: 3520,    at_rest_5_0: null,  in_operation_5_0: null}
+    B: {at_rest_0_5: 3520,    in_operation_0_5: 352000,  at_rest_5_0: null,  in_operation_5_0: 2930}
+    C: {at_rest_0_5: 352000,  in_operation_0_5: 3520000, at_rest_5_0: 2930,  in_operation_5_0: 29300}
+    D: {at_rest_0_5: 3520000, in_operation_0_5: null,    at_rest_5_0: 29300, in_operation_5_0: null}
+  notes:
+    A.at_rest_5_0: "not specified (a)"
+    A.in_operation_5_0: "not specified (a)"
+    B.at_rest_5_0: "not specified (a)"
+    D.in_operation_0_5: "not predetermined (b)"
+    D.in_operation_5_0: "not predetermined (b)"
+  footnotes:
+    a: "Classification including >= 5 um particles may be considered where indicated by the CCS or historical trends."
+    b: "Grade D in operation: no predetermined limits; the manufacturer establishes them based on a risk assessment and routine data."
+
+table_2:
+  title: "Maximum limits for viable particle contamination during qualification"
+  paragraph: "4.31"
+  values:
+    A: {air_cfu_m3: 0,   settle_plate_cfu_4h: 0,   contact_plate_cfu_plate: 0}
+    B: {air_cfu_m3: 10,  settle_plate_cfu_4h: 5,   contact_plate_cfu_plate: 5}
+    C: {air_cfu_m3: 100, settle_plate_cfu_4h: 50,  contact_plate_cfu_plate: 25}
+    D: {air_cfu_m3: 200, settle_plate_cfu_4h: 100, contact_plate_cfu_plate: 50}
+  uncertain:
+    - cell: "A.*"
+      reason: "The grade A row is garbled in the PDF text layer; only 'No growth' is legible. To be verified on a rendering of the page."
+
+table_5:
+  title: "Maximum permitted total particle concentration for monitoring"
+  paragraph: "9.15"
+  unit: "particles per m3"
+  values:
+    A: {at_rest_0_5: 3520,    in_operation_0_5: 3520,    at_rest_5_0: 29,    in_operation_5_0: 29}
+    B: {at_rest_0_5: 3520,    in_operation_0_5: 352000,  at_rest_5_0: 29,    in_operation_5_0: 2930}
+    C: {at_rest_0_5: 352000,  in_operation_0_5: 3520000, at_rest_5_0: 2930,  in_operation_5_0: 29300}
+    D: {at_rest_0_5: 3520000, in_operation_0_5: null,    at_rest_5_0: 29300, in_operation_5_0: null}
+  notes:
+    D.in_operation_0_5: "not predetermined (a)"
+    D.in_operation_5_0: "not predetermined (a)"
+  footnotes:
+    a: "Grade D in operation: limits to be established by the manufacturer based on a risk assessment and routine data."
+    note_1: "At-rest limits must be reached after a short clean-up period of < 20 minutes (guidance value), unmanned after the end of operations (see 4.29)."
+    note_2: "Occasional >= 5 um counts in grade A may be false counts; consecutive or regular low-level counts may indicate contamination and must be investigated."
+
+table_6:
+  title: "Maximum action limits for viable particle contamination"
+  paragraph: "9.30"
+  values:
+    A: {air_cfu_m3: 0,   settle_plate_cfu_4h: 0,   contact_plate_cfu_plate: 0,   glove_print_cfu_glove: 0}
+    B: {air_cfu_m3: 10,  settle_plate_cfu_4h: 5,   contact_plate_cfu_plate: 5,   glove_print_cfu_glove: 5}
+    C: {air_cfu_m3: 100, settle_plate_cfu_4h: 50,  contact_plate_cfu_plate: 25,  glove_print_cfu_glove: null}
+    D: {air_cfu_m3: 200, settle_plate_cfu_4h: 100, contact_plate_cfu_plate: 50,  glove_print_cfu_glove: null}
+  notes:
+    C.glove_print_cfu_glove: "no limit in the table"
+    D.glove_print_cfu_glove: "no limit in the table"
+  uncertain:
+    - cell: "A.settle_plate_cfu_4h, A.contact_plate_cfu_plate, A.glove_print_cfu_glove"
+      reason: "Only 'No growth (c)' is legible in the text layer. To be verified on a rendering of the page."
+  footnotes:
+    a: "Settle plates in grade A and B: exposed for the duration of operations, changed as required, at most every 4 hours."
+    b: "Contact plate limits apply to equipment, room and gown surfaces in grade A and B."
+    c: "Grade A: any growth should result in an investigation."
+
+intervals:
+  requalification:
+    paragraph: "4.32"
+    max_interval_months: {A: 6, B: 6, C: 12, D: 12}
+  clean_up:
+    paragraph: "4.29 / table 5 note 1"
+    guidance_minutes: 20
+    kind: "guidance value, not a hard limit"

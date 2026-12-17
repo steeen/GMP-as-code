@@ -1,86 +1,87 @@
-# GMP als code — EU GMP Annex 1 als uitvoerbare regels
+# GMP as code — EU GMP Annex 1 as executable rules
 
-Dit project zet een afgebakend deel van EU GMP Annex 1 (2022) om in een eisenregister, uitvoerbare beslisregels en testcases. Van elke uitkomst is te herleiden uit welke paragraaf ze komt. Dit is **tak 1**: cleanroomclassificatie en environmental monitoring.
+This project turns a defined part of EU GMP Annex 1 (2022) into a requirements register, executable decision rules and test cases. Every outcome can be traced back to the paragraph it comes from. This is **branch 1**: cleanroom classification and environmental monitoring.
 
-![Overzicht van het project](docs/overzicht.svg)
+![Project overview](docs/overview.svg)
 
-Uitleg over de wetgeving, de vertaalkeuzes en de techniek: [docs/uitleg.md](docs/uitleg.md) (ook als [pdf](docs/uitleg.pdf)).
+The legislation, the interpretation choices and the technical design are explained in [docs/explanation.md](docs/explanation.md) (also as [PDF](docs/explanation.pdf)). All identifiers are listed in [docs/glossary.md](docs/glossary.md).
 
-> Dit is een leer- en demonstratieproject, geen gevalideerd GxP-systeem. Het vervangt de brontekst, de CCS en het oordeel van QA niet.
+> This is a learning and demonstration project, not a validated GxP system. It does not replace the source text, the Contamination Control Strategy or the judgement of QA.
 
-## Wat is er gedekt
+## Scope
 
-| Eis | Onderwerp | Bron | Uitvoerbaar |
+| Requirement | Subject | Source | Executable |
 |---|---|---|---|
-| A1-CLS-01 | Classificatie op totale deeltjes (Tabel 1) | §4.27 | ja |
-| A1-QUAL-01 | Microbiële limieten tijdens kwalificatie (Tabel 2) | §4.31 | ja |
-| A1-REQ-01 | Maximaal requalificatie-interval (6 / 12 maanden) | §4.32 | ja |
-| A1-CU-01 | Clean-up naar rustlimieten (< 20 min, richtwaarde) | §4.29 | ja |
-| A1-EM-01 | Monitoring totale deeltjes: actie- en alertniveau (Tabel 5) | §9.9, 9.10, 9.15 | ja |
-| A1-EM-02 | Monitoring viabele contaminatie (Tabel 6) | §9.9, 9.10, 9.30 | ja |
-| A1-EM-03 | Opvolging na een excursie | §9.13 | ja |
-| A1-EM-04 | Reeks lage tellingen ≥ 5 µm in grade A | Tabel 5, noot 2 | ja, met bedrijfsparameter |
-| A1-EM-05 | Alert- en actieniveaus instellen en herzien | §9.9, 9.10 | nee: open norm |
-| A1-EM-06 | Trends bewaken | §9.11 | nee: open norm |
-| A1-EM-07 | Continue monitoring grade A met alarm | §9.17 | nee: systeemeis |
+| A1-CLS-01 | Classification by total particles (Table 1) | §4.27 | yes |
+| A1-QUAL-01 | Microbial limits during qualification (Table 2) | §4.31 | yes |
+| A1-REQ-01 | Maximum requalification interval (6 / 12 months) | §4.32 | yes |
+| A1-CU-01 | Clean-up to at-rest limits (< 20 min, guidance value) | §4.29 | yes |
+| A1-EM-01 | Monitoring total particles: action limit and alert level (Table 5) | §9.9, 9.10, 9.15 | yes |
+| A1-EM-02 | Monitoring viable contamination (Table 6) | §9.9, 9.10, 9.30 | yes |
+| A1-EM-03 | Follow-up after an excursion | §9.13 | yes |
+| A1-EM-04 | Series of low ≥ 5 µm counts in grade A | Table 5, note 2 | yes, with a company parameter |
+| A1-EM-05 | Setting and reviewing alert and action levels | §9.9, 9.10 | no: open norm |
+| A1-EM-06 | Trend monitoring | §9.11 | no: open norm |
+| A1-EM-07 | Continuous monitoring of grade A with alarms | §9.17 | no: system requirement |
 
-De volledige keten eis → paragraaf → regel → testcases → resultaat staat in [`traceerbaarheid.csv`](traceerbaarheid.csv).
+The full chain requirement → paragraph → rule → test cases → result is in [`traceability.csv`](traceability.csv).
 
-## Opbouw
+## Structure
 
 ```
-bron/          tabellen en paragrafen uit Annex 1 (de limietwaarden staan alleen hier)
-register/      eisenregister: per eis de bron, het type en de precieze regel (structuur naar NIST OSCAL)
-regels/        DMN 1.3-beslistabellen, uitgevoerd met pyDMNrules  (implementatie 1)
-referentie/    onafhankelijke implementatie in gewone Python        (implementatie 2)
-tests/         generator en 241 testcases met verwachte uitkomst
-checks/        controlescripts en de vergelijking van beide implementaties
-graph.md       werkplan als graaf van nodes met controles
-checks.md      oordeel en bewijs per controle
-progress.md    voortgang, beslissingen en open punten
+source/        tables and paragraphs from Annex 1 (limit values live only here)
+register/      requirements register: source, type and exact rule per requirement (structure based on NIST OSCAL)
+rules/         DMN 1.3 decision tables, run with pyDMNrules       (implementation 1)
+reference/     independent implementation in plain Python          (implementation 2)
+tests/         generator and 241 test cases with expected outcome
+checks/        check scripts and the comparison of both implementations
+docs/          explanation (Markdown and PDF), overview diagram and glossary
+graph.md       work plan as a graph of nodes with checks
+checks.md      verdict and evidence per check
+progress.md    progress, decisions and open items
 ```
 
-De DMN-bestanden zijn te openen in [Camunda Modeler](https://camunda.com/download/modeler/) of op [demo.bpmn.io](https://demo.bpmn.io/dmn). Een QA-medewerker kan er de limieten en de beslislogica rechtstreeks in lezen.
+The DMN files can be opened in [Camunda Modeler](https://camunda.com/download/modeler/) or at [demo.bpmn.io](https://demo.bpmn.io/dmn). Someone from QA can read the limits and the decision logic directly in them.
 
-## Waarom twee implementaties
+## Why two implementations
 
-De DMN-regels en de Python-referentie zijn los van elkaar gebouwd, elk alleen vanuit het register. Beide moeten op alle testcases dezelfde uitkomst geven als verwacht. Een fout in één van de twee wordt zo zichtbaar, wat een mutatietest ook bevestigde (zie `checks.md`).
+The DMN rules and the Python reference were built independently of each other, each from the register only. Both must give the expected outcome on every test case. An error in one of them becomes visible this way, as a mutation test confirmed (see `checks.md`).
 
-## Draaien
+## Running
 
-Vereist: Python 3.11 of hoger.
+Requires Python 3.11 or later.
 
 ```bash
 pip install pyyaml pyDMNrules pytest
 
-python checks/check_register.py        # N1 + N2: tabellen en register
-python tests/genereer_cases.py         # N3: testcases opnieuw genereren
-python checks/check_cases.py           # N3: dekking van de testcases
-python checks/vergelijk.py             # N6: DMN vs referentie vs verwacht
-python checks/traceerbaarheid.py       # N7: traceerbaarheidsmatrix
+python checks/check_register.py        # N1 + N2: tables and register
+python tests/generate_cases.py         # N3: regenerate the test cases
+python checks/check_cases.py           # N3: coverage of the test cases
+python checks/compare.py               # N6: DMN vs reference vs expected
+python checks/traceability.py          # N7: traceability matrix
 ```
 
-Een beslissing aanroepen:
+Calling a decision:
 
 ```python
-import sys; sys.path.insert(0, "regels")
-from dmn_engine import evalueer
+import sys; sys.path.insert(0, "rules")
+from dmn_engine import evaluate
 
-evalueer("monitoring_deeltjes",
-         {"graad": "B", "toestand": "operatie", "grootte": "0.5",
-          "concentratie": 120000, "alertniveau": 100000})
-# {'uitkomst': 'alert_excursie'}
+evaluate("monitoring_particles",
+         {"grade": "B", "state": "in_operation", "size": "0.5",
+          "concentration": 120000, "alert_level": 100000})
+# {'outcome': 'alert_excursion'}
 
-evalueer("opvolging", {"uitkomst": "actie_excursie"})
-# {'acties': ['root_cause_onderzoek', 'impactbeoordeling_batches', 'capa']}
+evaluate("follow_up", {"outcome": "action_excursion"})
+# {'actions': ['root_cause_investigation', 'batch_impact_assessment', 'capa']}
 ```
 
-## Grenzen
+## Limitations
 
-- De limietwaarden zijn overgenomen uit de officiële PDF via webtoegang. De controle in code tegen de PDF zelf staat nog open, net als de bevestiging van de grade A-rij van Tabel 2 en 6 (zie `checks.md`).
-- Bedrijfseigen keuzes blijven invoer: alertniveaus, strengere actielimieten, limieten voor grade D in operatie en de drempel voor "opeenvolgende tellingen". Ze worden nooit stil ingevuld.
-- Open normen (trendanalyse, het instellen van alertniveaus) staan in het register voor de traceerbaarheid, maar worden niet uitgevoerd.
+- The limit values were taken from the official PDF via web access. The check in code against the PDF itself is still open, as is the confirmation of the grade A row of Tables 2 and 6 (see `checks.md`).
+- Company choices remain inputs: alert levels, stricter action limits, limits for grade D in operation, and the threshold for "consecutive counts". They are never filled in silently.
+- Open norms (trend analysis, setting alert levels) are in the register for traceability but are not executed.
 
-## Bron
+## Source
 
-EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products, versie 22-08-2022. [Officiële PDF](https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf).
+EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products, version 22-08-2022. [Official PDF](https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf).

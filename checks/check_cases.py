@@ -1,8 +1,8 @@
-"""Controle N3: dekking van de testcases.
+"""Check N3: coverage of the test cases.
 
-- elke uitvoerbare eis heeft >= 3 cases
-- elke numerieke tabelcel heeft een case op de limiet en net erboven (en net eronder als de limiet > 0)
-- case-id's zijn uniek en elke case verwijst naar een bestaande eis en beslissing
+- every executable requirement has >= 3 cases
+- every numeric table cell has a case at the limit and just above it (and just below if the limit > 0)
+- case ids are unique and every case refers to an existing requirement and decision
 """
 import sys
 from collections import Counter
@@ -11,64 +11,64 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-T = yaml.safe_load((ROOT / "bron/tabellen.yaml").read_text(encoding="utf-8"))
-R = {e["id"]: e for e in yaml.safe_load((ROOT / "register/annex1.yaml").read_text(encoding="utf-8"))["eisen"]}
+T = yaml.safe_load((ROOT / "source/tables.yaml").read_text(encoding="utf-8"))
+R = {r["id"]: r for r in yaml.safe_load((ROOT / "register/annex1.yaml").read_text(encoding="utf-8"))["requirements"]}
 C = yaml.safe_load((ROOT / "tests/cases.yaml").read_text(encoding="utf-8"))["cases"]
-fouten = []
+errors = []
 
 ids = [c["id"] for c in C]
 if len(ids) != len(set(ids)):
-    fouten.append("dubbele case-id's")
+    errors.append("duplicate case ids")
 for c in C:
-    e = R.get(c["eis"])
-    if e is None:
-        fouten.append(f"{c['id']}: onbekende eis")
-    elif e.get("beslissing") != c["beslissing"]:
-        fouten.append(f"{c['id']}: beslissing {c['beslissing']} hoort niet bij {c['eis']}")
+    r = R.get(c["requirement"])
+    if r is None:
+        errors.append(f"{c['id']}: unknown requirement")
+    elif r.get("decision") != c["decision"]:
+        errors.append(f"{c['id']}: decision {c['decision']} does not belong to {c['requirement']}")
 
-n = Counter(c["eis"] for c in C)
-for eid, e in R.items():
-    if e["uitvoerbaar"] and n[eid] < 3:
-        fouten.append(f"{eid}: maar {n[eid]} cases")
+n = Counter(c["requirement"] for c in C)
+for rid, r in R.items():
+    if r["executable"] and n[rid] < 3:
+        errors.append(f"{rid}: only {n[rid]} cases")
 
 
-def waarden(beslissing, sleutel_fn, waarde_veld):
-    s = {}
+def values_seen(decision, key_fn, value_field):
+    seen = {}
     for c in C:
-        if c["beslissing"] == beslissing:
-            k = sleutel_fn(c["invoer"])
+        if c["decision"] == decision:
+            k = key_fn(c["inputs"])
             if k:
-                s.setdefault(k, set()).add(c["invoer"].get(waarde_veld))
-    return s
+                seen.setdefault(k, set()).add(c["inputs"].get(value_field))
+    return seen
 
 
-DEELTJES = {"rust_0_5": ("rust", "0.5"), "operatie_0_5": ("operatie", "0.5"),
-            "rust_5_0": ("rust", "5.0"), "operatie_5_0": ("operatie", "5.0")}
-METH = {"lucht_cfu_m3": "lucht", "bezinkplaat_cfu_4u": "bezinkplaat",
-        "contactplaat_cfu_plaat": "contactplaat", "handschoen_cfu_handschoen": "handschoen"}
-zonder_param = lambda i: not any(k in i for k in ("alertniveau", "strengere_actielimiet", "bedrijfslimiet"))
+PARTICLES = {"at_rest_0_5": ("at_rest", "0.5"), "in_operation_0_5": ("in_operation", "0.5"),
+             "at_rest_5_0": ("at_rest", "5.0"), "in_operation_5_0": ("in_operation", "5.0")}
+METHODS = {"air_cfu_m3": "air", "settle_plate_cfu_4h": "settle_plate",
+           "contact_plate_cfu_plate": "contact_plate", "glove_print_cfu_glove": "glove_print"}
+no_params = lambda i: not any(k in i for k in ("alert_level", "stricter_action_limit", "company_limit"))
 
-for tabel, beslissing, veld, sleutel in [
-    ("tabel_1", "classificatie", "concentratie", lambda i: zonder_param(i) and (i["graad"], i["toestand"], i["grootte"])),
-    ("tabel_5", "monitoring_deeltjes", "concentratie", lambda i: zonder_param(i) and (i["graad"], i["toestand"], i["grootte"])),
-    ("tabel_2", "kwalificatie", "cfu", lambda i: (i["graad"], i["methode"])),
-    ("tabel_6", "monitoring_viabel", "cfu", lambda i: zonder_param(i) and (i["graad"], i["methode"])),
+for table, decision, field, key in [
+    ("table_1", "classification", "concentration", lambda i: no_params(i) and (i["grade"], i["state"], i["size"])),
+    ("table_5", "monitoring_particles", "concentration", lambda i: no_params(i) and (i["grade"], i["state"], i["size"])),
+    ("table_2", "qualification", "cfu", lambda i: (i["grade"], i["method"])),
+    ("table_6", "monitoring_viable", "cfu", lambda i: no_params(i) and (i["grade"], i["method"])),
 ]:
-    gezien = waarden(beslissing, sleutel, veld)
-    for g, rij in T[tabel]["waarden"].items():
-        for kol, lim in rij.items():
+    seen = values_seen(decision, key, field)
+    for g, row in T[table]["values"].items():
+        for col, lim in row.items():
             if lim is None:
                 continue
-            k = (g, *DEELTJES[kol]) if kol in DEELTJES else (g, METH[kol])
-            nodig = {lim, lim + 1} | ({lim - 1} if lim > 0 else set())
-            mist = nodig - gezien.get(k, set())
-            if mist:
-                fouten.append(f"{tabel} {k}: geen case voor {sorted(mist)}")
+            k = (g, *PARTICLES[col]) if col in PARTICLES else (g, METHODS[col])
+            needed = {lim, lim + 1} | ({lim - 1} if lim > 0 else set())
+            missing = needed - seen.get(k, set())
+            if missing:
+                errors.append(f"{table} {k}: no case for {sorted(missing)}")
 
-print(f"{len(C)} cases, per eis: {dict(n)}")
-if fouten:
-    print(f"FAIL — {len(fouten)} fout(en):")
-    for f in fouten:
-        print("  -", f)
+print(f"{len(C)} cases, per requirement: {dict(n)}")
+if errors:
+    print(f"FAIL — {len(errors)} error(s):")
+    for e in errors:
+        print("  -", e)
     sys.exit(1)
 print("PASS")

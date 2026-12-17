@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a1_em_02" name="A1-EM-02 Monitoring of viable contamination (Table 6)" namespace="https://gmp-as-code/annex1/a1_em_02">
+  <description>Requirement A1-EM-02 from register/annex1.yaml. Decision 'monitoring_viable'.</description>
+  <decision id="table_6" name="Table 6 - viable action limit">
+    <description>Table 6 of EU GMP Annex 1 (paragraph 9.30). Values taken from source/tables.yaml. 0 = 'no growth': any count &gt;= 1 is an exceedance.</description>
+    <informationRequirement id="ir_table_6__in_grade"><requiredInput href="#in_grade"/></informationRequirement>
+    <informationRequirement id="ir_table_6__in_method"><requiredInput href="#in_method"/></informationRequirement>
+    <decisionTable id="dt_table_6" hitPolicy="UNIQUE">
+      <input id="inp_1" label="grade"><inputExpression id="ie_2" typeRef="string"><text>grade</text></inputExpression></input>
+      <input id="inp_3" label="method"><inputExpression id="ie_4" typeRef="string"><text>method</text></inputExpression></input>
+      <output id="out_5" label="table_limit" name="table_limit" typeRef="number"/>
+      <output id="out_6" label="cell_status" name="cell_status" typeRef="string"/>
+      <rule id="rule_7">
+        <description>Table 6 (9.30): 0 cfu (air_cfu_m3) ('no growth')</description>
+        <inputEntry id="ie_8"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_9"><text>"air"</text></inputEntry>
+        <outputEntry id="oe_10"><text>0</text></outputEntry>
+        <outputEntry id="oe_11"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_12">
+        <description>Table 6 (9.30): 0 cfu (settle_plate_cfu_4h) ('no growth')</description>
+        <inputEntry id="ie_13"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_14"><text>"settle_plate"</text></inputEntry>
+        <outputEntry id="oe_15"><text>0</text></outputEntry>
+        <outputEntry id="oe_16"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_17">
+        <description>Table 6 (9.30): 0 cfu (contact_plate_cfu_plate) ('no growth')</description>
+        <inputEntry id="ie_18"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_19"><text>"contact_plate"</text></inputEntry>
+        <outputEntry id="oe_20"><text>0</text></outputEntry>
+        <outputEntry id="oe_21"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_22">
+        <description>Table 6 (9.30): 0 cfu (glove_print_cfu_glove) ('no growth')</description>
+        <inputEntry id="ie_23"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_24"><text>"glove_print"</text></inputEntry>
+        <outputEntry id="oe_25"><text>0</text></outputEntry>
+        <outputEntry id="oe_26"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_27">
+        <description>Table 6 (9.30): 10 cfu (air_cfu_m3)</description>
+        <inputEntry id="ie_28"><text>"B"</text></inputEntry>
+        <inputEntry id="ie_29"><text>"air"</text></inputEntry>
+        <outputEntry id="oe_30"><text>10</text></outputEntry>
+        <outputEntry id="oe_31"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_32">
+        <description>Table 6 (9.30): 5 cfu (settle_plate_cfu_4h)</description>
+        <inputEntry id="ie_33"><text>"B"</text></inputEntry>
+        <inputEntry id="ie_34"><text>"settle_plate"</text></inputEntry>
+        <outputEntry id="oe_35"><text>5</text></outputEntry>
+        <outputEntry id="oe_36"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_37">
+        <description>Table 6 (9.30): 5 cfu (contact_plate_cfu_plate)</description>
+        <inputEntry id="ie_38"><text>"B"</text></inputEntry>
+        <inputEntry id="ie_39"><text>"contact_plate"</text></inputEntry>
+        <outputEntry id="oe_40"><text>5</text></outputEntry>
+        <outputEntry id="oe_41"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_42">
+        <description>Table 6 (9.30): 5 cfu (glove_print_cfu_glove)</description>
+        <inputEntry id="ie_43"><text>"B"</text></inputEntry>
+        <inputEntry id="ie_44"><text>"glove_print"</text></inputEntry>
+        <outputEntry id="oe_45"><text>5</text></outputEntry>
+        <outputEntry id="oe_46"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_47">
+        <description>Table 6 (9.30): 100 cfu (air_cfu_m3)</description>
+        <inputEntry id="ie_48"><text>"C"</text></inputEntry>
+        <inputEntry id="ie_49"><text>"air"</text></inputEntry>
+        <outputEntry id="oe_50"><text>100</text></outputEntry>
+        <outputEntry id="oe_51"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_52">
+        <description>Table 6 (9.30): 50 cfu (settle_plate_cfu_4h)</description>
+        <inputEntry id="ie_53"><text>"C"</text></inputEntry>
+        <inputEntry id="ie_54"><text>"settle_plate"</text></inputEntry>
+        <outputEntry id="oe_55"><text>50</text></outputEntry>
+        <outputEntry id="oe_56"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_57">
+        <description>Table 6 (9.30): 25 cfu (contact_plate_cfu_plate)</description>
+        <inputEntry id="ie_58"><text>"C"</text></inputEntry>
+        <inputEntry id="ie_59"><text>"contact_plate"</text></inputEntry>
+        <outputEntry id="oe_60"><text>25</text></outputEntry>
+        <outputEntry id="oe_61"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_62">
+        <description>Table 6 (9.30): empty cell, 'no limit in the table'</description>
+        <inputEntry id="ie_63"><text>"C"</text></inputEntry>
+        <inputEntry id="ie_64"><text>"glove_print"</text></inputEntry>
+        <outputEntry id="oe_65"><text>null</text></outputEntry>
+        <outputEntry id="oe_66"><text>"no_limit_in_table"</text></outputEntry>
+      </rule>
+      <rule id="rule_67">
+        <description>Table 6 (9.30): 200 cfu (air_cfu_m3)</description>
+        <inputEntry id="ie_68"><text>"D"</text></inputEntry>
+        <inputEntry id="ie_69"><text>"air"</text></inputEntry>
+        <outputEntry id="oe_70"><text>200</text></outputEntry>
+        <outputEntry id="oe_71"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_72">
+        <description>Table 6 (9.30): 100 cfu (settle_plate_cfu_4h)</description>
+        <inputEntry id="ie_73"><text>"D"</text></inputEntry>
+        <inputEntry id="ie_74"><text>"settle_plate"</text></inputEntry>
+        <outputEntry id="oe_75"><text>100</text></outputEntry>
+        <outputEntry id="oe_76"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_77">
+        <description>Table 6 (9.30): 50 cfu (contact_plate_cfu_plate)</description>
+        <inputEntry id="ie_78"><text>"D"</text></inputEntry>
+        <inputEntry id="ie_79"><text>"contact_plate"</text></inputEntry>
+        <outputEntry id="oe_80"><text>50</text></outputEntry>
+        <outputEntry id="oe_81"><text>"limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_82">
+        <description>Table 6 (9.30): empty cell, 'no limit in the table'</description>
+        <inputEntry id="ie_83"><text>"D"</text></inputEntry>
+        <inputEntry id="ie_84"><text>"glove_print"</text></inputEntry>
+        <outputEntry id="oe_85"><text>null</text></outputEntry>
+        <outputEntry id="oe_86"><text>"no_limit_in_table"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="effective_action_limit_viable" name="Effective action limit viable (A1-EM-02)">
+    <description>Steps 3-5 of A1-EM-02. step = 'continue' if there is an effective action limit; otherwise the outcome to stop with.</description>
+    <informationRequirement id="ir_effective_action_limit_viable__table_6"><requiredDecision href="#table_6"/></informationRequirement>
+    <informationRequirement id="ir_effective_action_limit_viable__in_grade"><requiredInput href="#in_grade"/></informationRequirement>
+    <informationRequirement id="ir_effective_action_limit_viable__in_stricter_action_limit"><requiredInput href="#in_stricter_action_limit"/></informationRequirement>
+    <informationRequirement id="ir_effective_action_limit_viable__in_alert_level"><requiredInput href="#in_alert_level"/></informationRequirement>
+    <decisionTable id="dt_effective_action_limit_viable" hitPolicy="FIRST">
+      <input id="inp_87" label="cell_status"><inputExpression id="ie_88" typeRef="string"><text>cell_status</text></inputExpression></input>
+      <input id="inp_89" label="grade"><inputExpression id="ie_90" typeRef="string"><text>grade</text></inputExpression></input>
+      <input id="inp_91" label="stricter_action_limit"><inputExpression id="ie_92" typeRef="number"><text>stricter_action_limit</text></inputExpression></input>
+      <input id="inp_93" label="alert_level"><inputExpression id="ie_94" typeRef="number"><text>alert_level</text></inputExpression></input>
+      <output id="out_95" label="action_limit" name="action_limit" typeRef="number"/>
+      <output id="out_96" label="step" name="step" typeRef="string"/>
+      <rule id="rule_97">
+        <description>Step 3: empty cell (glove_print in C or D): stop</description>
+        <inputEntry id="ie_98"><text>"no_limit_in_table"</text></inputEntry>
+        <inputEntry id="ie_99"><text>-</text></inputEntry>
+        <inputEntry id="ie_100"><text>-</text></inputEntry>
+        <inputEntry id="ie_101"><text>-</text></inputEntry>
+        <outputEntry id="oe_102"><text>null</text></outputEntry>
+        <outputEntry id="oe_103"><text>"no_limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_104">
+        <description>Step 4: grade A ('no growth') with stricter action limit</description>
+        <inputEntry id="ie_105"><text>"limit"</text></inputEntry>
+        <inputEntry id="ie_106"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_107"><text>not(null)</text></inputEntry>
+        <inputEntry id="ie_108"><text>-</text></inputEntry>
+        <outputEntry id="oe_109"><text>null</text></outputEntry>
+        <outputEntry id="oe_110"><text>"invalid_input"</text></outputEntry>
+      </rule>
+      <rule id="rule_111">
+        <description>Step 4: grade A ('no growth') with alert level</description>
+        <inputEntry id="ie_112"><text>"limit"</text></inputEntry>
+        <inputEntry id="ie_113"><text>"A"</text></inputEntry>
+        <inputEntry id="ie_114"><text>-</text></inputEntry>
+        <inputEntry id="ie_115"><text>not(null)</text></inputEntry>
+        <outputEntry id="oe_116"><text>null</text></outputEntry>
+        <outputEntry id="oe_117"><text>"invalid_input"</text></outputEntry>
+      </rule>
+      <rule id="rule_118">
+        <description>Step 5: L = T</description>
+        <inputEntry id="ie_119"><text>"limit"</text></inputEntry>
+        <inputEntry id="ie_120"><text>-</text></inputEntry>
+        <inputEntry id="ie_121"><text>null</text></inputEntry>
+        <inputEntry id="ie_122"><text>-</text></inputEntry>
+        <outputEntry id="oe_123"><text>table_limit</text></outputEntry>
+        <outputEntry id="oe_124"><text>"continue"</text></outputEntry>
+      </rule>
+      <rule id="rule_125">
+        <description>Step 5: company limit looser than the table</description>
+        <inputEntry id="ie_126"><text>"limit"</text></inputEntry>
+        <inputEntry id="ie_127"><text>-</text></inputEntry>
+        <inputEntry id="ie_128"><text>&gt; table_limit</text></inputEntry>
+        <inputEntry id="ie_129"><text>-</text></inputEntry>
+        <outputEntry id="oe_130"><text>null</text></outputEntry>
+        <outputEntry id="oe_131"><text>"invalid_input"</text></outputEntry>
+      </rule>
+      <rule id="rule_132">
+        <description>Step 5: L = S</description>
+        <inputEntry id="ie_133"><text>"limit"</text></inputEntry>
+        <inputEntry id="ie_134"><text>-</text></inputEntry>
+        <inputEntry id="ie_135"><text>-</text></inputEntry>
+        <inputEntry id="ie_136"><text>-</text></inputEntry>
+        <outputEntry id="oe_137"><text>stricter_action_limit</text></outputEntry>
+        <outputEntry id="oe_138"><text>"continue"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="monitoring_viable" name="Monitoring viable (A1-EM-02)">
+    <description>Steps 6-7 of A1-EM-02. Hit policy FIRST.</description>
+    <informationRequirement id="ir_monitoring_viable__effective_action_limit_viable"><requiredDecision href="#effective_action_limit_viable"/></informationRequirement>
+    <informationRequirement id="ir_monitoring_viable__in_alert_level"><requiredInput href="#in_alert_level"/></informationRequirement>
+    <informationRequirement id="ir_monitoring_viable__in_cfu"><requiredInput href="#in_cfu"/></informationRequirement>
+    <decisionTable id="dt_monitoring_viable" hitPolicy="FIRST">
+      <input id="inp_139" label="step"><inputExpression id="ie_140" typeRef="string"><text>step</text></inputExpression></input>
+      <input id="inp_141" label="alert_level"><inputExpression id="ie_142" typeRef="number"><text>alert_level</text></inputExpression></input>
+      <input id="inp_143" label="cfu"><inputExpression id="ie_144" typeRef="number"><text>cfu</text></inputExpression></input>
+      <output id="out_145" label="outcome" name="outcome" typeRef="string"/>
+      <rule id="rule_146">
+        <description>Step 3</description>
+        <inputEntry id="ie_147"><text>"no_limit"</text></inputEntry>
+        <inputEntry id="ie_148"><text>-</text></inputEntry>
+        <inputEntry id="ie_149"><text>-</text></inputEntry>
+        <outputEntry id="oe_150"><text>"no_limit"</text></outputEntry>
+      </rule>
+      <rule id="rule_151">
+        <description>Step 4 or 5</description>
+        <inputEntry id="ie_152"><text>"invalid_input"</text></inputEntry>
+        <inputEntry id="ie_153"><text>-</text></inputEntry>
+        <inputEntry id="ie_154"><text>-</text></inputEntry>
+        <outputEntry id="oe_155"><text>"invalid_input"</text></outputEntry>
+      </rule>
+      <rule id="rule_156">
+        <description>Step 6: alert_level above the action limit</description>
+        <inputEntry id="ie_157"><text>"continue"</text></inputEntry>
+        <inputEntry id="ie_158"><text>&gt; action_limit</text></inputEntry>
+        <inputEntry id="ie_159"><text>-</text></inputEntry>
+        <outputEntry id="oe_160"><text>"invalid_input"</text></outputEntry>
+      </rule>
+      <rule id="rule_161">
+        <description>Step 7: above the action limit</description>
+        <inputEntry id="ie_162"><text>"continue"</text></inputEntry>
+        <inputEntry id="ie_163"><text>-</text></inputEntry>
+        <inputEntry id="ie_164"><text>&gt; action_limit</text></inputEntry>
+        <outputEntry id="oe_165"><text>"action_excursion"</text></outputEntry>
+      </rule>
+      <rule id="rule_166">
+        <description>Step 7: above the alert level</description>
+        <inputEntry id="ie_167"><text>"continue"</text></inputEntry>
+        <inputEntry id="ie_168"><text>not(null)</text></inputEntry>
+        <inputEntry id="ie_169"><text>&gt; alert_level</text></inputEntry>
+        <outputEntry id="oe_170"><text>"alert_excursion"</text></outputEntry>
+      </rule>
+      <rule id="rule_171">
+        <description>Step 7</description>
+        <inputEntry id="ie_172"><text>"continue"</text></inputEntry>
+        <inputEntry id="ie_173"><text>-</text></inputEntry>
+        <inputEntry id="ie_174"><text>-</text></inputEntry>
+        <outputEntry id="oe_175"><text>"within_limits"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_grade" name="grade"><variable id="var_grade" name="grade" typeRef="string"/></inputData>
+  <inputData id="in_method" name="method"><variable id="var_method" name="method" typeRef="string"/></inputData>
+  <inputData id="in_cfu" name="cfu"><variable id="var_cfu" name="cfu" typeRef="number"/></inputData>
+  <inputData id="in_stricter_action_limit" name="stricter_action_limit"><variable id="var_stricter_action_limit" name="stricter_action_limit" typeRef="number"/></inputData>
+  <inputData id="in_alert_level" name="alert_level"><variable id="var_alert_level" name="alert_level" typeRef="number"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a1_em_02">
+      <dmndi:DMNShape id="shape_table_6" dmnElementRef="table_6"><dc:Bounds height="80" width="220" x="420" y="360"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_effective_action_limit_viable" dmnElementRef="effective_action_limit_viable"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_monitoring_viable" dmnElementRef="monitoring_viable"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_grade" dmnElementRef="in_grade"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_method" dmnElementRef="in_method"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_cfu" dmnElementRef="in_cfu"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_stricter_action_limit" dmnElementRef="in_stricter_action_limit"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_alert_level" dmnElementRef="in_alert_level"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_table_6__in_grade" dmnElementRef="ir_table_6__in_grade"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_table_6__in_method" dmnElementRef="ir_table_6__in_method"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_effective_action_limit_viable__table_6" dmnElementRef="ir_effective_action_limit_viable__table_6"><di:waypoint x="530" y="360"/><di:waypoint x="530" y="300"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_effective_action_limit_viable__in_grade" dmnElementRef="ir_effective_action_limit_viable__in_grade"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_effective_action_limit_viable__in_stricter_action_limit" dmnElementRef="ir_effective_action_limit_viable__in_stricter_action_limit"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_effective_action_limit_viable__in_alert_level" dmnElementRef="ir_effective_action_limit_viable__in_alert_level"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_monitoring_viable__effective_action_limit_viable" dmnElementRef="ir_monitoring_viable__effective_action_limit_viable"><di:waypoint x="530" y="220"/><di:waypoint x="530" y="160"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_monitoring_viable__in_alert_level" dmnElementRef="ir_monitoring_viable__in_alert_level"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_monitoring_viable__in_cfu" dmnElementRef="ir_monitoring_viable__in_cfu"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

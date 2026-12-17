@@ -1,34 +1,34 @@
-# Voortgang — Tak 1: Annex 1
+# Progress — Branch 1: Annex 1
 
-Laatst bijgewerkt: 2026-12-15
+Last updated: 2026-12-17
 
 ## Status
 
-| Node | Status | Uitvoer |
+| Node | Status | Output |
 |---|---|---|
-| N1 Bronextractie | klaar, controle tegen PDF open | `bron/tabellen.yaml`, `bron/annex1_extract.md` |
-| N2 Eisenregister | klaar | `register/annex1.yaml` |
-| N3 Testcases | klaar | `tests/genereer_cases.py`, `tests/cases.yaml` (241) |
-| N4 DMN-regels | klaar, openen in modeler open | `regels/*.dmn`, `regels/dmn_engine.py` |
-| N5 Python-referentie | klaar | `referentie/annex1.py` |
-| N6 Vergelijking | klaar | `checks/vergelijking.csv` (241/241) |
-| N7 Traceerbaarheid en README | klaar | `traceerbaarheid.csv`, `README.md` |
+| N1 Source extraction | done, check against PDF open | `source/tables.yaml`, `source/annex1_extract.md` |
+| N2 Requirements register | done | `register/annex1.yaml` |
+| N3 Test cases | done | `tests/generate_cases.py`, `tests/cases.yaml` (241) |
+| N4 DMN rules | done, opening in a modeler open | `rules/*.dmn`, `rules/dmn_engine.py` |
+| N5 Python reference | done | `reference/annex1.py` |
+| N6 Comparison | done | `checks/comparison.csv` (241/241) |
+| N7 Traceability and README | done | `traceability.csv`, `README.md`, `docs/` |
 
-## Beslissingen en wijzigingen in de graaf
+## Decisions and changes to the graph
 
-- Regeltaal: **DMN 1.3** met pyDMNrules in plaats van Catala (Steven: "meest gepast"). Catala is niet installeerbaar in de werkomgeving en voegt voor limiettabellen niets toe.
-- A1-EM-04 verwijst via `gebruikt_limiet_van: A1-EM-01` naar Tabel 5, zodat elke tabel bij precies één eis hoort (acceptatiecriterium ongewijzigd).
-- Opslag: direct op GitHub (Steven). Pushen wacht op een lege repo `steeen/gmp-als-code`.
+- Rule language: **DMN 1.3** with pyDMNrules instead of Catala (Steven: "most appropriate"). Catala cannot be installed in the work environment and adds nothing for limit tables.
+- A1-EM-04 refers to Table 5 via `uses_limit_of: A1-EM-01`, so every table belongs to exactly one requirement (acceptance criterion unchanged).
+- Storage: GitHub, repository `steeen/GMP-as-code` (renamed from `gmp-als-code` on 2026-12-17), public.
+- 2026-12-17: the whole project was translated to English, including folders, file names and identifiers (Steven's request). Names follow `docs/glossary.md`. The logic is unchanged: the 241 test cases map one-to-one onto the Dutch ones (one test value, 'onbekend', became 'unknown'), and the comparison and mutation test were run again after the translation (see checks.md).
 
-## Open problemen
+## Open issues
 
-1. **N1-controle tegen de PDF:** `health.ec.europa.eu` is geblokkeerd. Nodig: de PDF als bijlage of het domein toegestaan.
-2. **Grade A-rij van tabel 2 en 6:** bevestigen op een render van de pagina.
-3. **DMN in een modeler openen:** visueel controleren in Camunda Modeler of op demo.bpmn.io.
-4. **Afwijking tussen de implementaties buiten de testset:** de DMN-engine geeft `ValueError` bij een onbekende `beslissing`, de referentie niet noodzakelijk. Valt buiten het register; eventueel een case toevoegen.
+1. **N1 check against the PDF:** `health.ec.europa.eu` is blocked. Needed: the PDF as an attachment, or the domain allowed.
+2. **Grade A row of Tables 2 and 6:** confirm on a rendering of the page.
+3. **Open the DMN in a modeler:** check visually in Camunda Modeler or at demo.bpmn.io.
+4. **Difference between the implementations outside the test set:** the DMN engine raises `ValueError` for an unknown `decision`; the reference does not necessarily. Outside the register; possibly add a case.
 
-## Volgende stap
+## Next step
 
-- Zodra de repo bestaat: pushen.
-- Zodra de PDF beschikbaar is: een controlescript dat de tabellen uit de PDF leest en met `bron/tabellen.yaml` vergelijkt.
-- Daarna tak 2 (voorstel: Annex 11 en data integrity, zie het methodiekdocument).
+- Once the PDF is available: a check script that reads the tables from the PDF and compares them with `source/tables.yaml`.
+- Then branch 2 (proposal: Annex 11 and 21 CFR Part 11 as automated checks on a system configuration).
