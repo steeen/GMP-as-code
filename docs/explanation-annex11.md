@@ -156,5 +156,5 @@ The same chain as branch 1, applied to a larger and less numerical subject:
 
 ## Sources
 
-- EudraLex Volume 4, Annex 11: Computerised Systems, revision 1, in operation since 30 June 2011. [Official PDF](https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf).
+- EudraLex Volume 4, Annex 11: Computerised Systems, revision 1, in operation since 30 June 2011. [Official PDF](https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf).
 - 21 CFR Part 11, Electronic Records; Electronic Signatures. [eCFR](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11).

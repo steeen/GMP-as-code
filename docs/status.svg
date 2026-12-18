@@ -20,6 +20,6 @@
 <text x="760" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">DMN = Python = expected</text>
 <rect x="984" y="70" width="224" height="112" rx="10" fill="#fff" stroke="#b45309" stroke-width="1.6"/>
 <text x="1000" y="98" font-size="12.5" font-weight="600" fill="#444" text-anchor="start">Checks</text>
-<text x="1000" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">12 pass</text>
-<text x="1000" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">3 open (see checks.md)</text>
+<text x="1000" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">14 pass</text>
+<text x="1000" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">1 open (see checks.md)</text>
 </svg>

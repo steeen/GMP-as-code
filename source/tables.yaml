@@ -1,14 +1,15 @@
 # Tables from EU GMP Annex 1 (version 22-08-2022)
-# Source: https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf
-# Status: values taken via web access to the official PDF.
-#         Check in code against the PDF itself: OPEN (PDF not yet available in the work environment).
+# Source: https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf
+# Status: values verified against source/official/annex1_2022.txt by checks/check_extracts_official.py (2026-12-17).
+#         Grade A rows of Tables 2 and 6 confirmed on a rendering of PDF pages 14 and 47:
+#         one merged "No growth" cell across every column.
 # Convention: null = "not specified" / "not predetermined" (see `notes` per cell).
 #             0 for microbiology = "no growth".
 
 source:
   document: "EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products"
   version: "2022-08-22"
-  url: "https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf"
+  url: "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
 
 table_1:
   title: "Maximum permitted total particle concentration for classification"
@@ -30,16 +31,13 @@ table_1:
     b: "Grade D in operation: no predetermined limits; the manufacturer establishes them based on a risk assessment and routine data."
 
 table_2:
-  title: "Maximum limits for viable particle contamination during qualification"
+  title: "Maximum permitted microbial contamination level during qualification"
   paragraph: "4.31"
   values:
     A: {air_cfu_m3: 0,   settle_plate_cfu_4h: 0,   contact_plate_cfu_plate: 0}
     B: {air_cfu_m3: 10,  settle_plate_cfu_4h: 5,   contact_plate_cfu_plate: 5}
     C: {air_cfu_m3: 100, settle_plate_cfu_4h: 50,  contact_plate_cfu_plate: 25}
     D: {air_cfu_m3: 200, settle_plate_cfu_4h: 100, contact_plate_cfu_plate: 50}
-  uncertain:
-    - cell: "A.*"
-      reason: "The grade A row is garbled in the PDF text layer; only 'No growth' is legible. To be verified on a rendering of the page."
 
 table_5:
   title: "Maximum permitted total particle concentration for monitoring"
@@ -69,9 +67,6 @@ table_6:
   notes:
     C.glove_print_cfu_glove: "no limit in the table"
     D.glove_print_cfu_glove: "no limit in the table"
-  uncertain:
-    - cell: "A.settle_plate_cfu_4h, A.contact_plate_cfu_plate, A.glove_print_cfu_glove"
-      reason: "Only 'No growth (c)' is legible in the text layer. To be verified on a rendering of the page."
   footnotes:
     a: "Settle plates in grade A and B: exposed for the duration of operations, changed as required, at most every 4 hours."
     b: "Contact plate limits apply to equipment, room and gown surfaces in grade A and B."

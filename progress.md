@@ -70,6 +70,8 @@ Last updated: 2026-12-17
 - B3 register v0.4.1 verified (D32 open, current behaviour C). N4, N5, N6 started in parallel. docs/ambiguities.md (generated overview of all vague points) in progress.
 - Principle added to CLAUDE.md (Steven, 2026-12-17): prose next to code — every DMN rule and reference function carries paragraph id, extract text and decision ids, generated and tested. Applied to B3 N5/N6 now; B1 and B2 to be retrofitted in a separate PR.
 - Verbatim official texts for B3 stored in source/official/ (Steven approved extraction via his Chrome). N6 done. Waiting for N4 and N5. Annex 1, Annex 11 and Part 11 still to fetch for B1/B2.
+- 2026-12-17: verbatim Annex 1 (2022), Annex 11 (2011) and 21 CFR Part 11 added to source/official/ (branch verbatim-annex1-11). New check `checks/check_extracts_official.py` (ids, quotes, Annex 1 table values; mutation 11/11). All values in tables.yaml match; B1 open issues 1 and 2 resolved. Summary review: 10 deviations (wording, types, links), listed in `checks/extract_review.md`, awaiting Steven before any extract change.
+- 2026-12-17: Steven approved all 10 extract corrections; applied by the regulatory analyst (wording, types A11 5 and P11 11.300(d) now include open norm, folded lead-ins named, current source links). No register change; registers' types stay consistent (CS-DA-01, CS-PW-03..07). Two further type questions (4.32, 11.10(k)) noted in checks/extract_review.md.
 - B3 N5 done. Waiting for N4 (cases), then N7 comparison and probes.
 - B3 N7: 2643/2643 agree, mutation caught. One open divergence outside the cases (D33). Next: D33 decision, N8 report and docs, then PR.
 - B3 verbatim check done (docs/verbatim-check-annex15.md): corrections and modal-word convention go to Steven.
