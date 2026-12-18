@@ -1,0 +1,2011 @@
+# Requirements register — EU GMP Annex 15 (2015), 21 CFR 211.63-211.68 and 211.100(a), FDA Process Validation (2011),
+# EMA HBEL guideline (2014) and Q&A (2018). Branch 3: qualification and validation, checked against a validation status export.
+# Structure as register/annex11_part11.yaml (catalog -> conventions -> requirements).
+# This file is the ONLY specification for the implementations (DMN and Python reference).
+# Paragraph ids in source.paragraph refer to the first column of source/annex15_extract.md.
+# Identifiers are listed in docs/glossary.md (branch 3 section).
+# Status approved_gate_2: Steven decided D1-D28 at gate 2 on 2026-12-17 (all recommended options); the rules implement them.
+# v0.2.0: repair of QA review round 1 (3 blockers, 15 major, 12 minor), see graphs/branch-3-gate2.md.
+# v0.3.0: repair of QA review round 2 (N1-N12, round 1 items 27 and 29).
+# v0.3.1: repair of QA review round 3 (R3-1, R3-2, R3-4, R3-5; R3-3 deferred to N3).
+# v0.4.0: gate 2 decisions recorded (Steven, 2026-12-17); no rule changed.
+# v0.4.1: N3 points decided by Steven on 2026-12-17 (D29-D31), clarity fixes; D32 open.
+# v0.4.2: verbatim check of the extract applied (Steven, 2026-12-18): A15-SC-03 cites HBEL 4.1 (HBEL 4 is a heading),
+#         A15-PV-03 also cites FDA-PV IV.C.4; D33 decided (V8, null value of a key the rule does not need is ignored).
+# v0.4.3: re-assessment after the verbatim check (Steven, 2026-12-18): D34 (A15-PV-03 mandatory, also cites A15 2.2 and 2.7),
+#         D35 (a planned process change is a procedure change, 211.100(a)), A15-PV-01 also cites A15 5.17 and the glossary
+#         term concurrent validation, non-checks N9-N11 added. No rule, severity or outcome changed.
+
+catalog:
+  id: EU-GMP-A15-2015_US-21CFR211_FDA-PV-2011_EMA-HBEL-2014
+  title: "EU GMP Annex 15 (2015), 21 CFR 211 (equipment, production procedures), FDA process validation (2011) and EMA HBEL (2014) — qualification, validation and cleaning limits, checked against a validation status export"
+  source: source/annex15_extract.md
+  tables: source/annex15_tables.yaml
+  register_version: "0.4.3"
+  status: approved_gate_2   # gate 2 passed 2026-12-17 (Steven); decisions in conventions.decisions and graphs/branch-3-gate2.md
+
+conventions:
+
+  paragraph_citation: >
+    source.paragraph is a list of paragraph ids separated by "; ". Every id is written in full with its prefix
+    ("A15 3.10; FDA-PV IV.C.1") and must match a first-column id of source/annex15_extract.md exactly.
+
+  outcomes:
+    check: [compliant, non_compliant, recommendation_not_met, not_applicable, parameter_missing, invalid_input]
+
+  outputs:
+    outcome: "one of conventions.outcomes.check"
+    findings_mandatory: >
+      List of strings, unique, sorted ascending by Unicode code point: the mandatory findings. Each names what failed, built
+      exactly as the rule states: one id (item_id, process_id, batch_id, change_id, procedure_id, event_id, limit_id, result_id)
+      or several ids joined by "/" (for example "item_id/stage_id"). Non-empty exactly when the outcome is non_compliant.
+      Literal suffixes: A15-CM-02 writes "result_id/no_limit" (no applicable limit), "result_id/exceeds" (corrected result above
+      the sample limit) and "result_id/loq" (corrected LOQ above the sample limit). A result measured above the LOQ can give
+      both "/exceeds" and "/loq"; a result below the LOQ is compared at the LOQ and gives only "/loq" (never "/exceeds").
+    findings_recommendation: >
+      List of strings in the same form: the recommendation findings. Non-empty only when severity is recommendation or mixed and a
+      recommendation finding exists (outcome recommendation_not_met, or non_compliant for a mixed requirement that also has one).
+    findings_in_rules: >
+      Rules write "findings = ..." for the findings they produce. Both output lists always exist and are empty on compliant,
+      not_applicable, parameter_missing and invalid_input. Severity mandatory: the rule's findings go to findings_mandatory.
+      Severity recommendation: they go to findings_recommendation. Severity mixed: the rule assigns findings_mandatory and
+      findings_recommendation itself.
+    due_dates: >
+      form interval only: list of objects {id, due_date} (id = the item_id or process_id the rule names, due_date ISO date),
+      one per object the rule evaluates, sorted ascending by id (Unicode code point). Present on compliant and non_compliant;
+      the empty list on every other outcome.
+    calculated_limits: >
+      A15-CM-01 only: list of objects {limit_id, maco_mg, limit_ug_per_cm2}, values as decimal strings (arithmetic R3),
+      one per limit with a PDE basis, sorted ascending by limit_id. Present on compliant, recommendation_not_met and
+      non_compliant; the empty list on every other outcome.
+    evaluated_results: >
+      A15-CM-02 only: list of objects {result_id, sample_limit, corrected, limit_source}, sorted ascending by result_id, one per
+      result that has an applied limit. sample_limit = F4 or F5 as a decimal string (R3); corrected = round_up_3sf(F6) as a
+      decimal string (R3, R5; display only, the decision uses the exact value); limit_source = calculated | recorded (F3).
+      Present on compliant, recommendation_not_met and non_compliant; the empty list on every other outcome.
+
+  severity: |
+    Same meaning as branch 2 (register/annex11_part11.yaml, conventions.severity S1-S5):
+    S1. mandatory: the rule's findings give non_compliant; recommendation_not_met never occurs.
+    S2. recommendation: the requirement (or its rule) is an interpretation, a company method or an analyst-added parameter that
+        the texts do not force. Its findings give recommendation_not_met instead of non_compliant; non_compliant never occurs.
+    S3. mixed: the rule assigns findings_mandatory and findings_recommendation. Any mandatory finding -> non_compliant;
+        otherwise any recommendation finding -> recommendation_not_met; otherwise compliant. Both lists are reported.
+    S4. invalid_input, not_applicable and parameter_missing work as for every requirement (E1-E3).
+    Decided option D19 = B (gate 2, 2026-12-17): recommendation for A15-QS-05, A15-QS-06, A15-CL-06, A15-CM-01, A15-CM-02, A15-CM-03;
+    mixed for A15-OV-01; every other executable requirement mandatory.
+    S5. Why the other executable requirements stay mandatory although a gate decision shapes them (QA round 2, N5):
+        a decision that chooses an anchor date or a representation does not make the obligation an interpretation.
+        A15-QS-01: the order IQ -> OQ -> PQ is stated as the norm ("normally", A15 3.10, 3.13) and the conditional release is
+        stated (A15 2.10); its mandatory reading is decision D1.
+        A15-PV-01: release only after validation, or pre-defined concurrent release, is stated (A15 5.3, 5.14, 5.16; FDA-PV IV.C.2).
+        A15-CC-08: planning and performing requalification after a change is stated (A15 11.4); D22 only fixes the anchor date
+        (gate question G6 asks Steven to confirm mandatory).
+        A15-CL-02, A15-CL-03, A15-CL-04: hold times and campaign length must be defined and are the basis of the validation
+        (A15 10.8, 10.9); a value not established is therefore a finding.
+        A15-CM-03 is a recommendation because the pair-wise matrix is a method choice (D16) of the cleaning limit module.
+
+  run_inputs:
+    evaluation_date: "ISO date YYYY-MM-DD on which the status is determined; supplied with the run, not taken from the export"
+
+  evaluation_call: >
+    One evaluation of a requirement takes three separate things: (1) the validation status export (export_model), (2) the run
+    input evaluation_date (run_inputs), and (3) the company parameters (company_parameters), supplied by the company per site
+    (a parameter given as null counts as not supplied, V8). evaluation_date and the company parameters are never read from the
+    export, and an export that contains keys with these names does not supply them. A requirement reads only the items it
+    lists in inputs and parameters. This describes where the values come from; it changes no rule.
+
+  # The validation status export. Generic, not tied to a vendor (Kneat, ValGenesis, Veeva ...); node N3 turns this into a JSON schema.
+  # A missing key is treated exactly like null. null is only allowed where "or null" is written.
+  # (event) = date of something that has happened: after evaluation_date -> invalid_input (V12).
+  # (order a <= b), "not null exactly when", "not null only if", "differs from" = constraints checked by V13.
+  # Product references: every product field holds a products[].product_id (V10).
+  export_model:
+    items:          # facilities, equipment, utilities and systems subject to qualification; list; item_id unique
+      - item_id: "id string (V14)"
+        item_class: "non-empty string: the company's equipment class (key of the requalification interval parameter of A15-RQ-01)"
+        gmp_use_since: "ISO date: start of GMP use (may be after evaluation_date: planned), or null = not intended for GMP use yet"
+        pq_required: "boolean (company determination, A15 3.13: false = OQ is the final qualification level for this item)"
+        pq_with_process_validation: "boolean (company determination, A15 3.13: PQ is performed together with process validation); only read when pq_required == true"
+        last_requalification_date: "ISO date (event) of the last requalification or documented periodic evaluation, or null = none"
+        stages:     # list; stage_id unique within the item; may be empty
+          - stage_id: "id string (V14)"
+            cycle_id: "id string (V14) naming the qualification cycle the stage belongs to; scoped to the item: several stages of one item share one cycle_id (for example IQ, OQ and PQ of the initial qualification), and equal cycle_ids of different items are unrelated; within an item, all stages of one cycle_id have the same cycle_type (V13)"
+            cycle_type: "initial | requalification | post_change; within an item, at most one cycle_id has cycle_type initial (V16)"
+            superseded: "boolean: true = replaced by a repeat or cancelled; ignored by A15-QS-01 and derived.qualified_on"
+            covers: "list of values from vocabularies.qualification_levels, at least one, contiguous (V15); not both oq and pq in an active stage of the initial cycle when the item has pq_required == true and pq_with_process_validation == true (V17, D29)"
+            protocol_approved_date: "ISO date (event), or null"
+            execution_start_date: "ISO date (event), or null = not started"
+            execution_end_date: "ISO date (event), or null = not finished; (order execution_start_date <= execution_end_date); not null only if execution_start_date is not null"
+            report_approved_date: "ISO date (event), or null; (order execution_end_date <= report_approved_date); not null only if execution_end_date is not null"
+            conditional_release_date: "ISO date (event) of an approved conditional release to the next stage (A15 2.10), or null; no order relative to the execution and report dates is checked (open decision D32)"
+            instrument_ids: "list of id strings; each must exist in instruments[].instrument_id (V10)"
+    instruments:    # list; instrument_id unique
+      - instrument_id: "id string (V14)"
+        calibrations: # list; may be empty
+          - calibrated_on: "ISO date (event)"
+            valid_until: "ISO date (may be after evaluation_date); (order calibrated_on <= valid_until)"
+            as_found_result: "pass | fail: condition found before any adjustment"
+            as_left_result: "pass | fail: condition after adjustment, valid until valid_until"
+            impact_assessed: "boolean: for an as-found fail, the impact on use since the previous calibration was assessed and documented"
+    deviations:     # list; deviation_id unique
+      - deviation_id: "id string (V14)"
+        object_type: "item | process | cleaning_procedure"
+        object_id: "id string; must exist in the list named by object_type (V10)"
+        stage_id: "id string of a stage of that item, or null; not null only if object_type == item (V10)"
+        classification: "critical | major | minor (company classification)"
+        status: "open | closed"
+        closed_date: "ISO date (event), or null; not null exactly when status == closed"
+        justified_in_report: "boolean: the qualification report documents and justifies this deviation as not affecting the conclusion (A15 2.8, 2.10)"
+    processes:      # list; process_id unique
+      - process_id: "id string (V14)"
+        validation_approach: "traditional | continuous | hybrid (A15 5.18, 5.23, 5.26; informational)"
+        item_ids: "list of id strings; each must exist in items[].item_id (V10)"
+        validation_protocol_approved_date: "ISO date (event), or null"
+        validation_start_date: "ISO date (event), or null = not started"
+        validation_report_approved_date: "ISO date (event) of the approved report concluding the process is validated (PPQ report), or null"
+        concurrent_validation_approved_date: "ISO date (event) of the approved, justified decision to use concurrent validation (A15 5.16), or null"
+        commercial_since: "ISO date of first commercial release of the process (may be after evaluation_date), or null"
+        cpv_plan_approved_date: "ISO date (event) of the approved ongoing/continued process verification protocol or plan, or null"
+        last_cpv_review_date: "ISO date (event) of the last documented review of ongoing process verification data, or null"
+    batches:        # list; batch_id unique
+      - batch_id: "id string (V14)"
+        process_id: "id string; must exist in processes[].process_id (V10)"
+        manufactured_on: "ISO date (event): start of manufacture"
+        released_on: "ISO date (event) of release for commercial distribution (QP certification / quality unit release), or null; (order manufactured_on <= released_on)"
+        ppq_batch: "boolean: the batch is a validation (PPQ or revalidation) batch of its process"
+    changes:        # list; change_id unique
+      - change_id: "id string (V14)"
+        procedure_change: "boolean: the change modifies a written production or process control procedure (211.100(a)); a planned change to the process counts as such a change and is marked true (D35)"
+        assessment_date: "ISO date (event) of the documented assessment of impact on validated status (A15 11.4), or null"
+        change_approval_date: "ISO date (event) of authorisation by the responsible persons as defined in the PQS (A15 11.5), or null"
+        quality_unit_approval_date: "ISO date (event) of review and approval by the quality control unit (211.100(a)), or null"
+        implementation_date: "ISO date (may be after evaluation_date: planned), or null = not scheduled"
+        impacts:    # list; (object_type, object_id) unique within the change (V6); may be empty
+          - object_type: "item | process | cleaning_procedure"
+            object_id: "id string; must exist in the list named by object_type (V10)"
+            revalidation_required: "boolean, or null = not concluded: requalification (item) or revalidation (process, cleaning procedure) needed for this object"
+            revalidation_approved_date: "ISO date (event) of approval of that requalification/revalidation report, or null"
+            concurrent_validation_approved_date: "ISO date (event) of an approved decision to release revalidation batches concurrently, or null; not null only if object_type == process"
+    products:       # list; product_id unique (cleaning limit module and product references)
+      - product_id: "id string (V14)"
+        hbel_basis: "pde | inactivation_justified (A15 10.6.1, HBEL 5.3: degradation of a macromolecule or peptide during cleaning documented)"
+        pde_mg_per_day: "decimal > 0 (V11), mg/day, from the HBEL assessment, never computed; or null; not null exactly when hbel_basis == pde"
+        min_batch_size_kg: "decimal > 0: minimum batch size, kg (mass basis, IC-09)"
+        max_daily_dose_mg: "decimal > 0: maximum daily dose, mg/day, on the same mass basis as the batch size (IC-09)"
+    cleaning_procedures:  # list; procedure_id unique
+      - procedure_id: "id string (V14)"
+        validated_products: "list of product ids (products[].product_id): products covered by the cleaning validation, directly or through worst-case grouping (A15 10.10)"
+        validated_item_ids: "list of id strings; each must exist in items[].item_id (V10): equipment covered by the cleaning validation, directly or through justified grouping (A15 10.1)"
+        validation_report_approved_date: "ISO date (event), or null"
+        validation_runs_passed: "integer >= 0: runs of the cleaning validation that met the acceptance criteria (A15 10.13)"
+        validated_max_dirty_hold_minutes: "integer >= 0, or null = not established: validated dirty hold time (A15 10.8)"
+        validated_max_clean_hold_minutes: "integer >= 0, or null = not established: validated clean hold time (A15 10.8)"
+        validated_max_campaign_batches: "integer >= 1, or null = not established: validated maximum campaign length (A15 10.9)"
+    cleaning_events:      # list; event_id unique
+      - event_id: "id string (V14)"
+        procedure_id: "id string; must exist in cleaning_procedures[].procedure_id (V10)"
+        item_id: "id string; must exist in items[].item_id (V10)"
+        previous_product: "product id (products[].product_id): product made before the cleaning"
+        cleaned_on: "ISO date (event)"
+        validation_run: "boolean: the event is a run of the cleaning validation itself"
+        cleaning_verified: "boolean: the cleaning was verified by analytical testing against the acceptance criteria (A15 10.3, cleaning verification)"
+        dirty_hold_minutes: "integer >= 0: end of manufacture to start of cleaning"
+        clean_hold_minutes: "integer >= 0: end of cleaning to the end of the clean hold, or null = hold not yet ended"
+        clean_hold_ended_by: "use | reclean, or null; not null exactly when clean_hold_minutes is not null"
+        campaign_batches: "integer >= 1: batches made in the campaign that ended with this cleaning"
+    equipment_trains:     # list; train_id unique (cleaning limit module)
+      - train_id: "id string (V14)"
+        products: "list of product ids (products[].product_id): products made on this shared equipment train"
+    cleaning_limits:      # list; limit_id unique; (train_id, previous_product, next_product) unique when all three are named (V6)
+      - limit_id: "id string (V14)"
+        train_id: "id string; must exist in equipment_trains[].train_id (V10)"
+        previous_product: "product id (products[].product_id)"
+        next_product: "product id (products[].product_id); differs from previous_product"
+        shared_surface_area_cm2: "decimal > 0: product contact surface shared by previous_product and next_product in the train, cm2 (stated per pair, IC-11)"
+        recorded_limit_ug_per_cm2: "decimal > 0: the limit the company has approved, µg/cm2; or null = none recorded"
+    residue_results:      # list; result_id unique (cleaning limit module)
+      - result_id: "id string (V14)"
+        limit_id: "id string; must exist in cleaning_limits[].limit_id (V10)"
+        sample_type: "swab | rinse"
+        sampled_area_cm2: "decimal > 0: area swabbed or rinsed, cm2"
+        rinse_volume_ml: "decimal > 0, mL; or null; not null exactly when sample_type == rinse"
+        below_loq: "boolean: the result is below the limit of quantitation"
+        measured: "decimal >= 0: residue found, µg per swab (swab) or µg/mL (rinse); or null; not null exactly when below_loq == false; (order loq <= measured) when below_loq == false"
+        loq: "decimal > 0: limit of quantitation of the method, same unit as measured"
+        recovery_percent: "decimal > 0: recovery of the sampling method for this material, percent (may exceed 100)"
+
+  vocabularies:
+    qualification_levels: [iq, oq, pq]          # order: iq = 1, oq = 2, pq = 3
+    cycle_types: [initial, requalification, post_change]
+    object_types: [item, process, cleaning_procedure]
+    deviation_classifications: [critical, major, minor]
+    deviation_statuses: [open, closed]
+    calibration_results: [pass, fail]
+    validation_approaches: [traditional, continuous, hybrid]
+    hbel_bases: [pde, inactivation_justified]
+    sample_types: [swab, rinse]
+    clean_hold_ends: [use, reclean]
+    limit_sources: [calculated, recorded]
+
+  derived:
+    level: "iq = 1, oq = 2, pq = 3"
+    final_level: "of an item: pq if pq_required == true, otherwise oq"
+    pv_level: "of an item: oq if pq_required == true and pq_with_process_validation == true, otherwise final_level (A15 3.13, D21)"
+    active_stage: "a stage with superseded == false"
+    initial_cycle: "of an item: the active stages whose cycle_type == initial"
+    release_date: "of a stage: the earlier of report_approved_date and conditional_release_date that is not null; null if both are null"
+    qualified_on: >
+      qualified_on(item, d, L) is true exactly when (a) every level from iq up to L is in the covers of at least one stage of
+      initial_cycle(item), and (b) every stage of initial_cycle(item) whose covers contain at least one level <= L has
+      report_approved_date != null and report_approved_date <= d. A conditional release does not count. Stages covering only
+      levels above L, superseded stages and stages of requalification or post_change cycles are ignored (D20).
+      qualified_on(item, d) means qualified_on(item, d, final_level(item)).
+    in_gmp_use: "in_gmp_use(item) is true exactly when gmp_use_since != null and gmp_use_since <= evaluation_date"
+    first_commercial_release: >
+      of an item: the earliest released_on of the batches b of the processes p whose item_ids contain the item, counting only
+      batches with b.released_on != null and b.manufactured_on >= gmp_use_since of the item (batches made before the item was in
+      use did not use it), and not counting a batch released under an approved concurrent decision (D21, D30): b.ppq_batch == true
+      and p.concurrent_validation_approved_date != null and p.concurrent_validation_approved_date <= b.manufactured_on and
+      (p.validation_report_approved_date == null or b.released_on < p.validation_report_approved_date). A PPQ batch released
+      on or after the process validation report approval counts. null if no batch counts.
+    implemented: "a change is implemented when implementation_date != null and implementation_date <= evaluation_date"
+    routine_event: "a cleaning event with validation_run == false"
+
+  value_ranges:
+    date: "0001-01-01 to 9999-12-31 inclusive (proleptic Gregorian calendar). A date outside this range is not a valid date."
+    export_integers: "Integers in the export have the lower bounds stated in export_model and no upper bound."
+    date_arithmetic: >
+      "date + N calendar days" for interval checks: if the result would be after 9999-12-31, the outcome is invalid_input
+      (and due_dates is the empty list).
+
+  arithmetic: |
+    Applies to the cleaning limit module (A15-CM-01, A15-CM-02). Formulas are in conventions.company_methods (decision D12).
+    R1. Exact arithmetic. The normative definition is exact rational arithmetic (for example Python fractions.Fraction); no
+        intermediate result is rounded except by R2 where a formula says so. A decimal implementation is acceptable if every
+        operation is carried out with at least 100 significant digits, rounding mode ROUND_HALF_EVEN. Reason: inputs have at
+        most 15 digits (V11), so every value that is rounded or compared is a quotient with numerator below 10^50 and
+        denominator below 10^45 (the smallest F2 is about 10^-21, so a rounded limit has at most 23 decimals). Two such values
+        that differ, differ by a relative gap of at least about 10^-53 (difference at least 10^-45 / 10^45 = 10^-90, values below
+        10^37); a 100-digit computation has a relative error of about 10^-100, far below that gap, so decisions and rounded
+        outputs agree with the rational result. The test cases (N4) are a spot check of this, not a proof.
+    R2. round_down_3sf(v): for v == 0 the result is 0; for v > 0 let e be the integer with 10^e <= v < 10^(e+1);
+        q = 10^(e-2); the result is floor(v / q) * q. Examples: 0.0123456 -> 0.0123; 1234.5 -> 1230; 99.99 -> 99.9;
+        100 -> 100; 0.001 -> 0.001.
+    R3. Decimal strings in outputs: plain notation, no exponent, no sign, no leading zeros before the units digit, no trailing
+        zeros after the decimal point and no trailing decimal point (for example "0.0123", "1230", "99.9", "100", "0").
+    R4. A comparison "x <= limit" compares the exact value x with the reported (rounded) limit, as stated in the rule.
+        Equality is compliant.
+    R5. round_up_3sf(v): as R2 with ceiling instead of floor. Used only for the display of corrected results
+        (outputs.evaluated_results); never in a decision.
+    Double rounding (stated in D14): F2 is rounded (R2); F4 and F5 round again the product of the rounded F3 and the sample
+    area. No other rounded value feeds a formula.
+
+  company_methods:   # formulas NOT stated in any source in scope (see source/annex15_extract.md, "Formula check"); decision D12
+    CM-1:
+      status: "approved at gate 2 (D12 = A, Steven, 2026-12-17): company method, not regulation"
+      origin: "graphs/branch-3-annex15.md, gate 1 scope addition and candidate table (MACO from PDE x minimum next batch size / maximum next daily dose); industry practice; no official source in scope"
+      formulas:
+        F1: "maco_mg = pde_mg_per_day(previous_product) * min_batch_size_kg(next_product) * 1000000 / max_daily_dose_mg(next_product)   [mg; 1 kg = 1000000 mg]"
+        F2: "limit_ug_per_cm2 = round_down_3sf(maco_mg * 1000 / shared_surface_area_cm2)   [µg/cm2; 1 mg = 1000 µg; maco_mg exact]"
+        F3: "applied_ug_per_cm2 and limit_source: hbel_basis(previous_product) == pde: F2 with source calculated if recorded_limit_ug_per_cm2 == null or F2 <= recorded, otherwise recorded with source recorded; hbel_basis == inactivation_justified: recorded with source recorded, no applied limit if recorded == null"
+        F4: "swab_limit_ug = round_down_3sf(applied_ug_per_cm2 * sampled_area_cm2)   [µg per swab]"
+        F5: "rinse_limit_ug_per_ml = round_down_3sf(applied_ug_per_cm2 * sampled_area_cm2 / rinse_volume_ml)   [µg/mL]"
+        F6: "corrected = value * 100 / min(recovery_percent, 100), value = loq if below_loq == true, otherwise measured   [same unit as measured; exact, not rounded]"
+        F7: "corrected_loq = loq * 100 / min(recovery_percent, 100)   [exact]"
+        reported_maco: "maco_mg reported as round_down_3sf(F1) (output only; F2 uses the exact F1)"
+
+  validation: |
+    V1. Scope of validation. A requirement validates exactly the inputs it lists, and of a listed list of objects
+        (written "list of {a, b, c}", nested lists written "b: list of {...}") exactly the named fields of every element.
+        Unnamed fields, unlisted inputs and the rest of the export are ignored, even if they are malformed.
+        evaluation_date is validated only when it is listed in inputs.
+    V2. Types. boolean = JSON true/false only. integer = JSON integer (not boolean, not 8.0), within the stated range.
+        date = string YYYY-MM-DD that is a real calendar date within value_ranges.date. enum = exact, case-sensitive match.
+        non-empty string = a string of length >= 1 (whitespace is not trimmed).
+        An element of a list of objects that is not a JSON object -> invalid_input.
+        An element of a string list that is not a string -> invalid_input.
+    V3. Null. A missing key is null. null where "or null" is not written -> invalid_input. A list that is null -> invalid_input.
+    V4. Empty lists. Every list may be empty, except stages[].covers (at least one element).
+    V5. String lists are sets: duplicates are allowed and ignored; elements are compared exactly (case-sensitive, no trimming).
+        Elements of vocabulary lists must be in the vocabulary; other elements must satisfy their stated type; otherwise invalid_input.
+    V6. Keys of lists of objects (items[].item_id, instruments[].instrument_id, deviations[].deviation_id,
+        processes[].process_id, batches[].batch_id, changes[].change_id, products[].product_id,
+        cleaning_procedures[].procedure_id, cleaning_events[].event_id, equipment_trains[].train_id,
+        cleaning_limits[].limit_id, residue_results[].result_id) must be unique by exact comparison when the key field is
+        named; stages[].stage_id must be unique within its item; (object_type, object_id) must be unique within the impacts
+        of one change; the triple (train_id, previous_product, next_product) of cleaning_limits must be unique when all three
+        are named. Otherwise invalid_input.
+    V7. (not used in this register; kept free so the numbering matches branch 2)
+    V8. Company parameters are supplied separately from the export and have NO default.
+        An integer parameter that is present but not an integer within its range -> invalid_input.
+        A mapping parameter that is present but not a JSON object whose keys are non-empty strings and whose values are
+        integers within the stated range or null -> invalid_input.
+        Absent -> parameter_missing. A parameter key that is present with value null is treated as absent -> parameter_missing,
+        not invalid_input (Steven's decision of 2026-12-17, branch 2, reused).
+        A mapping parameter that lacks a key the rule needs (the rule names the needed keys) -> parameter_missing; a needed key
+        whose value is null counts as lacking. A key the rule does not need is ignored when its value is null (D33: not
+        invalid_input); a non-null value of such a key is validated by type as above and otherwise ignored.
+    V9. Dates against evaluation_date and against each other are checked by V12 and V13 only; no other date check applies
+        unless the rule states it.
+    V10. References. A reference field (marked "must exist in ...", or a product id) must resolve when the requirement names the
+        reference field and lists the referenced input (the referenced list with its key field named); an unresolved
+        reference -> invalid_input. deviations[].object_id and impacts[].object_id resolve in items, processes or
+        cleaning_procedures according to object_type; deviations[].stage_id resolves among the stages of the referenced item.
+        If the referenced list is not listed by the requirement the reference is not checked.
+    V11. decimal = JSON string matching ^(0|[1-9][0-9]{0,8})(\.[0-9]{1,6})?$ (at most 9 digits before and 6 after the point;
+        no sign, no exponent, no spaces). A JSON number -> invalid_input. "decimal > 0" additionally requires a value
+        greater than zero; "decimal >= 0" allows zero.
+    V12. (event) dates. When the requirement lists evaluation_date, every named (event) date that is not null must be
+        <= evaluation_date; otherwise invalid_input.
+    V13. Constraints written in export_model — "(order a <= b)", "not null exactly when <condition>", "not null only if
+        <condition>", "differs from <field>", "(order loq <= measured) when below_loq == false", "within an item, all stages of one
+        cycle_id have the same cycle_type" (cycle_id compared within one item only) — are checked when every
+        field involved is named; a violation -> invalid_input. "not null exactly when C" means: null when C is false and not
+        null when C is true.
+    V14. id string = non-empty string that does not contain the character "/" (used as separator in findings).
+    V15. stages[].covers must be contiguous in level order: one of [iq], [oq], [pq], [iq, oq], [oq, pq], [iq, oq, pq]
+        (as sets); otherwise invalid_input.
+    V16. When cycle_id, cycle_type and superseded are named: within an item, the active stages (superseded == false) with
+        cycle_type initial have at most one distinct cycle_id; otherwise invalid_input. Superseded stages are ignored, so an
+        initial qualification redone under a new cycle_id, with all stages of the old one superseded, is valid. cycle_id values
+        are compared within one item; equal cycle_ids of different items are unrelated.
+    V17. When pq_required, pq_with_process_validation, cycle_type, superseded and covers are named: an item with pq_required == true
+        and pq_with_process_validation == true must not have an active stage of the initial cycle (cycle_type == initial) whose
+        covers contain both oq and pq (its initial PQ is done with process validation, so it cannot also be combined with OQ);
+        otherwise invalid_input. Stages of requalification and post_change cycles may combine OQ and PQ (D29).
+
+  evaluation_order: |
+    E1. applies_if (not used in this version; same definition as branch 2: conditions validated with the same rules as E2,
+        including vocabulary membership of every list element, each input validated exactly once, then evaluated left to right).
+    E2. Validate every listed input (V1-V6, V10-V17); any error -> invalid_input; stop.
+        An input is validated exactly once, by exactly the same rules.
+    E3. Validate the company parameters (V8): any present and invalid -> invalid_input; then any absent, or any needed
+        mapping key lacking -> parameter_missing; stop.
+    E4. Apply the numbered rule steps after "E1-E3". A rule that inserts a step between E2 and E3 says so explicitly.
+
+  comparison: >
+    "At most P" means value <= P is compliant; "at least P" means value >= P is compliant. Equality is compliant.
+    Date comparisons: a date on the same day counts as "on or before" (<=). An interval is met on its due date.
+
+  register_keys:
+    gate_decisions: >
+      Informational only: the ids in conventions.decisions (decided at gate 2, 2026-12-17) that shaped this requirement.
+      Implement the requirement exactly as written (the decided option).
+    severity: "See conventions.severity."
+    form: "Informational classification (see forms). Behaviour is defined entirely by inputs, parameters, extra_outputs and rule."
+    interpretation: "Informational: explains a choice already written into the rule. Implement the rule."
+    implementation_note: "Non-executable requirements only; nothing to implement."
+
+  differences_from_branch_2: |
+    Deliberate differences from register/annex11_part11.yaml, so implementers do not carry branch 2 habits over:
+    B1. Interval requirements cover many objects: output due_dates (a list of {id, due_date}) instead of one due_date.
+    B2. Findings are ids of export objects, joined by "/" for compound findings (V14), instead of input paths.
+    B3. V7 (role references) is unused; references are checked by V10. V12-V16 are new.
+    B4. IC-06 works per object (each item, each process) with its own start of use, not per system.
+    B5. Company parameters may be mappings keyed by an export value (V8, mapping parameter); branch 2 had integers only.
+    B6. Decimal values are JSON strings (V11) and the cleaning limit module uses exact arithmetic (R1-R5).
+    B7. The export is a snapshot on evaluation_date (IC-01); dates of past events after evaluation_date are invalid (V12).
+
+  not_checked: |
+    Deliberate non-checks (gate 2 question G3): Steven confirms these are out of the executable scope, or asks for a check.
+    N1. Open critical deviations on a process at batch release (deviations with object_type process): batch disposition is a
+        QP/quality unit judgement on the batch record, not a validation status item.
+    N2. Pre-definition of the market release of validation batches, and validation batches manufactured before the
+        validation start (A15 5.14): PV-01 checks only the approval dates at release.
+    N3. Frequency of confirming manual cleaning effectiveness (A15 10.15, A15-CL-15): no export field; could become an
+        interval parameter.
+    N4. Maximum campaign duration in time (A15 10.9): only the number of batches is checked (A15-CL-04).
+    N5. Use of an item that is not part of any process (for example a utility) after a change requiring requalification:
+        A15-CC-08 sees use only through batches.
+    N6. How long a cleaning procedure may rely on verification instead of validation (A15 10.3): no limit in the text.
+    N7. Limits for cleaning agents and surrogate parameters (A15 10.6, 10.6.2), validation of test methods (A15 5.9, 9.x).
+    N8. Deviations raised during process validation at approval of the PPQ report (FDA-PV IV.C.4), the counterpart of
+        A15-QS-03 for processes: the export links deviations to processes but not to a validation run. Could become a check
+        once deviations carry a validation reference.
+    N9. Assessment of concurrently released lots after a negative PPQ finding, with corrective action (FDA-PV V): A15-PV-01
+        and A15-CC-03 check only the approval dates at release; the export has no PPQ findings or lot assessments.
+    N10. Investigation of results above a cleaning alert limit and of repeated excursions (HBEL-QA Q6): A15-CM-02 compares
+        results with the sample limit only; the export has no alert limits or investigations.
+    N11. Impact of a change on the control strategy (A15 P): A15-CC-01 sees impacts per validated object (items, processes,
+        cleaning procedures); an impact on the control strategy is not an export object.
+
+  forms:
+    interval:
+      description: >
+        A parameterised open norm ("appropriate frequency", "periodically") checked as a date interval per object: inputs include
+        evaluation_date, the output includes due_dates. Every such requirement has type open_norm_parameterised and form interval.
+      requirements: [A15-RQ-01, A15-OV-02]   # must equal the requirements with form: interval (checked in code)
+    company_method:
+      description: >
+        A calculation whose formula is not stated in any source in scope and is taken from conventions.company_methods
+        (decision D12). Every such requirement has type calculation_check and form company_method.
+      requirements: [A15-CM-01, A15-CM-02]   # must equal the requirements with form: company_method (checked in code)
+
+  company_parameters:   # NO default for any of them.
+    # origin (traceable to graphs/branch-3-annex15.md):
+    #   acceptance_criterion_3 = "Acceptance criteria", item 3 (requalification interval per equipment class, number of
+    #                            consecutive cleaning runs; the hold times of criterion 3 are export fields under D11 = B)
+    #   candidate_table        = "Executable candidates" table, row named in ref
+    #   added_by_analyst       = not in the graph; added in N2 to make an open norm concrete
+    requalification_interval_days_by_class: {type: "mapping of non-empty string to integer 1..36500", origin: acceptance_criterion_3, ref: "requalification interval per equipment class"}
+    cpv_review_interval_days:               {type: "integer 1..36500",  origin: candidate_table, ref: "Continued process verification row: 'last review is within the company interval'"}
+    min_cleaning_validation_runs:           {type: "integer 1..100",    origin: acceptance_criterion_3, ref: "number of consecutive cleaning runs, if the company sets one"}
+    min_recovery_percent:                   {type: "integer 1..100",    origin: added_by_analyst, ref: "makes 'recovery should be shown' (A15 10.12) concrete"}
+
+  interpretations:   # cross-cutting choices the text does not force; proposed for gate 2
+    IC-01: >
+      Snapshot. The export describes the state on evaluation_date: statuses (deviation open/closed) are read as of that date.
+      Dates of events after evaluation_date are invalid (V12); planned dates (gmp_use_since, commercial_since,
+      implementation_date, calibrations valid_until) may lie after it.
+    IC-02: >
+      An item that is missing from the export, or a reference that does not resolve, gives invalid_input ("export incomplete"),
+      not non_compliant (as branch 2, D8).
+    IC-03: >
+      The checks read the dates and statuses the export declares. Whether a protocol, report, risk assessment or justification
+      is adequate in content is QA's judgement (graph: out of scope), not checked by these rules.
+    IC-04: >
+      Company determinations are inputs, never decided by the rules: item_class, pq_required, pq_with_process_validation,
+      cycle_type, superseded, deviation classification, validated_products and validated_item_ids (including grouping,
+      A15 10.1, 10.10), revalidation_required per impact, hbel_basis, the PDE and every dose, batch size and area of the
+      cleaning limit module.
+    IC-05: "All intervals are in days, not calendar months (as branch 2, D8)."
+    IC-06: >
+      Without a previous requalification or review, an interval counts from the start of use: items[].gmp_use_since
+      (A15-RQ-01) or processes[].commercial_since (A15-OV-02). A previous event dated before that start still counts as the base.
+      Objects not yet in use are not evaluated.
+    IC-07: >
+      Qualification levels iq < oq < pq. A combined document (A15 2.5, 3.10, 3.13) is one stage whose covers lists several
+      levels; it needs no release between the levels it combines. A conditional release (A15 2.10) allows the next stage to
+      start but never counts as qualification for use (derived.qualified_on).
+    IC-08: >
+      Cleaning limit formulas are a company method (conventions.company_methods CM-1, decision D12): no source in scope
+      states them. The register implements them so the arithmetic is checked, and labels every such result as company method.
+    IC-09: >
+      Batch size and daily dose of the next product are masses on the same basis (both finished product or both active
+      substance), in kg and mg/day. For products not dosed daily (for example a mAb every 2 weeks), max_daily_dose_mg is the
+      highest dose given on one day of administration (gate 2 question Q1, decided by Steven on 2026-12-17). The rules do
+      not convert units or dosing intervals.
+    IC-10: >
+      Results below the limit of quantitation are compared at the LOQ (F6, D28); a corrected LOQ above the sample limit is a
+      finding, because the method cannot show compliance (A15 9.1).
+    IC-11: >
+      The cumulative effect of several items in the equipment train (A15 10.6) is taken into account through
+      shared_surface_area_cm2, the total product contact surface shared by the two products of a limit.
+    IC-12: >
+      Qualification cycles (D20). Each stage belongs to a cycle: the initial qualification, a periodic requalification or a
+      requalification after a change. The order of stages (A15-QS-01) is checked within a cycle; qualification for first use
+      (A15-QS-04, A15-PV-02) is judged on the initial cycle; requalification is followed by A15-RQ-01 and A15-CC-08.
+    IC-13: >
+      Change impacts are assessed per affected object (D7): each impact states whether that item, process or cleaning procedure
+      needs requalification or revalidation, and records its own approval date.
+    IC-14: >
+      Authoritative dates (QA round 2, N12). items[].last_requalification_date is the authoritative date of the last
+      requalification or periodic evaluation for A15-RQ-01; the stages of requalification cycles are not read by A15-RQ-01.
+      changes[].impacts[].revalidation_approved_date is authoritative for A15-CC-08 (and CC-03, CC-04); the stages of the
+      post_change cycle are not read there. The export is responsible for consistency (decision D5, D22).
+
+  decisions:   # D1-D28 decided at gate 2, D29-D31 decided after N3, D33-D35 decided after N5/N6 (graphs/branch-3-gate2.md, sections Decision); D32 open (status open: recommendation and current behaviour, not decided). chosen = the decided option, implemented by the rules. affects = requirements carrying the id in gate_decisions = ids named in effect (checked in code)
+    D1:
+      question: "Qualification sequence: may a stage start before the previous level is released?"
+      options: "A only with a combined document or an approved conditional release (A15 2.5, 2.10, 3.10, 3.13) · B never, strict order of separate documents · C order is a recommendation only"
+      chosen: "A only with a combined document or an approved conditional release (A15 2.5, 2.10, 3.10, 3.13)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-QS-01 accepts combined stages (covers with several levels) and a conditional_release_date on or before the start of the next stage."
+      affects: [A15-QS-01]
+    D2:
+      question: "Final qualification level: is PQ required for every item?"
+      options: "A PQ unless the company marks the item pq_required == false (OQ is then final) · B PQ always"
+      chosen: "A PQ unless the company marks the item pq_required == false (OQ is then final)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "derived.final_level uses pq_required; A15-QS-04 and A15-PV-02 use it."
+      affects: [A15-QS-04, A15-PV-02]
+    D3:
+      question: "Which open deviations block GMP use of a qualified item?"
+      options: "A open critical only (graph) · B open critical or major · C any open deviation"
+      chosen: "A open critical only (graph)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-QS-05 flags open deviations with classification critical."
+      affects: [A15-QS-05]
+    D4:
+      question: "Deviations raised during a qualification stage at report approval"
+      options: "C critical deviations closed by report approval; major and minor closed or justified in the report · A any deviation closed or justified · B every deviation closed"
+      chosen: "C critical deviations closed by report approval; major and minor closed or justified in the report"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-QS-03 requires closure of critical deviations and accepts justified_in_report for major and minor ones."
+      affects: [A15-QS-03]
+    D5:
+      question: "Requalification: what resets the interval, and which base without a previous one?"
+      options: "A a requalification or a documented periodic evaluation (A15 4.1 'evaluated'); base gmp_use_since; last_requalification_date is authoritative (IC-14) · B only a requalification with re-testing · C derive the date from the latest approved report of an active requalification cycle"
+      chosen: "A a requalification or a documented periodic evaluation (A15 4.1 'evaluated'); base gmp_use_since; last_requalification_date is authoritative (IC-14)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-RQ-01 uses last_requalification_date (requalification or periodic evaluation), otherwise gmp_use_since."
+      affects: [A15-RQ-01]
+    D6:
+      question: "Change approval: who approves, and before implementation?"
+      options: "A assessment and approval by the responsible persons (A15 11.4, 11.5) before implementation for every change; quality unit approval additionally before implementation of procedure changes (211.100(a)) · B quality unit approval before implementation for every change · C approval required only before close-out"
+      chosen: "A assessment and approval by the responsible persons (A15 11.4, 11.5) before implementation for every change; quality unit approval additionally before implementation of procedure changes (211.100(a))"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CC-01 and A15-CC-02 apply to every implemented change (change_approval_date); A15-CC-09 requires quality_unit_approval_date for changes with procedure_change == true. A planned change to the process counts as a procedure change and is marked procedure_change == true (D35, 2026-12-18; no rule change)."
+      affects: [A15-CC-01, A15-CC-02, A15-CC-09]
+    D7:
+      question: "Is the need for requalification/revalidation recorded per affected object or once per change?"
+      options: "A per affected object (changes[].impacts, each with its own approval date) · B one boolean per change applying to every affected object"
+      chosen: "A per affected object (changes[].impacts, each with its own approval date)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CC-01 requires a conclusion per impact; A15-CC-03 (processes), A15-CC-04 (cleaning procedures) and A15-CC-08 (items) read the impact of their object type."
+      affects: [A15-CC-01, A15-CC-03, A15-CC-04, A15-CC-08]
+    D8:
+      question: "Concurrent validation: by when must the decision be approved for a batch released before the validation report?"
+      options: "A on or before manufactured_on of the batch (pre-defined, A15 5.14, FDA-PV V) · B on or before validation_start_date · C on or before released_on · D no concurrent release"
+      chosen: "A on or before manufactured_on of the batch (pre-defined, A15 5.14, FDA-PV V)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-PV-01 accepts a PPQ batch released before the report only if concurrent_validation_approved_date <= manufactured_on."
+      affects: [A15-PV-01]
+    D9:
+      question: "Continued process verification plan: required by when?"
+      options: "A plan approved on or before evaluation_date is mandatory; approval after commercial_since is a recommendation finding (mixed) · B plan approved on or before commercial_since, mandatory · C plan at any time, no timeliness finding"
+      chosen: "A plan approved on or before evaluation_date is mandatory; approval after commercial_since is a recommendation finding (mixed)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-OV-01 is mixed: no plan -> mandatory finding; plan approved after commercial_since -> recommendation finding. A15-OV-02 counts the review interval from the last review, else commercial_since."
+      affects: [A15-OV-01, A15-OV-02]
+    D10:
+      question: "Instruments used in qualification: what counts as 'in calibration'?"
+      options: "B one calibration with as-left pass covering the whole execution period, and no as-found fail without impact assessment among the calibrations after the start up to and including the first one after the end · A coverage only · C contiguous calibrations together covering the period"
+      chosen: "B one calibration with as-left pass covering the whole execution period, and no as-found fail without impact assessment among the calibrations after the start up to and including the first one after the end"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-QS-06: coverage by an as-left pass; doubt by an as-found fail without impact assessment among the calibrations after the start, up to and including the first one after the end."
+      affects: [A15-QS-06]
+    D11:
+      question: "Validated hold times and campaign length of a cleaning procedure: company parameters or export fields?"
+      options: "B fields of cleaning_procedures in the export, taken from the cleaning validation report · A company parameters per procedure (graph acceptance criterion 3)"
+      chosen: "B fields of cleaning_procedures in the export, taken from the cleaning validation report"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CL-02, A15-CL-03, A15-CL-04 read validated_max_dirty_hold_minutes, validated_max_clean_hold_minutes and validated_max_campaign_batches; a value not established (null) is a finding. Needs graph amendment G2."
+      affects: [A15-CL-02, A15-CL-03, A15-CL-04]
+    D12:
+      question: "Cleaning limit formulas: no source in scope states a MACO or per-area/per-sample formula. Implement them as a company method?"
+      options: "A executable as company method CM-1 (F1-F7), labelled as such in every report · B not executable: the company supplies its limits; only measured results are compared with the recorded limit · C drop the module"
+      chosen: "A executable as company method CM-1 (F1-F7), labelled as such in every report"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CM-01 and A15-CM-02 implement conventions.company_methods CM-1. Under B they become one comparison against recorded_limit_ug_per_cm2."
+      affects: [A15-CM-01, A15-CM-02]
+    D13:
+      question: "Recovery correction of a residue result"
+      options: "A divide by recovery, recovery above 100 % counted as 100 % (F6) · B divide by recovery, uncapped · C no correction"
+      chosen: "A divide by recovery, recovery above 100 % counted as 100 % (F6)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CM-02 uses F6 and F7."
+      affects: [A15-CM-02]
+    D14:
+      question: "Rounding of cleaning limits"
+      options: "A F2 rounded down to 3 significant figures, then F4/F5 rounded down again (double rounding), decisions against the rounded sample limit, results exact (R1-R5) · B decisions on exact limits, rounding only for display · C number of significant figures as company parameter"
+      chosen: "A F2 rounded down to 3 significant figures, then F4/F5 rounded down again (double rounding), decisions against the rounded sample limit, results exact (R1-R5)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "conventions.arithmetic R2-R5; A15-CM-01 and A15-CM-02."
+      affects: [A15-CM-01, A15-CM-02]
+    D15:
+      question: "Representation of decimal inputs"
+      options: "A JSON strings with at most 9 + 6 digits (V11), JSON numbers invalid · B JSON numbers"
+      chosen: "A JSON strings with at most 9 + 6 digits (V11), JSON numbers invalid"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "V11; every decimal field of products, cleaning_limits and residue_results, read by A15-CM-01, A15-CM-02 and A15-CL-06."
+      affects: [A15-CM-01, A15-CM-02, A15-CL-06]
+    D16:
+      question: "When is a cleaning limit set complete after a product is added to a shared train?"
+      options: "A a limit exists for every ordered pair of distinct products on the train (pair-wise method) · B a single worst-case limit per train"
+      chosen: "A a limit exists for every ordered pair of distinct products on the train (pair-wise method)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CM-03 checks pair coverage."
+      affects: [A15-CM-03]
+    D17:
+      question: "Macromolecules and peptides inactivated by cleaning (A15 10.6.1, HBEL 5.3)"
+      options: "A hbel_basis inactivation_justified: no PDE calculation, but a recorded company limit is required; without it the limit and every result against it are findings · B a PDE-based limit is always required"
+      chosen: "A hbel_basis inactivation_justified: no PDE calculation, but a recorded company limit is required; without it the limit and every result against it are findings"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CM-01 flags inactivation_justified limits without recorded_limit_ug_per_cm2; A15-CM-02 compares their results with the recorded limit and flags results without an applied limit."
+      affects: [A15-CM-01, A15-CM-02]
+    D18:
+      question: "Cleaning events of the validation itself"
+      options: "A excluded from the routine cleaning checks (validation_run == true) · B included"
+      chosen: "A excluded from the routine cleaning checks (validation_run == true)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CL-01, A15-CL-02, A15-CL-03, A15-CL-04 and A15-CC-04 evaluate routine events only."
+      affects: [A15-CL-01, A15-CL-02, A15-CL-03, A15-CL-04, A15-CC-04]
+    D19:
+      question: "Severity: which executable checks report non-compliance, and which only a recommendation (as branch 2, D2 = B)?"
+      options: "B interpretations, the cleaning limit module and analyst-added parameters as recommendation (A15-QS-05, A15-QS-06, A15-CL-06, A15-CM-01, A15-CM-02, A15-CM-03), A15-OV-01 mixed, all others mandatory with the reasons in conventions.severity S5 · A every executable requirement mandatory · C every executable requirement recommendation · D as B, but the cleaning limit module mandatory once Steven approves CM-1 as the company's SOP"
+      chosen: "B interpretations, the cleaning limit module and analyst-added parameters as recommendation (A15-QS-05, A15-QS-06, A15-CL-06, A15-CM-01, A15-CM-02, A15-CM-03), A15-OV-01 mixed, all others mandatory with the reasons in conventions.severity S5"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "conventions.severity. Recommendation: A15-QS-05, A15-QS-06, A15-CL-06, A15-CM-01, A15-CM-02, A15-CM-03; mixed: A15-OV-01. The two protocol-before-execution checks (decisions protocol_before_execution and validation_protocol_before_start) stay mandatory under A, B and D: A15 2.2, 2.4, 2.8 and 5.21 require approved protocols with pre-defined criteria; they do not rest on FDA guidance alone."
+      affects: [A15-QS-05, A15-QS-06, A15-CL-06, A15-CM-01, A15-CM-02, A15-CM-03, A15-OV-01]
+    D20:
+      question: "Qualification cycles: how are requalification, post-change and repeated stages separated from the initial qualification?"
+      options: "A stages carry cycle_id, cycle_type and superseded; order checked within a cycle; the initial cycle must be complete, requalification and post_change cycles may be partial (a level no active stage of the cycle covers counts as satisfied); qualification for first use judged on the initial cycle · B as A, but every cycle complete (requalification repeats IQ) · C qualification judged on the latest complete cycle · D no cycles (v0.1.0)"
+      chosen: "A stages carry cycle_id, cycle_type and superseded; order checked within a cycle; the initial cycle must be complete, requalification and post_change cycles may be partial (a level no active stage of the cycle covers counts as satisfied); qualification for first use judged on the initial cycle"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-QS-01 compares only active stages of the same cycle and allows partial requalification and post_change cycles; derived.qualified_on, used by A15-QS-04 and A15-PV-02, reads the active stages of the initial cycle."
+      affects: [A15-QS-01, A15-QS-04, A15-PV-02]
+    D21:
+      question: "PQ performed together with process validation (A15 3.13): what must be complete when process validation starts?"
+      options: "A item flag pq_with_process_validation: such items need IQ and OQ at validation start and at gmp_use_since, and PQ by the first commercial release, where a PPQ batch released under an approved concurrent decision does not count as that release; after a change, their PPQ batches are compared with the requalification approval at release, except PPQ batches released under an approved concurrent decision · B as A, but a concurrent release counts as the first commercial release (PQ with PPQ excludes concurrent release) · C PQ always approved before process validation and before GMP use (no flag)"
+      chosen: "A item flag pq_with_process_validation: such items need IQ and OQ at validation start and at gmp_use_since, and PQ by the first commercial release, where a PPQ batch released under an approved concurrent decision does not count as that release; after a change, their PPQ batches are compared with the requalification approval at release, except PPQ batches released under an approved concurrent decision"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-PV-02 uses derived.pv_level; A15-QS-04 checks pv_level at gmp_use_since and final_level at first_commercial_release (batches made on or after gmp_use_since, concurrent PPQ releases excluded); A15-CC-08 compares PPQ batches of such items at released_on instead of manufactured_on and skips those released under an approved concurrent decision."
+      affects: [A15-PV-02, A15-QS-04, A15-CC-08]
+    D22:
+      question: "Requalification of an item after a change: approved before what?"
+      options: "A before the first batch manufactured with the item on or after implementation (impact approval date authoritative, IC-14) · B before the implementation date · C not checked"
+      chosen: "A before the first batch manufactured with the item on or after implementation (impact approval date authoritative, IC-14)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CC-08 compares the item impact's revalidation_approved_date with manufactured_on of batches of processes using the item."
+      affects: [A15-CC-08]
+    D23:
+      question: "May revalidation batches after a change be released concurrently (before the revalidation is approved)?"
+      options: "A yes, with the logic of A15-PV-01: a PPQ batch whose impact has concurrent_validation_approved_date on or before manufactured_on · B no"
+      chosen: "A yes, with the logic of A15-PV-01: a PPQ batch whose impact has concurrent_validation_approved_date on or before manufactured_on"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CC-03 step 3."
+      affects: [A15-CC-03]
+    D24:
+      question: "Clean hold time exceeded and the equipment cleaned again (not used): finding or not?"
+      options: "A only use after an exceeded clean hold is a finding; re-cleaning is the control · B any exceeded clean hold is a finding"
+      chosen: "A only use after an exceeded clean hold is a finding; re-cleaning is the control"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CL-03 evaluates events with clean_hold_ended_by == use."
+      affects: [A15-CL-03]
+    D25:
+      question: "Cleaning verification instead of validation (A15 10.3); equipment scope of the validation"
+      options: "A an event is acceptable when the procedure is validated for the product and the item, or the cleaning was verified analytically · B validation required, verification not accepted"
+      chosen: "A an event is acceptable when the procedure is validated for the product and the item, or the cleaning was verified analytically"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CL-01 accepts cleaning_verified == true and checks validated_item_ids; A15-CC-04 accepts verified cleanings after a change."
+      affects: [A15-CL-01, A15-CC-04]
+    D26:
+      question: "No recorded limit for a PDE-based product pair"
+      options: "A finding in A15-CM-01; A15-CM-02 applies the calculated limit F2 and reports limit_source calculated · B no finding, F2 is the limit · C results not evaluated"
+      chosen: "A finding in A15-CM-01; A15-CM-02 applies the calculated limit F2 and reports limit_source calculated"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CM-01 step 4; A15-CM-02 step 3 through F3."
+      affects: [A15-CM-01, A15-CM-02]
+    D27:
+      question: "Where do PDE, batch size and daily dose live?"
+      options: "A once per product in a products table (consistency by construction) · B per limit record, with a consistency check"
+      chosen: "A once per product in a products table (consistency by construction)"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CM-01 and A15-CM-02 read products[]; A15-CM-03 resolves product ids."
+      affects: [A15-CM-01, A15-CM-02, A15-CM-03]
+    D28:
+      question: "Residue results below the limit of quantitation"
+      options: "A compared at the LOQ (corrected for recovery); a corrected LOQ above the sample limit is a finding · B below LOQ counts as zero · C the company reports a value for comparison (v0.1.0)"
+      chosen: "A compared at the LOQ (corrected for recovery); a corrected LOQ above the sample limit is a finding"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CM-02 uses F6 and F7."
+      affects: [A15-CM-02]
+    D29:
+      question: "Does V17 (no combined OQ+PQ stage for an item whose PQ is done with process validation) apply to every cycle?"
+      options: "A only to the initial cycle; requalification and post_change cycles may combine OQ and PQ in one stage · B to every cycle (v0.4.0)"
+      chosen: "A only to the initial cycle; requalification and post_change cycles may combine OQ and PQ in one stage"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "conventions.validation V17 reads cycle_type; affects the validation of A15-QS-04 and A15-PV-02."
+      affects: [A15-QS-04, A15-PV-02]
+    D30:
+      question: "Which PPQ batches does first_commercial_release exclude?"
+      options: "A only PPQ batches released under an approved concurrent decision, that is released before the process validation report approval; PPQ batches released after the report count · B every PPQ batch with an approved concurrent decision (v0.4.0)"
+      chosen: "A only PPQ batches released under an approved concurrent decision, that is released before the process validation report approval; PPQ batches released after the report count"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "derived.first_commercial_release adds the condition released_on < validation_report_approved_date; A15-QS-04 reads processes[].validation_report_approved_date."
+      affects: [A15-QS-04]
+    D31:
+      question: "In A15-CC-08, which concurrent decision lets a PPQ batch of an item with PQ done in process validation be skipped?"
+      options: "A only a concurrent decision on a process impact of the same change · B also the process-level concurrent_validation_approved_date"
+      chosen: "A only a concurrent decision on a process impact of the same change"
+      date: "2026-12-17"
+      decided_by: Steven
+      effect: "A15-CC-08 step 3 unchanged (confirmed)."
+      affects: [A15-CC-08]
+    D32:
+      question: "Order of conditional_release_date relative to the execution and report dates of the same stage (V13)"
+      options: "A not null only if execution_start_date is not null; (order execution_start_date <= conditional_release_date); (order conditional_release_date <= report_approved_date) · B (order execution_end_date <= conditional_release_date) and (order conditional_release_date <= report_approved_date) · C no order constraint"
+      recommendation: A
+      current: C
+      status: open
+      effect: "Under A or B, V13 gains the constraints for the stages read by A15-QS-01; until decided no constraint applies (C)."
+      affects: [A15-QS-01]
+    D33:
+      question: "V8: in a mapping parameter, a key the rule does not need has the value null. Is that invalid input?"
+      options: "A ignore it (a needed key with null still counts as lacking -> parameter_missing) · B invalid_input"
+      chosen: "A ignore it (a needed key with null still counts as lacking -> parameter_missing)"
+      date: "2026-12-18"
+      decided_by: Steven
+      effect: "conventions.validation V8 allows null values in a mapping parameter and ignores them for keys the rule does not need; affects the validation of requalification_interval_days_by_class in A15-RQ-01."
+      affects: [A15-RQ-01]
+    D34:
+      question: "A15-PV-03 (protocol approved before process validation starts): mandatory, although A15 5.21 only says a protocol should be prepared and the FDA sentence is a recommendation?"
+      options: "A mandatory, with A15 2.2 and A15 2.7 added to the source and the reading stated in the interpretation · B recommendation (D19)"
+      chosen: "A mandatory, with A15 2.2 and A15 2.7 added to the source and the reading stated in the interpretation"
+      date: "2026-12-18"
+      decided_by: Steven
+      effect: "A15-PV-03 cites A15 2.2 and A15 2.7 and explains the mandatory reading; rule and severity unchanged."
+      affects: [A15-PV-03]
+    D35:
+      question: "FDA-PV IV.D requires quality unit approval before implementation of a planned process change; D6 limits quality unit approval to procedure changes. How do they fit?"
+      options: "A keep D6; a planned change to the process counts as a change to production and process control procedures (211.100(a)) and is marked procedure_change = true · B widen A15-CC-09 to every change with a process impact"
+      chosen: "A keep D6; a planned change to the process counts as a change to production and process control procedures (211.100(a)) and is marked procedure_change = true"
+      date: "2026-12-18"
+      decided_by: Steven
+      effect: "export_model.changes[].procedure_change and the interpretation of A15-CC-09 state it; rule unchanged."
+      affects: [A15-CC-09]
+
+requirements:
+
+  # ===================== Scope and definitions =====================
+
+  - id: A15-SC-01
+    title: "Scope: qualification of facilities, equipment, utilities and systems, and validation of processes, over the life cycle"
+    source: {paragraph: "A15 P; A15 5.1; A15 5.2; A15 5.2.1; A15 5.15; A15 5.25; A15 5.28; FDA-PV II.B"}
+    type: scope
+    executable: false
+    implementation_note: >
+      Which facilities, equipment, utilities, systems and processes are in scope is recorded in the export (items, processes).
+      Computerised systems: branch 2 (Annex 11). Investigational products (A15 5.15, Annex 13) are out of scope of this branch.
+
+  - id: A15-SC-02
+    title: "Scope and extent of qualification and validation follow a justified, documented risk assessment; no retrospective validation"
+    source: {paragraph: "A15 G"}
+    type: open_norm
+    executable: false
+    implementation_note: "Company risk assessment. Its outcomes enter as inputs (IC-04)."
+
+  - id: A15-SC-03
+    title: "Definitions used by this register"
+    source: {paragraph: "A15 GL-bracketing-approach; A15 GL-change-control; A15 GL-cleaning-validation; A15 GL-cleaning-verification; A15 GL-concurrent-validation; A15 GL-continuous-process-verification; A15 GL-control-strategy; A15 GL-critical-process-parameter; A15 GL-critical-quality-attribute; A15 GL-design-qualification; A15 GL-design-space; A15 GL-installation-qualification; A15 GL-knowledge-management; A15 GL-lifecycle; A15 GL-ongoing-process-verification; A15 GL-operational-qualification; A15 GL-performance-qualification; A15 GL-process-validation; A15 GL-product-realisation; A15 GL-prospective-validation; A15 GL-quality-by-design; A15 GL-quality-risk-management; A15 GL-simulated-agents; A15 GL-state-of-control; A15 GL-traditional-approach; A15 GL-worst-case; A15 GL-user-requirements-specification; HBEL 4.1"}
+    type: definition
+    executable: false
+    implementation_note: >
+      Definitions. Mapped onto the export: installation, operational and performance qualification = vocabularies.qualification_levels
+      iq, oq, pq; concurrent validation = processes[].concurrent_validation_approved_date; ongoing (continued) process verification
+      = cpv_plan_approved_date and last_cpv_review_date; cleaning validation = cleaning_procedures; PDE = products[].pde_mg_per_day.
+
+  - id: A15-SC-04
+    title: "Health-based exposure limits: scope and derivation from all available data"
+    source: {paragraph: "HBEL ES; HBEL 2"}
+    type: scope
+    executable: false
+    implementation_note: "The PDE is derived by a toxicologist and supplied as input; never computed here (graph: out of scope)."
+
+  # ===================== Organising and planning (A15 1) =====================
+
+  - id: A15-OP-01
+    title: "Qualification and validation are planned over the life cycle"
+    source: {paragraph: "A15 1.1"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Planning documents are QMS items; not in the export."
+
+  - id: A15-OP-02
+    title: "Qualification and validation are performed by trained personnel following approved procedures"
+    source: {paragraph: "A15 1.2"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Training records are a QMS item; a later branch could compare executors with training records."
+
+  - id: A15-OP-03
+    title: "Reporting lines and appropriate quality oversight"
+    source: {paragraph: "A15 1.3"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Appropriate quality oversight' is an open norm. Organisational."
+
+  - id: A15-OP-04
+    title: "A validation master plan or equivalent defines the key elements of the programme"
+    source: {paragraph: "A15 1.4"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Existence of a VMP is a document check by QA."
+
+  - id: A15-OP-05
+    title: "Minimum content of the validation master plan (i)-(vii)"
+    source: {paragraph: "A15 1.5"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Content review by QA. Item (iii), the qualification and validation status, is what the export represents."
+
+  - id: A15-OP-06
+    title: "Separate validation plans for large or complex projects"
+    source: {paragraph: "A15 1.6"}
+    type: open_norm
+    executable: false
+    implementation_note: "'May enhance clarity': company choice."
+
+  - id: A15-OP-07
+    title: "Quality risk management for qualification and validation; risk assessments repeated as knowledge grows"
+    source: {paragraph: "A15 1.7"}
+    type: open_norm
+    executable: false
+    implementation_note: "Company risk process (ICH Q9)."
+
+  - id: A15-OP-08
+    title: "Checks ensure the integrity of all data obtained in qualification and validation"
+    source: {paragraph: "A15 1.8"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Appropriate checks' is an open norm; data integrity of the systems used: branch 2."
+
+  # ===================== Documentation (A15 2) =====================
+
+  - id: A15-DO-01
+    title: "Good documentation practice supports knowledge management"
+    source: {paragraph: "A15 2.1"}
+    type: process_requirement
+    executable: false
+    implementation_note: "General documentation practice (EudraLex Part I Chapter 4)."
+
+  - id: A15-DO-02
+    title: "Qualification and validation documents are approved and authorised by appropriate personnel"
+    source: {paragraph: "A15 2.2"}
+    type: process_requirement
+    executable: false
+    implementation_note: >
+      Who is 'appropriate' is defined in the company quality system. The approval dates of protocols and reports are checked by
+      A15-QS-02, A15-QS-04 and A15-PV-03; the signatories are not in the export.
+
+  - id: A15-DO-03
+    title: "Relationships between documents in complex projects are defined"
+    source: {paragraph: "A15 2.3"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Document structure; QA review."
+
+  - id: A15-DO-04
+    title: "Protocols define critical systems, attributes, parameters and acceptance criteria"
+    source: {paragraph: "A15 2.4"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Protocol content is out of scope (graph). Protocol approval before execution: A15-QS-02."
+
+  - id: A15-DO-05
+    title: "Qualification documents may be combined where appropriate"
+    source: {paragraph: "A15 2.5"}
+    type: open_norm
+    executable: false
+    implementation_note: "Permission, not an obligation. Represented by stages[].covers with several levels (IC-07, used by A15-QS-01)."
+
+  - id: A15-DO-06
+    title: "Third-party protocols are checked for suitability by site personnel before approval"
+    source: {paragraph: "A15 2.6"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Review of vendor documentation; not in the export."
+
+  - id: A15-DO-07
+    title: "Significant changes to an approved protocol during execution are documented as deviations and justified"
+    source: {paragraph: "A15 2.7"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Whether a change is significant is QA's judgement."
+
+  - id: A15-DO-08
+    title: "Failed results are recorded as deviations and fully investigated"
+    source: {paragraph: "A15 2.8"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Investigation content is QA's judgement. The status of such deviations at report approval: A15-QS-03."
+
+  - id: A15-DO-09
+    title: "Results are summarised against acceptance criteria; later changes to criteria are justified"
+    source: {paragraph: "A15 2.9"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Report content; QA review."
+
+  # ===================== Qualification stages (A15 3) =====================
+
+  - id: A15-QS-01
+    title: "A qualification stage starts only after the lower levels of its cycle are released (or combined in the same document)"
+    source: {paragraph: "A15 3.8; A15 3.10; A15 3.13; A15 2.10"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D1, D20, D32]
+    decision: qualification_sequence
+    inputs:
+      items: "list of {item_id, stages: list of {stage_id, cycle_id, cycle_type, superseded, covers, execution_start_date, execution_end_date, report_approved_date, conditional_release_date}}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. S = all active stages (superseded == false) of all items with execution_start_date != null. S is empty -> not_applicable.
+      3. For each stage s in S, of item i: m = the lowest level in s.covers. For each level k with level(k) < level(m):
+         P = the active stages of item i with the same cycle_id as s, other than s, whose covers contain k.
+         If P is empty and s.cycle_type == initial, "item_id/stage_id" of s is a finding. If P is empty and s.cycle_type is
+         requalification or post_change, level k counts as satisfied (partial cycle, D20).
+         If P is not empty and any stage t in P has release_date(t) == null or release_date(t) > s.execution_start_date,
+         "item_id/stage_id" of s is a finding. Each stage gives at most one finding.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      "Normally follows" (A15 3.10, 3.13) is read as a required order with two exceptions the text names: a combined document
+      (IC-07) and a formal conditional release (A15 2.10). The order is checked within one qualification cycle (IC-12, D20);
+      superseded or cancelled stages neither need a release nor block a later cycle. Requalification and post-change cycles
+      often repeat only OQ or PQ; a level they do not repeat is not required in that cycle (partial cycle, D20). The order of a
+      conditional release relative to the stage's own dates is open (D32).
+
+  - id: A15-QS-02
+    title: "A qualification stage is executed only under a protocol approved on or before its start"
+    source: {paragraph: "A15 2.2; A15 2.4; FDA-PV IV.C.1"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    decision: protocol_before_execution
+    inputs:
+      items: "list of {item_id, stages: list of {stage_id, protocol_approved_date, execution_start_date}}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. S = all stages with execution_start_date != null (superseded stages included: they were executed). S is empty -> not_applicable.
+      3. findings = "item_id/stage_id" of every stage in S with protocol_approved_date == null or
+         protocol_approved_date > execution_start_date.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Annex 15 requires approved protocols with pre-defined acceptance criteria (2.2, 2.4; 2.8 'pre-defined'); the FDA guidance
+      (IV.C.1) requires quality unit approval of the qualification plan. Approval on the day of the start is compliant.
+
+  - id: A15-QS-03
+    title: "Deviations raised in a qualification stage are resolved when its report is approved (critical ones closed)"
+    source: {paragraph: "A15 2.8; A15 2.10"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D4]
+    decision: stage_deviations_resolved
+    inputs:
+      items: "list of {item_id, stages: list of {stage_id, report_approved_date}}"
+      deviations: "list of {deviation_id, object_type, object_id, stage_id, classification, status, closed_date, justified_in_report}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. D = deviations with object_type == item and stage_id != null whose stage has report_approved_date != null.
+         D is empty -> not_applicable.
+      3. A deviation d in D is closed in time when d.status == closed and d.closed_date <= report_approved_date of its stage.
+      4. findings = "item_id/stage_id/deviation_id" of every d in D with classification == critical that is not closed in time,
+         and of every d in D with classification major or minor that is neither closed in time nor justified_in_report == true.
+      5. findings empty -> compliant; otherwise non_compliant.
+
+  - id: A15-QS-04
+    title: "An item is qualified to its final level (initial cycle) before GMP use, or before first commercial release when PQ is done with process validation"
+    source: {paragraph: "A15 3.8; A15 3.13; A15 7.1; A15 8.1; FDA-PV IV.C.1"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D2, D20, D21, D29, D30]
+    decision: qualified_before_use
+    inputs:
+      items: "list of {item_id, gmp_use_since, pq_required, pq_with_process_validation, stages: list of {stage_id, cycle_id, cycle_type, superseded, covers, report_approved_date}}"
+      processes: "list of {process_id, item_ids, validation_report_approved_date, concurrent_validation_approved_date}"
+      batches: "list of {batch_id, process_id, manufactured_on, released_on, ppq_batch}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. U = items with in_gmp_use. U is empty -> not_applicable.
+      3. For each item i in U: "item_id" is a finding when qualified_on(i, i.gmp_use_since, pv_level(i)) == false.
+      4. For each item i in U with pv_level(i) != final_level(i) and first_commercial_release(i) != null: "item_id" is a finding
+         when qualified_on(i, first_commercial_release(i)) == false. Each item gives at most one finding.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Packaging equipment (A15 7.1) and utilities (A15 8.1) are items like any other. A conditional release does not make an
+      item qualified (IC-07). Only the initial cycle counts for first use (IC-12, D20). When PQ is performed together with
+      process validation (A15 3.13, D21), the PPQ batches are the first GMP use: IQ and OQ are required at gmp_use_since and the
+      PQ report by the first commercial release. Batches made before gmp_use_since, and PPQ batches released under an approved
+      concurrent decision before the process validation report approval (accepted by A15-PV-01), do not count as that first
+      commercial release (D21, D30).
+
+  - id: A15-QS-05
+    title: "No item in GMP use has an open critical deviation"
+    source: {paragraph: "A15 2.8; A15 2.10"}
+    type: status_check
+    executable: true
+    severity: recommendation
+    gate_decisions: [D3, D19]
+    decision: no_open_critical_deviation
+    inputs:
+      items: "list of {item_id, gmp_use_since}"
+      deviations: "list of {deviation_id, object_type, object_id, classification, status}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. U = items with in_gmp_use. U is empty -> not_applicable.
+      3. findings = "item_id/deviation_id" for every deviation with object_type == item, object_id == the item_id of an item in U,
+         classification == critical and status == open.
+      4. findings empty -> compliant; otherwise recommendation_not_met.
+    interpretation: >
+      Interpretation, not stated in these words by the sources: an open critical deviation means the item is not shown to be in a
+      state of control, and A15 2.10 allows proceeding only with no significant impact. Classification is the company's (IC-04).
+      Reported as recommendation (D19).
+
+  - id: A15-QS-06
+    title: "Instruments used in a qualification stage were in calibration during its execution"
+    source: {paragraph: "A15 3.9; P211 211.68(a)"}
+    type: status_check
+    executable: true
+    severity: recommendation
+    gate_decisions: [D10, D19]
+    decision: instruments_in_calibration
+    inputs:
+      items: "list of {item_id, stages: list of {stage_id, execution_start_date, execution_end_date, instrument_ids}}"
+      instruments: "list of {instrument_id, calibrations: list of {calibrated_on, valid_until, as_found_result, as_left_result, impact_assessed}}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3. (An instrument id that is not in instruments is invalid_input by V10.)
+      2. X = pairs (stage, instrument id) for every stage with execution_start_date != null and execution_end_date != null and
+         every instrument id in its instrument_ids. X is empty -> not_applicable.
+      3. A pair is covered when the instrument has a calibration c with c.as_left_result == pass,
+         c.calibrated_on <= execution_start_date and execution_end_date <= c.valid_until.
+      4. T = the earliest calibrated_on of the instrument's calibrations with calibrated_on > execution_end_date, or null if none.
+         W = the instrument's calibrations with calibrated_on > execution_start_date and (T == null or calibrated_on <= T).
+         A pair is put in doubt when W contains a calibration with as_found_result == fail and impact_assessed == false.
+      5. findings = "item_id/stage_id/instrument_id" of every pair in X that is not covered or is put in doubt.
+      6. findings empty -> compliant; otherwise recommendation_not_met.
+    interpretation: >
+      Interpretation: A15 3.9 (iv) names the calibration of the item's own instrumentation, and 211.68(a) requires a calibration
+      program; that test instruments used in a stage must be in calibration is read from them, not stated (D19: recommendation).
+      An as-found failure at any calibration during the execution, or at the first one after it, means the instrument may have
+      been out of tolerance while used, unless its impact was assessed (D10). Stages still in execution are not evaluated.
+
+  - id: A15-QS-07
+    title: "User requirements and design qualification precede installation"
+    source: {paragraph: "A15 3.1; A15 3.2; A15 3.3"}
+    type: process_requirement
+    executable: false
+    implementation_note: "URS and DQ content are out of scope (graph). A later version could add urs and dq levels to the export."
+
+  - id: A15-QS-08
+    title: "Vendor evaluation, FAT and SAT where applicable"
+    source: {paragraph: "A15 3.4; A15 3.5; A15 3.6; A15 3.7"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Where applicable', 'may', 'justified': company choice."
+
+  - id: A15-QS-09
+    title: "Content of IQ (installation, criteria, supplier documents, calibration, materials)"
+    source: {paragraph: "A15 3.9"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Protocol content: QA review. Calibration of instruments used: A15-QS-06."
+
+  - id: A15-QS-10
+    title: "Content of OQ (process knowledge tests, operating limits, worst case); procedures finalised after OQ"
+    source: {paragraph: "A15 3.11; A15 3.12"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Protocol content: QA review."
+
+  - id: A15-QS-11
+    title: "Content of PQ (production materials, worst-case batch sizes, sampling frequency, operating range)"
+    source: {paragraph: "A15 3.14"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Protocol content: QA review."
+
+  # ===================== Requalification (A15 4) =====================
+
+  - id: A15-RQ-01
+    title: "Each item in GMP use is requalified or periodically evaluated within the interval for its class"
+    source: {paragraph: "A15 4.1; A15 4.2; FDA-PV IV.D"}
+    type: open_norm_parameterised
+    form: interval
+    executable: true
+    severity: mandatory
+    gate_decisions: [D5, D33]
+    decision: requalification_due
+    inputs:
+      items: "list of {item_id, item_class, gmp_use_since, last_requalification_date}"
+      evaluation_date: "ISO date"
+    parameters:
+      requalification_interval_days_by_class: "mapping of non-empty string to integer 1..36500, company parameter, no default"
+    extra_outputs:
+      due_dates: "list of {id, due_date}"
+    rule: |
+      1. E1-E2.
+      2. U = items with in_gmp_use. U is empty -> not_applicable.
+      3. E3. The needed keys of requalification_interval_days_by_class are the item_class values of the items in U.
+      4. For each item i in U: base = last_requalification_date if not null, otherwise gmp_use_since (IC-06);
+         due_date = base + requalification_interval_days_by_class[item_class] calendar days. If any due_date would be after
+         9999-12-31 -> invalid_input (value_ranges.date_arithmetic).
+      5. due_dates = {id: item_id, due_date} for every item in U. findings = item_id of every item with evaluation_date > due_date.
+      6. findings empty -> compliant; otherwise non_compliant.
+      7. due_dates is the empty list on every outcome other than compliant and non_compliant.
+    interpretation: >
+      "Appropriate frequency" (A15 4.1) and "justified period" (A15 4.2) are made concrete by a company interval per equipment
+      class. A documented periodic evaluation counts like a requalification (D5). A class that no item in U has may be
+      given with the value null; it is ignored (V8, D33).
+
+  - id: A15-RQ-02
+    title: "Requalification periods are justified, evaluation criteria defined, small changes over time assessed"
+    source: {paragraph: "A15 4.2"}
+    type: open_norm
+    executable: false
+    implementation_note: "The justification of the interval per class is QA's judgement; the interval itself is the parameter of A15-RQ-01."
+
+  # ===================== Process validation (A15 5, FDA PV) =====================
+
+  - id: A15-PV-01
+    title: "A commercial batch is released only when its process validation is approved, or under pre-defined concurrent validation"
+    source: {paragraph: "A15 5.3; A15 5.14; A15 5.16; A15 5.17; A15 GL-concurrent-validation; FDA-PV IV.C; FDA-PV IV.C.2; FDA-PV IV.C.4; FDA-PV V"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D8]
+    decision: validated_before_release
+    inputs:
+      processes: "list of {process_id, validation_report_approved_date, concurrent_validation_approved_date}"
+      batches: "list of {batch_id, process_id, manufactured_on, released_on, ppq_batch}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. B = batches with released_on != null. B is empty -> not_applicable.
+      3. For each batch b in B, with process p: b is valid when (p.validation_report_approved_date != null and
+         p.validation_report_approved_date <= b.released_on), or (b.ppq_batch == true and p.concurrent_validation_approved_date != null
+         and p.concurrent_validation_approved_date <= b.manufactured_on).
+      4. findings = batch_id of every batch in B that is not valid.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Concurrent release is accepted only for validation (PPQ) batches and only when the concurrent-validation decision was
+      approved before the batch was made, so the release was pre-defined (A15 5.14, 5.16, FDA-PV V; D8). A15 5.16 itself allows
+      not completing the validation programme before routine production; that the batches are commercialised before completion
+      is read from the glossary term concurrent validation and A15 5.17 (certification by the QP). Whether that decision
+      is justified, and whether the data were available to the QP (A15 5.17), is QA's judgement. Not checked: conventions.not_checked N1, N2.
+
+  - id: A15-PV-02
+    title: "Equipment, facilities and utilities used for process validation are qualified before validation starts"
+    source: {paragraph: "A15 5.9; A15 3.13; FDA-PV IV.C.1"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D2, D20, D21, D29]
+    decision: validation_items_qualified
+    inputs:
+      processes: "list of {process_id, item_ids, validation_start_date}"
+      items: "list of {item_id, pq_required, pq_with_process_validation, stages: list of {stage_id, cycle_id, cycle_type, superseded, covers, report_approved_date}}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. P = processes with validation_start_date != null. P is empty -> not_applicable.
+      3. findings = "process_id/item_id" for every process p in P and every item i in p.item_ids with
+         qualified_on(i, p.validation_start_date, pv_level(i)) == false.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      An item whose PQ is performed together with process validation (A15 3.13, D21) needs IQ and OQ at validation start.
+      Validation of test methods (A15 5.9, second half) is not in the export (A15-TM-01).
+
+  - id: A15-PV-03
+    title: "Process validation starts only under a protocol approved on or before its start"
+    source: {paragraph: "A15 5.21; A15 2.2; A15 2.7; FDA-PV IV.C.3; FDA-PV IV.C.4"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D34]
+    decision: validation_protocol_before_start
+    inputs:
+      processes: "list of {process_id, validation_protocol_approved_date, validation_start_date}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. P = processes with validation_start_date != null. P is empty -> not_applicable.
+      3. findings = process_id of every process in P with validation_protocol_approved_date == null or
+         validation_protocol_approved_date > validation_start_date.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Mandatory reading (D34). A15 5.21 requires a process validation protocol to be prepared, A15 2.2 requires every
+      qualification and validation document to be approved, and A15 2.7 speaks of changes to "the approved protocol during
+      execution": together they require the protocol to be approved before execution starts. FDA-PV IV.C.4 says the same as a
+      recommendation ("should not begin"); on its own it would give recommendation_not_met.
+
+  - id: A15-PV-04
+    title: "Validation covers all marketed strengths and sites; bracketing justified"
+    source: {paragraph: "A15 5.4; A15 5.5"}
+    type: open_norm
+    executable: false
+    implementation_note: "Bracketing needs justification: QA judgement."
+
+  - id: A15-PV-05
+    title: "Legacy product transfers comply with the marketing authorisation"
+    source: {paragraph: "A15 5.6"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Regulatory affairs; not in the export."
+
+  - id: A15-PV-06
+    title: "Validation shows CQAs and CPPs are consistently met; the basis of criticality is documented"
+    source: {paragraph: "A15 5.7"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Content of validation documents; QA review."
+
+  - id: A15-PV-07
+    title: "Validation batches are of commercial scale unless justified"
+    source: {paragraph: "A15 5.8"}
+    type: open_norm
+    executable: false
+    implementation_note: "Batch size is not in the export; justification is QA's judgement."
+
+  - id: A15-PV-08
+    title: "Development knowledge, design space and model knowledge are available to the site"
+    source: {paragraph: "A15 5.10; A15 5.13"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Knowledge management; not in the export."
+
+  - id: A15-PV-09
+    title: "Validation batches are made by trained production personnel with approved documents"
+    source: {paragraph: "A15 5.11"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Training and document control; not in the export."
+
+  - id: A15-PV-10
+    title: "Critical material suppliers are qualified before validation batches, or a risk-based justification exists"
+    source: {paragraph: "A15 5.12"}
+    type: open_norm
+    executable: false
+    implementation_note: "Supplier qualification is out of scope of this branch."
+
+  - id: A15-PV-11
+    title: "Concurrent validation: each batch shown uniform and within criteria, data available to the QP before certification"
+    source: {paragraph: "A15 5.17"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Data review before certification is a QP task; the timing of the concurrent decision is checked by A15-PV-01."
+
+  - id: A15-PV-12
+    title: "Number of validation batches and samples is risk-based and justified (three consecutive batches generally acceptable)"
+    source: {paragraph: "A15 5.18; A15 5.19; A15 5.20"}
+    type: open_norm
+    executable: false
+    implementation_note: >
+      Statistical adequacy and batch numbers are out of scope (graph). 'Generally ... three consecutive batches' is not a fixed
+      requirement (an alternative number may be justified), so no number is checked.
+
+  - id: A15-PV-13
+    title: "Process validation protocol content (i)-(xii)"
+    source: {paragraph: "A15 5.22"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Protocol content: QA review."
+
+  - id: A15-PV-14
+    title: "Continuous process verification as alternative; verification method and control strategy defined"
+    source: {paragraph: "A15 5.23; A15 5.24"}
+    type: open_norm
+    executable: false
+    implementation_note: "Choice of approach is the company's (processes[].validation_approach, informational)."
+
+  - id: A15-PV-15
+    title: "Hybrid approach where product and process knowledge is substantial"
+    source: {paragraph: "A15 5.26; A15 5.27"}
+    type: open_norm
+    executable: false
+    implementation_note: "Company choice."
+
+  - id: A15-PV-16
+    title: "Life-cycle approach: process design (stage 1) linked to commercial validation; integrated team"
+    source: {paragraph: "A15 5.2.2; FDA-PV IV.A; FDA-PV IV.B; FDA-PV IV.B.1; FDA-PV IV.B.2"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Stage 1 activities are development work; not in a validation status export."
+
+  - id: A15-PV-17
+    title: "Documentation of process validation, most demanding in stages 2 and 3"
+    source: {paragraph: "FDA-PV VI"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Document content; QA review."
+
+  # ===================== Ongoing / continued process verification =====================
+
+  - id: A15-OV-01
+    title: "Each commercial process has an approved ongoing process verification plan (timely from the start of commercial supply)"
+    source: {paragraph: "A15 5.31; FDA-PV IV.D"}
+    type: status_check
+    executable: true
+    severity: mixed
+    gate_decisions: [D9, D19]
+    decision: cpv_plan_approved
+    inputs:
+      processes: "list of {process_id, commercial_since, cpv_plan_approved_date}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. P = processes with commercial_since != null and commercial_since <= evaluation_date. P is empty -> not_applicable.
+      3. findings_mandatory = process_id of every process in P with cpv_plan_approved_date == null.
+      4. findings_recommendation = process_id of every process in P with cpv_plan_approved_date != null and
+         cpv_plan_approved_date > commercial_since.
+      5. findings_mandatory not empty -> non_compliant; otherwise findings_recommendation not empty -> recommendation_not_met;
+         otherwise compliant.
+    interpretation: >
+      A15 5.31 requires an approved protocol for ongoing verification but no date; a plan approved after the start of commercial
+      supply is reported as a recommendation (D9), so legacy processes can become compliant on the mandatory part.
+
+  - id: A15-OV-02
+    title: "Ongoing process verification data are reviewed at least every cpv_review_interval_days"
+    source: {paragraph: "A15 5.29; FDA-PV IV.D"}
+    type: open_norm_parameterised
+    form: interval
+    executable: true
+    severity: mandatory
+    gate_decisions: [D9]
+    decision: cpv_review_due
+    inputs:
+      processes: "list of {process_id, commercial_since, last_cpv_review_date}"
+      evaluation_date: "ISO date"
+    parameters:
+      cpv_review_interval_days: "integer 1..36500, company parameter, no default"
+    extra_outputs:
+      due_dates: "list of {id, due_date}"
+    rule: |
+      1. E1-E2.
+      2. P = processes with commercial_since != null and commercial_since <= evaluation_date. P is empty -> not_applicable.
+      3. E3.
+      4. For each process p in P: base = last_cpv_review_date if not null, otherwise commercial_since (IC-06);
+         due_date = base + cpv_review_interval_days calendar days. If any due_date would be after 9999-12-31 -> invalid_input.
+      5. due_dates = {id: process_id, due_date} for every process in P. findings = process_id of every process with evaluation_date > due_date.
+      6. findings empty -> compliant; otherwise non_compliant.
+      7. due_dates is the empty list on every outcome other than compliant and non_compliant.
+    interpretation: >
+      Review of the collected data: FDA-PV IV.D (data statistically trended and reviewed) and A15 5.29 (trends evaluated) give
+      no interval; the company sets it. The periodic review of the extent and frequency of the programme itself (A15 5.30) is
+      A15-OV-04. The Product Quality Review (A15 5.32, EudraLex Part I 1.10) is out of scope.
+
+  - id: A15-OV-03
+    title: "Content of ongoing verification: trends, statistical tools, support of validated status in the PQR"
+    source: {paragraph: "A15 5.29; A15 5.31; A15 5.32; FDA-PV IV.D"}
+    type: open_norm
+    executable: false
+    implementation_note: "Statistical methods for continued process verification are out of scope (graph)."
+
+  - id: A15-OV-04
+    title: "The extent and frequency of ongoing process verification are reviewed periodically"
+    source: {paragraph: "A15 5.30"}
+    type: open_norm
+    executable: false
+    implementation_note: >
+      A review of the programme, not of the data (the data review is A15-OV-02). 'Periodically' without interval and no export
+      field; could become a second interval check on a programme review date.
+
+
+  # ===================== Transport, packaging, utilities, test methods (A15 6-9) =====================
+
+  - id: A15-TR-01
+    title: "Products are transported according to the marketing authorisation, label or justified conditions"
+    source: {paragraph: "A15 6.1"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Transport is not in a validation status export; a later branch (GDP) could cover it."
+
+  - id: A15-TR-02
+    title: "Transport routes defined; risk assessment of variables; continuous monitoring unless justified"
+    source: {paragraph: "A15 6.2; A15 6.3; A15 6.4"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Unless otherwise justified': open norm."
+
+  - id: A15-PK-01
+    title: "Packaging equipment is qualified at the minimum and maximum of critical parameters"
+    source: {paragraph: "A15 7.1; A15 7.2"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Protocol content. That packaging equipment is qualified before use: A15-QS-04."
+
+  - id: A15-UT-01
+    title: "Utility qualification reflects seasonal variation and intended use; risk assessment of product contact"
+    source: {paragraph: "A15 8.1; A15 8.2; A15 8.3"}
+    type: open_norm
+    executable: false
+    implementation_note: "Extent and period are open norms. Utilities are items in the export (A15-QS-04, A15-RQ-01)."
+
+  - id: A15-TM-01
+    title: "Analytical and microbiological test methods used in qualification, validation and cleaning are validated"
+    source: {paragraph: "A15 9.1; A15 9.2; A15 9.3"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Method validation status is not in the export; a later version could add methods as objects."
+
+  # ===================== Cleaning validation (A15 10, 211.67) =====================
+
+  - id: A15-CL-01
+    title: "Routine cleaning uses a procedure validated for the previous product and the item, or is verified analytically"
+    source: {paragraph: "A15 10.1; A15 10.3; A15 10.10; P211 211.67(b)"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D18, D25]
+    decision: cleaning_procedure_validated
+    inputs:
+      cleaning_procedures: "list of {procedure_id, validated_products, validated_item_ids, validation_report_approved_date}"
+      cleaning_events: "list of {event_id, procedure_id, item_id, previous_product, cleaned_on, validation_run, cleaning_verified}"
+      items: "list of {item_id}"
+      products: "list of {product_id}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. R = cleaning events with validation_run == false. R is empty -> not_applicable.
+      3. An event e in R, with procedure p, is covered by validation when p.validation_report_approved_date != null,
+         p.validation_report_approved_date <= e.cleaned_on, e.previous_product is in p.validated_products and e.item_id is in
+         p.validated_item_ids.
+      4. findings = event_id of every event in R that is not covered by validation and has cleaning_verified == false.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Worst-case grouping (A15 10.10) and equipment grouping (A15 10.1) are represented by validated_products and
+      validated_item_ids; whether the worst-case product selection has a scientific rationale, and whether the specific
+      equipment selected to represent a group is justified, is QA's judgement (IC-04). While a cleaning is not covered by
+      validation, analytical verification of that cleaning is accepted (A15 10.3, D25); the text gives no time limit for this
+      (conventions.not_checked N6). A new product on shared equipment is a finding until validated or verified.
+
+  - id: A15-CL-02
+    title: "Dirty hold time of routine cleaning is within the validated maximum"
+    source: {paragraph: "A15 10.8"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D11, D18]
+    decision: dirty_hold_time
+    inputs:
+      cleaning_procedures: "list of {procedure_id, validated_max_dirty_hold_minutes}"
+      cleaning_events: "list of {event_id, procedure_id, validation_run, dirty_hold_minutes}"
+    rule: |
+      1. E1-E3.
+      2. R = cleaning events with validation_run == false. R is empty -> not_applicable.
+      3. findings = event_id of every event in R whose procedure has validated_max_dirty_hold_minutes == null, or with
+         dirty_hold_minutes > validated_max_dirty_hold_minutes of its procedure.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "A hold time that is not established (null) cannot be met (A15 10.8 requires it to be defined)."
+
+  - id: A15-CL-03
+    title: "Equipment is not used after its validated clean hold time"
+    source: {paragraph: "A15 10.8; P211 211.67(b)(5)"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D11, D18, D24]
+    decision: clean_hold_time
+    inputs:
+      cleaning_procedures: "list of {procedure_id, validated_max_clean_hold_minutes}"
+      cleaning_events: "list of {event_id, procedure_id, validation_run, clean_hold_minutes, clean_hold_ended_by}"
+    rule: |
+      1. E1-E3.
+      2. R = cleaning events with validation_run == false and clean_hold_ended_by == use. R is empty -> not_applicable.
+      3. findings = event_id of every event in R whose procedure has validated_max_clean_hold_minutes == null, or with
+         clean_hold_minutes > validated_max_clean_hold_minutes of its procedure.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      A clean hold that ended by re-cleaning is the intended control after expiry and is not a finding (D24). Holds not yet
+      ended (clean_hold_minutes == null) are not evaluated.
+
+  - id: A15-CL-04
+    title: "Campaign length before cleaning is within the validated maximum"
+    source: {paragraph: "A15 10.9"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D11, D18]
+    decision: campaign_length
+    inputs:
+      cleaning_procedures: "list of {procedure_id, validated_max_campaign_batches}"
+      cleaning_events: "list of {event_id, procedure_id, validation_run, campaign_batches}"
+    rule: |
+      1. E1-E3.
+      2. R = cleaning events with validation_run == false. R is empty -> not_applicable.
+      3. findings = event_id of every event in R whose procedure has validated_max_campaign_batches == null, or with
+         campaign_batches > validated_max_campaign_batches of its procedure.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "Campaign length in number of batches only; a maximum duration in time is not checked (conventions.not_checked N4)."
+
+  - id: A15-CL-05
+    title: "A validated cleaning procedure passed at least min_cleaning_validation_runs validation runs"
+    source: {paragraph: "A15 10.13"}
+    type: open_norm_parameterised
+    executable: true
+    severity: mandatory
+    decision: cleaning_validation_runs
+    inputs:
+      cleaning_procedures: "list of {procedure_id, validation_report_approved_date, validation_runs_passed}"
+      evaluation_date: "ISO date"
+    parameters:
+      min_cleaning_validation_runs: "integer 1..100, company parameter, no default"
+    rule: |
+      1. E1-E2.
+      2. V = procedures with validation_report_approved_date != null. V is empty -> not_applicable.
+      3. E3.
+      4. findings = procedure_id of every procedure in V with validation_runs_passed < min_cleaning_validation_runs.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      "An appropriate number of times, based on a risk assessment" (A15 10.13) is an open norm; the number is the company's.
+      The 2015 text does not require the runs to be consecutive (the 2001 version spoke of consecutive runs); runs that met the
+      acceptance criteria are counted. No number (for example three) is assumed.
+
+  - id: A15-CL-06
+    title: "Recovery of the sampling method is at least min_recovery_percent for every residue result"
+    source: {paragraph: "A15 10.12"}
+    type: open_norm_parameterised
+    executable: true
+    severity: recommendation
+    gate_decisions: [D15, D19]
+    decision: sampling_recovery
+    inputs:
+      residue_results: "list of {result_id, recovery_percent}"
+    parameters:
+      min_recovery_percent: "integer 1..100, company parameter, no default"
+    rule: |
+      1. E1-E2.
+      2. residue_results is empty -> not_applicable.
+      3. E3.
+      4. findings = result_id of every result with recovery_percent < min_recovery_percent (exact comparison).
+      5. findings empty -> compliant; otherwise recommendation_not_met.
+    interpretation: "'Recovery should be shown' (A15 10.12) is made concrete by a company minimum (origin added_by_analyst; D19: recommendation)."
+
+  - id: A15-CL-07
+    title: "Visual check alone is not acceptable; cleaning repeated until a pass is not acceptable"
+    source: {paragraph: "A15 10.2"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Acceptance criteria content and validation conduct; QA review."
+
+  - id: A15-CL-08
+    title: "Cleaning verification after each batch where needed (for example investigational products)"
+    source: {paragraph: "A15 10.3"}
+    type: open_norm
+    executable: false
+    implementation_note: "'May be needed': company decision."
+
+  - id: A15-CL-09
+    title: "Automated cleaning: normal operating range of utilities and equipment validated"
+    source: {paragraph: "A15 10.4"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Validation content."
+
+  - id: A15-CL-10
+    title: "Factors affecting cleaning assessed; worst case used for validation"
+    source: {paragraph: "A15 10.5"}
+    type: open_norm
+    executable: false
+    implementation_note: "Risk assessment content."
+
+  - id: A15-CL-11
+    title: "Microbial and endotoxin risk considered in cleaning validation protocols"
+    source: {paragraph: "A15 10.7"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Protocol content."
+
+  - id: A15-CL-12
+    title: "Worst-case product selection has a scientific rationale; impact of new products assessed"
+    source: {paragraph: "A15 10.10"}
+    type: open_norm
+    executable: false
+    implementation_note: "Rationale is QA's judgement. The outcome (validated_products) is used by A15-CL-01; new products on a train by A15-CM-03."
+
+  - id: A15-CL-13
+    title: "Protocols specify sampling locations, rationale and acceptance criteria"
+    source: {paragraph: "A15 10.11"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Protocol content."
+
+  - id: A15-CL-14
+    title: "Dedicated equipment or other measures where cleaning is ineffective or HBELs cannot be met"
+    source: {paragraph: "A15 10.14; HBEL-QA Q3; HBEL-QA Q11"}
+    type: open_norm
+    executable: false
+    implementation_note: "Facility decision based on QRM."
+
+  - id: A15-CL-15
+    title: "Effectiveness of manual cleaning confirmed at a justified frequency"
+    source: {paragraph: "A15 10.15"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Justified frequency': open norm; could become an interval parameter in a later version."
+
+  - id: A15-CL-16
+    title: "Limits for cleaning agents; surrogate parameters (TOC, conductivity) where specific residues cannot be tested"
+    source: {paragraph: "A15 10.6; A15 10.6.2"}
+    type: open_norm
+    executable: false
+    implementation_note: "Cleaning agent limits and surrogate parameters are company methods not covered by CM-1."
+
+  - id: A15-CL-17
+    title: "Analytical testing at changeover unless justified; visual inspection threshold established"
+    source: {paragraph: "HBEL-QA Q7; HBEL-QA Q8"}
+    type: open_norm
+    executable: false
+    implementation_note: "QRM justification and visual inspection programme; QA review."
+
+  - id: A15-CL-18
+    title: "Equipment is cleaned, maintained and sanitised at appropriate intervals"
+    source: {paragraph: "P211 211.67(a)"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Appropriate intervals' is an open norm; hold times are checked by A15-CL-02 and A15-CL-03."
+
+  - id: A15-CL-19
+    title: "Written cleaning and maintenance procedures include responsibility, schedules, methods, removal of batch identification and inspection before use"
+    source: {paragraph: "P211 211.67(b)(1); P211 211.67(b)(2); P211 211.67(b)(3); P211 211.67(b)(4); P211 211.67(b)(6)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Procedure content; QA review."
+
+  - id: A15-CL-20
+    title: "Records of maintenance, cleaning, sanitising and inspection are kept"
+    source: {paragraph: "P211 211.67(c)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "The export's cleaning_events are such records; completeness of records is not checkable from the export."
+
+  # ===================== Cleaning limits (A15 10.6, EMA HBEL) — company method CM-1 =====================
+
+  - id: A15-CM-01
+    title: "Every cleaning limit is documented and, for a PDE basis, not higher than the calculated limit (company method CM-1)"
+    source: {paragraph: "A15 10.6; A15 10.6.1; A15 10.11; HBEL 1; HBEL 5.3; HBEL-QA Q6"}
+    type: calculation_check
+    form: company_method
+    executable: true
+    severity: recommendation
+    gate_decisions: [D12, D14, D15, D17, D19, D26, D27]
+    decision: cleaning_limit_calculation
+    inputs:
+      cleaning_limits: "list of {limit_id, previous_product, next_product, shared_surface_area_cm2, recorded_limit_ug_per_cm2}"
+      products: "list of {product_id, hbel_basis, pde_mg_per_day, min_batch_size_kg, max_daily_dose_mg}"
+    extra_outputs:
+      calculated_limits: "list of {limit_id, maco_mg, limit_ug_per_cm2}"
+    rule: |
+      1. E1-E3.
+      2. cleaning_limits is empty -> not_applicable.
+      3. L = cleaning limits whose previous_product has hbel_basis == pde. For each limit in L: maco_mg = F1 (exact);
+         limit_ug_per_cm2 = F2 (conventions.company_methods CM-1, arithmetic R1-R2).
+      4. calculated_limits = {limit_id, maco_mg: round_down_3sf(maco_mg), limit_ug_per_cm2} for every limit in L, values written as R3.
+      5. findings = limit_id of every limit in L with recorded_limit_ug_per_cm2 == null or recorded_limit_ug_per_cm2 > limit_ug_per_cm2,
+         and of every limit whose previous_product has hbel_basis == inactivation_justified and recorded_limit_ug_per_cm2 == null.
+      6. findings empty -> compliant; otherwise recommendation_not_met.
+      7. calculated_limits is the empty list on every outcome other than compliant and recommendation_not_met.
+    interpretation: >
+      Company method (IC-08, D12): A15 10.6 requires limits based on a toxicological evaluation but gives no formula; the EMA
+      guideline says the PDE can justify carry-over limits (HBEL 1) and the Q&A (Q6) says the guideline is not intended to set
+      cleaning limits at the level of the calculated HBEL, and that historically used limits that prevent excursions above the
+      HBEL should be retained (as alert limits), so a stricter recorded limit is compliant. A missing recorded limit is a finding (D26): the protocol must state
+      acceptance criteria (A15 10.11). For an inactivated macromolecule or peptide (A15 10.6.1, HBEL 5.3) no PDE is calculated,
+      but a company limit must still be recorded (D17). Severity recommendation while CM-1 is a company method (D19).
+
+  - id: A15-CM-02
+    title: "Each residue result, corrected for recovery, is within its sample limit (company method CM-1)"
+    source: {paragraph: "A15 10.6; A15 10.6.1; A15 10.2; A15 10.12; A15 9.1; HBEL 1; HBEL 5.3"}
+    type: calculation_check
+    form: company_method
+    executable: true
+    severity: recommendation
+    gate_decisions: [D12, D13, D14, D15, D17, D19, D26, D27, D28]
+    decision: residue_within_limit
+    inputs:
+      cleaning_limits: "list of {limit_id, previous_product, next_product, shared_surface_area_cm2, recorded_limit_ug_per_cm2}"
+      products: "list of {product_id, hbel_basis, pde_mg_per_day, min_batch_size_kg, max_daily_dose_mg}"
+      residue_results: "list of {result_id, limit_id, sample_type, sampled_area_cm2, rinse_volume_ml, below_loq, measured, loq, recovery_percent}"
+    extra_outputs:
+      evaluated_results: "list of {result_id, sample_limit, corrected, limit_source}"
+    rule: |
+      1. E1-E2. A result with sampled_area_cm2 > shared_surface_area_cm2 of its limit -> invalid_input.
+      2. E3.
+      3. residue_results is empty -> not_applicable.
+      4. For each result r with limit l: applied_ug_per_cm2 and limit_source = F3 (conventions.company_methods CM-1). If F3 gives
+         no applied limit (hbel_basis inactivation_justified and no recorded limit), "result_id/no_limit" of r is a finding.
+      5. For each result r with an applied limit: sample_limit = F4 if sample_type == swab, F5 if sample_type == rinse;
+         corrected = F6 and corrected_loq = F7 (exact, R1). "result_id/loq" of r is a finding when corrected_loq > sample_limit.
+         "result_id/exceeds" of r is a finding when below_loq == false and corrected > sample_limit.
+      6. evaluated_results = {result_id, sample_limit, corrected: round_up_3sf(corrected), limit_source} for every result with an
+         applied limit, written as R3 and R5.
+      7. findings empty -> compliant; otherwise recommendation_not_met.
+      8. evaluated_results is the empty list on every outcome other than compliant and recommendation_not_met.
+    interpretation: >
+      Company method (IC-08, D12, D13, D14). The sample limit derives from the stricter of the calculated and the recorded limit
+      per cm2 (F3); with no recorded limit the calculated one applies and limit_source says so (D26). A result below the LOQ is
+      compared at the LOQ, and an LOQ that cannot show compliance is a finding (D28, A15 9.1). A result without any applicable
+      limit is a finding, never silently accepted (D17; A15 10.2 requires acceptance criteria beyond a visual check). Recovery
+      below the company minimum is reported by A15-CL-06; the correction is applied anyway.
+
+  - id: A15-CM-03
+    title: "A cleaning limit exists for every ordered pair of distinct products on a shared equipment train"
+    source: {paragraph: "A15 10.6; A15 10.10; HBEL-QA Q1"}
+    type: status_check
+    executable: true
+    severity: recommendation
+    gate_decisions: [D16, D19, D27]
+    decision: limit_matrix_complete
+    inputs:
+      equipment_trains: "list of {train_id, products}"
+      cleaning_limits: "list of {limit_id, train_id, previous_product, next_product}"
+      products: "list of {product_id}"
+    rule: |
+      1. E1-E3.
+      2. X = triples (train_id, a, b) for every train and every ordered pair of distinct products a, b in its products (set).
+         X is empty -> not_applicable.
+      3. findings = "train_id/a/b" of every triple in X without a cleaning limit with the same train_id, previous_product == a
+         and next_product == b.
+      4. findings empty -> compliant; otherwise recommendation_not_met.
+    interpretation: >
+      When a product is added to a shared train, the new pairs have no limit until the company calculates them: the change
+      becomes a finding (A15 10.10, impact of new products). Limits for pairs not on the train are ignored. Product ids resolve
+      in products (D27). Recommendation: the pair-wise matrix is a method choice of the cleaning limit module (D16, D19).
+
+  - id: A15-CM-04
+    title: "The PDE is derived by a qualified expert, documented and reassessed over the life cycle"
+    source: {paragraph: "HBEL 4.1; HBEL 6; HBEL-QA Q4; HBEL-QA Q5; HBEL-QA Q10; HBEL-QA Q13"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Toxicological judgement (graph: out of scope). The PDE enters A15-CM-01 as an input."
+
+  - id: A15-CM-05
+    title: "Special cases in setting health-based limits (clinical data, routes, genotoxic, sensitising, missing data, IMPs, species)"
+    source: {paragraph: "HBEL 4.2; HBEL 4.3; HBEL 5.1; HBEL 5.2; HBEL 5.4; HBEL 5.5; HBEL-QA Q12"}
+    type: open_norm
+    executable: false
+    implementation_note: "Expert judgement; the outcome is still a PDE (or TTC) supplied as input."
+
+  - id: A15-CM-06
+    title: "HBELs set for all products; extent of controls proportionate to hazard; product-specific controls"
+    source: {paragraph: "HBEL-QA Q1; HBEL-QA Q2; HBEL-QA Q9"}
+    type: open_norm
+    executable: false
+    implementation_note: "QRM content; the presence of a limit per product pair is checked by A15-CM-03."
+
+  # ===================== Change control (A15 11, 211.100(a)) =====================
+
+  - id: A15-CC-01
+    title: "An implemented change was assessed for impact on validated status, per affected object, before implementation"
+    source: {paragraph: "A15 P; A15 11.4"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D6, D7]
+    decision: change_assessed_before_implementation
+    inputs:
+      changes: "list of {change_id, assessment_date, implementation_date, impacts: list of {object_type, object_id, revalidation_required}}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. C = implemented changes. C is empty -> not_applicable.
+      3. findings = change_id of every change in C with assessment_date == null, or assessment_date > implementation_date,
+         or an impact with revalidation_required == null.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: "A change with an empty impacts list was assessed as affecting no validated object (IC-13)."
+
+  - id: A15-CC-02
+    title: "An implemented change was authorised by the responsible persons before implementation"
+    source: {paragraph: "A15 11.5"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D6]
+    decision: change_approved_before_implementation
+    inputs:
+      changes: "list of {change_id, change_approval_date, implementation_date}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. C = implemented changes. C is empty -> not_applicable.
+      3. findings = change_id of every change in C with change_approval_date == null or change_approval_date > implementation_date.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      A15 11.5 requires authorisation by the responsible persons as defined in the PQS (not necessarily the quality unit).
+      Quality unit approval of procedure changes (211.100(a)) is A15-CC-09; the review of supporting data before final
+      approval (A15 11.6) is A15-CC-10.
+
+  - id: A15-CC-03
+    title: "Batches made after a change requiring process revalidation are released only after the revalidation is approved"
+    source: {paragraph: "A15 11.4; A15 5.16; FDA-PV V"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D7, D23]
+    decision: revalidation_before_release
+    inputs:
+      changes: "list of {change_id, implementation_date, impacts: list of {object_type, object_id, revalidation_required, revalidation_approved_date, concurrent_validation_approved_date}}"
+      processes: "list of {process_id}"
+      batches: "list of {batch_id, process_id, manufactured_on, released_on, ppq_batch}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. X = pairs (c, i, b): c an implemented change, i an impact of c with object_type == process and revalidation_required == true,
+         b a batch with process_id == i.object_id, b.manufactured_on >= c.implementation_date and b.released_on != null.
+         X is empty -> not_applicable.
+      3. A pair is valid when (i.revalidation_approved_date != null and i.revalidation_approved_date <= b.released_on), or
+         (b.ppq_batch == true and i.concurrent_validation_approved_date != null and i.concurrent_validation_approved_date <= b.manufactured_on).
+      4. findings = "change_id/batch_id" of every element of X that is not valid.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Same logic as A15-PV-01 for concurrent release (D23). Item requalification after a change is A15-CC-08; a process is
+      affected only if the company lists it as an impact (IC-13).
+
+  - id: A15-CC-04
+    title: "Routine cleaning after a change requiring cleaning revalidation happens only after the revalidation is approved (or is verified)"
+    source: {paragraph: "A15 11.4; A15 10.10"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D7, D18, D25]
+    decision: cleaning_revalidation_after_change
+    inputs:
+      changes: "list of {change_id, implementation_date, impacts: list of {object_type, object_id, revalidation_required, revalidation_approved_date}}"
+      cleaning_procedures: "list of {procedure_id}"
+      cleaning_events: "list of {event_id, procedure_id, cleaned_on, validation_run, cleaning_verified}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. X = pairs (c, i, e): c an implemented change, i an impact of c with object_type == cleaning_procedure and
+         revalidation_required == true, e a cleaning event with validation_run == false, e.procedure_id == i.object_id and
+         e.cleaned_on >= c.implementation_date. X is empty -> not_applicable.
+      3. findings = "change_id/event_id" of every element of X with e.cleaning_verified == false and
+         (i.revalidation_approved_date == null or i.revalidation_approved_date > e.cleaned_on).
+      4. findings empty -> compliant; otherwise non_compliant.
+
+  - id: A15-CC-08
+    title: "An item requiring requalification after a change is requalified before it is used for a batch"
+    source: {paragraph: "A15 11.4; A15 3.13; FDA-PV IV.D"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D7, D21, D22, D31]
+    decision: requalification_before_use_after_change
+    inputs:
+      changes: "list of {change_id, implementation_date, impacts: list of {object_type, object_id, revalidation_required, revalidation_approved_date, concurrent_validation_approved_date}}"
+      items: "list of {item_id, pq_required, pq_with_process_validation}"
+      processes: "list of {process_id, item_ids}"
+      batches: "list of {batch_id, process_id, manufactured_on, released_on, ppq_batch}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. X = triples (c, i, b): c an implemented change, i an impact of c with object_type == item and revalidation_required == true,
+         b a batch whose process has i.object_id in its item_ids and b.manufactured_on >= c.implementation_date.
+         X is empty -> not_applicable.
+      3. For each element: if the item has pq_required == true and pq_with_process_validation == true and b.ppq_batch == true,
+         the anchor is b.released_on; the element is skipped while released_on == null, and also when c has an impact with
+         object_type == process and object_id == b.process_id whose concurrent_validation_approved_date != null and
+         concurrent_validation_approved_date <= b.manufactured_on (concurrent release accepted by A15-CC-03, D21).
+         Otherwise the anchor is b.manufactured_on.
+      4. findings = "change_id/item_id/batch_id" (item_id = i.object_id) of every element not skipped with
+         i.revalidation_approved_date == null or i.revalidation_approved_date > anchor.
+      5. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Use of an item is seen through batches of the processes that use it (D22); use outside any process is not visible
+      (conventions.not_checked N5). When the requalification PQ is done with the PPQ batches (A15 3.13, D21), those batches are
+      the requalification itself and are judged at release. Only a concurrent decision on a process impact of the same change
+      lets such a batch be skipped; the process-level concurrent_validation_approved_date does not count (D31). The impact
+      approval date is authoritative (IC-14). Mandatory: see
+      conventions.severity S5.
+
+  - id: A15-CC-09
+    title: "A change to a production or process control procedure is approved by the quality unit before implementation"
+    source: {paragraph: "P211 211.100(a)"}
+    type: status_check
+    executable: true
+    severity: mandatory
+    gate_decisions: [D6, D35]
+    decision: quality_unit_approval_of_procedure_change
+    inputs:
+      changes: "list of {change_id, procedure_change, quality_unit_approval_date, implementation_date}"
+      evaluation_date: "ISO date"
+    rule: |
+      1. E1-E3.
+      2. C = implemented changes with procedure_change == true. C is empty -> not_applicable.
+      3. findings = change_id of every change in C with quality_unit_approval_date == null or
+         quality_unit_approval_date > implementation_date.
+      4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      A planned change to the process counts as a change to the production and process control procedures of 211.100(a), so
+      the export marks it procedure_change = true and the quality unit approves it before implementation (D35). This is also
+      what FDA-PV IV.D requires for changes arising from continued process verification (description, rationale,
+      implementation plan and quality unit approval before implementation, citing 211.100).
+
+  - id: A15-CC-10
+    title: "Supporting data are reviewed to confirm the impact of a change before its final approval"
+    source: {paragraph: "A15 11.6"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Close-out review of the change record; the export has no close-out date. Could become a check on a final approval date."
+
+  - id: A15-CC-05
+    title: "Change control within the quality system, with written procedures for planned changes"
+    source: {paragraph: "A15 11.1; A15 11.2"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Procedure content; QA review."
+
+  - id: A15-CC-06
+    title: "Changes to a design space are assessed against the marketing authorisation"
+    source: {paragraph: "A15 11.3"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Regulatory assessment; not in the export."
+
+  - id: A15-CC-07
+    title: "Effectiveness of a change is evaluated after implementation where appropriate"
+    source: {paragraph: "A15 11.7"}
+    type: open_norm
+    executable: false
+    implementation_note: "'Where appropriate': open norm."
+
+  # ===================== Equipment and procedures (21 CFR 211) =====================
+
+  - id: A15-EQ-01
+    title: "Equipment is of appropriate design, adequate size and suitably located"
+    source: {paragraph: "P211 211.63"}
+    type: open_norm
+    executable: false
+    implementation_note: "Verified in DQ/IQ (A15 3.3, 3.9); not in the export."
+
+  - id: A15-EQ-02
+    title: "Contact surfaces are not reactive, additive or absorptive; operating substances do not contact product"
+    source: {paragraph: "P211 211.65(a); P211 211.65(b)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Materials of construction are verified in IQ (A15 3.9 (v)); not in the export."
+
+  - id: A15-EQ-03
+    title: "Automatic, mechanical and electronic equipment is calibrated, inspected or checked under a written program with records"
+    source: {paragraph: "P211 211.68(a)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "The calibration program is a QMS item; calibration of instruments used in qualification: A15-QS-06."
+
+  - id: A15-EQ-04
+    title: "Controls over computer systems (changes, input/output checks, backup)"
+    source: {paragraph: "P211 211.68(b)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Covered by branch 2 (register/annex11_part11.yaml: CS-CC, CS-DA, CS-BK)."
+
+  - id: A15-EQ-05
+    title: "Automated equipment may replace a second-person check when one person verifies it performed properly"
+    source: {paragraph: "P211 211.68(c)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Permission with a condition on the procedure; not in the export."
+
+  - id: A15-EQ-06
+    title: "Written production and process control procedures, approved by the quality control unit"
+    source: {paragraph: "P211 211.100(a)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Procedure content and approval; quality unit approval of procedure changes before implementation: A15-CC-09."
+
+  - id: A15-EQ-07
+    title: "Written cleaning procedures are established and followed"
+    source: {paragraph: "P211 211.67(b)"}
+    type: process_requirement
+    executable: false
+    implementation_note: "Whether a written procedure exists for each cleaning is partly reflected by cleaning_events[].procedure_id (A15-CL-01)."

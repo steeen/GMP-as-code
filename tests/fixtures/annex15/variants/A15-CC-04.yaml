@@ -1,0 +1,9 @@
+# Non-compliant variant for A15-CC-04 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CC-04
+description: 'Non-compliant: routine event E-02 (CP-01, 2026-02-15) after CHG-04 implementation and before its cleaning revalidation
+  approval (2026-03-01) is no longer verified. Side effects: none intended (E-02 is still covered by the CP-01 validation
+  for A15-CL-01).'
+patch:
+- {op: test, path: /cleaning_events/1/event_id, value: E-02}
+- {op: replace, path: /cleaning_events/1/cleaning_verified, value: false}

@@ -1,4 +1,10 @@
-"""Branch 2, node N8: generates docs/annex11-verification-report.md from the project files, in code.
+"""Node N8 of branches 2 and 3: generates the verification reports from the project files, in code.
+
+  --branch 2    docs/annex11-verification-report.md (code in this file)
+  --branch 3    docs/annex15-verification-report.md (code in tools/verification_report_annex15.py)
+  --branch all  both (default)
+
+Branch 2:
 
 Sources (read only):
   register/annex11_part11.yaml          requirements, paragraphs, types, severity, gate decisions, conventions
@@ -10,8 +16,9 @@ Sources (read only):
 
 The report contains no date of its own and no model judgement: the same inputs always give the same file.
 
-Usage:  python tools/verification_report.py          write the report; exit 1 if it is incomplete
-        python tools/verification_report.py --check  exit 1 if the committed report differs or is incomplete (CI)
+Usage:  python tools/verification_report.py [--branch 2|3|all]          write the report(s); exit 1 if incomplete
+        python tools/verification_report.py [--branch 2|3|all] --check  exit 1 if a committed report differs or is
+                                                                        incomplete (CI)
 """
 from __future__ import annotations
 
@@ -360,26 +367,49 @@ def build(register, cases, comparison, fixture_run) -> str:
     return "\n".join(L)
 
 
-def main() -> int:
+def main_branch2(check: bool) -> tuple[list[str], str]:
     register, cases, comparison = load()
     fixture_run = run_fixtures(register)
     problems = completeness(register, cases, comparison, fixture_run[2])
     report = build(register, cases, comparison, fixture_run)
-    if "--check" in sys.argv:
+    if check:
         current = OUT.read_text(encoding="utf-8") if OUT.exists() else None
         if current != report:
-            problems.append(f"{OUT.relative_to(ROOT)} is out of date; run `python tools/verification_report.py`")
+            problems.append(f"{OUT.relative_to(ROOT)} is out of date; run `python tools/verification_report.py --branch 2`")
     else:
         OUT.write_text(report, encoding="utf-8")
         print(f"written: {OUT.relative_to(ROOT)}")
-    n_req = len(register["requirements"])
-    if problems:
-        print("FAIL")
-        for p in problems:
-            print(f"  - {p}")
-        return 1
-    print(f"PASS — report complete: {n_req} requirements, {len(cases)} cases, {len(comparison)} comparison rows")
-    return 0
+    return problems, f"{len(register['requirements'])} requirements, {len(cases)} cases, {len(comparison)} comparison rows"
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    check = "--check" in args
+    branch = "all"
+    if "--branch" in args:
+        i = args.index("--branch")
+        branch = args[i + 1] if i + 1 < len(args) else ""
+    if branch not in ("2", "3", "all"):
+        print("usage: python tools/verification_report.py [--branch 2|3|all] [--check]")
+        return 2
+    failed = False
+    for b in ("2", "3"):
+        if branch not in (b, "all"):
+            continue
+        if b == "2":
+            problems, summary = main_branch2(check)
+        else:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import verification_report_annex15  # noqa: E402
+            problems, summary = verification_report_annex15.main(check)
+        if problems:
+            failed = True
+            print(f"FAIL — branch {b}")
+            for p in problems:
+                print(f"  - {p}")
+        else:
+            print(f"PASS — branch {b} report complete: {summary}")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,402 @@
+# Fictitious biologics drug substance site "SITE-DEMO" (node N3, branch 3). Meant to be compliant for every one of the
+# 27 executable requirements of register/annex15.yaml v0.4.0, read by hand from the register (no implementation was
+# run). Every executable requirement reaches its rule steps: none is not_applicable on this fixture.
+#
+# Layout: the twelve export sections (conventions.export_model), then evaluation_date and company_parameters.
+# Per conventions.evaluation_call, evaluation_date (run input) and company_parameters (supplied by the company per
+# site) are NOT part of the export; they sit at the top level of this file only so that one fixture is one complete
+# run. A harness passes them separately.
+#
+# Dates and decimals are quoted so that YAML keeps them as strings (dates: V2; decimals: V11, D15 = A).
+# Company parameters are fictitious test values, not recommendations.
+#
+# List indices used by the variants (guarded there by 'test' operations):
+#   items:       0 BR-2000, 1 CHR-01, 2 WFI-01, 3 TANK-05, 4 BR-500, 5 BR-50-DEV
+#   processes:   0 P-MAB1, 1 P-BUF, 2 P-ADC
+#   changes:     0 CHG-01, 1 CHG-02, 2 CHG-03, 3 CHG-04, 4 CHG-05
+#
+# Edge cases the register allows, and where they are:
+#   - superseded stage (BR-2000 OQ-A): started, never finished, replaced by OQ; ignored by A15-QS-01 and qualified_on,
+#     still read by A15-QS-02 (protocol approved before start).
+#   - partial requalification cycle (BR-2000 RQ-2025: OQ only; D20) and partial post-change cycles
+#     (BR-2000 PC-CHG-01 combined OQ+PQ, CHR-01 PC-CHG-02 PQ only).
+#   - combined document (CHR-01 IQOQ, TANK-05 IQOQ; IC-07).
+#   - approved conditional release (WFI-01 OQ released conditionally on 2022-04-08, report 2022-04-20, PQ started
+#     2022-04-10; A15 2.10, D1).
+#   - pq_with_process_validation (CHR-01): IQ/OQ approved before validation start and gmp_use_since, PQ report
+#     (2024-05-10) before the first commercial release (MAB1-24-004 on 2024-07-01); the PPQ batches of P-MAB1 are
+#     excluded from first_commercial_release because P-MAB1 has an approved concurrent decision (D21).
+#   - pq_required == false (TANK-05: OQ is the final level).
+#   - concurrent PPQ release with a pre-defined decision: P-MAB1 concurrent decision 2024-01-30, PPQ batches
+#     MAB1-24-001/-002 released before the validation report (2024-05-20) (A15-PV-01, D8).
+#   - concurrent release of revalidation batches after a change: CHG-01 process impact (MAB1-25-005) and CHG-02
+#     process impact (MAB1-26-007B) (A15-CC-03, D23); MAB1-26-007B is skipped by A15-CC-08 for CHR-01 (D21).
+#   - A15-CC-08 anchor released_on: MAB1-26-007A is a PPQ batch made before the CHG-02 concurrent decision; CHR-01
+#     has pq_with_process_validation, so its anchor is released_on 2026-04-15 (after the item approval 2026-04-10),
+#     although it was manufactured (2026-02-15) before that approval (D21).
+#   - planned item (BR-500, gmp_use_since after evaluation_date) with an open critical deviation on an unfinished
+#     stage: not in GMP use (A15-QS-04, -QS-05, -RQ-01 ignore it), no report (A15-QS-03 ignores it).
+#   - item not intended for GMP use (BR-50-DEV) with an empty stage list; its item_class has no interval (not needed).
+#   - periodic evaluation without stages (WFI-01 last_requalification_date, D5); due date == evaluation_date (met).
+#   - deviation closed on the day of report approval (DEV-09); major deviation closed after the report but justified
+#     (DEV-03, D4); minor open deviation justified (DEV-02).
+#   - calibration with as-found fail and impact assessed (TT-101, FM-301; D10); calibration starting on the day the
+#     stage starts (FM-301 for CHR-01 IQOQ); instrument with no calibrations, not used (DL-999).
+#   - change with no impacts (CHG-03), all approvals on the implementation day (equality); planned change with an
+#     unconcluded impact (CHG-05, not implemented, ignored); change that is not a procedure change without quality unit
+#     approval (CHG-02, CHG-04; D6).
+#   - cleaning: dirty hold, clean hold and campaign exactly at the validated maximum (E-01); clean hold exceeded and
+#     ended by re-cleaning (E-02, D24); cleaning verified instead of validated for a product outside the validation
+#     (E-03, PEP-C; D25) and after a change before the revalidation approval (E-02; A15-CC-04); clean hold not yet
+#     ended (E-03); validation-run events excluded from routine checks (E-05, E-06; D18); procedure under validation
+#     with no established hold times (CP-02: only validation runs); validation runs passed == minimum (CP-01).
+#   - cleaning limits: macromolecule with inactivation justified and a recorded limit (MAB-A; D17); recorded limit
+#     equal to the calculated one (L-BA, limit_source calculated); recorded limits stricter than calculated
+#     (L-BC, L-CA, L-CB, L-OLD; source recorded); limit on a train where the pair is not on the train (L-OLD,
+#     ignored by A15-CM-03); train with one product (no pairs); max_daily_dose_mg of a mAb dosed every 2 weeks is the
+#     highest dose on one administration day (IC-09).
+#   - residues: below-LOQ rinse result (R-02; D28); recovery above 100 % (R-03, capped, D13); recovery == minimum
+#     (R-04); rinse sampled area == shared surface area (R-05, A15-CM-02 step 1 allows equality).
+
+items:
+  - item_id: BR-2000
+    item_class: bioreactor
+    gmp_use_since: "2023-03-01"
+    pq_required: true
+    pq_with_process_validation: false
+    last_requalification_date: "2025-09-15"      # = report of RQ25-OQ (IC-14); due 2025-09-15 + 1095 = 2028-09-14
+    stages:
+      - {stage_id: IQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [iq],
+         protocol_approved_date: "2022-10-01", execution_start_date: "2022-10-10", execution_end_date: "2022-10-20",
+         report_approved_date: "2022-11-01", conditional_release_date: null, instrument_ids: [TT-101]}
+      - {stage_id: OQ-A, cycle_id: INIT, cycle_type: initial, superseded: true, covers: [oq],
+         protocol_approved_date: "2022-10-25", execution_start_date: "2022-11-02", execution_end_date: null,
+         report_approved_date: null, conditional_release_date: null, instrument_ids: [TT-101]}
+      - {stage_id: OQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [oq],
+         protocol_approved_date: "2022-10-25", execution_start_date: "2022-11-07", execution_end_date: "2022-11-20",
+         report_approved_date: "2022-12-01", conditional_release_date: null, instrument_ids: [TT-101, PG-201]}
+      - {stage_id: PQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [pq],
+         protocol_approved_date: "2022-12-01", execution_start_date: "2022-12-05", execution_end_date: "2023-01-31",
+         report_approved_date: "2023-02-15", conditional_release_date: null, instrument_ids: [TT-101]}
+      - {stage_id: RQ25-OQ, cycle_id: RQ-2025, cycle_type: requalification, superseded: false, covers: [oq],
+         protocol_approved_date: "2025-08-20", execution_start_date: "2025-09-01", execution_end_date: "2025-09-10",
+         report_approved_date: "2025-09-15", conditional_release_date: null, instrument_ids: [TT-101]}
+      - {stage_id: PC1-OQPQ, cycle_id: PC-CHG-01, cycle_type: post_change, superseded: false, covers: [oq, pq],
+         protocol_approved_date: "2025-10-22", execution_start_date: "2025-10-25", execution_end_date: "2025-11-05",
+         report_approved_date: "2025-11-10", conditional_release_date: null, instrument_ids: [TT-101]}
+
+  - item_id: CHR-01
+    item_class: chromatography_skid
+    gmp_use_since: "2024-02-01"                  # first PPQ batch; no requalification yet: due 2024-02-01 + 1095 = 2027-01-31
+    pq_required: true
+    pq_with_process_validation: true
+    last_requalification_date: null
+    stages:
+      - {stage_id: IQOQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [iq, oq],
+         protocol_approved_date: "2023-11-01", execution_start_date: "2023-11-06", execution_end_date: "2023-11-24",
+         report_approved_date: "2023-12-15", conditional_release_date: null, instrument_ids: [FM-301]}
+      - {stage_id: PQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [pq],
+         protocol_approved_date: "2024-01-20", execution_start_date: "2024-02-01", execution_end_date: "2024-04-15",
+         report_approved_date: "2024-05-10", conditional_release_date: null, instrument_ids: [FM-301, PG-201]}
+      - {stage_id: PC2-PQ, cycle_id: PC-CHG-02, cycle_type: post_change, superseded: false, covers: [pq],
+         protocol_approved_date: "2026-02-05", execution_start_date: "2026-02-15", execution_end_date: "2026-04-05",
+         report_approved_date: "2026-04-10", conditional_release_date: null, instrument_ids: [TT-101]}
+
+  - item_id: WFI-01
+    item_class: utility_wfi
+    gmp_use_since: "2022-06-01"
+    pq_required: true
+    pq_with_process_validation: false
+    last_requalification_date: "2025-06-30"      # documented periodic evaluation (D5); due 2025-06-30 + 365 = 2026-06-30 = evaluation_date
+    stages:
+      - {stage_id: IQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [iq],
+         protocol_approved_date: "2022-02-01", execution_start_date: "2022-02-07", execution_end_date: "2022-02-25",
+         report_approved_date: "2022-03-10", conditional_release_date: null, instrument_ids: [CT-401]}
+      - {stage_id: OQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [oq],
+         protocol_approved_date: "2022-03-08", execution_start_date: "2022-03-15", execution_end_date: "2022-04-05",
+         report_approved_date: "2022-04-20", conditional_release_date: "2022-04-08", instrument_ids: [CT-401]}
+      - {stage_id: PQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [pq],
+         protocol_approved_date: "2022-04-01", execution_start_date: "2022-04-10", execution_end_date: "2022-05-20",
+         report_approved_date: "2022-05-30", conditional_release_date: null, instrument_ids: [CT-401]}
+
+  - item_id: TANK-05
+    item_class: hold_tank
+    gmp_use_since: "2025-04-01"                  # due 2025-04-01 + 1460 = 2029-03-31
+    pq_required: false
+    pq_with_process_validation: false
+    last_requalification_date: null
+    stages:
+      - {stage_id: IQOQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [iq, oq],
+         protocol_approved_date: "2025-02-01", execution_start_date: "2025-02-10", execution_end_date: "2025-02-20",
+         report_approved_date: "2025-03-10", conditional_release_date: null, instrument_ids: []}
+
+  - item_id: BR-500
+    item_class: bioreactor
+    gmp_use_since: "2026-09-01"                  # planned, after evaluation_date: not in GMP use
+    pq_required: true
+    pq_with_process_validation: false
+    last_requalification_date: null
+    stages:
+      - {stage_id: IQ, cycle_id: INIT, cycle_type: initial, superseded: false, covers: [iq],
+         protocol_approved_date: "2026-06-01", execution_start_date: "2026-06-10", execution_end_date: null,
+         report_approved_date: null, conditional_release_date: null, instrument_ids: [TT-101]}
+
+  - item_id: BR-50-DEV
+    item_class: bioreactor_development           # not in company_parameters: not needed (item not in GMP use)
+    gmp_use_since: null
+    pq_required: false
+    pq_with_process_validation: false
+    last_requalification_date: null
+    stages: []
+
+instruments:
+  - instrument_id: TT-101
+    calibrations:
+      - {calibrated_on: "2022-09-01", valid_until: "2023-09-01", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+      - {calibrated_on: "2023-08-25", valid_until: "2024-08-25", as_found_result: fail, as_left_result: pass, impact_assessed: true}
+      - {calibrated_on: "2024-08-20", valid_until: "2025-08-20", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+      - {calibrated_on: "2025-08-15", valid_until: "2026-08-15", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+  - instrument_id: PG-201
+    calibrations:
+      - {calibrated_on: "2022-06-01", valid_until: "2023-06-01", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+      - {calibrated_on: "2023-05-25", valid_until: "2024-05-25", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+      - {calibrated_on: "2024-05-20", valid_until: "2025-05-20", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+  - instrument_id: FM-301
+    calibrations:
+      - {calibrated_on: "2022-11-06", valid_until: "2023-11-06", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+      - {calibrated_on: "2023-11-06", valid_until: "2024-11-06", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+      - {calibrated_on: "2024-11-06", valid_until: "2025-11-06", as_found_result: fail, as_left_result: fail, impact_assessed: true}
+  - instrument_id: CT-401
+    calibrations:
+      - {calibrated_on: "2022-01-10", valid_until: "2023-01-10", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+      - {calibrated_on: "2023-01-05", valid_until: "2024-01-05", as_found_result: pass, as_left_result: pass, impact_assessed: false}
+  - instrument_id: DL-999
+    calibrations: []
+
+deviations:
+  - {deviation_id: DEV-01, object_type: item, object_id: BR-2000, stage_id: OQ, classification: critical,
+     status: closed, closed_date: "2022-11-28", justified_in_report: false}
+  - {deviation_id: DEV-02, object_type: item, object_id: BR-2000, stage_id: PQ, classification: minor,
+     status: open, closed_date: null, justified_in_report: true}
+  - {deviation_id: DEV-03, object_type: item, object_id: CHR-01, stage_id: IQOQ, classification: major,
+     status: closed, closed_date: "2023-12-20", justified_in_report: true}
+  - {deviation_id: DEV-04, object_type: item, object_id: BR-500, stage_id: IQ, classification: critical,
+     status: open, closed_date: null, justified_in_report: false}
+  - {deviation_id: DEV-05, object_type: process, object_id: P-MAB1, stage_id: null, classification: major,
+     status: closed, closed_date: "2024-03-01", justified_in_report: false}
+  - {deviation_id: DEV-06, object_type: item, object_id: WFI-01, stage_id: null, classification: critical,
+     status: closed, closed_date: "2025-03-01", justified_in_report: false}
+  - {deviation_id: DEV-07, object_type: cleaning_procedure, object_id: CP-01, stage_id: null, classification: minor,
+     status: open, closed_date: null, justified_in_report: false}
+  - {deviation_id: DEV-08, object_type: item, object_id: CHR-01, stage_id: null, classification: major,
+     status: open, closed_date: null, justified_in_report: false}
+  - {deviation_id: DEV-09, object_type: item, object_id: WFI-01, stage_id: OQ, classification: minor,
+     status: closed, closed_date: "2022-04-20", justified_in_report: false}
+
+processes:
+  - process_id: P-MAB1
+    validation_approach: traditional
+    item_ids: [BR-2000, CHR-01]
+    validation_protocol_approved_date: "2024-01-25"
+    validation_start_date: "2024-02-01"
+    validation_report_approved_date: "2024-05-20"
+    concurrent_validation_approved_date: "2024-01-30"
+    commercial_since: "2024-04-01"
+    cpv_plan_approved_date: "2024-03-15"
+    last_cpv_review_date: "2026-03-31"          # due 2026-03-31 + 180 = 2026-09-27
+  - process_id: P-BUF
+    validation_approach: hybrid
+    item_ids: [TANK-05, WFI-01]
+    validation_protocol_approved_date: "2025-03-15"
+    validation_start_date: "2025-04-01"
+    validation_report_approved_date: "2025-05-15"
+    concurrent_validation_approved_date: null
+    commercial_since: "2025-06-01"
+    cpv_plan_approved_date: "2025-05-20"
+    last_cpv_review_date: "2026-03-15"          # due 2026-03-15 + 180 = 2026-09-11
+  - process_id: P-ADC
+    validation_approach: continuous
+    item_ids: [BR-500]
+    validation_protocol_approved_date: null
+    validation_start_date: null
+    validation_report_approved_date: null
+    concurrent_validation_approved_date: null
+    commercial_since: null
+    cpv_plan_approved_date: null
+    last_cpv_review_date: null
+
+batches:
+  - {batch_id: MAB1-24-001, process_id: P-MAB1, manufactured_on: "2024-02-01", released_on: "2024-04-01", ppq_batch: true}
+  - {batch_id: MAB1-24-002, process_id: P-MAB1, manufactured_on: "2024-02-20", released_on: "2024-04-20", ppq_batch: true}
+  - {batch_id: MAB1-24-003, process_id: P-MAB1, manufactured_on: "2024-03-10", released_on: "2024-05-25", ppq_batch: true}
+  - {batch_id: MAB1-24-004, process_id: P-MAB1, manufactured_on: "2024-06-01", released_on: "2024-07-01", ppq_batch: false}
+  - {batch_id: MAB1-25-005, process_id: P-MAB1, manufactured_on: "2025-11-15", released_on: "2025-12-01", ppq_batch: true}
+  - {batch_id: MAB1-26-006, process_id: P-MAB1, manufactured_on: "2026-01-10", released_on: "2026-02-01", ppq_batch: false}
+  - {batch_id: MAB1-26-007A, process_id: P-MAB1, manufactured_on: "2026-02-15", released_on: "2026-04-15", ppq_batch: true}
+  - {batch_id: MAB1-26-007B, process_id: P-MAB1, manufactured_on: "2026-02-25", released_on: "2026-03-20", ppq_batch: true}
+  - {batch_id: MAB1-26-008, process_id: P-MAB1, manufactured_on: "2026-04-20", released_on: "2026-05-10", ppq_batch: false}
+  - {batch_id: MAB1-26-009, process_id: P-MAB1, manufactured_on: "2026-06-20", released_on: null, ppq_batch: false}
+  - {batch_id: BUF-25-001, process_id: P-BUF, manufactured_on: "2025-04-01", released_on: "2025-05-20", ppq_batch: true}
+  - {batch_id: BUF-25-002, process_id: P-BUF, manufactured_on: "2025-06-01", released_on: "2025-06-01", ppq_batch: false}
+
+changes:
+  - change_id: CHG-01                            # bioreactor agitator replacement and updated batch record
+    procedure_change: true
+    assessment_date: "2025-10-01"
+    change_approval_date: "2025-10-05"
+    quality_unit_approval_date: "2025-10-06"
+    implementation_date: "2025-10-20"
+    impacts:
+      - {object_type: item, object_id: BR-2000, revalidation_required: true, revalidation_approved_date: "2025-11-10",
+         concurrent_validation_approved_date: null}
+      - {object_type: process, object_id: P-MAB1, revalidation_required: true, revalidation_approved_date: "2025-12-15",
+         concurrent_validation_approved_date: "2025-11-12"}
+  - change_id: CHG-02                            # chromatography resin supplier change
+    procedure_change: false
+    assessment_date: "2026-01-20"
+    change_approval_date: "2026-01-25"
+    quality_unit_approval_date: null
+    implementation_date: "2026-02-10"
+    impacts:
+      - {object_type: item, object_id: CHR-01, revalidation_required: true, revalidation_approved_date: "2026-04-10",
+         concurrent_validation_approved_date: null}
+      - {object_type: process, object_id: P-MAB1, revalidation_required: true, revalidation_approved_date: "2026-04-12",
+         concurrent_validation_approved_date: "2026-02-20"}
+  - change_id: CHG-03                            # editorial SOP change, no validated object affected
+    procedure_change: true
+    assessment_date: "2026-05-04"
+    change_approval_date: "2026-05-04"
+    quality_unit_approval_date: "2026-05-04"
+    implementation_date: "2026-05-04"
+    impacts: []
+  - change_id: CHG-04                            # CIP detergent concentration change
+    procedure_change: false
+    assessment_date: "2026-01-10"
+    change_approval_date: "2026-01-15"
+    quality_unit_approval_date: null
+    implementation_date: "2026-02-01"
+    impacts:
+      - {object_type: cleaning_procedure, object_id: CP-01, revalidation_required: true,
+         revalidation_approved_date: "2026-03-01", concurrent_validation_approved_date: null}
+      - {object_type: process, object_id: P-MAB1, revalidation_required: false, revalidation_approved_date: null,
+         concurrent_validation_approved_date: null}
+  - change_id: CHG-05                            # planned: BR-500 control system upgrade, not yet implemented
+    procedure_change: true
+    assessment_date: "2026-06-15"
+    change_approval_date: null
+    quality_unit_approval_date: null
+    implementation_date: "2026-09-01"
+    impacts:
+      - {object_type: item, object_id: BR-500, revalidation_required: null, revalidation_approved_date: null,
+         concurrent_validation_approved_date: null}
+
+products:
+  # MAB-A: monoclonal antibody, degradation during cleaning documented (A15 10.6.1, HBEL 5.3): no PDE (D17).
+  #        Dosed every 2 weeks; max_daily_dose_mg = highest dose on one administration day (IC-09).
+  - {product_id: MAB-A, hbel_basis: inactivation_justified, pde_mg_per_day: null, min_batch_size_kg: "25", max_daily_dose_mg: "700"}
+  - {product_id: MAB-B, hbel_basis: pde, pde_mg_per_day: "1.2", min_batch_size_kg: "18.5", max_daily_dose_mg: "1200"}
+  - {product_id: PEP-C, hbel_basis: pde, pde_mg_per_day: "0.035", min_batch_size_kg: "4.2", max_daily_dose_mg: "2.5"}
+
+cleaning_procedures:
+  - procedure_id: CP-01                          # CIP of the drug substance train
+    validated_products: [MAB-A, MAB-B]
+    validated_item_ids: [BR-2000, CHR-01]
+    validation_report_approved_date: "2024-01-15"
+    validation_runs_passed: 3                    # == min_cleaning_validation_runs
+    validated_max_dirty_hold_minutes: 4320       # 72 h
+    validated_max_clean_hold_minutes: 10080      # 7 days
+    validated_max_campaign_batches: 6
+  - procedure_id: CP-02                          # manual cleaning of the buffer hold tank, validation in progress
+    validated_products: [MAB-A]
+    validated_item_ids: [TANK-05]
+    validation_report_approved_date: null
+    validation_runs_passed: 1
+    validated_max_dirty_hold_minutes: null
+    validated_max_clean_hold_minutes: null
+    validated_max_campaign_batches: null
+
+cleaning_events:
+  - {event_id: E-01, procedure_id: CP-01, item_id: BR-2000, previous_product: MAB-A, cleaned_on: "2026-01-10",
+     validation_run: false, cleaning_verified: false, dirty_hold_minutes: 4320, clean_hold_minutes: 10080,
+     clean_hold_ended_by: use, campaign_batches: 6}
+  - {event_id: E-02, procedure_id: CP-01, item_id: CHR-01, previous_product: MAB-B, cleaned_on: "2026-02-15",
+     validation_run: false, cleaning_verified: true, dirty_hold_minutes: 600, clean_hold_minutes: 12000,
+     clean_hold_ended_by: reclean, campaign_batches: 3}
+  - {event_id: E-03, procedure_id: CP-01, item_id: BR-2000, previous_product: PEP-C, cleaned_on: "2026-06-29",
+     validation_run: false, cleaning_verified: true, dirty_hold_minutes: 1000, clean_hold_minutes: null,
+     clean_hold_ended_by: null, campaign_batches: 2}
+  - {event_id: E-04, procedure_id: CP-01, item_id: CHR-01, previous_product: MAB-A, cleaned_on: "2026-03-01",
+     validation_run: false, cleaning_verified: false, dirty_hold_minutes: 2000, clean_hold_minutes: 5000,
+     clean_hold_ended_by: use, campaign_batches: 1}
+  - {event_id: E-05, procedure_id: CP-02, item_id: TANK-05, previous_product: MAB-A, cleaned_on: "2026-05-10",
+     validation_run: true, cleaning_verified: true, dirty_hold_minutes: 0, clean_hold_minutes: null,
+     clean_hold_ended_by: null, campaign_batches: 1}
+  - {event_id: E-06, procedure_id: CP-01, item_id: BR-2000, previous_product: MAB-A, cleaned_on: "2023-12-10",
+     validation_run: true, cleaning_verified: true, dirty_hold_minutes: 4320, clean_hold_minutes: 10080,
+     clean_hold_ended_by: use, campaign_batches: 6}
+
+equipment_trains:
+  - {train_id: TRAIN-DS1, products: [MAB-A, MAB-B, PEP-C]}
+  - {train_id: TRAIN-FILL, products: [MAB-A]}
+
+# Cleaning limits. Computed with Python fractions.Fraction (exact, R1) from conventions.company_methods CM-1:
+#   F1 maco_mg = pde(prev) * min_batch_size_kg(next) * 1000000 / max_daily_dose_mg(next)
+#   F2 limit   = round_down_3sf(maco_mg * 1000 / shared_surface_area_cm2)        (R2)
+#   F3 applied = F2 (calculated) if recorded is null or F2 <= recorded, else recorded; inactivation_justified: recorded
+# L-AB, L-AC: previous product MAB-A (inactivation_justified): no F1/F2; recorded limit required and present (D17).
+# L-BA: F1 = 1.2 * 25 * 1000000 / 700 = 300000/7 mg (42857.142857...; reported round_down_3sf = 42800)
+#       F1 * 1000 / 1185000 = 20000/553 = 36.16636... -> F2 = 36.1; recorded 36.1 == F2 -> applied 36.1 (calculated)
+# L-BC: F1 = 1.2 * 4.2 * 1000000 / 2.5 = 2016000 mg (reported 2010000)
+#       F1 * 1000 / 952300.5 = 1344000000/634867 = 2116.9788... -> F2 = 2110; recorded 10 < F2 -> applied 10 (recorded)
+# L-CA: F1 = 0.035 * 25 * 1000000 / 700 = 1250 mg (reported 1250)
+#       F1 * 1000 / 1185000 = 250/237 = 1.05485... -> F2 = 1.05; recorded 1 < F2 -> applied 1 (recorded)
+# L-CB: F1 = 0.035 * 18.5 * 1000000 / 1200 = 6475/12 mg (539.5833...; reported 539)
+#       F1 * 1000 / 1185000 = 1295/2844 = 0.455344... -> F2 = 0.455; recorded 0.45 < F2 -> applied 0.45 (recorded)
+# L-OLD: F1 = 300000/7 mg (as L-BA); F1 * 1000 / 45250 = 1200000/1267 = 947.119... -> F2 = 947;
+#       recorded 100 < F2 -> applied 100 (recorded). MAB-B is not on TRAIN-FILL: ignored by A15-CM-03.
+cleaning_limits:
+  - {limit_id: L-AB, train_id: TRAIN-DS1, previous_product: MAB-A, next_product: MAB-B, shared_surface_area_cm2: "1185000", recorded_limit_ug_per_cm2: "10"}
+  - {limit_id: L-AC, train_id: TRAIN-DS1, previous_product: MAB-A, next_product: PEP-C, shared_surface_area_cm2: "952300.5", recorded_limit_ug_per_cm2: "4"}
+  - {limit_id: L-BA, train_id: TRAIN-DS1, previous_product: MAB-B, next_product: MAB-A, shared_surface_area_cm2: "1185000", recorded_limit_ug_per_cm2: "36.1"}
+  - {limit_id: L-BC, train_id: TRAIN-DS1, previous_product: MAB-B, next_product: PEP-C, shared_surface_area_cm2: "952300.5", recorded_limit_ug_per_cm2: "10"}
+  - {limit_id: L-CA, train_id: TRAIN-DS1, previous_product: PEP-C, next_product: MAB-A, shared_surface_area_cm2: "1185000", recorded_limit_ug_per_cm2: "1"}
+  - {limit_id: L-CB, train_id: TRAIN-DS1, previous_product: PEP-C, next_product: MAB-B, shared_surface_area_cm2: "1185000", recorded_limit_ug_per_cm2: "0.45"}
+  - {limit_id: L-OLD, train_id: TRAIN-FILL, previous_product: MAB-B, next_product: MAB-A, shared_surface_area_cm2: "45250", recorded_limit_ug_per_cm2: "100"}
+
+# Residue results (fractions, R1). F4 swab = round_down_3sf(applied * area); F5 rinse = round_down_3sf(applied * area / volume);
+# F6 corrected = value * 100 / min(recovery, 100) (value = loq if below_loq); F7 corrected_loq = loq * 100 / min(recovery, 100).
+# R-01 (L-BA, applied 36.1 calculated): F4 = round_down_3sf(36.1 * 100) = 3610; F6 = 125.5 * 100 / 85 = 2510/17 = 147.647...;
+#       F7 = 1 * 100 / 85 = 20/17 = 1.176...                                                   both <= 3610
+# R-02 (L-CB, applied 0.45 recorded, below LOQ): F5 = round_down_3sf(0.45 * 250000 / 40000) = round_down_3sf(2.8125) = 2.81;
+#       F6 = F7 = 0.05 * 100 / 92.5 = 2/37 = 0.054054...                                       <= 2.81
+# R-03 (L-AB, applied 10 recorded): F4 = 250; recovery 104.2 counted as 100: F6 = 3.1, F7 = 0.5         <= 250
+# R-04 (L-AC, applied 4 recorded): F4 = 400; F6 = 180.4 * 100 / 70 = 1804/7 = 257.714...; F7 = 20/7 = 2.857... <= 400
+# R-05 (L-BC, applied 10 recorded, sampled area == shared area 952300.5):
+#       F5 = round_down_3sf(10 * 952300.5 / 500000) = round_down_3sf(19.04601) = 19;
+#       F6 = 4.75 * 100 / 88.8 = 2375/444 = 5.349...; F7 = 0.25 * 100 / 88.8 = 125/444 = 0.2815...    <= 19
+residue_results:
+  - {result_id: R-01, limit_id: L-BA, sample_type: swab, sampled_area_cm2: "100", rinse_volume_ml: null,
+     below_loq: false, measured: "125.5", loq: "1", recovery_percent: "85"}
+  - {result_id: R-02, limit_id: L-CB, sample_type: rinse, sampled_area_cm2: "250000", rinse_volume_ml: "40000",
+     below_loq: true, measured: null, loq: "0.05", recovery_percent: "92.5"}
+  - {result_id: R-03, limit_id: L-AB, sample_type: swab, sampled_area_cm2: "25", rinse_volume_ml: null,
+     below_loq: false, measured: "3.1", loq: "0.5", recovery_percent: "104.2"}
+  - {result_id: R-04, limit_id: L-AC, sample_type: swab, sampled_area_cm2: "100", rinse_volume_ml: null,
+     below_loq: false, measured: "180.4", loq: "2", recovery_percent: "70"}
+  - {result_id: R-05, limit_id: L-BC, sample_type: rinse, sampled_area_cm2: "952300.5", rinse_volume_ml: "500000",
+     below_loq: false, measured: "4.75", loq: "0.25", recovery_percent: "88.8"}
+
+# Run input, NOT part of the export (conventions.run_inputs, evaluation_call).
+evaluation_date: "2026-06-30"
+
+# Company parameters, supplied per site separately from the export (conventions.evaluation_call, V8). Fictitious.
+company_parameters:
+  requalification_interval_days_by_class:
+    bioreactor: 1095
+    chromatography_skid: 1095
+    utility_wfi: 365
+    hold_tank: 1460
+    filling_line: 730                            # not needed by any item in use (validated by type only, V8)
+  cpv_review_interval_days: 180
+  min_cleaning_validation_runs: 3
+  min_recovery_percent: 70

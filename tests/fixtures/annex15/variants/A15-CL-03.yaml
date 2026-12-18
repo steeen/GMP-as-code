@@ -1,0 +1,8 @@
+# Non-compliant variant for A15-CL-03 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CL-03
+description: 'Non-compliant: routine event E-02 clean hold 12000 minutes (above the validated 10080) ended by use instead
+  of re-cleaning. Side effects: none intended.'
+patch:
+- {op: test, path: /cleaning_events/1/event_id, value: E-02}
+- {op: replace, path: /cleaning_events/1/clean_hold_ended_by, value: use}

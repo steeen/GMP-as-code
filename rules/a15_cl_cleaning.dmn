@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a15_cl" name="A15-CL Cleaning validation" namespace="https://gmp-as-code/annex15/a15_cl">
+  <description>Implements A15-CL-01, A15-CL-02, A15-CL-03, A15-CL-04, A15-CL-05, A15-CL-06 of register/annex15.yaml v0.4.3 (decisions: cleaning_procedure_validated, dirty_hold_time, clean_hold_time, campaign_length, cleaning_validation_runs, sampling_recovery). Python glue (rules/annex15_dmn.py) validates the inputs (V1-V17), iterates lists, joins ids, adds days to dates and does the exact cleaning-limit arithmetic (R1-R5); every mapping from conditions to an outcome or a finding is in the tables below. Output 'status' = 'findings' means: continue; any other value is the outcome itself.  Requirements: A15-CL-01 (mandatory), A15-CL-02 (mandatory), A15-CL-03 (mandatory), A15-CL-04 (mandatory), A15-CL-05 (mandatory), A15-CL-06 (recommendation). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product" | A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use" | A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation" | A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated" | A15 10.12 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used". Gate decisions: D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)), D25 (chosen: A an event is acceptable when the procedure is validated for the product and the item, or the cleaning was verified analytically), D11 (chosen: B fields of cleaning_procedures in the export, taken from the cleaning validation report), D24 (chosen: A only use after an exceeded clean hold is a finding; re-cleaning is the control), D15 (chosen: A JSON strings with at most 9 + 6 digits (V11), JSON numbers invalid), D19 (chosen: B interpretations, the cleaning limit module and analyst-added parameters as recommendation (A15-QS-05, A15-QS-06, A15-CL-06, A15-CM-01, A15-CM-02, A15-CM-03), A15-OV-01 mixed, all others mandatory with the reasons in conventions.severity S5). Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register; interpretation: shaped by gate decisions D11, D18; interpretation: shaped by gate decisions D11, D18, D24; interpretation: open norm made concrete by a company parameter; interpretation: reported as recommendation (D19, conventions.severity S2); interpretation: shaped by gate decisions D15, D19.</description>
+  <decision id="a15_cl_01_per_event" name="A15-CL-01 per event">
+    <description>Steps 2-4 of A15-CL-01 (D18, D25). event_previous_product_validated / event_item_validated: the glue looks up whether previous_product is in validated_products and item_id in validated_item_ids. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true. Hit policy FIRST. Requirements: A15-CL-01 (mandatory). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product". Gate decisions: D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)), D25 (chosen: A an event is acceptable when the procedure is validated for the product and the item, or the cleaning was verified analytically). Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_01_per_event__in_event_validation_run"><requiredInput href="#in_event_validation_run"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_01_per_event__in_procedure_validation_report_approved_date"><requiredInput href="#in_procedure_validation_report_approved_date"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_01_per_event__in_event_previous_product_validated"><requiredInput href="#in_event_previous_product_validated"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_01_per_event__in_event_item_validated"><requiredInput href="#in_event_item_validated"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_01_per_event__in_event_cleaning_verified"><requiredInput href="#in_event_cleaning_verified"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_01_per_event__in_event_cleaned_on"><requiredInput href="#in_event_cleaned_on"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_01_per_event" hitPolicy="FIRST">
+      <input id="inp_1" label="event_validation_run"><inputExpression id="ie_2" typeRef="boolean"><text>event_validation_run</text></inputExpression></input>
+      <input id="inp_3" label="procedure_validation_report_approved_date"><inputExpression id="ie_4" typeRef="date"><text>procedure_validation_report_approved_date</text></inputExpression></input>
+      <input id="inp_5" label="event_previous_product_validated"><inputExpression id="ie_6" typeRef="boolean"><text>event_previous_product_validated</text></inputExpression></input>
+      <input id="inp_7" label="event_item_validated"><inputExpression id="ie_8" typeRef="boolean"><text>event_item_validated</text></inputExpression></input>
+      <input id="inp_9" label="event_cleaning_verified"><inputExpression id="ie_10" typeRef="boolean"><text>event_cleaning_verified</text></inputExpression></input>
+      <output id="out_11" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <output id="out_12" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_13">
+        <description>Validation run: not routine (D18) || Requirements: A15-CL-01 (mandatory). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product". Gate decisions: D18, D25. Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register.</description>
+        <inputEntry id="ie_14"><text>true</text></inputEntry>
+        <inputEntry id="ie_15"><text>-</text></inputEntry>
+        <inputEntry id="ie_16"><text>-</text></inputEntry>
+        <inputEntry id="ie_17"><text>-</text></inputEntry>
+        <inputEntry id="ie_18"><text>-</text></inputEntry>
+        <outputEntry id="oe_19"><text>false</text></outputEntry>
+        <outputEntry id="oe_20"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_21">
+        <description>Step 3: covered by validation (report approved on or before cleaning, product and item validated) || Requirements: A15-CL-01 (mandatory). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product". Gate decisions: D18, D25. Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register.</description>
+        <inputEntry id="ie_22"><text>-</text></inputEntry>
+        <inputEntry id="ie_23"><text>&lt;= event_cleaned_on</text></inputEntry>
+        <inputEntry id="ie_24"><text>true</text></inputEntry>
+        <inputEntry id="ie_25"><text>true</text></inputEntry>
+        <inputEntry id="ie_26"><text>-</text></inputEntry>
+        <outputEntry id="oe_27"><text>true</text></outputEntry>
+        <outputEntry id="oe_28"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_29">
+        <description>Not covered, but verified analytically (A15 10.3, D25) || Requirements: A15-CL-01 (mandatory). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product". Gate decisions: D18, D25. Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register.</description>
+        <inputEntry id="ie_30"><text>-</text></inputEntry>
+        <inputEntry id="ie_31"><text>-</text></inputEntry>
+        <inputEntry id="ie_32"><text>-</text></inputEntry>
+        <inputEntry id="ie_33"><text>-</text></inputEntry>
+        <inputEntry id="ie_34"><text>true</text></inputEntry>
+        <outputEntry id="oe_35"><text>true</text></outputEntry>
+        <outputEntry id="oe_36"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_37">
+        <description>Step 4: neither covered by validation nor verified || Requirements: A15-CL-01 (mandatory). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product". Gate decisions: D18, D25. Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register.</description>
+        <inputEntry id="ie_38"><text>-</text></inputEntry>
+        <inputEntry id="ie_39"><text>-</text></inputEntry>
+        <inputEntry id="ie_40"><text>-</text></inputEntry>
+        <inputEntry id="ie_41"><text>-</text></inputEntry>
+        <inputEntry id="ie_42"><text>-</text></inputEntry>
+        <outputEntry id="oe_43"><text>true</text></outputEntry>
+        <outputEntry id="oe_44"><text>true</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_01_scope" name="A15-CL-01 scope">
+    <description>Step 2 of A15-CL-01: R empty -&gt; not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue). Hit policy FIRST. Requirements: A15-CL-01 (mandatory). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product". Gate decisions: D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)), D25 (chosen: A an event is acceptable when the procedure is validated for the product and the item, or the cleaning was verified analytically). Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_01_scope__in_element_count"><requiredInput href="#in_element_count"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_01_scope" hitPolicy="FIRST">
+      <input id="inp_45" label="element_count"><inputExpression id="ie_46" typeRef="number"><text>element_count</text></inputExpression></input>
+      <output id="out_47" label="status" name="status" typeRef="string"/>
+      <rule id="rule_48">
+        <description>Step 2: R empty -&gt; not_applicable || Requirements: A15-CL-01 (mandatory). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product". Gate decisions: D18, D25. Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register.</description>
+        <inputEntry id="ie_49"><text>0</text></inputEntry>
+        <outputEntry id="oe_50"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_51">
+        <description>Continue with the rule steps || Requirements: A15-CL-01 (mandatory). Source: A15 10.1 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product contact equipment; simulating agents may be used with appropriate scientific justification; where similar types of equipment are grouped together, a justification of the specific equipment selected for cleaning validation is expected" | A15 10.3 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Completing a cleaning validation programme may take time; verification with analytical testing after each batch may be needed for some products (for example investigational products), with enough data to conclude the equipment is clean and available for further use" | A15 10.10 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is provided for the selection of the worst-case product and the impact of new products to the site is assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and potency" | P211 211.67(b) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "Written procedures are established and followed for cleaning and maintenance of equipment, including utensils, used in manufacture, processing, packing or holding of a drug product". Gate decisions: D18, D25. Interpretations: IC-04. Basis: interpretation: shaped by gate decisions D18, D25; interpretation text in the register.</description>
+        <inputEntry id="ie_52"><text>-</text></inputEntry>
+        <outputEntry id="oe_53"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_02_per_event" name="A15-CL-02 per event">
+    <description>Steps 2-3 of A15-CL-02 (D11, D18): routine events only; a maximum not established (null) cannot be met. Integers above 2^53 are passed as their rank among the two compared values (exact order). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true. Hit policy FIRST. Requirements: A15-CL-02 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process". Gate decisions: D11 (chosen: B fields of cleaning_procedures in the export, taken from the cleaning validation report), D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)). Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_02_per_event__in_event_validation_run"><requiredInput href="#in_event_validation_run"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_02_per_event__in_procedure_validated_max_dirty_hold_minutes"><requiredInput href="#in_procedure_validated_max_dirty_hold_minutes"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_02_per_event__in_event_dirty_hold_minutes"><requiredInput href="#in_event_dirty_hold_minutes"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_02_per_event" hitPolicy="FIRST">
+      <input id="inp_54" label="event_validation_run"><inputExpression id="ie_55" typeRef="boolean"><text>event_validation_run</text></inputExpression></input>
+      <input id="inp_56" label="procedure_validated_max_dirty_hold_minutes"><inputExpression id="ie_57" typeRef="number"><text>procedure_validated_max_dirty_hold_minutes</text></inputExpression></input>
+      <input id="inp_58" label="event_dirty_hold_minutes"><inputExpression id="ie_59" typeRef="number"><text>event_dirty_hold_minutes</text></inputExpression></input>
+      <output id="out_60" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <output id="out_61" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_62">
+        <description>Validation run: not routine (D18) || Requirements: A15-CL-02 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_63"><text>true</text></inputEntry>
+        <inputEntry id="ie_64"><text>-</text></inputEntry>
+        <inputEntry id="ie_65"><text>-</text></inputEntry>
+        <outputEntry id="oe_66"><text>false</text></outputEntry>
+        <outputEntry id="oe_67"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_68">
+        <description>Validated maximum not established (null) || Requirements: A15-CL-02 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_69"><text>-</text></inputEntry>
+        <inputEntry id="ie_70"><text>null</text></inputEntry>
+        <inputEntry id="ie_71"><text>-</text></inputEntry>
+        <outputEntry id="oe_72"><text>true</text></outputEntry>
+        <outputEntry id="oe_73"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_74">
+        <description>Above the validated maximum || Requirements: A15-CL-02 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_75"><text>-</text></inputEntry>
+        <inputEntry id="ie_76"><text>-</text></inputEntry>
+        <inputEntry id="ie_77"><text>&gt; procedure_validated_max_dirty_hold_minutes</text></inputEntry>
+        <outputEntry id="oe_78"><text>true</text></outputEntry>
+        <outputEntry id="oe_79"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_80">
+        <description>Within the validated maximum (equality compliant) || Requirements: A15-CL-02 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_81"><text>-</text></inputEntry>
+        <inputEntry id="ie_82"><text>-</text></inputEntry>
+        <inputEntry id="ie_83"><text>-</text></inputEntry>
+        <outputEntry id="oe_84"><text>true</text></outputEntry>
+        <outputEntry id="oe_85"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_02_scope" name="A15-CL-02 scope">
+    <description>Step 2 of A15-CL-02: R empty -&gt; not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue). Hit policy FIRST. Requirements: A15-CL-02 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process". Gate decisions: D11 (chosen: B fields of cleaning_procedures in the export, taken from the cleaning validation report), D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)). Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_02_scope__in_element_count"><requiredInput href="#in_element_count"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_02_scope" hitPolicy="FIRST">
+      <input id="inp_86" label="element_count"><inputExpression id="ie_87" typeRef="number"><text>element_count</text></inputExpression></input>
+      <output id="out_88" label="status" name="status" typeRef="string"/>
+      <rule id="rule_89">
+        <description>Step 2: R empty -&gt; not_applicable || Requirements: A15-CL-02 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_90"><text>0</text></inputEntry>
+        <outputEntry id="oe_91"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_92">
+        <description>Continue with the rule steps || Requirements: A15-CL-02 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_93"><text>-</text></inputEntry>
+        <outputEntry id="oe_94"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_03_per_event" name="A15-CL-03 per event">
+    <description>Steps 2-3 of A15-CL-03 (D11, D18): routine events only; a maximum not established (null) cannot be met. Integers above 2^53 are passed as their rank among the two compared values (exact order). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true. Hit policy FIRST. Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11 (chosen: B fields of cleaning_procedures in the export, taken from the cleaning validation report), D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)), D24 (chosen: A only use after an exceeded clean hold is a finding; re-cleaning is the control). Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_03_per_event__in_event_validation_run"><requiredInput href="#in_event_validation_run"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_03_per_event__in_event_clean_hold_ended_by"><requiredInput href="#in_event_clean_hold_ended_by"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_03_per_event__in_procedure_validated_max_clean_hold_minutes"><requiredInput href="#in_procedure_validated_max_clean_hold_minutes"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_03_per_event__in_event_clean_hold_minutes"><requiredInput href="#in_event_clean_hold_minutes"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_03_per_event" hitPolicy="FIRST">
+      <input id="inp_95" label="event_validation_run"><inputExpression id="ie_96" typeRef="boolean"><text>event_validation_run</text></inputExpression></input>
+      <input id="inp_97" label="event_clean_hold_ended_by"><inputExpression id="ie_98" typeRef="string"><text>event_clean_hold_ended_by</text></inputExpression></input>
+      <input id="inp_99" label="procedure_validated_max_clean_hold_minutes"><inputExpression id="ie_100" typeRef="number"><text>procedure_validated_max_clean_hold_minutes</text></inputExpression></input>
+      <input id="inp_101" label="event_clean_hold_minutes"><inputExpression id="ie_102" typeRef="number"><text>event_clean_hold_minutes</text></inputExpression></input>
+      <output id="out_103" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <output id="out_104" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_105">
+        <description>Validation run: not routine (D18) || Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11, D18, D24. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+        <inputEntry id="ie_106"><text>true</text></inputEntry>
+        <inputEntry id="ie_107"><text>-</text></inputEntry>
+        <inputEntry id="ie_108"><text>-</text></inputEntry>
+        <inputEntry id="ie_109"><text>-</text></inputEntry>
+        <outputEntry id="oe_110"><text>false</text></outputEntry>
+        <outputEntry id="oe_111"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_112">
+        <description>Hold not ended by use (re-cleaned or not ended): not in R (D24) || Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11, D18, D24. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+        <inputEntry id="ie_113"><text>-</text></inputEntry>
+        <inputEntry id="ie_114"><text>not("use")</text></inputEntry>
+        <inputEntry id="ie_115"><text>-</text></inputEntry>
+        <inputEntry id="ie_116"><text>-</text></inputEntry>
+        <outputEntry id="oe_117"><text>false</text></outputEntry>
+        <outputEntry id="oe_118"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_119">
+        <description>Validated maximum not established (null) || Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11, D18, D24. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+        <inputEntry id="ie_120"><text>-</text></inputEntry>
+        <inputEntry id="ie_121"><text>-</text></inputEntry>
+        <inputEntry id="ie_122"><text>null</text></inputEntry>
+        <inputEntry id="ie_123"><text>-</text></inputEntry>
+        <outputEntry id="oe_124"><text>true</text></outputEntry>
+        <outputEntry id="oe_125"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_126">
+        <description>Above the validated maximum || Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11, D18, D24. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+        <inputEntry id="ie_127"><text>-</text></inputEntry>
+        <inputEntry id="ie_128"><text>-</text></inputEntry>
+        <inputEntry id="ie_129"><text>-</text></inputEntry>
+        <inputEntry id="ie_130"><text>&gt; procedure_validated_max_clean_hold_minutes</text></inputEntry>
+        <outputEntry id="oe_131"><text>true</text></outputEntry>
+        <outputEntry id="oe_132"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_133">
+        <description>Within the validated maximum (equality compliant) || Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11, D18, D24. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+        <inputEntry id="ie_134"><text>-</text></inputEntry>
+        <inputEntry id="ie_135"><text>-</text></inputEntry>
+        <inputEntry id="ie_136"><text>-</text></inputEntry>
+        <inputEntry id="ie_137"><text>-</text></inputEntry>
+        <outputEntry id="oe_138"><text>true</text></outputEntry>
+        <outputEntry id="oe_139"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_03_scope" name="A15-CL-03 scope">
+    <description>Step 2 of A15-CL-03: R empty -&gt; not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue). Hit policy FIRST. Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11 (chosen: B fields of cleaning_procedures in the export, taken from the cleaning validation report), D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)), D24 (chosen: A only use after an exceeded clean hold is a finding; re-cleaning is the control). Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_03_scope__in_element_count"><requiredInput href="#in_element_count"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_03_scope" hitPolicy="FIRST">
+      <input id="inp_140" label="element_count"><inputExpression id="ie_141" typeRef="number"><text>element_count</text></inputExpression></input>
+      <output id="out_142" label="status" name="status" typeRef="string"/>
+      <rule id="rule_143">
+        <description>Step 2: R empty -&gt; not_applicable || Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11, D18, D24. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+        <inputEntry id="ie_144"><text>0</text></inputEntry>
+        <outputEntry id="oe_145"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_146">
+        <description>Continue with the rule steps || Requirements: A15-CL-03 (mandatory). Source: A15 10.8 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The influence of the time between manufacture and cleaning and between cleaning and use is taken into account to define dirty and clean hold times for the cleaning process" | P211 211.67(b)(5) [must] [verified against source/official/cfr21_211_selected.txt (2026-12-18)]: "The procedures include protection of clean equipment from contamination prior to use". Gate decisions: D11, D18, D24. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18, D24; interpretation text in the register.</description>
+        <inputEntry id="ie_147"><text>-</text></inputEntry>
+        <outputEntry id="oe_148"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_04_per_event" name="A15-CL-04 per event">
+    <description>Steps 2-3 of A15-CL-04 (D11, D18): routine events only; a maximum not established (null) cannot be met. Integers above 2^53 are passed as their rank among the two compared values (exact order). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true. Hit policy FIRST. Requirements: A15-CL-04 (mandatory). Source: A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation". Gate decisions: D11 (chosen: B fields of cleaning_procedures in the export, taken from the cleaning validation report), D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)). Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_04_per_event__in_event_validation_run"><requiredInput href="#in_event_validation_run"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_04_per_event__in_procedure_validated_max_campaign_batches"><requiredInput href="#in_procedure_validated_max_campaign_batches"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_04_per_event__in_event_campaign_batches"><requiredInput href="#in_event_campaign_batches"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_04_per_event" hitPolicy="FIRST">
+      <input id="inp_149" label="event_validation_run"><inputExpression id="ie_150" typeRef="boolean"><text>event_validation_run</text></inputExpression></input>
+      <input id="inp_151" label="procedure_validated_max_campaign_batches"><inputExpression id="ie_152" typeRef="number"><text>procedure_validated_max_campaign_batches</text></inputExpression></input>
+      <input id="inp_153" label="event_campaign_batches"><inputExpression id="ie_154" typeRef="number"><text>event_campaign_batches</text></inputExpression></input>
+      <output id="out_155" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <output id="out_156" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_157">
+        <description>Validation run: not routine (D18) || Requirements: A15-CL-04 (mandatory). Source: A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_158"><text>true</text></inputEntry>
+        <inputEntry id="ie_159"><text>-</text></inputEntry>
+        <inputEntry id="ie_160"><text>-</text></inputEntry>
+        <outputEntry id="oe_161"><text>false</text></outputEntry>
+        <outputEntry id="oe_162"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_163">
+        <description>Validated maximum not established (null) || Requirements: A15-CL-04 (mandatory). Source: A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_164"><text>-</text></inputEntry>
+        <inputEntry id="ie_165"><text>null</text></inputEntry>
+        <inputEntry id="ie_166"><text>-</text></inputEntry>
+        <outputEntry id="oe_167"><text>true</text></outputEntry>
+        <outputEntry id="oe_168"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_169">
+        <description>Above the validated maximum || Requirements: A15-CL-04 (mandatory). Source: A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_170"><text>-</text></inputEntry>
+        <inputEntry id="ie_171"><text>-</text></inputEntry>
+        <inputEntry id="ie_172"><text>&gt; procedure_validated_max_campaign_batches</text></inputEntry>
+        <outputEntry id="oe_173"><text>true</text></outputEntry>
+        <outputEntry id="oe_174"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_175">
+        <description>Within the validated maximum (equality compliant) || Requirements: A15-CL-04 (mandatory). Source: A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_176"><text>-</text></inputEntry>
+        <inputEntry id="ie_177"><text>-</text></inputEntry>
+        <inputEntry id="ie_178"><text>-</text></inputEntry>
+        <outputEntry id="oe_179"><text>true</text></outputEntry>
+        <outputEntry id="oe_180"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_04_scope" name="A15-CL-04 scope">
+    <description>Step 2 of A15-CL-04: R empty -&gt; not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue). Hit policy FIRST. Requirements: A15-CL-04 (mandatory). Source: A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation". Gate decisions: D11 (chosen: B fields of cleaning_procedures in the export, taken from the cleaning validation report), D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)). Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_04_scope__in_element_count"><requiredInput href="#in_element_count"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_04_scope" hitPolicy="FIRST">
+      <input id="inp_181" label="element_count"><inputExpression id="ie_182" typeRef="number"><text>element_count</text></inputExpression></input>
+      <output id="out_183" label="status" name="status" typeRef="string"/>
+      <rule id="rule_184">
+        <description>Step 2: R empty -&gt; not_applicable || Requirements: A15-CL-04 (mandatory). Source: A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_185"><text>0</text></inputEntry>
+        <outputEntry id="oe_186"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_187">
+        <description>Continue with the rule steps || Requirements: A15-CL-04 (mandatory). Source: A15 10.9 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for cleaning validation". Gate decisions: D11, D18. Interpretations: none. Basis: interpretation: shaped by gate decisions D11, D18; interpretation text in the register.</description>
+        <inputEntry id="ie_188"><text>-</text></inputEntry>
+        <outputEntry id="oe_189"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_05_per_procedure" name="A15-CL-05 per procedure">
+    <description>Step 2 of A15-CL-05: V = procedures with an approved validation report. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true. Hit policy FIRST. Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_05_per_procedure__in_procedure_validation_report_approved_date"><requiredInput href="#in_procedure_validation_report_approved_date"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_05_per_procedure" hitPolicy="FIRST">
+      <input id="inp_190" label="procedure_validation_report_approved_date"><inputExpression id="ie_191" typeRef="date"><text>procedure_validation_report_approved_date</text></inputExpression></input>
+      <output id="out_192" label="in_scope" name="in_scope" typeRef="boolean"/>
+      <rule id="rule_193">
+        <description>Not validated || Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+        <inputEntry id="ie_194"><text>null</text></inputEntry>
+        <outputEntry id="oe_195"><text>false</text></outputEntry>
+      </rule>
+      <rule id="rule_196">
+        <description>Validated: in V || Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+        <inputEntry id="ie_197"><text>-</text></inputEntry>
+        <outputEntry id="oe_198"><text>true</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_05_scope" name="A15-CL-05 scope">
+    <description>Step 2 of A15-CL-05: V empty -&gt; not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue). Hit policy FIRST. Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_05_scope__in_element_count"><requiredInput href="#in_element_count"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_05_scope" hitPolicy="FIRST">
+      <input id="inp_199" label="element_count"><inputExpression id="ie_200" typeRef="number"><text>element_count</text></inputExpression></input>
+      <output id="out_201" label="status" name="status" typeRef="string"/>
+      <rule id="rule_202">
+        <description>Step 2: V empty -&gt; not_applicable || Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+        <inputEntry id="ie_203"><text>0</text></inputEntry>
+        <outputEntry id="oe_204"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_205">
+        <description>Continue with the rule steps || Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+        <inputEntry id="ie_206"><text>-</text></inputEntry>
+        <outputEntry id="oe_207"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_05_runs" name="A15-CL-05 runs">
+    <description>Step 4 of A15-CL-05 (after E3). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true. Hit policy FIRST. Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_05_runs__in_procedure_validation_runs_passed"><requiredInput href="#in_procedure_validation_runs_passed"/></informationRequirement>
+    <informationRequirement id="ir_a15_cl_05_runs__in_min_cleaning_validation_runs"><requiredInput href="#in_min_cleaning_validation_runs"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_05_runs" hitPolicy="FIRST">
+      <input id="inp_208" label="procedure_validation_runs_passed"><inputExpression id="ie_209" typeRef="number"><text>procedure_validation_runs_passed</text></inputExpression></input>
+      <input id="inp_210" label="min_cleaning_validation_runs"><inputExpression id="ie_211" typeRef="number"><text>min_cleaning_validation_runs</text></inputExpression></input>
+      <output id="out_212" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_213">
+        <description>Fewer passed runs than the company minimum || Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+        <inputEntry id="ie_214"><text>&lt; min_cleaning_validation_runs</text></inputEntry>
+        <inputEntry id="ie_215"><text>-</text></inputEntry>
+        <outputEntry id="oe_216"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_217">
+        <description>At least the company minimum || Requirements: A15-CL-05 (mandatory). Source: A15 10.13 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and meets the acceptance criteria, to prove that the cleaning method is validated". Gate decisions: none. Interpretations: none. Basis: interpretation: open norm made concrete by a company parameter; interpretation text in the register.</description>
+        <inputEntry id="ie_218"><text>-</text></inputEntry>
+        <inputEntry id="ie_219"><text>-</text></inputEntry>
+        <outputEntry id="oe_220"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_06_scope" name="A15-CL-06 scope">
+    <description>Step 2 of A15-CL-06: residue_results empty -&gt; not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue). Hit policy FIRST. Requirements: A15-CL-06 (recommendation). Source: A15 10.12 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used". Gate decisions: D15 (chosen: A JSON strings with at most 9 + 6 digits (V11), JSON numbers invalid), D19 (chosen: B interpretations, the cleaning limit module and analyst-added parameters as recommendation (A15-QS-05, A15-QS-06, A15-CL-06, A15-CM-01, A15-CM-02, A15-CM-03), A15-OV-01 mixed, all others mandatory with the reasons in conventions.severity S5). Interpretations: none. Basis: interpretation: reported as recommendation (D19, conventions.severity S2); interpretation: open norm made concrete by a company parameter; interpretation: shaped by gate decisions D15, D19; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_06_scope__in_element_count"><requiredInput href="#in_element_count"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_06_scope" hitPolicy="FIRST">
+      <input id="inp_221" label="element_count"><inputExpression id="ie_222" typeRef="number"><text>element_count</text></inputExpression></input>
+      <output id="out_223" label="status" name="status" typeRef="string"/>
+      <rule id="rule_224">
+        <description>Step 2: residue_results empty -&gt; not_applicable || Requirements: A15-CL-06 (recommendation). Source: A15 10.12 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used". Gate decisions: D15, D19. Interpretations: none. Basis: interpretation: reported as recommendation (D19, conventions.severity S2); interpretation: open norm made concrete by a company parameter; interpretation: shaped by gate decisions D15, D19; interpretation text in the register.</description>
+        <inputEntry id="ie_225"><text>0</text></inputEntry>
+        <outputEntry id="oe_226"><text>"not_applicable"</text></outputEntry>
+      </rule>
+      <rule id="rule_227">
+        <description>Continue with the rule steps || Requirements: A15-CL-06 (recommendation). Source: A15 10.12 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used". Gate decisions: D15, D19. Interpretations: none. Basis: interpretation: reported as recommendation (D19, conventions.severity S2); interpretation: open norm made concrete by a company parameter; interpretation: shaped by gate decisions D15, D19; interpretation text in the register.</description>
+        <inputEntry id="ie_228"><text>-</text></inputEntry>
+        <outputEntry id="oe_229"><text>"findings"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="a15_cl_06_per_result" name="A15-CL-06 per result">
+    <description>Step 4 of A15-CL-06. The glue compares the decimal recovery_percent exactly (rational, R1) with min_recovery_percent and passes the result as less / equal / greater. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true. Hit policy FIRST. Requirements: A15-CL-06 (recommendation). Source: A15 10.12 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used". Gate decisions: D15 (chosen: A JSON strings with at most 9 + 6 digits (V11), JSON numbers invalid), D19 (chosen: B interpretations, the cleaning limit module and analyst-added parameters as recommendation (A15-QS-05, A15-QS-06, A15-CL-06, A15-CM-01, A15-CM-02, A15-CM-03), A15-OV-01 mixed, all others mandatory with the reasons in conventions.severity S5). Interpretations: none. Basis: interpretation: reported as recommendation (D19, conventions.severity S2); interpretation: open norm made concrete by a company parameter; interpretation: shaped by gate decisions D15, D19; interpretation text in the register.</description>
+    <informationRequirement id="ir_a15_cl_06_per_result__in_result_recovery_compared_with_minimum"><requiredInput href="#in_result_recovery_compared_with_minimum"/></informationRequirement>
+    <decisionTable id="dt_a15_cl_06_per_result" hitPolicy="FIRST">
+      <input id="inp_230" label="result_recovery_compared_with_minimum"><inputExpression id="ie_231" typeRef="string"><text>result_recovery_compared_with_minimum</text></inputExpression></input>
+      <output id="out_232" label="is_finding" name="is_finding" typeRef="boolean"/>
+      <rule id="rule_233">
+        <description>recovery_percent &lt; min_recovery_percent || Requirements: A15-CL-06 (recommendation). Source: A15 10.12 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used". Gate decisions: D15, D19. Interpretations: none. Basis: interpretation: reported as recommendation (D19, conventions.severity S2); interpretation: open norm made concrete by a company parameter; interpretation: shaped by gate decisions D15, D19; interpretation text in the register.</description>
+        <inputEntry id="ie_234"><text>"less"</text></inputEntry>
+        <outputEntry id="oe_235"><text>true</text></outputEntry>
+      </rule>
+      <rule id="rule_236">
+        <description>At least the minimum || Requirements: A15-CL-06 (recommendation). Source: A15 10.12 [should] [verified against source/official/annex15_2015.txt (2026-12-18)]: "Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling materials and method do not influence the result; recovery is shown to be possible from all product contact materials sampled in the equipment with all sampling methods used". Gate decisions: D15, D19. Interpretations: none. Basis: interpretation: reported as recommendation (D19, conventions.severity S2); interpretation: open norm made concrete by a company parameter; interpretation: shaped by gate decisions D15, D19; interpretation text in the register.</description>
+        <inputEntry id="ie_237"><text>-</text></inputEntry>
+        <outputEntry id="oe_238"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="in_event_validation_run" name="event_validation_run"><variable id="var_event_validation_run" name="event_validation_run" typeRef="boolean"/></inputData>
+  <inputData id="in_procedure_validation_report_approved_date" name="procedure_validation_report_approved_date"><variable id="var_procedure_validation_report_approved_date" name="procedure_validation_report_approved_date" typeRef="date"/></inputData>
+  <inputData id="in_event_previous_product_validated" name="event_previous_product_validated"><variable id="var_event_previous_product_validated" name="event_previous_product_validated" typeRef="boolean"/></inputData>
+  <inputData id="in_event_item_validated" name="event_item_validated"><variable id="var_event_item_validated" name="event_item_validated" typeRef="boolean"/></inputData>
+  <inputData id="in_event_cleaning_verified" name="event_cleaning_verified"><variable id="var_event_cleaning_verified" name="event_cleaning_verified" typeRef="boolean"/></inputData>
+  <inputData id="in_event_cleaned_on" name="event_cleaned_on"><variable id="var_event_cleaned_on" name="event_cleaned_on" typeRef="date"/></inputData>
+  <inputData id="in_element_count" name="element_count"><variable id="var_element_count" name="element_count" typeRef="number"/></inputData>
+  <inputData id="in_procedure_validated_max_dirty_hold_minutes" name="procedure_validated_max_dirty_hold_minutes"><variable id="var_procedure_validated_max_dirty_hold_minutes" name="procedure_validated_max_dirty_hold_minutes" typeRef="number"/></inputData>
+  <inputData id="in_event_dirty_hold_minutes" name="event_dirty_hold_minutes"><variable id="var_event_dirty_hold_minutes" name="event_dirty_hold_minutes" typeRef="number"/></inputData>
+  <inputData id="in_event_clean_hold_ended_by" name="event_clean_hold_ended_by"><variable id="var_event_clean_hold_ended_by" name="event_clean_hold_ended_by" typeRef="string"/></inputData>
+  <inputData id="in_procedure_validated_max_clean_hold_minutes" name="procedure_validated_max_clean_hold_minutes"><variable id="var_procedure_validated_max_clean_hold_minutes" name="procedure_validated_max_clean_hold_minutes" typeRef="number"/></inputData>
+  <inputData id="in_event_clean_hold_minutes" name="event_clean_hold_minutes"><variable id="var_event_clean_hold_minutes" name="event_clean_hold_minutes" typeRef="number"/></inputData>
+  <inputData id="in_procedure_validated_max_campaign_batches" name="procedure_validated_max_campaign_batches"><variable id="var_procedure_validated_max_campaign_batches" name="procedure_validated_max_campaign_batches" typeRef="number"/></inputData>
+  <inputData id="in_event_campaign_batches" name="event_campaign_batches"><variable id="var_event_campaign_batches" name="event_campaign_batches" typeRef="number"/></inputData>
+  <inputData id="in_procedure_validation_runs_passed" name="procedure_validation_runs_passed"><variable id="var_procedure_validation_runs_passed" name="procedure_validation_runs_passed" typeRef="number"/></inputData>
+  <inputData id="in_min_cleaning_validation_runs" name="min_cleaning_validation_runs"><variable id="var_min_cleaning_validation_runs" name="min_cleaning_validation_runs" typeRef="number"/></inputData>
+  <inputData id="in_result_recovery_compared_with_minimum" name="result_recovery_compared_with_minimum"><variable id="var_result_recovery_compared_with_minimum" name="result_recovery_compared_with_minimum" typeRef="string"/></inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd_a15_cl">
+      <dmndi:DMNShape id="shape_a15_cl_01_per_event" dmnElementRef="a15_cl_01_per_event"><dc:Bounds height="80" width="220" x="420" y="1760"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_01_scope" dmnElementRef="a15_cl_01_scope"><dc:Bounds height="80" width="220" x="420" y="1620"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_02_per_event" dmnElementRef="a15_cl_02_per_event"><dc:Bounds height="80" width="220" x="420" y="1480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_02_scope" dmnElementRef="a15_cl_02_scope"><dc:Bounds height="80" width="220" x="420" y="1340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_03_per_event" dmnElementRef="a15_cl_03_per_event"><dc:Bounds height="80" width="220" x="420" y="1200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_03_scope" dmnElementRef="a15_cl_03_scope"><dc:Bounds height="80" width="220" x="420" y="1060"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_04_per_event" dmnElementRef="a15_cl_04_per_event"><dc:Bounds height="80" width="220" x="420" y="920"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_04_scope" dmnElementRef="a15_cl_04_scope"><dc:Bounds height="80" width="220" x="420" y="780"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_05_per_procedure" dmnElementRef="a15_cl_05_per_procedure"><dc:Bounds height="80" width="220" x="420" y="640"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_05_scope" dmnElementRef="a15_cl_05_scope"><dc:Bounds height="80" width="220" x="420" y="500"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_05_runs" dmnElementRef="a15_cl_05_runs"><dc:Bounds height="80" width="220" x="420" y="360"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_06_scope" dmnElementRef="a15_cl_06_scope"><dc:Bounds height="80" width="220" x="420" y="220"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_a15_cl_06_per_result" dmnElementRef="a15_cl_06_per_result"><dc:Bounds height="80" width="220" x="420" y="80"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_validation_run" dmnElementRef="in_event_validation_run"><dc:Bounds height="45" width="170" x="40" y="60"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_procedure_validation_report_approved_date" dmnElementRef="in_procedure_validation_report_approved_date"><dc:Bounds height="45" width="170" x="40" y="130"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_previous_product_validated" dmnElementRef="in_event_previous_product_validated"><dc:Bounds height="45" width="170" x="40" y="200"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_item_validated" dmnElementRef="in_event_item_validated"><dc:Bounds height="45" width="170" x="40" y="270"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_cleaning_verified" dmnElementRef="in_event_cleaning_verified"><dc:Bounds height="45" width="170" x="40" y="340"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_cleaned_on" dmnElementRef="in_event_cleaned_on"><dc:Bounds height="45" width="170" x="40" y="410"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_element_count" dmnElementRef="in_element_count"><dc:Bounds height="45" width="170" x="40" y="480"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_procedure_validated_max_dirty_hold_minutes" dmnElementRef="in_procedure_validated_max_dirty_hold_minutes"><dc:Bounds height="45" width="170" x="40" y="550"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_dirty_hold_minutes" dmnElementRef="in_event_dirty_hold_minutes"><dc:Bounds height="45" width="170" x="40" y="620"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_clean_hold_ended_by" dmnElementRef="in_event_clean_hold_ended_by"><dc:Bounds height="45" width="170" x="40" y="690"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_procedure_validated_max_clean_hold_minutes" dmnElementRef="in_procedure_validated_max_clean_hold_minutes"><dc:Bounds height="45" width="170" x="40" y="760"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_clean_hold_minutes" dmnElementRef="in_event_clean_hold_minutes"><dc:Bounds height="45" width="170" x="40" y="830"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_procedure_validated_max_campaign_batches" dmnElementRef="in_procedure_validated_max_campaign_batches"><dc:Bounds height="45" width="170" x="40" y="900"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_event_campaign_batches" dmnElementRef="in_event_campaign_batches"><dc:Bounds height="45" width="170" x="40" y="970"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_procedure_validation_runs_passed" dmnElementRef="in_procedure_validation_runs_passed"><dc:Bounds height="45" width="170" x="40" y="1040"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_min_cleaning_validation_runs" dmnElementRef="in_min_cleaning_validation_runs"><dc:Bounds height="45" width="170" x="40" y="1110"/></dmndi:DMNShape>
+      <dmndi:DMNShape id="shape_in_result_recovery_compared_with_minimum" dmnElementRef="in_result_recovery_compared_with_minimum"><dc:Bounds height="45" width="170" x="40" y="1180"/></dmndi:DMNShape>
+      <dmndi:DMNEdge id="edge_a15_cl_01_per_event__in_event_validation_run" dmnElementRef="ir_a15_cl_01_per_event__in_event_validation_run"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="1800"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_01_per_event__in_procedure_validation_report_approved_date" dmnElementRef="ir_a15_cl_01_per_event__in_procedure_validation_report_approved_date"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="1800"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_01_per_event__in_event_previous_product_validated" dmnElementRef="ir_a15_cl_01_per_event__in_event_previous_product_validated"><di:waypoint x="210" y="222"/><di:waypoint x="420" y="1800"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_01_per_event__in_event_item_validated" dmnElementRef="ir_a15_cl_01_per_event__in_event_item_validated"><di:waypoint x="210" y="292"/><di:waypoint x="420" y="1800"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_01_per_event__in_event_cleaning_verified" dmnElementRef="ir_a15_cl_01_per_event__in_event_cleaning_verified"><di:waypoint x="210" y="362"/><di:waypoint x="420" y="1800"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_01_per_event__in_event_cleaned_on" dmnElementRef="ir_a15_cl_01_per_event__in_event_cleaned_on"><di:waypoint x="210" y="432"/><di:waypoint x="420" y="1800"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_01_scope__in_element_count" dmnElementRef="ir_a15_cl_01_scope__in_element_count"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="1660"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_02_per_event__in_event_validation_run" dmnElementRef="ir_a15_cl_02_per_event__in_event_validation_run"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="1520"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_02_per_event__in_procedure_validated_max_dirty_hold_minutes" dmnElementRef="ir_a15_cl_02_per_event__in_procedure_validated_max_dirty_hold_minutes"><di:waypoint x="210" y="572"/><di:waypoint x="420" y="1520"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_02_per_event__in_event_dirty_hold_minutes" dmnElementRef="ir_a15_cl_02_per_event__in_event_dirty_hold_minutes"><di:waypoint x="210" y="642"/><di:waypoint x="420" y="1520"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_02_scope__in_element_count" dmnElementRef="ir_a15_cl_02_scope__in_element_count"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="1380"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_03_per_event__in_event_validation_run" dmnElementRef="ir_a15_cl_03_per_event__in_event_validation_run"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="1240"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_03_per_event__in_event_clean_hold_ended_by" dmnElementRef="ir_a15_cl_03_per_event__in_event_clean_hold_ended_by"><di:waypoint x="210" y="712"/><di:waypoint x="420" y="1240"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_03_per_event__in_procedure_validated_max_clean_hold_minutes" dmnElementRef="ir_a15_cl_03_per_event__in_procedure_validated_max_clean_hold_minutes"><di:waypoint x="210" y="782"/><di:waypoint x="420" y="1240"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_03_per_event__in_event_clean_hold_minutes" dmnElementRef="ir_a15_cl_03_per_event__in_event_clean_hold_minutes"><di:waypoint x="210" y="852"/><di:waypoint x="420" y="1240"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_03_scope__in_element_count" dmnElementRef="ir_a15_cl_03_scope__in_element_count"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="1100"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_04_per_event__in_event_validation_run" dmnElementRef="ir_a15_cl_04_per_event__in_event_validation_run"><di:waypoint x="210" y="82"/><di:waypoint x="420" y="960"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_04_per_event__in_procedure_validated_max_campaign_batches" dmnElementRef="ir_a15_cl_04_per_event__in_procedure_validated_max_campaign_batches"><di:waypoint x="210" y="922"/><di:waypoint x="420" y="960"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_04_per_event__in_event_campaign_batches" dmnElementRef="ir_a15_cl_04_per_event__in_event_campaign_batches"><di:waypoint x="210" y="992"/><di:waypoint x="420" y="960"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_04_scope__in_element_count" dmnElementRef="ir_a15_cl_04_scope__in_element_count"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="820"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_05_per_procedure__in_procedure_validation_report_approved_date" dmnElementRef="ir_a15_cl_05_per_procedure__in_procedure_validation_report_approved_date"><di:waypoint x="210" y="152"/><di:waypoint x="420" y="680"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_05_scope__in_element_count" dmnElementRef="ir_a15_cl_05_scope__in_element_count"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="540"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_05_runs__in_procedure_validation_runs_passed" dmnElementRef="ir_a15_cl_05_runs__in_procedure_validation_runs_passed"><di:waypoint x="210" y="1062"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_05_runs__in_min_cleaning_validation_runs" dmnElementRef="ir_a15_cl_05_runs__in_min_cleaning_validation_runs"><di:waypoint x="210" y="1132"/><di:waypoint x="420" y="400"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_06_scope__in_element_count" dmnElementRef="ir_a15_cl_06_scope__in_element_count"><di:waypoint x="210" y="502"/><di:waypoint x="420" y="260"/></dmndi:DMNEdge>
+      <dmndi:DMNEdge id="edge_a15_cl_06_per_result__in_result_recovery_compared_with_minimum" dmnElementRef="ir_a15_cl_06_per_result__in_result_recovery_compared_with_minimum"><di:waypoint x="210" y="1202"/><di:waypoint x="420" y="120"/></dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

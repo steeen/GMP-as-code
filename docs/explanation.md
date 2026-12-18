@@ -6,7 +6,7 @@ This document explains what the project does. It covers three things: what Annex
 
 > Learning and demonstration project, not a validated GxP system. It does not replace the source text, the Contamination Control Strategy or the judgement of QA.
 
-Branch 2 (EU GMP Annex 11 and 21 CFR Part 11, checked against a system configuration export) has its own explanation: [explanation-annex11.md](explanation-annex11.md).
+Branch 2 (EU GMP Annex 11 and 21 CFR Part 11, checked against a system configuration export) has its own explanation: [explanation-annex11.md](explanation-annex11.md). Branch 3 (EU GMP Annex 15, 21 CFR 211, FDA process validation and EMA HBEL, checked against a validation status export) has its own explanation: [explanation-annex15.md](explanation-annex15.md).
 
 ## 1. The legislation
 
@@ -152,4 +152,4 @@ An environmental monitoring system (EMS) would send its measurements to these ru
 
 ## Source
 
-EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products, version 22-08-2022. [Official PDF](https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf).
+EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products, version 22-08-2022. [Official PDF](https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf).

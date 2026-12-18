@@ -6,7 +6,10 @@ This folder holds the DMN implementation of two registers:
   `test_smoke.py` (described first, below).
 - **Branch 2**: EU GMP Annex 11 (2011) and 21 CFR Part 11, `register/annex11_part11.yaml` v0.2.2 →
   `a11_*.dmn`, `annex11_dmn.py`, `generate_annex11_dmn.py`, `test_annex11_smoke.py` (see
-  [Branch 2](#branch-2--annex-11--part-11-node-n5) at the end).
+  [Branch 2](#branch-2--annex-11--part-11-node-n5) below).
+- **Branch 3**: EU GMP Annex 15 (2015), 21 CFR 211.63–211.68 / 211.100(a), FDA process validation (2011) and EMA
+  HBEL (2014), `register/annex15.yaml` v0.4.2 → `a15_*.dmn`, `annex15_dmn.py`, `generate_annex15_dmn.py`,
+  `test_annex15_smoke.py` (see [Branch 3](#branch-3--annex-15-node-n5) at the end).
 
 Run everything: `cd rules && python3 -m pytest -q`.
 
@@ -245,3 +248,118 @@ purpose.
   `null`, `not(...)`, `list contains(...)` joined with `and` / `or`, list literals.
 - `a11_applicability.dmn` and the per-element tables need the glue to call them in order; pyDMNrules
   `decideTables` does not follow the DRD.
+
+# Branch 3 — Annex 15 (node N5)
+
+One of two independent implementations of `register/annex15.yaml` v0.4.2 (the other is `reference/`). All 27
+executable requirements are implemented. Built from the register, `docs/glossary.md`, `source/annex15_extract.md`,
+`source/annex15_tables.yaml` and the export schema only.
+
+## Interface
+
+```python
+from annex15_dmn import evaluate
+evaluate(requirement_id, export, evaluation_date, company_parameters) -> dict
+```
+
+- `requirement_id`: `"A15-QS-01"` (the decision name, `"qualification_sequence"`, is accepted too).
+- `export`: the validation status export (`conventions.export_model`); `evaluation_date`: ISO string (a
+  `datetime.date` is accepted); `company_parameters`: dict or `None`. Keys named `evaluation_date` or
+  `company_parameters` inside the export are ignored (`conventions.evaluation_call`).
+- Returns `outcome`, `findings_mandatory`, `findings_recommendation` (unique, sorted by code point), plus
+  `due_dates` (A15-RQ-01, A15-OV-02: `[{id, due_date}]`), `calculated_limits` (A15-CM-01:
+  `[{limit_id, maco_mg, limit_ug_per_cm2}]`) or `evaluated_results` (A15-CM-02:
+  `[{result_id, sample_limit, corrected, limit_source}]`); each extra list is empty on the outcomes where the
+  register says so. Decimal values are strings (R3).
+- Invalid input never raises (`invalid_input`). Unknown or non-executable id → `ValueError`; engine error on
+  validated input → `DMNError`.
+
+## Files
+
+| File | Requirements | Tables |
+|---|---|---|
+| `a15_common.dmn` | all 27 | Company parameter ranges (kind and range, V8) · Company parameter check (E3) · Severity per requirement · Finding routing (S1–S3) · Outcome from findings (S1–S3) |
+| `a15_derived.dmn` | users named per table | Qualification level order · Qualification levels of an item (final_level, pv_level) · In GMP use · Implemented · Release date of a stage · Initial cycle stage · Qualified on: level / stage / result · First commercial release: batch |
+| `a15_qs_qualification.dmn` | A15-QS-01–06 | per stage / per deviation / per item / per calibration tables, a scope table each |
+| `a15_rq_requalification.dmn` | A15-RQ-01 | per item (scope, base) · scope · due date |
+| `a15_pv_ov_process_validation.dmn` | A15-PV-01–03, A15-OV-01, A15-OV-02 | per batch / per process / per item of a process, scope, OV-02 due date |
+| `a15_cl_cleaning.dmn` | A15-CL-01–06 | per event / per procedure / per result, scope |
+| `a15_cm_cleaning_limits.dmn` | A15-CM-01–03 | CM-1 unit conversions · CM-1 rounding · per limit · sampled area (step 1) · applied limit (F3) · sample limit formula (F4/F5) · corrected value basis (F6) · per result (COLLECT of suffixes) · per pair |
+| `a15_cc_change_control.dmn` | A15-CC-01–04, A15-CC-08, A15-CC-09 | per change / per impact / per batch or cleaning after change / anchor / concurrent decision |
+
+Table names start with the requirement id (`A15-QS-01 lower level`). Per-element tables return `in_scope` and
+`is_finding`; `<id> scope` turns the number in scope into `not_applicable` or `findings`.
+
+## Prose next to the code (provenance)
+
+Every decision table and every rule row carries, generated from the register and the extract (never typed):
+the requirement ids, every source paragraph id with its normative strength (`[must]`, `[should]`, `[may]`, ...
+from the extract's Strength column), its verification status (for example "verified against
+source/official/annex15_2015.txt (2026-12-18)") and its extract text, the gate decisions (with the chosen option in the table description;
+D32 shown as OPEN with current behaviour C), the interpretation ids (IC-xx) the requirement cites, and basis
+flags: `company method CM-1 (D12)`, `interpretation` (recommendation/mixed severity, parameterised open norm,
+gate decisions, register interpretation text) or `regulation text as written`. Shared tables carry the
+provenance of every requirement that uses them; the convention tables (E3, routing, outcome) carry
+`Register convention (...)`. `test_every_decision_and_rule_carries_its_prose` fails if any decision or rule
+lacks a paragraph id, its strength, its extract text or a gate decision of its requirements; a mutation test
+checks that this test notices a dropped paragraph, strength or decision.
+
+## What is in DMN and what is in Python (`annex15_dmn.py`)
+
+In DMN: every condition → scope / finding / outcome mapping, in register step order; every not_applicable;
+the rule-step invalid_input decisions (A15-CM-02 step 1, due date beyond 9999-12-31); E3; severity and S1–S3;
+the derived terms (final/pv level, in_gmp_use, implemented, release_date, initial cycle, qualified_on,
+first_commercial_release); the qualification level order; the base date of every interval (IC-06); the
+F3 choice of applied limit, the F4/F5 choice, the F6 value basis; the CM-02 finding suffixes; the company
+parameter kinds and ranges; the CM-1 unit conversions (10^6 mg/kg, 10^3 µg/mg, 100 %) and rounding rules
+(round_down / round_up, 3 significant figures) from `source/annex15_tables.yaml`.
+
+In Python, and only this:
+1. **Validation** V1–V6, V8, V10–V17 (types, nulls, decimals as strings, keys, compound keys, references,
+   event dates not after `evaluation_date`, order and nullity constraints, contiguous covers, one initial
+   cycle, no OQ+PQ initial stage for PQ-with-PV items). Field specs are copied from the register; the smoke
+   tests compare them with `export_model`.
+2. **Iteration and joins by id** (ids never enter FEEL), counting table answers, the earliest date of a set
+   (first commercial release; T in A15-QS-06), the lowest level of `covers` (minimum of table values).
+3. **Date arithmetic**: base + N calendar days (`None` beyond 9999-12-31).
+4. **Exact arithmetic (open item O3)**: F1, F2, F4–F7, R2 and R5 with `fractions.Fraction` (R1). pyDMNrules
+   evaluates FEEL numbers as floats, which is not exact enough for the 10^-21…10^37 range of these values.
+   Only comparison results (`less` / `equal` / `greater`) and exactly rounded values cross into the tables.
+   Every decimal comparison (including A15-CL-06 recovery and the CM-02 sampled area) is done this way.
+5. **Exact integers**: two unbounded export integers (hold times, campaign length) are passed as their rank when
+   either exceeds 2^53; an export integer compared with a parameter (≤ 100) is capped at 2^53.
+6. Sorting, de-duplication, R3 decimal strings.
+
+## Checks (`test_annex15_smoke.py`, 93 tests)
+
+- every `a15_*.dmn` loads in pyDMNrules 1.4.5; byte-identical to the generator output; ids unique; DMNDI complete;
+- engine inputs (the register strings), parameters, extra outputs, field specs, vocabularies, keys, references,
+  parameter ranges, severity, level order and CM-1 constants equal the register / source tables;
+- every number in a table is a register or source value or the count test `0`; every string is a register
+  value, a CM-1 formula/field name or a technical token;
+- provenance of every decision and rule (above);
+- behaviour: a compliant baseline for all 27 and, per requirement, findings, boundaries (same day, equality,
+  D30 release-day boundary), not_applicable, invalid_input, parameter_missing, the exact-arithmetic and double
+  rounding examples of R2/D14, and "invalid input never raises".
+
+## Choices where the register leaves room (flagged, not silently resolved)
+
+- **Mapping parameter with a null value for a key**: decided by D33 (V8, register v0.4.2): a needed key with
+  null counts as lacking (`parameter_missing`), an unneeded key with null is ignored; a non-null unneeded key is
+  still validated by type. Implemented as such and covered by a smoke test.
+- **`company_parameters` not a dict**: `invalid_input` for requirements with parameters, at their E3 step;
+  ignored by the others (as branch 2).
+- **V12/V13 are validation (glue)**, not DMN rows; rule-step invalid_input conditions are in DMN.
+- **A15-QS-01 "each stage gives at most one finding"**: a stage missing two lower levels gives one finding; a
+  missing IQ in the initial cycle makes both OQ and PQ stages findings (each lacks level iq).
+- **A15-QS-03**: the finding uses `deviations[].object_id` as item_id.
+- **A15-QS-06**: pairs use the set of `instrument_ids` (duplicates ignored, V5).
+- **A15-CC-03 / CC-04 / CC-08 joins**: an impact is paired with batches/events by id; the object_type
+  condition is decided in DMN, so an impact of another type with an equal id string is never in scope.
+- **D32 open**: no order of `conditional_release_date` relative to the stage's own dates is checked (current C).
+- **datetime.date accepted** as a date; `datetime.datetime` is not.
+
+## Regenerating
+
+`python3 rules/generate_annex15_dmn.py` rewrites the `a15_*.dmn` files from the register, the extract and the
+source tables. Editing a `.dmn` by hand makes `test_dmn_files_equal_generator_output` fail on purpose.

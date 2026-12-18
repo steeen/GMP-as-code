@@ -1,0 +1,8 @@
+# Non-compliant variant for A15-CL-05 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-CL-05
+description: 'Non-compliant: validated procedure CP-01 passed 2 validation runs, below min_cleaning_validation_runs (3). Side
+  effects: none intended.'
+patch:
+- {op: test, path: /cleaning_procedures/0/procedure_id, value: CP-01}
+- {op: replace, path: /cleaning_procedures/0/validation_runs_passed, value: 2}

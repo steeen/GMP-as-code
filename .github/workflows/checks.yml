@@ -18,6 +18,12 @@ jobs:
         run: python checks/check_register.py
       - name: Branch 2 — Annex 11 / Part 11 register
         run: python checks/check_register_annex11.py
+      - name: Official texts match their recorded checksums
+        run: python checks/check_official_texts.py
+      - name: Extracts against official texts
+        run: python checks/check_extracts_official.py
+      - name: Branch 3 N2 — Annex 15 register
+        run: python checks/check_register_annex15.py
       - name: Branch 2 N3 — fixtures match the schema and the register
         run: python tests/validate_fixtures_annex11.py
       - name: Branch 2 N4 — test cases reproducible and covering
@@ -26,12 +32,24 @@ jobs:
         run: |
           python checks/compare_annex11.py
           git diff --exit-code checks/comparison_annex11.csv
+      - name: Branch 3 — fixtures, cases and comparison
+        run: |
+          python tests/validate_fixtures_annex15.py
+          python checks/check_annex15_cases.py
+          python checks/compare_annex15.py
+          git diff --exit-code checks/comparison_annex15.csv
       - name: Branch 2 N8 — traceability matrix (paragraph, requirement, DMN, reference, cases)
         run: |
           python checks/traceability_annex11.py
           git diff --exit-code traceability_annex11.csv
       - name: Branch 2 N8 — verification report complete and up to date
-        run: python tools/verification_report.py --check
+        run: python tools/verification_report.py --branch 2 --check
+      - name: Branch 3 N8 — traceability matrix (paragraph, requirement, DMN, reference, cases)
+        run: |
+          python checks/traceability_annex15.py
+          git diff --exit-code traceability_annex15.csv
+      - name: Branch 3 N8 — verification report complete, up to date, cleaning limit example cross-checked
+        run: python tools/verification_report.py --branch 3 --check
       - name: N3 — test cases are generated from the source
         run: |
           python tests/generate_cases.py
@@ -48,5 +66,7 @@ jobs:
         run: |
           python checks/traceability.py
           git diff --exit-code traceability.csv checks/comparison.csv
+      - name: Ambiguities document is up to date
+        run: python tools/build_ambiguities.py --check
       - name: Overviews are up to date
         run: python tools/build_overview.py --check

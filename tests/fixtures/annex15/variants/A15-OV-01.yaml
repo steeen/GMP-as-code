@@ -1,0 +1,7 @@
+# Non-compliant variant for A15-OV-01 (node N3). RFC 6902 JSON Patch applied to ../compliant_site.yaml.
+# 'test' operations guard the list indices they rely on. No expected outcome is stated here (node N4).
+requirement: A15-OV-01
+description: 'Non-compliant (mandatory part): commercial process P-BUF has no approved CPV plan. Side effects: none intended.'
+patch:
+- {op: test, path: /processes/1/process_id, value: P-BUF}
+- {op: replace, path: /processes/1/cpv_plan_approved_date, value: null}

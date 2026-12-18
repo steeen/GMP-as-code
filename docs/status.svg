@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 206" width="1232" height="206" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" role="img" aria-label="GMP as code — project status">
 <rect width="1232" height="206" fill="#ffffff"/>
 <text x="24" y="34" font-size="20" font-weight="700" fill="#111" text-anchor="start">GMP as code — project status</text>
-<text x="24" y="56" font-size="12.5" font-weight="400" fill="#555" text-anchor="start">Generated from the register and the test results · as of 2026-12-17</text>
+<text x="24" y="56" font-size="12.5" font-weight="400" fill="#555" text-anchor="start">Generated from the register and the test results · as of 2026-12-18</text>
 <rect x="24" y="70" width="224" height="112" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.6"/>
 <text x="40" y="98" font-size="12.5" font-weight="600" fill="#444" text-anchor="start">GMP domains covered</text>
 <text x="40" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">2 / 8</text>
 <text x="40" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">branches done / planned</text>
 <rect x="264" y="70" width="224" height="112" rx="10" fill="#fff" stroke="#15803d" stroke-width="1.6"/>
 <text x="280" y="98" font-size="12.5" font-weight="600" fill="#444" text-anchor="start">Requirements</text>
-<text x="280" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">101</text>
-<text x="280" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">56 executable · 45 for QA judgement</text>
+<text x="280" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">204</text>
+<text x="280" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">83 executable · 121 for QA judgement</text>
 <rect x="504" y="70" width="224" height="112" rx="10" fill="#fff" stroke="#15803d" stroke-width="1.6"/>
 <text x="520" y="98" font-size="12.5" font-weight="600" fill="#444" text-anchor="start">Test cases</text>
-<text x="520" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">1751</text>
+<text x="520" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">4411</text>
 <text x="520" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">boundaries, edge cases, invalid input</text>
 <rect x="744" y="70" width="224" height="112" rx="10" fill="#fff" stroke="#15803d" stroke-width="1.6"/>
 <text x="760" y="98" font-size="12.5" font-weight="600" fill="#444" text-anchor="start">Implementations agree</text>
-<text x="760" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">1751 / 1751</text>
+<text x="760" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">4411 / 4411</text>
 <text x="760" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">DMN = Python = expected</text>
 <rect x="984" y="70" width="224" height="112" rx="10" fill="#fff" stroke="#b45309" stroke-width="1.6"/>
 <text x="1000" y="98" font-size="12.5" font-weight="600" fill="#444" text-anchor="start">Checks</text>
-<text x="1000" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">12 pass</text>
-<text x="1000" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">3 open (see checks.md)</text>
+<text x="1000" y="136" font-size="28" font-weight="700" fill="#111" text-anchor="start">14 pass</text>
+<text x="1000" y="162" font-size="11.5" font-weight="400" fill="#666" text-anchor="start">1 open (see checks.md)</text>
 </svg>
