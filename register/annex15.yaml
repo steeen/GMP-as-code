@@ -10,13 +10,18 @@
 # v0.3.1: repair of QA review round 3 (R3-1, R3-2, R3-4, R3-5; R3-3 deferred to N3).
 # v0.4.0: gate 2 decisions recorded (Steven, 2026-12-17); no rule changed.
 # v0.4.1: N3 points decided by Steven on 2026-12-17 (D29-D31), clarity fixes; D32 open.
+# v0.4.2: verbatim check of the extract applied (Steven, 2026-12-18): A15-SC-03 cites HBEL 4.1 (HBEL 4 is a heading),
+#         A15-PV-03 also cites FDA-PV IV.C.4; D33 decided (V8, null value of a key the rule does not need is ignored).
+# v0.4.3: re-assessment after the verbatim check (Steven, 2026-12-18): D34 (A15-PV-03 mandatory, also cites A15 2.2 and 2.7),
+#         D35 (a planned process change is a procedure change, 211.100(a)), A15-PV-01 also cites A15 5.17 and the glossary
+#         term concurrent validation, non-checks N9-N11 added. No rule, severity or outcome changed.
 
 catalog:
   id: EU-GMP-A15-2015_US-21CFR211_FDA-PV-2011_EMA-HBEL-2014
   title: "EU GMP Annex 15 (2015), 21 CFR 211 (equipment, production procedures), FDA process validation (2011) and EMA HBEL (2014) — qualification, validation and cleaning limits, checked against a validation status export"
   source: source/annex15_extract.md
   tables: source/annex15_tables.yaml
-  register_version: "0.4.1"
+  register_version: "0.4.3"
   status: approved_gate_2   # gate 2 passed 2026-12-17 (Steven); decisions in conventions.decisions and graphs/branch-3-gate2.md
 
 conventions:
@@ -151,7 +156,7 @@ conventions:
         ppq_batch: "boolean: the batch is a validation (PPQ or revalidation) batch of its process"
     changes:        # list; change_id unique
       - change_id: "id string (V14)"
-        procedure_change: "boolean: the change modifies a written production or process control procedure (211.100(a))"
+        procedure_change: "boolean: the change modifies a written production or process control procedure (211.100(a)); a planned change to the process counts as such a change and is marked true (D35)"
         assessment_date: "ISO date (event) of the documented assessment of impact on validated status (A15 11.4), or null"
         change_approval_date: "ISO date (event) of authorisation by the responsible persons as defined in the PQS (A15 11.5), or null"
         quality_unit_approval_date: "ISO date (event) of review and approval by the quality control unit (211.100(a)), or null"
@@ -315,11 +320,12 @@ conventions:
     V8. Company parameters are supplied separately from the export and have NO default.
         An integer parameter that is present but not an integer within its range -> invalid_input.
         A mapping parameter that is present but not a JSON object whose keys are non-empty strings and whose values are
-        integers within the stated range -> invalid_input.
+        integers within the stated range or null -> invalid_input.
         Absent -> parameter_missing. A parameter key that is present with value null is treated as absent -> parameter_missing,
         not invalid_input (Steven's decision of 2026-12-17, branch 2, reused).
         A mapping parameter that lacks a key the rule needs (the rule names the needed keys) -> parameter_missing; a needed key
-        whose value is null counts as lacking. Keys the rule does not need are validated by type but otherwise ignored.
+        whose value is null counts as lacking. A key the rule does not need is ignored when its value is null (D33: not
+        invalid_input); a non-null value of such a key is validated by type as above and otherwise ignored.
     V9. Dates against evaluation_date and against each other are checked by V12 and V13 only; no other date check applies
         unless the rule states it.
     V10. References. A reference field (marked "must exist in ...", or a product id) must resolve when the requirement names the
@@ -397,6 +403,12 @@ conventions:
     N8. Deviations raised during process validation at approval of the PPQ report (FDA-PV IV.C.4), the counterpart of
         A15-QS-03 for processes: the export links deviations to processes but not to a validation run. Could become a check
         once deviations carry a validation reference.
+    N9. Assessment of concurrently released lots after a negative PPQ finding, with corrective action (FDA-PV V): A15-PV-01
+        and A15-CC-03 check only the approval dates at release; the export has no PPQ findings or lot assessments.
+    N10. Investigation of results above a cleaning alert limit and of repeated excursions (HBEL-QA Q6): A15-CM-02 compares
+        results with the sample limit only; the export has no alert limits or investigations.
+    N11. Impact of a change on the control strategy (A15 P): A15-CC-01 sees impacts per validated object (items, processes,
+        cleaning procedures); an impact on the control strategy is not an export object.
 
   forms:
     interval:
@@ -473,7 +485,7 @@ conventions:
       changes[].impacts[].revalidation_approved_date is authoritative for A15-CC-08 (and CC-03, CC-04); the stages of the
       post_change cycle are not read there. The export is responsible for consistency (decision D5, D22).
 
-  decisions:   # D1-D28 decided at gate 2, D29-D31 decided after N3 (graphs/branch-3-gate2.md, sections Decision); D32 open (status open: recommendation and current behaviour, not decided). chosen = the decided option, implemented by the rules. affects = requirements carrying the id in gate_decisions = ids named in effect (checked in code)
+  decisions:   # D1-D28 decided at gate 2, D29-D31 decided after N3, D33-D35 decided after N5/N6 (graphs/branch-3-gate2.md, sections Decision); D32 open (status open: recommendation and current behaviour, not decided). chosen = the decided option, implemented by the rules. affects = requirements carrying the id in gate_decisions = ids named in effect (checked in code)
     D1:
       question: "Qualification sequence: may a stage start before the previous level is released?"
       options: "A only with a combined document or an approved conditional release (A15 2.5, 2.10, 3.10, 3.13) · B never, strict order of separate documents · C order is a recommendation only"
@@ -520,7 +532,7 @@ conventions:
       chosen: "A assessment and approval by the responsible persons (A15 11.4, 11.5) before implementation for every change; quality unit approval additionally before implementation of procedure changes (211.100(a))"
       date: "2026-12-17"
       decided_by: Steven
-      effect: "A15-CC-01 and A15-CC-02 apply to every implemented change (change_approval_date); A15-CC-09 requires quality_unit_approval_date for changes with procedure_change == true."
+      effect: "A15-CC-01 and A15-CC-02 apply to every implemented change (change_approval_date); A15-CC-09 requires quality_unit_approval_date for changes with procedure_change == true. A planned change to the process counts as a procedure change and is marked procedure_change == true (D35, 2026-12-18; no rule change)."
       affects: [A15-CC-01, A15-CC-02, A15-CC-09]
     D7:
       question: "Is the need for requalification/revalidation recorded per affected object or once per change?"
@@ -730,6 +742,30 @@ conventions:
       status: open
       effect: "Under A or B, V13 gains the constraints for the stages read by A15-QS-01; until decided no constraint applies (C)."
       affects: [A15-QS-01]
+    D33:
+      question: "V8: in a mapping parameter, a key the rule does not need has the value null. Is that invalid input?"
+      options: "A ignore it (a needed key with null still counts as lacking -> parameter_missing) · B invalid_input"
+      chosen: "A ignore it (a needed key with null still counts as lacking -> parameter_missing)"
+      date: "2026-12-18"
+      decided_by: Steven
+      effect: "conventions.validation V8 allows null values in a mapping parameter and ignores them for keys the rule does not need; affects the validation of requalification_interval_days_by_class in A15-RQ-01."
+      affects: [A15-RQ-01]
+    D34:
+      question: "A15-PV-03 (protocol approved before process validation starts): mandatory, although A15 5.21 only says a protocol should be prepared and the FDA sentence is a recommendation?"
+      options: "A mandatory, with A15 2.2 and A15 2.7 added to the source and the reading stated in the interpretation · B recommendation (D19)"
+      chosen: "A mandatory, with A15 2.2 and A15 2.7 added to the source and the reading stated in the interpretation"
+      date: "2026-12-18"
+      decided_by: Steven
+      effect: "A15-PV-03 cites A15 2.2 and A15 2.7 and explains the mandatory reading; rule and severity unchanged."
+      affects: [A15-PV-03]
+    D35:
+      question: "FDA-PV IV.D requires quality unit approval before implementation of a planned process change; D6 limits quality unit approval to procedure changes. How do they fit?"
+      options: "A keep D6; a planned change to the process counts as a change to production and process control procedures (211.100(a)) and is marked procedure_change = true · B widen A15-CC-09 to every change with a process impact"
+      chosen: "A keep D6; a planned change to the process counts as a change to production and process control procedures (211.100(a)) and is marked procedure_change = true"
+      date: "2026-12-18"
+      decided_by: Steven
+      effect: "export_model.changes[].procedure_change and the interpretation of A15-CC-09 state it; rule unchanged."
+      affects: [A15-CC-09]
 
 requirements:
 
@@ -753,7 +789,7 @@ requirements:
 
   - id: A15-SC-03
     title: "Definitions used by this register"
-    source: {paragraph: "A15 GL-bracketing-approach; A15 GL-change-control; A15 GL-cleaning-validation; A15 GL-cleaning-verification; A15 GL-concurrent-validation; A15 GL-continuous-process-verification; A15 GL-control-strategy; A15 GL-critical-process-parameter; A15 GL-critical-quality-attribute; A15 GL-design-qualification; A15 GL-design-space; A15 GL-installation-qualification; A15 GL-knowledge-management; A15 GL-lifecycle; A15 GL-ongoing-process-verification; A15 GL-operational-qualification; A15 GL-performance-qualification; A15 GL-process-validation; A15 GL-product-realisation; A15 GL-prospective-validation; A15 GL-quality-by-design; A15 GL-quality-risk-management; A15 GL-simulated-agents; A15 GL-state-of-control; A15 GL-traditional-approach; A15 GL-worst-case; A15 GL-user-requirements-specification; HBEL 4"}
+    source: {paragraph: "A15 GL-bracketing-approach; A15 GL-change-control; A15 GL-cleaning-validation; A15 GL-cleaning-verification; A15 GL-concurrent-validation; A15 GL-continuous-process-verification; A15 GL-control-strategy; A15 GL-critical-process-parameter; A15 GL-critical-quality-attribute; A15 GL-design-qualification; A15 GL-design-space; A15 GL-installation-qualification; A15 GL-knowledge-management; A15 GL-lifecycle; A15 GL-ongoing-process-verification; A15 GL-operational-qualification; A15 GL-performance-qualification; A15 GL-process-validation; A15 GL-product-realisation; A15 GL-prospective-validation; A15 GL-quality-by-design; A15 GL-quality-risk-management; A15 GL-simulated-agents; A15 GL-state-of-control; A15 GL-traditional-approach; A15 GL-worst-case; A15 GL-user-requirements-specification; HBEL 4.1"}
     type: definition
     executable: false
     implementation_note: >
@@ -1088,7 +1124,7 @@ requirements:
     form: interval
     executable: true
     severity: mandatory
-    gate_decisions: [D5]
+    gate_decisions: [D5, D33]
     decision: requalification_due
     inputs:
       items: "list of {item_id, item_class, gmp_use_since, last_requalification_date}"
@@ -1109,7 +1145,8 @@ requirements:
       7. due_dates is the empty list on every outcome other than compliant and non_compliant.
     interpretation: >
       "Appropriate frequency" (A15 4.1) and "justified period" (A15 4.2) are made concrete by a company interval per equipment
-      class. A documented periodic evaluation counts like a requalification (D5).
+      class. A documented periodic evaluation counts like a requalification (D5). A class that no item in U has may be
+      given with the value null; it is ignored (V8, D33).
 
   - id: A15-RQ-02
     title: "Requalification periods are justified, evaluation criteria defined, small changes over time assessed"
@@ -1122,7 +1159,7 @@ requirements:
 
   - id: A15-PV-01
     title: "A commercial batch is released only when its process validation is approved, or under pre-defined concurrent validation"
-    source: {paragraph: "A15 5.3; A15 5.14; A15 5.16; FDA-PV IV.C; FDA-PV IV.C.2; FDA-PV IV.C.4; FDA-PV V"}
+    source: {paragraph: "A15 5.3; A15 5.14; A15 5.16; A15 5.17; A15 GL-concurrent-validation; FDA-PV IV.C; FDA-PV IV.C.2; FDA-PV IV.C.4; FDA-PV V"}
     type: status_check
     executable: true
     severity: mandatory
@@ -1142,7 +1179,9 @@ requirements:
       5. findings empty -> compliant; otherwise non_compliant.
     interpretation: >
       Concurrent release is accepted only for validation (PPQ) batches and only when the concurrent-validation decision was
-      approved before the batch was made, so the release was pre-defined (A15 5.14, 5.16, FDA-PV V; D8). Whether that decision
+      approved before the batch was made, so the release was pre-defined (A15 5.14, 5.16, FDA-PV V; D8). A15 5.16 itself allows
+      not completing the validation programme before routine production; that the batches are commercialised before completion
+      is read from the glossary term concurrent validation and A15 5.17 (certification by the QP). Whether that decision
       is justified, and whether the data were available to the QP (A15 5.17), is QA's judgement. Not checked: conventions.not_checked N1, N2.
 
   - id: A15-PV-02
@@ -1169,10 +1208,11 @@ requirements:
 
   - id: A15-PV-03
     title: "Process validation starts only under a protocol approved on or before its start"
-    source: {paragraph: "A15 5.21; FDA-PV IV.C.3"}
+    source: {paragraph: "A15 5.21; A15 2.2; A15 2.7; FDA-PV IV.C.3; FDA-PV IV.C.4"}
     type: status_check
     executable: true
     severity: mandatory
+    gate_decisions: [D34]
     decision: validation_protocol_before_start
     inputs:
       processes: "list of {process_id, validation_protocol_approved_date, validation_start_date}"
@@ -1183,6 +1223,11 @@ requirements:
       3. findings = process_id of every process in P with validation_protocol_approved_date == null or
          validation_protocol_approved_date > validation_start_date.
       4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      Mandatory reading (D34). A15 5.21 requires a process validation protocol to be prepared, A15 2.2 requires every
+      qualification and validation document to be approved, and A15 2.7 speaks of changes to "the approved protocol during
+      execution": together they require the protocol to be approved before execution starts. FDA-PV IV.C.4 says the same as a
+      recommendation ("should not begin"); on its own it would give recommendation_not_met.
 
   - id: A15-PV-04
     title: "Validation covers all marketed strengths and sites; bracketing justified"
@@ -1419,7 +1464,8 @@ requirements:
       5. findings empty -> compliant; otherwise non_compliant.
     interpretation: >
       Worst-case grouping (A15 10.10) and equipment grouping (A15 10.1) are represented by validated_products and
-      validated_item_ids; whether a grouping is justified is QA's judgement (IC-04). While a cleaning is not covered by
+      validated_item_ids; whether the worst-case product selection has a scientific rationale, and whether the specific
+      equipment selected to represent a group is justified, is QA's judgement (IC-04). While a cleaning is not covered by
       validation, analytical verification of that cleaning is accepted (A15 10.3, D25); the text gives no time limit for this
       (conventions.not_checked N6). A new product on shared equipment is a finding until validated or verified.
 
@@ -1651,8 +1697,9 @@ requirements:
       7. calculated_limits is the empty list on every outcome other than compliant and recommendation_not_met.
     interpretation: >
       Company method (IC-08, D12): A15 10.6 requires limits based on a toxicological evaluation but gives no formula; the EMA
-      guideline says the PDE can justify carry-over limits (HBEL 1) and the Q&A (Q6) says cleaning limits need not be set at the
-      HBEL itself, so a stricter recorded limit is compliant. A missing recorded limit is a finding (D26): the protocol must state
+      guideline says the PDE can justify carry-over limits (HBEL 1) and the Q&A (Q6) says the guideline is not intended to set
+      cleaning limits at the level of the calculated HBEL, and that historically used limits that prevent excursions above the
+      HBEL should be retained (as alert limits), so a stricter recorded limit is compliant. A missing recorded limit is a finding (D26): the protocol must state
       acceptance criteria (A15 10.11). For an inactivated macromolecule or peptide (A15 10.6.1, HBEL 5.3) no PDE is calculated,
       but a company limit must still be recorded (D17). Severity recommendation while CM-1 is a company method (D19).
 
@@ -1867,7 +1914,7 @@ requirements:
     type: status_check
     executable: true
     severity: mandatory
-    gate_decisions: [D6]
+    gate_decisions: [D6, D35]
     decision: quality_unit_approval_of_procedure_change
     inputs:
       changes: "list of {change_id, procedure_change, quality_unit_approval_date, implementation_date}"
@@ -1878,6 +1925,11 @@ requirements:
       3. findings = change_id of every change in C with quality_unit_approval_date == null or
          quality_unit_approval_date > implementation_date.
       4. findings empty -> compliant; otherwise non_compliant.
+    interpretation: >
+      A planned change to the process counts as a change to the production and process control procedures of 211.100(a), so
+      the export marks it procedure_change = true and the quality unit approves it before implementation (D35). This is also
+      what FDA-PV IV.D requires for changes arising from continued process verification (description, rationale,
+      implementation plan and quality unit approval before implementation, citing 211.100).
 
   - id: A15-CC-10
     title: "Supporting data are reviewed to confirm the impact of a change before its final approval"

@@ -1,8 +1,8 @@
 """Generate the rule docstrings of reference/annex15.py from the register and the source extract.
 
 Project principle (CLAUDE.md): the regulatory prose stays next to the code. Every rule function's
-docstring carries the requirement id, its source paragraph ids with the extract text of each paragraph
-(source/annex15_extract.md, a summary marked "not verified verbatim"), the register rule, and the ids of
+docstring carries the requirement id, its source paragraph ids with the extract text, obligation strength and
+verification status of each paragraph (source/annex15_extract.md), the register rule, and the ids of
 the gate decisions, interpretations and company methods that shaped it, flagged as such. The text is
 generated, never hand-typed; test_annex15.py fails when a docstring differs from this output.
 
@@ -38,15 +38,18 @@ def load_register() -> dict:
 
 
 def load_extract() -> dict:
-    """Paragraph id -> (content, verification) from the tables of source/annex15_extract.md."""
+    """Paragraph id -> (content, strength, verification) from the tables of source/annex15_extract.md.
+
+    Columns: Paragraph | Content (summarised) | Type | Strength | Src | Verification.
+    """
     rows = {}
     with open(EXTRACT_PATH, encoding="utf-8") as f:
         for line in f:
             if not line.startswith("| ") or line.startswith("| Paragraph") or line.startswith("|---"):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) == 5:
-                rows[cells[0]] = (cells[1], cells[4])
+            if len(cells) == 6:
+                rows[cells[0]] = (cells[1], cells[3], cells[5])
     return rows
 
 
@@ -80,10 +83,10 @@ def docstring(req: dict, register: dict, extract: dict) -> str:
     lines.append(f"Severity: {sev}{sev_flag}. Decision name: {req['decision']}. Type: {req['type']}"
                  + (f", form {req['form']}." if req.get("form") else "."))
     lines.append("")
-    lines.append("Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):")
+    lines.append("Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):")
     for pid in paragraph_ids(req):
-        content, verification = extract[pid]
-        lines.append(f"    {pid} [{verification}]")
+        content, strength, verification = extract[pid]
+        lines.append(f"    {pid} [strength: {strength}; {verification}]")
         lines.extend(_wrap(content, "        "))
     lines.append("")
     lines.append("Register rule (register/annex15.yaml):")

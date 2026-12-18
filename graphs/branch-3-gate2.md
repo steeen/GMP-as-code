@@ -209,7 +209,7 @@ Open items carried forward:
 
 | Item | What |
 |---|---|
-| O1 | Extract rows not verified verbatim; needs the official PDFs or the hosts allowed |
+| O1 | Closed 2026-12-18: every extract row verified against `source/official/` (docs/verbatim-check-annex15.md), corrections applied in v0.4.2 |
 | O3 | DMN (N5) needs a helper for exact rational arithmetic (R1) |
 | O7 | R3-3: V17 applies at item level; whether it should apply per cycle is decided in N3 |
 
@@ -230,5 +230,24 @@ Clarity fixes in v0.4.1 (no rule change):
 - `cycle_id` is scoped to the item; several stages share one cycle id.
 - V16 ignores superseded stages, so an initial qualification redone under a new cycle id, with the old stages superseded, is valid.
 - `conditional_release_date` refers to open decision D32.
+
+## Decisions after gate 2 (verbatim check and N5/N6, 2026-12-18)
+
+Steven decided D33 on 2026-12-18, together with applying all corrections of the verbatim check of the extract (`docs/verbatim-check-annex15.md`) and adding a Strength column to the extract. Recorded in `register/annex15.yaml` v0.4.2; the status stays `approved_gate_2`.
+
+| Id | Question | Decision | Alternatives | Affects |
+|---|---|---|---|---|
+| D33 | V8: a key of a mapping parameter that the rule does not need has the value null (for example a class in `requalification_interval_days_by_class` that no item in GMP use has) | **A** Ignore it. A needed key with null still counts as lacking (`parameter_missing`, unchanged) | B `invalid_input` | RQ-01 |
+
+Re-assessment of the executable requirements after the verbatim check (Steven, 2026-12-18), recorded in v0.4.3. No rule, severity or outcome changed.
+
+| Id | Question | Decision | Alternatives | Affects |
+|---|---|---|---|---|
+| D34 | PV-03 (protocol approved before process validation starts) is mandatory, but A15 5.21 only says a protocol should be prepared and the FDA sentence is a recommendation | **A** Mandatory. A15 2.2 (documents approved) and A15 2.7 ("the approved protocol during execution") are added to the source, and the interpretation states the reading | B recommendation (D19) | PV-03 |
+| D35 | FDA-PV IV.D requires quality unit approval before a planned process change; D6 limits quality unit approval to procedure changes | **A** Keep D6. A planned change to the process counts as a change to production and process control procedures (211.100(a)), so the export marks it `procedure_change = true` | B widen CC-09 to every change with a process impact | CC-09 |
+
+Also in v0.4.3: PV-01 cites A15 5.17 and the glossary term concurrent validation, on which its concurrent release reading rests. New deliberate non-checks (`conventions.not_checked`): N9 assessment of concurrently released lots after a negative PPQ finding (FDA-PV V) · N10 investigation of results above a cleaning alert limit and repeated excursions (HBEL-QA Q6) · N11 impact of a change on the control strategy (A15 Principle).
+
+Extract changes in v0.4.2 (no rule changed): A15-SC-03 cites HBEL 4.1 instead of HBEL 4 (a heading without text); A15-PV-03 also cites FDA-PV IV.C.4, where the sentence on starting PPQ only after protocol approval is. 21 CFR 211.22(c) and 211.100(b) stay out of scope.
 
 Next: N3 (export model and fixtures), then N4–N6 in parallel.

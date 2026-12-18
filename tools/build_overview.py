@@ -1,7 +1,7 @@
 """Generates the project overviews from their sources, so they never drift from the project.
 
-Sources : docs/roadmap.yaml, register/*.yaml, tests/cases.yaml, tests/annex11_cases.yaml,
-          checks/comparison.csv, checks/comparison_annex11.csv, checks.md
+Sources : docs/roadmap.yaml, register/*.yaml, tests/cases.yaml, tests/annex11_cases.yaml, tests/annex15_cases.yaml,
+          checks/comparison.csv, checks/comparison_annex11.csv, checks/comparison_annex15.csv, checks.md
 Outputs : docs/status.svg            dashboard with live numbers
           docs/regulatory-map.svg    which GMP regulation covers which part of production, and project status
           docs/landscape.svg         regulatory hierarchy and where each project layer sits
@@ -41,6 +41,7 @@ LIFECYCLE = [
 CASE_FILES = [  # (test cases, comparison) per branch
     ("tests/cases.yaml", "checks/comparison.csv"),
     ("tests/annex11_cases.yaml", "checks/comparison_annex11.csv"),
+    ("tests/annex15_cases.yaml", "checks/comparison_annex15.csv"),
 ]
 
 

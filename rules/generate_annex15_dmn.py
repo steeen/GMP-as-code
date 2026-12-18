@@ -52,16 +52,17 @@ T, F_ = "true", "false"
 
 
 # ============================================================ extract and provenance
-def parse_extract() -> dict[str, tuple[str, str]]:
-    """paragraph id -> (content, verification) from the tables of source/annex15_extract.md."""
+def parse_extract() -> dict[str, tuple[str, str, str]]:
+    """paragraph id -> (content, verification, strength) from the tables of source/annex15_extract.md
+    (columns: Paragraph | Content | Type | Strength | Src | Verification)."""
     out = {}
     for line in EXTRACT.read_text(encoding="utf-8").splitlines():
         if not line.startswith("| "):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) != 5 or cells[0] in ("Paragraph", "Src") or set(cells[0]) <= set("-"):
+        if len(cells) != 6 or cells[0] in ("Paragraph", "Src") or set(cells[0]) <= set("-"):
             continue
-        out[cells[0]] = (cells[1], cells[4])
+        out[cells[0]] = (cells[1], cells[5], cells[3])
     return out
 
 
@@ -111,8 +112,8 @@ def provenance(rids: list[str], long: bool) -> str:
     parts = ["Requirements: " + ", ".join(f"{r} ({REQ[r]['severity']})" for r in rids) + "."]
     src = []
     for p in paras:
-        content, verification = EXTRACT_ROWS[p]
-        src.append(f'{p} [{verification}]: "{content}"')
+        content, verification, strength = EXTRACT_ROWS[p]
+        src.append(f'{p} [{strength}] [{verification}]: "{content}"')
     parts.append("Source: " + " | ".join(src) + ".")
     parts.append("Gate decisions: " + (", ".join(decision_label(d, long) for d in decs) if decs else "none") + ".")
     parts.append("Interpretations: " + (", ".join(ics) if ics else "none") + ".")

@@ -1,6 +1,6 @@
 # GMP as code — GMP regulations as executable rules
 
-This project turns defined parts of the GMP regulations into a requirements register, executable decision rules and test cases. Every outcome can be traced back to the paragraph it comes from. **Branch 1** covers cleanroom classification and environmental monitoring (EU GMP Annex 1). **Branch 2** checks a computerised system's configuration export against EU GMP Annex 11 and 21 CFR Part 11 (built, verified and released on 2026-12-17).
+This project turns defined parts of the GMP regulations into a requirements register, executable decision rules and test cases. Every outcome can be traced back to the paragraph it comes from. **Branch 1** covers cleanroom classification and environmental monitoring (EU GMP Annex 1). **Branch 2** checks a computerised system's configuration export against EU GMP Annex 11 and 21 CFR Part 11 (built, verified and released on 2026-12-17). **Branch 3** checks a site's validation status export against EU GMP Annex 15, 21 CFR 211, the FDA process validation guidance and the EMA HBEL guideline, including cleaning limit calculation (built and verified; awaiting release at gate 3).
 
 [![checks](https://github.com/steeen/GMP-as-code/actions/workflows/checks.yml/badge.svg)](https://github.com/steeen/GMP-as-code/actions/workflows/checks.yml)
 
@@ -15,6 +15,9 @@ This project turns defined parts of the GMP regulations into a requirements regi
 | [Explanation of branch 1](docs/explanation.md) | Annex 1, interpretation choices, technical design ([PDF](docs/explanation.pdf)) |
 | [Explanation of branch 2](docs/explanation-annex11.md) | Annex 11 and Part 11, checking a configuration export, gate decisions, limits ([PDF](docs/explanation-annex11.pdf)) |
 | [Branch 2 verification report](docs/annex11-verification-report.md) | Generated: per requirement the paragraph, severity, cases, comparison result and gate decisions |
+| [Explanation of branch 3](docs/explanation-annex15.md) | Annex 15, 21 CFR 211, FDA process validation and EMA HBEL: qualification cycles, process validation, change control, cleaning validation, cleaning limits with a worked example, gate decisions, non-checks ([PDF](docs/explanation-annex15.pdf)) |
+| [Branch 3 verification report](docs/annex15-verification-report.md) | Generated: per requirement the paragraph, severity, cases, comparison result and gate decisions; decisions, non-checks and the cleaning limit example cross-checked against both implementations |
+| [Branch 3 verbatim check](docs/verbatim-check-annex15.md) | Word-for-word comparison of the branch 3 extract with the official texts in `source/official/`, with the corrections Steven approved |
 | [Ambiguities](docs/ambiguities.md) | Generated: every point where the regulations are vague, silent or open to interpretation, with the source paragraph, the decision or interpretation taken, and where it is implemented |
 | [Legislation guide](docs/legislation.md) | The GMP laws, rules and guidance covered, current status and coming changes |
 | [Agent workflow](docs/agent-workflow.md) | How branches are built by AI agents under a project manager, with human gates |
@@ -61,14 +64,29 @@ The full chain requirement → paragraph → rule → test cases → result is i
 
 Total: 48 executable (41 mandatory, 6 recommendation, 1 mixed), 42 not executable. Company choices (10 parameters such as password length or review intervals) have no default. Per requirement detail: [verification report](docs/annex11-verification-report.md); chain paragraph → requirement → DMN decision → reference function → case ids: [`traceability_annex11.csv`](traceability_annex11.csv).
 
+### Branch 3: EU GMP Annex 15 (2015), 21 CFR 211, FDA process validation (2011), EMA HBEL (2014)
+
+103 requirements from 187 paragraphs (`register/annex15.yaml` v0.4.3), checked against a validation status export.
+
+| Area | Requirements | Executable | Examples of what is checked |
+|---|---|---|---|
+| Qualification and requalification | A15-QS-01 to 11, A15-RQ-01, 02 | 7 | IQ, OQ, PQ in order within a cycle (A15 3.10, 3.13); protocol approved before execution (A15 2.2); qualified before GMP use; instruments in calibration (A15 3.9, 211.68(a)); requalification within the class interval (A15 4.1) |
+| Process validation and continued process verification | A15-PV-01 to 17, A15-OV-01 to 04 | 5 | Batch released only on approved validation or a pre-defined concurrent decision (A15 5.14, 5.16, FDA-PV V); CPV plan approved and data reviewed in time (A15 5.29, 5.31) |
+| Cleaning validation | A15-CL-01 to 20 | 6 | Procedure validated for the product and item, or verified (A15 10.1, 10.3); dirty and clean hold times and campaign length within validated maxima (A15 10.8, 10.9); validation runs and recovery (A15 10.12, 10.13) |
+| Cleaning limits (company method CM-1) | A15-CM-01 to 06 | 3 | MACO and limit per cm² from the PDE, sample limit per swab or rinse, recovery-corrected result against the limit, limit for every product pair on a shared train (A15 10.6, EMA HBEL) |
+| Change control | A15-CC-01 to 10 | 6 | Impact assessed and change approved before implementation (A15 11.4, 11.5); quality unit approval of procedure changes (211.100(a)); revalidation or requalification approved before batches or use |
+| Scope, organisation, documentation, transport, packaging, utilities, test methods, US equipment sections | A15-SC, OP, DO, TR, PK, UT, TM, EQ | 0 | Not executable: protocol content, risk assessments and open norms, left to QA with a written reason |
+
+Total: 27 executable (20 mandatory, 6 recommendation, 1 mixed), 76 not executable. Four company parameters (requalification interval per equipment class, CPV review interval, minimum cleaning validation runs, minimum recovery) have no default. No regulation states a MACO formula, so the cleaning limit formulas are a company method approved at gate 2 (D12) and report recommendations only. Per requirement detail: [verification report](docs/annex15-verification-report.md); chain paragraph → requirement → DMN decision → reference function → case ids: [`traceability_annex15.csv`](traceability_annex15.csv).
+
 ## Structure
 
 ```
-source/        tables and paragraphs from Annex 1 (limit values live only here)
+source/        extracts of the regulations per branch, limit tables, and verbatim official texts in source/official/
 register/      requirements register: source, type and exact rule per requirement (structure based on NIST OSCAL)
 rules/         DMN 1.3 decision tables, run with pyDMNrules       (implementation 1)
 reference/     independent implementation in plain Python          (implementation 2)
-tests/         generators, fixtures and test cases with expected outcome (241 for branch 1, 1510 for branch 2)
+tests/         generators, fixtures and test cases with expected outcome (241 for branch 1, 1510 for branch 2, 2660 for branch 3)
 checks/        check scripts and the comparison of both implementations
 docs/          overview, explanation, agent workflow, glossary; roadmap.yaml drives the generated pictures
 tools/         generators for the overviews and diagrams
@@ -101,12 +119,18 @@ python tests/validate_fixtures_annex11.py  # branch 2 N3: configuration fixtures
 python checks/check_annex11_cases.py      # branch 2 N4: test cases and coverage
 python checks/compare_annex11.py          # branch 2 N7: DMN vs reference vs expected
 python checks/traceability_annex11.py     # branch 2 N8: traceability matrix
-python tools/verification_report.py --check  # branch 2 N8: verification report complete and current
+python tests/validate_fixtures_annex15.py  # branch 3 N3: validation status fixtures
+python checks/check_annex15_cases.py      # branch 3 N4: test cases and coverage (a few minutes)
+python checks/compare_annex15.py          # branch 3 N7: DMN vs reference vs expected (a few minutes)
+python checks/traceability_annex15.py     # branch 3 N8: traceability matrix
+python tools/verification_report.py --check  # branches 2 and 3 N8: verification reports complete and current (--branch 2 or 3 for one)
 python tests/generate_cases.py         # N3: regenerate the test cases
 python checks/check_cases.py           # N3: coverage of the test cases
 python checks/compare.py               # N6: DMN vs reference vs expected
 python checks/traceability.py          # N7: traceability matrix
 python tools/build_ambiguities.py --check  # ambiguities document current with the registers and implementations
+cd rules && python -m pytest -q; cd ..   # DMN smoke tests (all branches)
+cd reference && python -m pytest -q; cd ..  # reference tests (all branches)
 python tools/build_overview.py         # regenerate the overviews (CI checks they are current)
 ```
 
@@ -130,6 +154,7 @@ evaluate("follow_up", {"outcome": "action_excursion"})
 - The limit values were taken from the official PDF via web access. The check in code against the PDF itself is still open, as is the confirmation of the grade A row of Tables 2 and 6 (see `checks.md`).
 - Company choices remain inputs: alert levels, stricter action limits, limits for grade D in operation, and the threshold for "consecutive counts". They are never filled in silently.
 - Open norms (trend analysis, setting alert levels) are in the register for traceability but are not executed.
+- Branch 2: the source extract summarises each paragraph in our own words and is not yet checked word for word. Branch 3: every extract row is verified against the verbatim texts in `source/official/` and records the strength of the wording (must, should, may, recommendation); see [the verbatim check](docs/verbatim-check-annex15.md). In branch 3 the cleaning limit formulas are a company method, not regulation (decision D12).
 
 ## Source
 

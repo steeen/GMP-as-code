@@ -2,7 +2,7 @@
 # tools/build_overview.py generates docs/overview-status.md, docs/regulatory-map.svg and docs/status.svg
 # from this file, the register and the check results. Edit this file, then run the generator.
 
-as_of: "2026-12-17"
+as_of: "2026-12-18"
 focus: "Pharmaceutical production (EU GMP / PIC/S first, US 21 CFR alongside)"
 
 # Status values: done | in_progress | next | planned
@@ -36,11 +36,13 @@ domains:
     name: "Qualification and validation"
     lifecycle: equipment
     status: in_progress
+    note: "N1–N8 done; awaiting gate 3"
     disciplines: [validation, qa]
     eu: ["Annex 15 (2015)"]
     us: ["21 CFR 211.63-211.68", "FDA Process Validation Guidance (2011)"]
     guidance: ["EMA HBEL guideline (2014)", "ASTM E2500", "ISPE baseline guides"]
     what: "URS-DQ-IQ-OQ-PQ lifecycle, process validation stages, cleaning validation and cleaning limit (MACO) calculation, requalification and change triggers"
+    register: register/annex15.yaml
 
   - id: B4
     name: "Batch record review and release"

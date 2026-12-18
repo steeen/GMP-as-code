@@ -20,6 +20,11 @@ Checks:
       table and typed product references, impacts per object, LOQ fields, R1 exact arithmetic and double rounding stated,
       extra outputs defined, differences from branch 2 and non-checks listed, D11 hold-time location, every decision in
       graphs/branch-3-gate2.md, mixed severity assigns both finding lists.
+  v0.4.2 adds: every extract row has six columns, a strength (must, should, may, recommendation, definition, statement,
+      heading; recommendation only for the FDA guidance, definition exactly for the glossary) and a verification mark naming
+      the official file of its source (source/official/); D33 (V8, null value of a key the rule does not need is ignored).
+  v0.4.3 adds: D34 (A15-PV-03 mandatory, cites A15 2.2 and 2.7), D35 (a planned process change is a procedure change),
+      A15-PV-01 cites A15 5.17 and the glossary term concurrent validation, non-checks N9-N11.
 """
 import re
 import sys
@@ -68,18 +73,26 @@ A15_IN_SCOPE = (
 P211_IN_SCOPE = ["211.63", "211.65(a)", "211.65(b)", "211.67(a)", "211.67(b)"] + \
     [f"211.67(b)({i})" for i in range(1, 7)] + ["211.67(c)", "211.68(a)", "211.68(b)", "211.68(c)", "211.100(a)"]
 FDA_IN_SCOPE = ["II.B", "IV.A", "IV.B", "IV.B.1", "IV.B.2", "IV.C", "IV.C.1", "IV.C.2", "IV.C.3", "IV.C.4", "IV.D", "V", "VI"]
-HBEL_IN_SCOPE = ["ES", "1", "2", "4", "4.1", "4.2", "4.3", "5.1", "5.2", "5.3", "5.4", "5.5", "6"]
+HBEL_IN_SCOPE = ["ES", "1", "2", "4.1", "4.2", "4.3", "5.1", "5.2", "5.3", "5.4", "5.5", "6"]
 HBELQA_IN_SCOPE = [f"Q{i}" for i in range(1, 14)]
 IN_SCOPE = ([f"A15 {p}" for p in A15_IN_SCOPE] + [f"P211 {p}" for p in P211_IN_SCOPE]
             + [f"FDA-PV {p}" for p in FDA_IN_SCOPE] + [f"HBEL {p}" for p in HBEL_IN_SCOPE]
             + [f"HBEL-QA {p}" for p in HBELQA_IN_SCOPE])
 EXTRACT_TYPES = {"scope", "status", "interval", "calculation", "process", "open norm", "definition"}
 SOURCES = {"S1", "S2", "S3", "S4", "S5", "S6"}
-VERIFICATION = {"not verified verbatim", "verified verbatim"}
+OFFICIAL_FILE = {"S1": "annex15_2015.txt", "S2": "cfr21_211_selected.txt", "S3": "cfr21_211_selected.txt",
+                 "S4": "fda_process_validation_2011.txt", "S5": "ema_hbel_2014.txt", "S6": "ema_hbel_qa_2018.txt"}
+VERIFICATION = re.compile(r"verified against source/official/(\S+) \((\d{4}-\d{2}-\d{2})\)")
+# Strength of each row, from the official wording (Steven, 2026-12-18); FDA "should" = recommendation (guidance p. 3)
+STRENGTHS = {"must", "should", "may", "recommendation", "definition", "statement", "heading"}
 SOURCE_OF_PREFIX = {"A15": {"S1"}, "P211": {"S2", "S3"}, "FDA-PV": {"S4"}, "HBEL": {"S5"}, "HBEL-QA": {"S6"}}
 
-rows = re.findall(r"^\| ((?:A15|P211|FDA-PV|HBEL|HBEL-QA) [^|]+?) \| ([^|]+?) \| ([^|]+?) \| ([^|]+?) \| ([^|]+?) \|\s*$",
+rows = re.findall(r"^\| ((?:A15|P211|FDA-PV|HBEL|HBEL-QA) [^|]+?) \| ([^|]+?) \| ([^|]+?) \| ([^|]+?) \| ([^|]+?) \| ([^|]+?) \|\s*$",
                   extract, flags=re.M)
+row_lines = [l for l in extract.splitlines() if re.match(r"^\| (?:A15|P211|FDA-PV|HBEL|HBEL-QA) ", l)]
+if len(row_lines) != len(rows):
+    error(f"extract: {len(row_lines) - len(rows)} paragraph row(s) do not have the six columns "
+          "Paragraph | Content | Type | Strength | Src | Verification")
 extract_ids = [r[0] for r in rows]
 dupes = sorted({p for p in extract_ids if extract_ids.count(p) > 1})
 if dupes:
@@ -90,7 +103,7 @@ if missing_rows:
     error(f"extract: paragraphs in scope without a row {missing_rows}")
 if extra_rows:
     error(f"extract: rows outside the scope list {extra_rows}")
-for pid, content, typ, src, ver in rows:
+for pid, content, typ, strength, src, ver in rows:
     parts = {t.strip() for t in typ.split("+")}
     if not parts <= EXTRACT_TYPES:
         error(f"extract {pid}: unknown type(s) {parts - EXTRACT_TYPES}")
@@ -98,8 +111,19 @@ for pid, content, typ, src, ver in rows:
         error(f"extract {pid}: content too short")
     if src.strip() not in SOURCE_OF_PREFIX[pid.split(" ")[0]]:
         error(f"extract {pid}: source key {src.strip()} does not match its prefix")
-    if ver.strip() not in VERIFICATION:
-        error(f"extract {pid}: verification must be one of {sorted(VERIFICATION)}")
+    if strength.strip() not in STRENGTHS:
+        error(f"extract {pid}: strength '{strength.strip()}' must be exactly one of {sorted(STRENGTHS)}")
+    elif strength.strip() == "recommendation" and src.strip() != "S4":
+        error(f"extract {pid}: strength recommendation is for the FDA guidance (S4) only")
+    elif pid.startswith("A15 GL-") != (strength.strip() == "definition"):
+        error(f"extract {pid}: strength definition is used exactly for the Annex 15 glossary rows")
+    vm = VERIFICATION.fullmatch(ver.strip())
+    if not vm:
+        error(f"extract {pid}: verification must read 'verified against source/official/<file> (YYYY-MM-DD)'")
+    elif vm.group(1) != OFFICIAL_FILE.get(src.strip()):
+        error(f"extract {pid}: verified against {vm.group(1)}, but source {src.strip()} is {OFFICIAL_FILE.get(src.strip())}")
+    elif not (ROOT / "source/official" / vm.group(1)).exists():
+        error(f"extract {pid}: source/official/{vm.group(1)} does not exist")
     for q in re.findall(r"[\"“]([^\"”]+)[\"”]", content):
         if len(q.split()) >= 15:
             error(f"extract {pid}: quotation of {len(q.split())} words (must be under 15)")
@@ -138,7 +162,7 @@ AC3_PARAMETERS = {"requalification_interval_days_by_class", "min_cleaning_valida
 # graph criterion 3 also names dirty and clean hold times: company parameters (D11 = A) or export fields (D11 = B)
 HOLD_PARAMETERS = {"max_dirty_hold_minutes_by_procedure", "max_clean_hold_minutes_by_procedure"}
 HOLD_FIELDS = {"validated_max_dirty_hold_minutes", "validated_max_clean_hold_minutes"}
-DECISION_IDS = [f"D{i}" for i in range(1, 33)]
+DECISION_IDS = [f"D{i}" for i in range(1, 36)]
 D_REF = re.compile(r"\bD\d{1,2}\b")
 REQ_REF = re.compile(r"\bA15-[A-Z]{2}-\d{2}\b")
 ID_PATTERN = re.compile(r"^A15-[A-Z]{2}-\d{2}$")
@@ -722,6 +746,42 @@ if d32.get("status") == "open" and "D32" not in crd:
     error("conditional_release_date must refer to open decision D32 while its order is undecided (N3 clarity 4)")
 if d32 and d32.get("status") != "open" and option("D32") in {"A", "B"} and "(order" not in crd:
     error("D32 decided A or B: conditional_release_date must state its order constraint (V13)")
+
+# --- checks added for v0.4.2 (D33 and the verbatim check; each has a mutation test) ---------
+v8_flat = re.sub(r"\s+", " ", v8.group(1)) if v8 else ""
+if option("D33") == "A" and ("integers within the stated range or null" not in v8_flat
+                             or "does not need is ignored when its value is null" not in v8_flat
+                             or "a needed key whose value is null counts as lacking" not in v8_flat):
+    error("D33 = A: V8 must allow null values in a mapping parameter, ignore them for keys the rule does not need, "
+          "and keep a needed key with null as lacking (parameter_missing)")
+if option("D33") == "B" and "ignored when its value is null" in v8_flat:
+    error("D33 = B: V8 must treat a null value of a key the rule does not need as invalid_input")
+
+# --- checks added for v0.4.3 (D34, D35, PV-01 sources, non-checks N9-N11; each has a mutation test) ---------
+def req_by_id(rid):
+    return next((r for r in reqs if r.get("id") == rid), {}) or {}
+def paras_of(rid):
+    return {p.strip() for p in str((req_by_id(rid).get("source") or {}).get("paragraph", "")).split(";")}
+if option("D34") == "A":
+    pv03 = req_by_id("A15-PV-03")
+    if not {"A15 2.2", "A15 2.7"} <= paras_of("A15-PV-03") or pv03.get("severity") != "mandatory" \
+            or not all(t in str(pv03.get("interpretation", "")) for t in ["A15 2.2", "A15 2.7", "D34"]):
+        error("D34 = A: A15-PV-03 must stay mandatory, cite A15 2.2 and A15 2.7, and state the mandatory reading (D34) in its interpretation")
+if option("D35") == "A":
+    pc = str(fields_of("changes").get("procedure_change", ""))
+    cc09 = str(req_by_id("A15-CC-09").get("interpretation", ""))
+    d6eff = str((decisions_conv.get("D6") or {}).get("effect", ""))
+    if not all("change to the process" in t and "D35" in t for t in [pc, cc09, d6eff]):
+        error("D35 = A: procedure_change, the interpretation of A15-CC-09 and the effect of D6 must state that a planned change "
+              "to the process counts as a procedure change (D35)")
+pv01_interp = str(req_by_id("A15-PV-01").get("interpretation", ""))
+if "A15 5.17" in pv01_interp and not {"A15 5.17", "A15 GL-concurrent-validation"} <= paras_of("A15-PV-01"):
+    error("A15-PV-01: the concurrent release reading rests on A15 5.17 and the glossary term; both must be in its source")
+nc_text = str(conv.get("not_checked", ""))
+for n, ref in [("N9", "FDA-PV V"), ("N10", "HBEL-QA Q6"), ("N11", "A15 P")]:
+    m_ = re.search(rf"\b{n}\.(.*?)(?=\n\s*N\d+\.|\Z)", nc_text, flags=re.S)
+    if not m_ or ref not in m_.group(1):
+        error(f"conventions.not_checked {n} must exist and cite {ref}")
 
 # conventions.forms: each form lists exactly the requirements that carry it
 for fname, fbody in (conv.get("forms") or {}).items():

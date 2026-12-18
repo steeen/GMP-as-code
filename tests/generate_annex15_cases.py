@@ -1,6 +1,6 @@
 """Branch 3, node N4: generates tests/annex15_cases.yaml.
 
-Specification: register/annex15.yaml v0.4.1 only (plus docs/glossary.md for names and source/annex15_tables.yaml).
+Specification: register/annex15.yaml v0.4.3 only (plus docs/glossary.md for names and source/annex15_tables.yaml).
 The base of every case is the N3 fixture tests/fixtures/annex15/compliant_site.yaml (compliant for every executable
 requirement, re-read by hand against v0.4.1); a case changes it with an RFC 6902 patch. See
 tests/annex15_case_inputs.py for the case format.
@@ -223,6 +223,20 @@ def xc(literal: str, value: Fr) -> str:
     """Assert that the hand-written literal equals the exact (Fraction) value written as R3."""
     assert fmt(value) == literal, f"cross-check failed: literal {literal} != exact {fmt(value)}"
     return literal
+
+
+PPM = Fr(1, 10 ** 6)
+
+
+def sens(value: Fr, side: str) -> Fr:
+    """Assert that the exact value lies within 1 ppm of a 3-significant-figure step (R2) and that an error of 1 ppm
+    in the flipping direction changes round_down_3sf: side 'below' = just below a step (+1 ppm flips up),
+    side 'above' = at or just above a step (-1 ppm flips down)."""
+    if side == "below":
+        assert rd3(value * (1 + PPM)) != rd3(value) and rd3(value * (1 + PPM)) - value <= value * PPM, value
+    else:
+        assert rd3(value * (1 - PPM)) != rd3(value) and value - rd3(value) <= value * PPM, value
+    return value
 
 
 def f1(pde, batch, dose):
@@ -1670,6 +1684,23 @@ case(R, f"{P} lacks utility_wfi and has hold_tank = 0: present-and-invalid befor
      covers=["step:3", "e3:invalid_before_missing"])
 case(R, f"{P} with utility_wfi null and hold_tank 0 -> invalid_input (E3)", outcome=INV,
      pset={P: {**PARAMS[P], "utility_wfi": None, "hold_tank": 0}}, covers=["step:3", "e3:invalid_before_missing"])
+case(R, f"{P}: unneeded key filling_line null -> ignored (V8, D33), outcome as without it", outcome=C, x=RQ01_BASE,
+     pset={P: {**PARAMS[P], "filling_line": None}}, covers=["step:3", f"param:{P}:unneeded_null", "d33:unneeded_null_ignored"])
+case(R, f"{P}: extra unneeded key isolator null, filling_line removed -> ignored (D33)", outcome=C, x=RQ01_BASE,
+     pset={P: {**{k: v for k, v in PARAMS[P].items() if k != "filling_line"}, "isolator": None}},
+     covers=["step:3", f"param:{P}:unneeded_null", "d33:unneeded_null_ignored"])
+case(R, f"{P}: needed key utility_wfi null (and unneeded filling_line null) -> parameter_missing (V8, D33)", outcome=PM,
+     pset={P: {**PARAMS[P], "utility_wfi": None, "filling_line": None}},
+     covers=["step:3", f"param:{P}:key_null", "d33:needed_null_missing"])
+case(R, f"{P}: needed key bioreactor null -> parameter_missing (D33)", outcome=PM, pset={P: {**PARAMS[P], "bioreactor": None}},
+     covers=["step:3", f"param:{P}:key_null", "d33:needed_null_missing"])
+for v, d in [(30.5, "30.5 (float)"), (True, "true (boolean)"), ("730", "'730' (string)"), (36501, "36501 (out of range)")]:
+    case(R, f"{P}: unneeded key filling_line = {d}: non-null value validated by type -> invalid_input (V8, D33)",
+         outcome=INV, pset={P: {**PARAMS[P], "filling_line": v}},
+         covers=["step:3", f"param:{P}:unneeded_invalid", "d33:unneeded_non_integer_invalid"])
+case(R, f"{P}: unneeded filling_line null and needed hold_tank 0 -> invalid_input (the null is ignored, the 0 is not)",
+     outcome=INV, pset={P: {**PARAMS[P], "filling_line": None, "hold_tank": 0}},
+     covers=["step:3", f"param:{P}:below_min", "d33:unneeded_null_ignored_invalid_other"])
 case(R, f"{P}: every needed class = 1 (lowest valid): all due one day after base -> four findings", outcome=NC,
      f=["BR-2000", "CHR-01", "TANK-05", "WFI-01"],
      x=[{"id": "BR-2000", "due_date": due("2025-09-15", 1, "2025-09-16")},
@@ -1799,8 +1830,9 @@ case(R, "P-MAB1 protocol 2024-02-02, after start -> P-MAB1", outcome=NC, f=["P-M
      patch=S(L("processes", "P-MAB1"), validation_protocol_approved_date="2024-02-02"), covers=["step:3", "boundary:above"])
 case(R, "P-MAB1 protocol on the start day -> compliant", outcome=C,
      patch=S(L("processes", "P-MAB1"), validation_protocol_approved_date="2024-02-01"), covers=["step:3", "boundary:at"])
-case(R, "P-MAB1 protocol null -> P-MAB1", outcome=NC, f=["P-MAB1"],
-     patch=S(L("processes", "P-MAB1"), validation_protocol_approved_date=None), covers=["step:3", "step:4"])
+case(R, "P-MAB1 protocol null -> P-MAB1, a mandatory finding (non_compliant, not recommendation_not_met: D34)",
+     outcome=NC, f=["P-MAB1"], patch=S(L("processes", "P-MAB1"), validation_protocol_approved_date=None),
+     covers=["step:3", "step:4", "d34:mandatory"])
 case(R, "Both started processes fail: sorted", outcome=NC, f=["P-BUF", "P-MAB1"],
      patch=[*S(L("processes", "P-MAB1"), validation_protocol_approved_date=None),
             *S(L("processes", "P-BUF"), validation_protocol_approved_date="2025-04-02")], covers=["step:4"])
@@ -2136,6 +2168,23 @@ case(R, "R2 + D14: pde 0.123456, area 10000: exact F2 = 0.0123456, rounded 0.012
      f=["L-X"], x=with_limits(xlim("0.123", "0.0123", "0.123456", "1", "1000000", "10000")),
      patch=[*X_PRODUCTS("0.123456", "1", "1000000"), *X_LIMIT("10000", "0.01234")],
      covers=["step:5", "d14:rounded_not_exact", "d14:boundary_above"])
+# Rounding sensitivity (F1, F2): exact values within 1 ppm of a rounding step, so that an error of 1 ppm in any unit
+# constant (1000000 mg/kg, 1000 ug/mg) or factor flips the rounded value. Each is asserted by sens() with Fraction.
+for pde, side, maco in [("12.299995", "below", "1220"), ("12.300005", "above", "1230")]:
+    m = sens(f1(pde, "100", "1000000"), side)
+    case(R, f"Rounding sensitivity F1 ({side} a step): pde {pde}, batch 100 kg, dose 1000000 mg: F1 = "
+            f"{fmt(m)} mg, within 1 ppm {side} the step 1230 -> reported {maco}; a 1 ppm error in the kg->mg constant "
+            "or any factor changes it. Area 34198.5: F2 = rd3(35.966..) = 35.9 (not near a step); recorded 35.9 -> "
+            "compliant", outcome=C, x=with_limits(xlim(maco, "35.9", pde, "100", "1000000", "34198.5")),
+         patch=[*X_PRODUCTS(pde, "100", "1000000"), *X_LIMIT("34198.5", "35.9")],
+         covers=["step:4", f"rounding:f1_{side}"])
+for area, side, lim in [("34198.554", "above", "36.1"), ("34198.555", "below", "36")]:
+    sens(f1("1234.5678", "1", "1000000") * 1000 / Fr(area), side)
+    case(R, f"Rounding sensitivity F2 ({side} a step): F1 = 1234.5678 mg (reported 1230, not near a step); area "
+            f"{area}: F1*1000/area = {float(f1('1234.5678', '1', '1000000') * 1000 / Fr(area)):.12f}, within 1 ppm "
+            f"{side} 36.1 -> F2 = {lim}; a 1 ppm error in the mg->ug constant or the area changes it; recorded {lim} "
+            "-> compliant", outcome=C, x=with_limits(xlim("1230", lim, "1234.5678", "1", "1000000", area)),
+         patch=[*X_PRODUCTS("1234.5678", "1", "1000000"), *X_LIMIT(area, lim)], covers=["step:4", f"rounding:f2_{side}"])
 case(R, "R3 plain notation of a large value: pde 999999999.999999, batch 999999999.999999 kg, dose 0.000001 mg, area "
         "1 cm2: F1 = 999999999999999998000000000000.000001 -> 999000000000000000000000000000; "
         "F2 = rd3(F1*1000) = 999000000000000000000000000000000; recorded 999999999.999999 -> compliant", outcome=C,
@@ -2265,6 +2314,18 @@ case(R, "Inactivation-justified previous product: R-04 (L-AC, recorded 4, area 1
         "280.7*100/70 = 401 > 400 -> R-04/exceeds", outcome=RNM, f=["R-04/exceeds"],
      x=with_results(er("R-04", "400", "401", "recorded", value="280.7", rec="70")),
      patch=S(L("residue_results", "R-04"), measured="280.7"), covers=["step:5", "d17:recorded_applied"])
+for area, side, lim in [("99.999999", "below", "3600"), ("100.000001", "above", "3610")]:
+    v = sens(Fr("36.1") * Fr(area), side)
+    case(R, f"Rounding sensitivity F4 ({side} a step): R-01 swab area {area}, applied 36.1: 36.1*{area} = {fmt(v)}, "
+            f"within 1 ppm {side} 3610 -> sample limit {lim}; corrected 148 -> compliant", outcome=C,
+         x=with_results(er("R-01", lim, "148", "calculated", limit_exact=rd3(v))),
+         patch=S(L("residue_results", "R-01"), sampled_area_cm2=area), covers=["step:5", f"rounding:f4_{side}"])
+for vol, side, lim in [("40035.587", "above", "2.81"), ("40035.588", "below", "2.8")]:
+    v = sens(Fr("0.45") * 250000 / Fr(vol), side)
+    case(R, f"Rounding sensitivity F5 ({side} a step): R-02 rinse volume {vol} mL, applied 0.45, area 250000: "
+            f"0.45*250000/{vol} = {float(v):.12f}, within 1 ppm {side} 2.81 -> sample limit {lim}; corrected 0.0541 "
+            "-> compliant", outcome=C, x=with_results(er("R-02", lim, "0.0541", "recorded", limit_exact=rd3(v))),
+         patch=S(L("residue_results", "R-02"), rinse_volume_ml=vol), covers=["step:5", f"rounding:f5_{side}"])
 case(R, "Unnamed field train_id of a limit malformed: not validated (V1)", outcome=C, x=CM02_BASE,
      patch=S(L("cleaning_limits", "L-AB"), train_id=7), covers=["v1:unnamed_field_ignored"])
 finish(R)
@@ -2532,8 +2593,10 @@ case(R, "CHG-01 QU approval 2025-10-21, after implementation -> CHG-01", outcome
      patch=S(L("changes", "CHG-01"), quality_unit_approval_date="2025-10-21"), covers=["step:3", "boundary:above"])
 case(R, "CHG-01 QU approval on the implementation day -> compliant", outcome=C,
      patch=S(L("changes", "CHG-01"), quality_unit_approval_date="2025-10-20"), covers=["step:3", "boundary:at"])
-case(R, "CHG-02 becomes a procedure change without QU approval -> CHG-02 (D6)", outcome=NC, f=["CHG-02"],
-     patch=S(L("changes", "CHG-02"), procedure_change=True), covers=["step:3", "d6:procedure_changes_only"])
+case(R, "CHG-02 (resin supplier change, a planned process change) marked procedure_change true as D35 requires, "
+        "without QU approval -> CHG-02 (D6, D35)", outcome=NC, f=["CHG-02"],
+     patch=S(L("changes", "CHG-02"), procedure_change=True),
+     covers=["step:3", "d6:procedure_changes_only", "d35:process_change_marked_procedure"])
 case(R, "CHG-05 (procedure change, no QU) implemented on evaluation_date -> CHG-05", outcome=NC, f=["CHG-05"],
      patch=S(L("changes", "CHG-05"), implementation_date=EVAL), covers=["step:2", "step:3"])
 case(R, "CHG-05 implemented and QU-approved on evaluation_date (V12 equality) -> compliant", outcome=C,

@@ -6,14 +6,14 @@ Sources (read only, never changed):
   register/annex11_part11.yaml  branch 2 (Annex 11 / Part 11): gate decisions, interpretations, open norms, parameters
   register/annex15.yaml         branch 3 (Annex 15 / 211 / FDA PV / HBEL): idem, plus company methods and non-checks
   source/annex1_extract.md, source/annex11_part11_extract.md, source/annex15_extract.md
-                                paragraph text (summaries) and their verification status
+                                paragraph text (summaries), verification status and (branch 3) strength
   rules/*.dmn, reference/annex1.py, reference/annex11.py, reference/annex15.py
                                 where each requirement is implemented (DMN decision, reference function)
 
 The three registers store this information differently; each structure is read by its own function below. If a
 structure this script relies on is missing or malformed, it stops with an error instead of skipping it. Branches 1
-and 2 must have both implementations for every executable requirement; branch 3 is being built, so a missing
-implementation there is shown as "not yet implemented". The file has no date of its own: the same inputs always
+and 2 must have both implementations for every executable requirement; a missing branch 3 implementation is shown
+as "not yet implemented". The file has no date of its own: the same inputs always
 give the same file.
 
 Usage:  python tools/build_ambiguities.py          write docs/ambiguities.md
@@ -86,31 +86,43 @@ def key_lines(path: Path) -> dict:
 
 # ------------------------------------------------------------------ source extracts
 def read_extract(path: Path) -> dict:
-    """First-column paragraph id -> {line, text, status}.
+    """First-column paragraph id -> {line, text, status, strength}.
 
-    Branch 3 extracts carry a verification status per row (last column). Branches 1 and 2 state once, in their
-    'Status:' line, that every row is a summary and not the verbatim text. A file with neither is an error."""
+    Columns are found by the header row of each table ("Paragraph", "Content ...", optional "Strength", optional
+    "Verification"). Branch 3 extracts carry a verification status per row ("verified against source/official/<file>
+    (<date>)" or "not verified verbatim") and a strength per row (must, should, may, recommendation, statement,
+    definition). Branches 1 and 2 state once, in their 'Status:' line, that every row is a summary and not the verbatim
+    text. A file with neither is an error."""
     text = path.read_text(encoding="utf-8")
     status_line = next((l for l in text.splitlines() if l.startswith("Status:")), "")
     whole_file_summary = "not the verbatim text" in status_line
     rows = {}
+    header = None
     for n, line in enumerate(text.splitlines(), 1):
         if not line.startswith("|"):
+            header = None if not line.strip() else header
             continue
         cols = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cols) < 3 or set(cols[0]) <= set("-: ") or cols[0] in ("Paragraph", "Src"):
+        if cols and cols[0] == "Paragraph":
+            header = {name.split(" ")[0].lower(): i for i, name in enumerate(cols)}
+            continue
+        if len(cols) < 3 or set(cols[0]) <= set("-: ") or cols[0] == "Src":
             continue
         if re.fullmatch(r"S\d+.*", cols[0]):  # source list of the branch 3 extract
             continue
-        last = cols[-1]
-        if "verified verbatim" in last:
-            status = "summary, not verified verbatim" if last.startswith("not") else last
+        h = header or {}
+        ver = cols[h["verification"]] if "verification" in h and h["verification"] < len(cols) else cols[-1]
+        strength = cols[h["strength"]] if "strength" in h and h["strength"] < len(cols) else None
+        if ver.startswith("verified against "):
+            status = "summary, " + ver
+        elif "not verified verbatim" in ver:
+            status = "summary, not verified verbatim"
         elif whole_file_summary:
             status = "summary, not verified verbatim"
         else:
             fail(f"{path.name}: row '{cols[0]}' has no verification status and the file has no 'Status:' line saying "
                  "it is not the verbatim text")
-        rows.setdefault(cols[0], dict(line=n, text=cols[1], status=status))
+        rows.setdefault(cols[0], dict(line=n, text=cols[h.get("content", 1)], status=status, strength=strength))
     if not rows:
         fail(f"{path.name}: no paragraph rows found")
     return rows
@@ -231,7 +243,8 @@ class Branch:
                     quoted.append(f"> **{p}**: no row of its own in the extract (part of a cited table or note).")
                     continue
                 fail(f"{self.register_rel}: paragraph '{p}' has no row in {self.extract_rel}")
-            quoted.append(f"> **{self.para_link(p)}** ({row['status']}): {one_line(row['text'])}")
+            label = (f"strength *{row['strength']}*; " if row.get("strength") else "") + row["status"]
+            quoted.append(f"> **{self.para_link(p)}** ({label}): {one_line(row['text'])}")
         if not quoted:
             return []
         out = []
@@ -252,8 +265,14 @@ class Branch:
                 if self.key == "B1":
                     continue
                 fail(f"{self.register_rel}: paragraph '{p}' has no row in {self.extract_rel}")
-            parts.append(f"{p}: {row['text']}")
+            parts.append(f"{p}" + (f" [{row['strength']}]" if row.get("strength") else "") + f": {row['text']}")
         return cell(" / ".join(parts)) if parts else "—"
+
+    def source_heading(self) -> str:
+        """Column heading for quoted extract text: says whether every row of this branch's extract is verified."""
+        if self.rows and all(r["status"].startswith("summary, verified against") for r in self.rows.values()):
+            return "Source text (summary verified against the official text; [strength])"
+        return "Source text (summary, not verified verbatim)"
 
     # ---- implementation
     def implementation(self, rid) -> str:
@@ -476,11 +495,13 @@ def render() -> str:
     w("Each item shows three things side by side, the way an inspector would read it:")
     w("")
     w("1. **The text**: the paragraph as it stands in the source extract, linked to its row. The extracts are "
-      "summaries in our own words; every quote is marked *not verified verbatim* until it is checked word for word "
-      "against the official PDF or eCFR.")
+      "summaries in our own words. Each quote states its verification status: *not verified verbatim* (branches 1 "
+      "and 2), or *verified against* the official text in `source/official/` (branch 3, see "
+      "`docs/verbatim-check-annex15.md`). Branch 3 quotes also give the strength of the official wording: *must*, "
+      "*should*, *may*, *recommendation* (FDA guidance \"should\", not required), *statement* or *definition*.")
     w("2. **The reading**: the decision or interpretation, linked to its id in the register.")
-    w("3. **The code**: the DMN decision and the Python reference function that implement it. Branch 3 is being "
-      f"built; where its implementation does not exist yet, the item says \"{NOT_YET}\".")
+    w("3. **The code**: the DMN decision and the Python reference function that implement it. Where an "
+      f"implementation does not exist yet, the item says \"{NOT_YET}\".")
     w("")
     w("Registers read: " + ", ".join(f"`{b.register_rel}` v{b.version}" for b in branches) + ".")
     w("")
@@ -598,7 +619,7 @@ def render() -> str:
         w("")
         w("Not executable: no implementation; QA judges these against the text.")
         w("")
-        w("| Requirement | Paragraph | Source text (summary, not verified verbatim) | Why it is not executable |")
+        w(f"| Requirement | Paragraph | {b.source_heading()} | Why it is not executable |")
         w("|---|---|---|---|")
         for rid, _title, note in b.open_norms:
             w(f"| {b.req_link(rid)} | {', '.join(b.para_link(p) for p in b.paragraphs(rid))} "
@@ -610,7 +631,7 @@ def render() -> str:
         w("No parameter has a default value. Without it, the check does not pass: it gives `parameter_missing`"
           + (" or `limit_not_set`." if b.key == "B1" else "."))
         w("")
-        w("| Parameter | Type | What the text leaves open | Used by | Source text (summary, not verified verbatim) "
+        w(f"| Parameter | Type | What the text leaves open | Used by | {b.source_heading()} "
           "| Implemented in |")
         w("|---|---|---|---|---|---|")
         for p in b.parameters:
@@ -626,17 +647,18 @@ def render() -> str:
             w(f"Points the register knowingly does not check ({b.reg_link('conventions.not_checked', 'not_checked')}), "
               "often because the text gives no limit or the export has no field for it. Not implemented by design.")
             w("")
-            w("| Id | What is not checked and why | Source text (summary, not verified verbatim) |")
+            w(f"| Id | What is not checked and why | {b.source_heading()} |")
             w("|---|---|---|")
             for nid, text, paras in b.non_checks:
-                src = " / ".join(f"{p}: {b.rows[p]['text']}" for p in paras) or "—"
+                src = " / ".join(f"{p}" + (f" [{b.rows[p]['strength']}]" if b.rows[p].get("strength") else "")
+                                 + f": {b.rows[p]['text']}" for p in paras) or "—"
                 w(f"| {nid} | {cell(text)} | {cell(src)} |")
             w("")
 
     w("---")
     w("")
     w("Learning and demonstration project, not a validated GxP system. Source paragraphs are summaries from the "
-      "extracts in `source/`, not the verbatim regulation.")
+      "extracts in `source/`, not the verbatim regulation; the verbatim texts of branch 3 are in `source/official/`.")
     w("")
     return "\n".join(o)
 

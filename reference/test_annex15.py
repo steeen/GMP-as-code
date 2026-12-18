@@ -1,5 +1,5 @@
 """Own tests for the branch 3 reference implementation (reference/annex15.py), written from
-register/annex15.yaml v0.4.1 (and the export shape of tests/fixtures/annex15/schema.yaml).
+register/annex15.yaml v0.4.2 (and the export shape of tests/fixtures/annex15/schema.yaml).
 
 The base export below is written for these tests from the register's export_model; it is compliant for
 every executable requirement. Each test changes it to reach one outcome or finding.
@@ -283,9 +283,9 @@ def test_docstring_carries_prose_and_decisions(rid):
     assert doc.startswith(rid + ":")
     for pid in gen_annex15_docs.paragraph_ids(req):
         assert pid in doc, (rid, pid)
-        content, verification = extract[pid]
+        content, strength, verification = extract[pid]
         assert " ".join(content.split()) in doc, (rid, pid, "extract text")
-        assert f"{pid} [{verification}]" in doc
+        assert f"{pid} [strength: {strength}; {verification}]" in doc, (rid, pid, "strength and verification")
     for did in req.get("gate_decisions") or []:
         assert f"{did} [gate decision" in doc, (rid, did)
     for ic in gen_annex15_docs.interpretation_ids(req):
@@ -714,9 +714,9 @@ def test_rq01_parameters():
     p["requalification_interval_days_by_class"]["chromatography"] = None  # needed key null = lacking
     assert run("A15-RQ-01", params=p)["outcome"] == "parameter_missing"
     p = copy.deepcopy(PARAMS)
-    p["requalification_interval_days_by_class"]["utility"] = 0  # unneeded key still type-checked
+    p["requalification_interval_days_by_class"]["utility"] = 0  # non-null value of an unneeded key: type-checked
     assert run("A15-RQ-01", params=p)["outcome"] == "invalid_input"
-    p["requalification_interval_days_by_class"]["utility"] = None
+    p["requalification_interval_days_by_class"]["utility"] = "365"
     assert run("A15-RQ-01", params=p)["outcome"] == "invalid_input"
     p = copy.deepcopy(PARAMS)
     p["requalification_interval_days_by_class"] = 365
@@ -731,6 +731,30 @@ def test_rq01_parameters():
     assert run("A15-RQ-01", params=p)["outcome"] == "invalid_input"
     assert run("A15-RQ-01", params={})["outcome"] == "parameter_missing"
     assert run("A15-RQ-01", params="x")["outcome"] == "invalid_input"
+
+
+def test_rq01_d33_null_value_of_unneeded_key_is_ignored():
+    """V8 / D33 (2026-12-18): a key the rule does not need whose value is null is ignored, not invalid_input."""
+    p = copy.deepcopy(PARAMS)
+    p["requalification_interval_days_by_class"]["utility"] = None  # UT-1 not in GMP use: key not needed
+    res = run("A15-RQ-01", params=p)
+    assert res["outcome"] == "compliant"
+    assert res["due_dates"] == [{"id": "EQ-1", "due_date": "2027-03-01"}, {"id": "EQ-2", "due_date": "2027-06-01"}]
+    p["requalification_interval_days_by_class"]["isolator"] = None  # class of no item at all
+    assert run("A15-RQ-01", params=p)["outcome"] == "compliant"
+    # the same key becomes needed once its item is in GMP use: null counts as lacking -> parameter_missing
+    ex = base_export()
+    item(ex, "UT-1")["gmp_use_since"] = "2026-01-01"
+    assert run("A15-RQ-01", ex, params=p)["outcome"] == "parameter_missing"
+    # a present invalid value elsewhere still wins over the missing key (E3: invalid before missing)
+    p["requalification_interval_days_by_class"]["isolator"] = -1
+    assert run("A15-RQ-01", ex, params=p)["outcome"] == "invalid_input"
+
+
+def test_d33_in_register():
+    d33 = CONV["decisions"]["D33"]
+    assert d33["decided_by"] == "Steven" and d33["chosen"].startswith("A ignore it")
+    assert "D33" in EXECUTABLE["A15-RQ-01"]["gate_decisions"]
 
 
 def test_rq01_not_applicable_before_e3():
