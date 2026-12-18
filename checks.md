@@ -107,3 +107,18 @@ The Python reference and the test generator both read `source/tables.yaml`. An e
 | N7 | B3 DMN vs reference vs expected | pass | compare_annex15.py: 2643/2643 (first run 2639/2642: 3 test-case errors, both implementations agreed) |
 | N7 | Mutation test: reference recovery cap (D13) removed | pass (caught) | 34 fails; file restored, rerun 2643/2643 |
 | N7 | Probe: mapping parameter with an unneeded key set to null | fail (divergence) | DMN compliant, reference invalid_input; register V8 ambiguous → D33 open for Steven (recommended: ignore) |
+| N1 | B3 extract checked against verbatim official texts | fail → Steven | docs/verbatim-check-annex15.md: 188 rows, 141 faithful, 45 material differences (9 major, cited by executable PV-01, PV-03, CL-01, CM-01, CC-03, CC-04, CC-08, RQ-01, OV-01–03), 2 wrong ids (FDA-PV IV.C.3, HBEL 4), 0 gaps |
+| N1/N2 | Steven 2026-12-18: apply all extract corrections, add a strength column, D33 = ignore unneeded null mapping key | decided | AskUserQuestion; register v0.4.2 in progress |
+| N8 | B3 verification report, traceability (235 rows), explanation, overviews, CI | pass | all README checks PASS; documentation mutations M1–M4, M5b, M6–M9 caught |
+| N8 | Mutation M5: reference F1 unit constant 1000000 → 1000001 | not caught by the worked-example check (rounded outputs unchanged) | gap: add cases where the exact F1/F2 lies within 1 ppm of a 3-significant-figure rounding step, so such an error flips the rounded value |
+| N1/N2 | Extract corrected (187 rows, strength column, all verified against source/official), register v0.4.2 with D33 | pass | check_register_annex15 PASS; analyst mutations 14/14 caught; downstream parsers (DMN generator, reference docstrings, ambiguities, report) need the 6-column format → sent to their owners |
+| N2 | Steven 2026-12-18: P1 PV-03 stays mandatory (add A15 2.2, 2.7; D34); P5 keep D6, process change = procedure change (D35); P2–P4, P6 source and not_checked additions | decided | AskUserQuestion; register v0.4.3 in progress, no rule change |
+| N6 | Reference repair attempt 1: D33 + 6-column extract docstrings | pass | reference pytest 1096 passed; gen_annex15_docs --check exit 0; evidence case RQ-01 unused null key → compliant |
+| N5 | DMN regenerated for v0.4.2 (strength in prose; D33 already ignored) | pass | rules pytest 315 passed; regeneration byte-identical |
+| N2 | Register v0.4.3 (D34, D35, PV-01 sources, N9–N11; no rule change) | pass | check_register_annex15 PASS (187 paragraphs, 35 decisions); analyst 13+13 mutations caught |
+| N5/N6 | DMN and docstrings regenerated for v0.4.3 | pass | rules pytest 315, reference pytest 1096, gen_annex15_docs --check exit 0 |
+| N8 | Doc tools updated for v0.4.3 (strength shown, D33 closed, verified extract in limits) | pass (pending final case run) | all non-B3-case checks PASS; traceability_annex15 and report --check wait for the regenerated comparison |
+| N4 | D33 cases and 1-ppm rounding cases (2660 cases, 1115 coverage items) | pass | check_annex15_cases PASS; test-designer mutations M5–M8 caught |
+| N7 | Final comparison | pass | compare_annex15: 2660/2660 |
+| N7 | Mutation: reference kg→mg constant +1 (1 ppm), previously undetected | pass (caught) | 3 fails (CM-01-017, -020, -021); restored, rerun 2660/2660 |
+| all | Full check run before gate 3 | pass | every README check PASS; rules 315, reference 1096 |

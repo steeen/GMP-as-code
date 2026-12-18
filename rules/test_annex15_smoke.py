@@ -273,8 +273,8 @@ def _extract():
     out = {}
     for line in (ROOT / "source" / "annex15_extract.md").read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if line.startswith("| ") and len(cells) == 5:
-            out[cells[0]] = (cells[1], cells[4])
+        if line.startswith("| ") and len(cells) == 6 and cells[0] != "Paragraph":
+            out[cells[0]] = (cells[1], cells[5], cells[3])
     return out
 
 
@@ -291,8 +291,9 @@ def _check_provenance(text: str, where) -> None:
     assert rids and set(rids) <= set(EXECUTABLE), where
     for rid in rids:
         for p in (x.strip() for x in REQ[rid]["source"]["paragraph"].split(";")):
-            content, verification = EXTRACT[p]
-            assert f'{p} [{verification}]: "{content}"' in text, (where, rid, p)
+            content, verification, strength = EXTRACT[p]
+            assert strength, (rid, p)
+            assert f'{p} [{strength}] [{verification}]: "{content}"' in text, (where, rid, p)
         for d in REQ[rid].get("gate_decisions") or []:
             assert re.search(rf"\b{d}\b", text.split("Gate decisions:")[1]), (where, rid, d)
         if "D32" in (REQ[rid].get("gate_decisions") or []):
@@ -345,6 +346,9 @@ def test_provenance_check_catches_a_missing_paragraph():
         _check_provenance(desc.replace(content, "x"), name)
     with pytest.raises(AssertionError):
         _check_provenance(desc.replace("D20", "Dxx"), name)
+    strength = EXTRACT[p][2]
+    with pytest.raises(AssertionError):
+        _check_provenance(desc.replace(f"{p} [{strength}]", f"{p} [x]"), name)
 
 
 # ====================================================================== part 3: behaviour
@@ -638,6 +642,14 @@ def test_rq01_interval():
     assert run(r, params=p) == {"outcome": PM, "findings_mandatory": [], "findings_recommendation": [],
                                 "due_dates": []}
     p["requalification_interval_days_by_class"]["chromatography"] = 0
+    assert run(r, params=p)["outcome"] == INV
+    # D33 (V8): "A key the rule does not need is ignored when its value is null (D33: not invalid_input)"
+    assert "D33: not" in CONV["validation"] and CONV["decisions"]["D33"]["date"]
+    p = copy.deepcopy(PARAMS)
+    p["requalification_interval_days_by_class"]["utility"] = None        # utility item EQ3 is not in GMP use
+    p["requalification_interval_days_by_class"]["isolator"] = None       # no item of this class
+    assert run(r, params=p)["outcome"] == C
+    p["requalification_interval_days_by_class"]["isolator"] = "x"        # non-null unneeded key: validated by type
     assert run(r, params=p)["outcome"] == INV
     p = copy.deepcopy(PARAMS)
     p["requalification_interval_days_by_class"]["x"] = 5.0          # unneeded key still validated (V8)

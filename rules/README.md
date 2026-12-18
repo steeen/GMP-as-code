@@ -8,7 +8,7 @@ This folder holds the DMN implementation of two registers:
   `a11_*.dmn`, `annex11_dmn.py`, `generate_annex11_dmn.py`, `test_annex11_smoke.py` (see
   [Branch 2](#branch-2--annex-11--part-11-node-n5) below).
 - **Branch 3**: EU GMP Annex 15 (2015), 21 CFR 211.63–211.68 / 211.100(a), FDA process validation (2011) and EMA
-  HBEL (2014), `register/annex15.yaml` v0.4.1 → `a15_*.dmn`, `annex15_dmn.py`, `generate_annex15_dmn.py`,
+  HBEL (2014), `register/annex15.yaml` v0.4.2 → `a15_*.dmn`, `annex15_dmn.py`, `generate_annex15_dmn.py`,
   `test_annex15_smoke.py` (see [Branch 3](#branch-3--annex-15-node-n5) at the end).
 
 Run everything: `cd rules && python3 -m pytest -q`.
@@ -251,7 +251,7 @@ purpose.
 
 # Branch 3 — Annex 15 (node N5)
 
-One of two independent implementations of `register/annex15.yaml` v0.4.1 (the other is `reference/`). All 27
+One of two independent implementations of `register/annex15.yaml` v0.4.2 (the other is `reference/`). All 27
 executable requirements are implemented. Built from the register, `docs/glossary.md`, `source/annex15_extract.md`,
 `source/annex15_tables.yaml` and the export schema only.
 
@@ -293,15 +293,16 @@ Table names start with the requirement id (`A15-QS-01 lower level`). Per-element
 ## Prose next to the code (provenance)
 
 Every decision table and every rule row carries, generated from the register and the extract (never typed):
-the requirement ids, every source paragraph id with its extract text and verification status (all rows are
-"not verified verbatim" in the extract), the gate decisions (with the chosen option in the table description;
+the requirement ids, every source paragraph id with its normative strength (`[must]`, `[should]`, `[may]`, ...
+from the extract's Strength column), its verification status (for example "verified against
+source/official/annex15_2015.txt (2026-12-18)") and its extract text, the gate decisions (with the chosen option in the table description;
 D32 shown as OPEN with current behaviour C), the interpretation ids (IC-xx) the requirement cites, and basis
 flags: `company method CM-1 (D12)`, `interpretation` (recommendation/mixed severity, parameterised open norm,
 gate decisions, register interpretation text) or `regulation text as written`. Shared tables carry the
 provenance of every requirement that uses them; the convention tables (E3, routing, outcome) carry
 `Register convention (...)`. `test_every_decision_and_rule_carries_its_prose` fails if any decision or rule
-lacks a paragraph id, its extract text or a gate decision of its requirements; a mutation test checks that
-this test notices a dropped paragraph or decision.
+lacks a paragraph id, its strength, its extract text or a gate decision of its requirements; a mutation test
+checks that this test notices a dropped paragraph, strength or decision.
 
 ## What is in DMN and what is in Python (`annex15_dmn.py`)
 
@@ -343,9 +344,9 @@ In Python, and only this:
 
 ## Choices where the register leaves room (flagged, not silently resolved)
 
-- **Mapping parameter with a null value for a key** (V8): treated as a lacking key everywhere (needed → 
-  `parameter_missing`, not needed → ignored), not as an invalid value. The register says "a needed key whose
-  value is null counts as lacking" but is silent on unneeded keys.
+- **Mapping parameter with a null value for a key**: decided by D33 (V8, register v0.4.2): a needed key with
+  null counts as lacking (`parameter_missing`), an unneeded key with null is ignored; a non-null unneeded key is
+  still validated by type. Implemented as such and covered by a smoke test.
 - **`company_parameters` not a dict**: `invalid_input` for requirements with parameters, at their E3 step;
   ignored by the others (as branch 2).
 - **V12/V13 are validation (glue)**, not DMN rows; rule-step invalid_input conditions are in DMN.

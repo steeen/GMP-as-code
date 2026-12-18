@@ -41,7 +41,13 @@ jobs:
           python checks/traceability_annex11.py
           git diff --exit-code traceability_annex11.csv
       - name: Branch 2 N8 — verification report complete and up to date
-        run: python tools/verification_report.py --check
+        run: python tools/verification_report.py --branch 2 --check
+      - name: Branch 3 N8 — traceability matrix (paragraph, requirement, DMN, reference, cases)
+        run: |
+          python checks/traceability_annex15.py
+          git diff --exit-code traceability_annex15.csv
+      - name: Branch 3 N8 — verification report complete, up to date, cleaning limit example cross-checked
+        run: python tools/verification_report.py --branch 3 --check
       - name: N3 — test cases are generated from the source
         run: |
           python tests/generate_cases.py

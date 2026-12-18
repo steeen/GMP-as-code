@@ -1,7 +1,7 @@
 """Independent reference implementation of branch 3: EU GMP Annex 15 (2015), 21 CFR 211.63-211.68 and
 211.100(a), FDA process validation (2011) and EMA HBEL (2014), checked against a validation status export.
 
-Sole specification: register/annex15.yaml (v0.4.1), with names from docs/glossary.md; the export
+Sole specification: register/annex15.yaml (v0.4.2), with names from docs/glossary.md; the export
 shape follows tests/fixtures/annex15/schema.yaml (node N3). Vocabularies and the ranges of the company
 parameters are read from the register at load time; unit conversions, significant figures and the
 decimal format (V11) are read from source/annex15_tables.yaml. This code contains no limit values;
@@ -17,7 +17,7 @@ Invalid input never raises; it returns outcome "invalid_input".
 
 Each rule function follows the numbered rule steps of its requirement literally; every step carries a
 comment "# <n>." with its register step number. Each rule docstring carries the requirement id, the source
-paragraph ids with the text of source/annex15_extract.md (a summary, "not verified verbatim"), and the
+paragraph ids with the text, obligation strength and verification status of source/annex15_extract.md, and the
 decisions, interpretations and company methods that shaped the rule (project principle: the regulatory
 prose stays next to the code).
 """
@@ -733,9 +733,9 @@ class _Ctx:
             for k, v in value.items():
                 if not isinstance(k, str) or len(k) < 1:
                     raise _Invalid(f"company parameter {name}: key must be a non-empty string")
-                if v is None and k in needed_keys:  # a needed key with null counts as lacking
+                if v is None:  # needed key: counts as lacking; other key: ignored (V8, D33)
                     continue
-                if not _is_int(v) or v < lo or v > hi:  # other keys are validated by type
+                if not _is_int(v) or v < lo or v > hi:  # non-null values of every key are validated by type
                     raise _Invalid(f"company parameter {name}: value out of range")
                 mapping[k] = v
             if not set(needed_keys) <= set(mapping):
@@ -895,16 +895,16 @@ def qualification_sequence(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: qualification_sequence. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 3.8 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 3.8 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Installation qualification (IQ) is performed on equipment, facilities, utilities or systems
-        A15 3.10 [not verified verbatim]
+        A15 3.10 [strength: may; verified against source/official/annex15_2015.txt (2026-12-18)]
             OQ normally follows IQ; depending on equipment complexity it may be performed as a combined
                 installation/operational qualification (IOQ)
-        A15 3.13 [not verified verbatim]
+        A15 3.13 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             PQ normally follows the successful completion of IQ and OQ; in some cases it may be performed together
                 with OQ or with process validation
-        A15 2.10 [not verified verbatim]
+        A15 2.10 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             A formal release to the next stage of qualification and validation is authorised by the responsible
                 personnel, as part of the report approval or as a separate summary document; conditional approval to
                 proceed is possible when open criteria or deviations have a documented assessment of no significant
@@ -984,14 +984,14 @@ def protocol_before_execution(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: protocol_before_execution. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 2.2 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 2.2 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             All documents generated during qualification and validation are approved and authorised by appropriate
                 personnel as defined in the quality system
-        A15 2.4 [not verified verbatim]
+        A15 2.4 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Validation protocols define the critical systems, attributes and parameters and the associated
                 acceptance criteria
-        FDA-PV IV.C.1 [not verified verbatim]
+        FDA-PV IV.C.1 [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
             Facility design and qualification of utilities and equipment precede PPQ and commercial-scale
                 manufacture; a qualification plan covers studies, acceptance criteria, timing, responsibilities and
                 approval procedures; the quality unit reviews and approves the qualification plan and report
@@ -1030,11 +1030,11 @@ def stage_deviations_resolved(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: stage_deviations_resolved. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 2.8 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 2.8 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Results that fail the pre-defined acceptance criteria are recorded as a deviation and fully investigated
                 according to local procedures; implications for the validation are discussed in the report
-        A15 2.10 [not verified verbatim]
+        A15 2.10 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             A formal release to the next stage of qualification and validation is authorised by the responsible
                 personnel, as part of the report approval or as a separate summary document; conditional approval to
                 proceed is possible when open criteria or deviations have a documented assessment of no significant
@@ -1089,19 +1089,19 @@ def qualified_before_use(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: qualified_before_use. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 3.8 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 3.8 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Installation qualification (IQ) is performed on equipment, facilities, utilities or systems
-        A15 3.13 [not verified verbatim]
+        A15 3.13 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             PQ normally follows the successful completion of IQ and OQ; in some cases it may be performed together
                 with OQ or with process validation
-        A15 7.1 [not verified verbatim]
+        A15 7.1 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Variation in equipment processing parameters, especially in primary packaging, can affect pack
                 integrity; primary and secondary packaging equipment for finished and bulk products is qualified
-        A15 8.1 [not verified verbatim]
+        A15 8.1 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             The quality of steam, water, air, other gases and similar utilities is confirmed after installation,
                 following the qualification steps of section 3
-        FDA-PV IV.C.1 [not verified verbatim]
+        FDA-PV IV.C.1 [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
             Facility design and qualification of utilities and equipment precede PPQ and commercial-scale
                 manufacture; a qualification plan covers studies, acceptance criteria, timing, responsibilities and
                 approval procedures; the quality unit reviews and approves the qualification plan and report
@@ -1174,11 +1174,11 @@ def no_open_critical_deviation(c: _Ctx) -> dict:
     
     Severity: recommendation [interpretation: severity recommendation, conventions.severity S2]. Decision name: no_open_critical_deviation. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 2.8 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 2.8 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Results that fail the pre-defined acceptance criteria are recorded as a deviation and fully investigated
                 according to local procedures; implications for the validation are discussed in the report
-        A15 2.10 [not verified verbatim]
+        A15 2.10 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             A formal release to the next stage of qualification and validation is authorised by the responsible
                 personnel, as part of the report approval or as a separate summary document; conditional approval to
                 proceed is possible when open criteria or deviations have a documented assessment of no significant
@@ -1226,12 +1226,14 @@ def instruments_in_calibration(c: _Ctx) -> dict:
     
     Severity: recommendation [interpretation: severity recommendation, conventions.severity S2]. Decision name: instruments_in_calibration. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 3.9 [not verified verbatim]
-            IQ includes, but is not limited to: (i) correct installation against drawings and specifications, (ii)
-                installation against pre-defined criteria, (iii) supplier operating, maintenance and calibration
-                documentation, (iv) calibration of instrumentation, (v) materials of construction
-        P211 211.68(a) [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 3.9 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
+            IQ includes, but is not limited to: (i) verification of correct installation of components,
+                instrumentation, equipment, pipe work and services against the engineering drawings and
+                specifications, (ii) verification of correct installation against pre-defined criteria, (iii)
+                collection and collation of supplier operating and working instructions and maintenance
+                requirements, (iv) calibration of instrumentation, (v) verification of the materials of construction
+        P211 211.68(a) [strength: must; verified against source/official/cfr21_211_selected.txt (2026-12-18)]
             Automatic, mechanical or electronic equipment may be used if it performs satisfactorily; it is routinely
                 calibrated, inspected or checked according to a written program designed to assure proper
                 performance, and written records of those checks are kept
@@ -1295,20 +1297,25 @@ def requalification_due(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: requalification_due. Type: open_norm_parameterised, form interval.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 4.1 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 4.1 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Equipment, facilities, utilities and systems are evaluated at an appropriate frequency to confirm they
                 remain in a state of control
-        A15 4.2 [not verified verbatim]
+        A15 4.2 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Where requalification is performed at a specific time period, the period is justified and the criteria
                 for evaluation defined; small changes over time are assessed
-        FDA-PV IV.D [not verified verbatim]
-            Stage 3 continued process verification: an ongoing program collects and analyses product and process
-                data to keep the process in control; data are statistically trended and reviewed by trained
-                personnel (a statistician is recommended for the data collection plan); monitoring is maintained at
-                the PPQ level until variability is understood; qualification status of equipment and utilities is
-                maintained through monitoring, maintenance and calibration and assessed periodically to determine
-                whether requalification is needed
+        FDA-PV IV.D [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            Stage 3 continued process verification: continual assurance that the process remains in a state of
+                control during commercial manufacture; an ongoing program to collect and analyse product and process
+                data relating to product quality must be established; data should be statistically trended and
+                reviewed by trained personnel, and the quality unit should review the information; a statistician or
+                person trained in statistical process control is recommended to develop the data collection plan;
+                monitoring and sampling at the level established during process qualification are recommended until
+                sufficient data give significant variability estimates, then adjusted; a description of a planned
+                change, a justified rationale, an implementation plan and quality unit approval before
+                implementation must be documented; qualification status of facility, utilities and equipment must be
+                maintained through routine monitoring, maintenance and calibration, and qualification data should be
+                assessed periodically to determine whether, and to what extent, requalification should be performed
     
     Register rule (register/annex15.yaml):
         1. E1-E2.
@@ -1324,6 +1331,8 @@ def requalification_due(c: _Ctx) -> dict:
     Gate decisions that shaped this rule:
         D5 [gate decision, decided by Steven on 2026-12-17]: A a requalification or a documented periodic evaluation
             (A15 4.1 'evaluated'); base gmp_use_since; last_requalification_date is authoritative (IC-14)
+        D33 [gate decision, decided by Steven on 2026-12-18]: A ignore it (a needed key with null still counts as
+            lacking -> parameter_missing)
     
     Interpretations:
         IC-06 [interpretation]: Without a previous requalification or review, an interval counts from the start of
@@ -1331,7 +1340,8 @@ def requalification_due(c: _Ctx) -> dict:
             dated before that start still counts as the base. Objects not yet in use are not evaluated.
         A15-RQ-01 [interpretation]: "Appropriate frequency" (A15 4.1) and "justified period" (A15 4.2) are made
             concrete by a company interval per equipment class. A documented periodic evaluation counts like a
-            requalification (D5).
+            requalification (D5). A class that no item in U has may be given with the value null; it is ignored (V8,
+            D33).
     """
     c.e1_e2()                                                                     # 1.
     evaluation = c["evaluation_date"]
@@ -1360,39 +1370,62 @@ def validated_before_release(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: validated_before_release. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 5.3 [not verified verbatim]
-            Processes may be developed by a traditional or continuous verification approach; whatever the approach,
-                they are shown to be robust and to ensure consistent quality before any product is released to the
-                market; prospective validation where possible; retrospective validation is not acceptable
-        A15 5.14 [not verified verbatim]
-            Where validation batches are released to the market, this is pre-defined; the conditions of production
-                comply fully with GMP, the validation acceptance criteria, continuous verification criteria (if
-                used) and the marketing authorisation
-        A15 5.16 [not verified verbatim]
-            Concurrent validation: in exceptional circumstances, with a strong benefit–risk ratio for the patient,
-                validation may run concurrently with routine production and batches may be released before the
-                validation programme is complete; the decision is justified, documented in the VMP for visibility
-                and approved by authorised personnel
-        FDA-PV IV.C [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 5.3 [strength: must; verified against source/official/annex15_2015.txt (2026-12-18)]
+            Processes may be developed by a traditional or a continuous verification approach; irrespective of the
+                approach, processes must be shown to be robust and to ensure consistent product quality before any
+                product is released to the market; processes using the traditional approach should undergo a
+                prospective validation programme, wherever possible, before certification of the product;
+                retrospective validation is no longer an acceptable approach
+        A15 5.14 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
+            Where validation batches are released to the market, this is pre-defined; the conditions under which
+                they are produced comply fully with GMP, the validation acceptance criteria, any continuous process
+                verification criteria (if used) and the marketing authorisation or clinical trial authorisation
+        A15 5.16 [strength: must; verified against source/official/annex15_2015.txt (2026-12-18)]
+            Concurrent validation: in exceptional circumstances, where there is a strong benefit–risk ratio for the
+                patient, it may be acceptable not to complete a validation programme before routine production
+                starts, and concurrent validation could be used; the decision to carry out concurrent validation
+                must be justified, documented in the VMP for visibility and approved by authorised personnel
+        A15 5.17 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
+            Where concurrent validation is used, there are sufficient data to conclude that each batch is uniform
+                and meets the acceptance criteria; results and conclusion are documented and available to the QP
+                before certification of the batch
+        A15 GL-concurrent-validation [strength: definition; verified against source/official/annex15_2015.txt (2026-12-18)]
+            Validation carried out in exceptional circumstances, justified on significant patient benefit, where the
+                validation protocol is executed concurrently with commercialisation of the validation batches
+        FDA-PV IV.C [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
             Stage 2 process qualification: the process design is evaluated to determine whether it is capable of
-                reproducible commercial manufacturing; activities follow CGMP; successful completion of stage 2 is
-                necessary before commercial distribution
-        FDA-PV IV.C.2 [not verified verbatim]
+                reproducible commercial manufacture; two elements: facility design with qualification of equipment
+                and utilities, and process performance qualification (PPQ); CGMP-compliant procedures must be
+                followed during stage 2; successful completion of stage 2 is necessary before commercial
+                distribution; products manufactured during this stage, if acceptable, can be released for
+                distribution
+        FDA-PV IV.C.2 [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
             Process performance qualification (PPQ) combines the qualified facility, utilities and equipment with
                 trained personnel, the commercial process, control procedures and components to produce commercial
                 batches; a manufacturer must successfully complete PPQ before commercial distribution; commercial
                 distribution is supported by data from commercial-scale batches
-        FDA-PV IV.C.4 [not verified verbatim]
-            The PPQ protocol is executed as written; a report prepared in a timely manner after completion
-                summarises and analyses the data, discusses all nonconformances (deviations, aberrant test results)
-                and states whether the process is in a state of control; the report includes department and quality
-                unit review and approval
-        FDA-PV V [not verified verbatim]
-            Concurrent release of PPQ batches is expected to be used rarely (for example infrequently made products,
-                very short half-life products, medically necessary drugs in shortage in coordination with FDA); the
-                circumstances and rationale are described in the PPQ protocol; lots released concurrently comply
-                with all CGMPs and the lot release criteria of the protocol
+        FDA-PV IV.C.4 [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            Execution of the PPQ protocol should not begin until it has been reviewed and approved by all
+                appropriate departments, including the quality unit (recommendation); departures from the protocol
+                must be made according to established procedure or protocol provisions, and must be justified and
+                approved by all appropriate departments and the quality unit before implementation; the commercial
+                process and routine procedures must be followed, PPQ lots being made under normal conditions by the
+                personnel routinely expected to do so; a report prepared in a timely manner after completion
+                discusses and cross-references the protocol, summarises and analyses the data, evaluates unexpected
+                observations, discusses all nonconformances (deviations, aberrant test results), describes
+                corrective actions, states a clear conclusion on whether the process met the protocol conditions and
+                is in a state of control, and includes department and quality unit review and approval
+        FDA-PV V [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            Concurrent release of PPQ batches (release before complete execution of the protocol) is expected to be
+                used rarely, for example for infrequently used processes (limited demand, short half-life products)
+                or medically necessary drugs made in coordination with FDA to alleviate short supply; circumstances
+                and rationale should be fully described in the PPQ protocol; any lot released concurrently must
+                comply with all CGMPs, regulatory approval requirements and PPQ protocol lot release criteria;
+                concurrent release should be accompanied by oversight of the distributed batch for rapid customer
+                feedback; concurrently released lots must be assessed in light of any negative PPQ finding and
+                appropriate corrective action must be taken; evaluation of each batch for the stability program is
+                recommended
     
     Register rule (register/annex15.yaml):
         1. E1-E3.
@@ -1410,8 +1443,11 @@ def validated_before_release(c: _Ctx) -> dict:
     Interpretations:
         A15-PV-01 [interpretation]: Concurrent release is accepted only for validation (PPQ) batches and only when
             the concurrent-validation decision was approved before the batch was made, so the release was
-            pre-defined (A15 5.14, 5.16, FDA-PV V; D8). Whether that decision is justified, and whether the data
-            were available to the QP (A15 5.17), is QA's judgement. Not checked: conventions.not_checked N1, N2.
+            pre-defined (A15 5.14, 5.16, FDA-PV V; D8). A15 5.16 itself allows not completing the validation
+            programme before routine production; that the batches are commercialised before completion is read from
+            the glossary term concurrent validation and A15 5.17 (certification by the QP). Whether that decision is
+            justified, and whether the data were available to the QP (A15 5.17), is QA's judgement. Not checked:
+            conventions.not_checked N1, N2.
     """
     c.e1_e3()                                                                     # 1.
     b_set = [b for b in c["batches"] if b["released_on"] is not None]             # 2.
@@ -1439,14 +1475,14 @@ def validation_items_qualified(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: validation_items_qualified. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 5.9 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 5.9 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Equipment, facilities, utilities and systems used for process validation are qualified; test methods are
                 validated for their intended use
-        A15 3.13 [not verified verbatim]
+        A15 3.13 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             PQ normally follows the successful completion of IQ and OQ; in some cases it may be performed together
                 with OQ or with process validation
-        FDA-PV IV.C.1 [not verified verbatim]
+        FDA-PV IV.C.1 [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
             Facility design and qualification of utilities and equipment precede PPQ and commercial-scale
                 manufacture; a qualification plan covers studies, acceptance criteria, timing, responsibilities and
                 approval procedures; the quality unit reviews and approves the qualification plan and report
@@ -1496,15 +1532,38 @@ def validation_protocol_before_start(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: validation_protocol_before_start. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 5.21 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 5.21 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             A process validation protocol defines the critical process parameters (CPPs), critical quality
                 attributes (CQAs) and associated acceptance criteria, based on development data or documented
                 process knowledge
-        FDA-PV IV.C.3 [not verified verbatim]
-            A written PPQ protocol specifies manufacturing conditions, controls, testing, sampling, statistical
-                methods and acceptance criteria; it is reviewed and approved by appropriate departments and the
-                quality unit; PPQ should not begin until the protocol is approved
+        A15 2.2 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
+            All documents generated during qualification and validation are approved and authorised by appropriate
+                personnel as defined in the quality system
+        A15 2.7 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
+            Significant changes to an approved protocol during execution (acceptance criteria, operating parameters)
+                are documented as a deviation and scientifically justified
+        FDA-PV IV.C.3 [strength: recommendation; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            A written PPQ protocol specifying the manufacturing conditions, controls, testing and expected outcomes
+                is essential; recommended elements: manufacturing conditions (operating parameters, processing
+                limits, component inputs), data to be collected and how and when it is evaluated, tests and
+                acceptance criteria for each significant processing step, sampling plan giving statistical
+                confidence within and between batches, criteria and performance indicators including statistical
+                methods and provision for deviations and nonconforming data (data not excluded without a documented,
+                science-based justification), facility, utility, equipment, training and material source
+                qualification if not previously done, status of analytical method validation, and review and
+                approval of the protocol by appropriate departments and the quality unit
+        FDA-PV IV.C.4 [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            Execution of the PPQ protocol should not begin until it has been reviewed and approved by all
+                appropriate departments, including the quality unit (recommendation); departures from the protocol
+                must be made according to established procedure or protocol provisions, and must be justified and
+                approved by all appropriate departments and the quality unit before implementation; the commercial
+                process and routine procedures must be followed, PPQ lots being made under normal conditions by the
+                personnel routinely expected to do so; a report prepared in a timely manner after completion
+                discusses and cross-references the protocol, summarises and analyses the data, evaluates unexpected
+                observations, discusses all nonconformances (deviations, aberrant test results), describes
+                corrective actions, states a clear conclusion on whether the process met the protocol conditions and
+                is in a state of control, and includes department and quality unit review and approval
     
     Register rule (register/annex15.yaml):
         1. E1-E3.
@@ -1513,9 +1572,16 @@ def validation_protocol_before_start(c: _Ctx) -> dict:
            validation_protocol_approved_date > validation_start_date.
         4. findings empty -> compliant; otherwise non_compliant.
     
-    Gate decisions that shaped this rule: none.
+    Gate decisions that shaped this rule:
+        D34 [gate decision, decided by Steven on 2026-12-18]: A mandatory, with A15 2.2 and A15 2.7 added to the
+            source and the reading stated in the interpretation
     
-    Interpretations: none.
+    Interpretations:
+        A15-PV-03 [interpretation]: Mandatory reading (D34). A15 5.21 requires a process validation protocol to be
+            prepared, A15 2.2 requires every qualification and validation document to be approved, and A15 2.7
+            speaks of changes to "the approved protocol during execution": together they require the protocol to be
+            approved before execution starts. FDA-PV IV.C.4 says the same as a recommendation ("should not begin");
+            on its own it would give recommendation_not_met.
     """
     c.e1_e3()                                                                     # 1.
     p_set = [p for p in c["processes"] if p["validation_start_date"] is not None]  # 2.
@@ -1537,18 +1603,23 @@ def cpv_plan_approved(c: _Ctx) -> dict:
     
     Severity: mixed. Decision name: cpv_plan_approved. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 5.31 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 5.31 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Ongoing process verification is conducted under an approved protocol or equivalent documents, with a
                 corresponding report documenting the results; statistical tools are used, where appropriate, to
                 support conclusions on variability and capability
-        FDA-PV IV.D [not verified verbatim]
-            Stage 3 continued process verification: an ongoing program collects and analyses product and process
-                data to keep the process in control; data are statistically trended and reviewed by trained
-                personnel (a statistician is recommended for the data collection plan); monitoring is maintained at
-                the PPQ level until variability is understood; qualification status of equipment and utilities is
-                maintained through monitoring, maintenance and calibration and assessed periodically to determine
-                whether requalification is needed
+        FDA-PV IV.D [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            Stage 3 continued process verification: continual assurance that the process remains in a state of
+                control during commercial manufacture; an ongoing program to collect and analyse product and process
+                data relating to product quality must be established; data should be statistically trended and
+                reviewed by trained personnel, and the quality unit should review the information; a statistician or
+                person trained in statistical process control is recommended to develop the data collection plan;
+                monitoring and sampling at the level established during process qualification are recommended until
+                sufficient data give significant variability estimates, then adjusted; a description of a planned
+                change, a justified rationale, an implementation plan and quality unit approval before
+                implementation must be documented; qualification status of facility, utilities and equipment must be
+                maintained through routine monitoring, maintenance and calibration, and qualification data should be
+                assessed periodically to determine whether, and to what extent, requalification should be performed
     
     Register rule (register/annex15.yaml):
         1. E1-E3.
@@ -1595,17 +1666,22 @@ def cpv_review_due(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: cpv_review_due. Type: open_norm_parameterised, form interval.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 5.29 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 5.29 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Manufacturers monitor product quality to ensure a state of control is maintained throughout the life
                 cycle, with relevant process trends evaluated
-        FDA-PV IV.D [not verified verbatim]
-            Stage 3 continued process verification: an ongoing program collects and analyses product and process
-                data to keep the process in control; data are statistically trended and reviewed by trained
-                personnel (a statistician is recommended for the data collection plan); monitoring is maintained at
-                the PPQ level until variability is understood; qualification status of equipment and utilities is
-                maintained through monitoring, maintenance and calibration and assessed periodically to determine
-                whether requalification is needed
+        FDA-PV IV.D [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            Stage 3 continued process verification: continual assurance that the process remains in a state of
+                control during commercial manufacture; an ongoing program to collect and analyse product and process
+                data relating to product quality must be established; data should be statistically trended and
+                reviewed by trained personnel, and the quality unit should review the information; a statistician or
+                person trained in statistical process control is recommended to develop the data collection plan;
+                monitoring and sampling at the level established during process qualification are recommended until
+                sufficient data give significant variability estimates, then adjusted; a description of a planned
+                change, a justified rationale, an implementation plan and quality unit approval before
+                implementation must be documented; qualification status of facility, utilities and equipment must be
+                maintained through routine monitoring, maintenance and calibration, and qualification data should be
+                assessed periodically to determine whether, and to what extent, requalification should be performed
     
     Register rule (register/annex15.yaml):
         1. E1-E2.
@@ -1661,20 +1737,22 @@ def cleaning_procedure_validated(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: cleaning_procedure_validated. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.1 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.1 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Cleaning validation is performed to confirm the effectiveness of any cleaning procedure for all product
-                contact equipment; simulating agents may be used with scientific justification; grouping of similar
-                equipment is justified, with the specific equipment selected for validation
-        A15 10.3 [not verified verbatim]
+                contact equipment; simulating agents may be used with appropriate scientific justification; where
+                similar types of equipment are grouped together, a justification of the specific equipment selected
+                for cleaning validation is expected
+        A15 10.3 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Completing a cleaning validation programme may take time; verification with analytical testing after
                 each batch may be needed for some products (for example investigational products), with enough data
                 to conclude the equipment is clean and available for further use
-        A15 10.10 [not verified verbatim]
+        A15 10.10 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is
-                provided for the selection of the worst-case product and the impact of new products on the site is
-                assessed; criteria include solubility, cleanability, toxicity and potency
-        P211 211.67(b) [not verified verbatim]
+                provided for the selection of the worst-case product and the impact of new products to the site is
+                assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and
+                potency
+        P211 211.67(b) [strength: must; verified against source/official/cfr21_211_selected.txt (2026-12-18)]
             Written procedures are established and followed for cleaning and maintenance of equipment, including
                 utensils, used in manufacture, processing, packing or holding of a drug product
     
@@ -1699,8 +1777,9 @@ def cleaning_procedure_validated(c: _Ctx) -> dict:
             validated_products and validated_item_ids (including grouping, A15 10.1, 10.10), revalidation_required
             per impact, hbel_basis, the PDE and every dose, batch size and area of the cleaning limit module.
         A15-CL-01 [interpretation]: Worst-case grouping (A15 10.10) and equipment grouping (A15 10.1) are
-            represented by validated_products and validated_item_ids; whether a grouping is justified is QA's
-            judgement (IC-04). While a cleaning is not covered by validation, analytical verification of that
+            represented by validated_products and validated_item_ids; whether the worst-case product selection has a
+            scientific rationale, and whether the specific equipment selected to represent a group is justified, is
+            QA's judgement (IC-04). While a cleaning is not covered by validation, analytical verification of that
             cleaning is accepted (A15 10.3, D25); the text gives no time limit for this (conventions.not_checked
             N6). A new product on shared equipment is a finding until validated or verified.
     """
@@ -1740,8 +1819,8 @@ def dirty_hold_time(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: dirty_hold_time. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.8 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.8 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             The influence of the time between manufacture and cleaning and between cleaning and use is taken into
                 account to define dirty and clean hold times for the cleaning process
     
@@ -1777,11 +1856,11 @@ def clean_hold_time(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: clean_hold_time. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.8 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.8 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             The influence of the time between manufacture and cleaning and between cleaning and use is taken into
                 account to define dirty and clean hold times for the cleaning process
-        P211 211.67(b)(5) [not verified verbatim]
+        P211 211.67(b)(5) [strength: must; verified against source/official/cfr21_211_selected.txt (2026-12-18)]
             The procedures include protection of clean equipment from contamination prior to use
     
     Register rule (register/annex15.yaml):
@@ -1819,8 +1898,8 @@ def campaign_length(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: campaign_length. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.9 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.9 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Where campaign manufacture is carried out, the impact on ease of cleaning at the end of the campaign is
                 considered, and the maximum length of a campaign (in time and/or number of batches) is the basis for
                 cleaning validation
@@ -1857,8 +1936,8 @@ def cleaning_validation_runs(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: cleaning_validation_runs. Type: open_norm_parameterised.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.13 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.13 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             The cleaning procedure is performed an appropriate number of times, based on a risk assessment, and
                 meets the acceptance criteria, to prove that the cleaning method is validated
     
@@ -1894,8 +1973,8 @@ def sampling_recovery(c: _Ctx) -> dict:
     
     Severity: recommendation [interpretation: severity recommendation, conventions.severity S2]. Decision name: sampling_recovery. Type: open_norm_parameterised.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.12 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.12 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling
                 materials and method do not influence the result; recovery is shown to be possible from all product
                 contact materials sampled in the equipment with all sampling methods used
@@ -1941,31 +2020,37 @@ def cleaning_limit_calculation(c: _Ctx) -> dict:
     
     Severity: recommendation [interpretation: severity recommendation, conventions.severity S2]. Decision name: cleaning_limit_calculation. Type: calculation_check, form company_method.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.6 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.6 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Limits for the carry-over of product residues are based on a toxicological evaluation; the justification
                 for the selected limits is documented in a risk assessment with all supporting references; limits
                 are established for the removal of cleaning agents used; acceptance criteria consider the potential
                 cumulative effect of multiple items of equipment in the equipment train
-        A15 10.6.1 [not verified verbatim]
+        A15 10.6.1 [strength: may; verified against source/official/annex15_2015.txt (2026-12-18)]
             Therapeutic macromolecules and peptides are known to degrade and denature when exposed to pH extremes
                 and/or heat and may become pharmacologically inactive; a toxicological evaluation may therefore not
                 be applicable in these circumstances
-        A15 10.11 [not verified verbatim]
+        A15 10.11 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Cleaning validation protocols specify or reference the locations to be sampled, the rationale for their
                 selection and the acceptance criteria
-        HBEL 1 [not verified verbatim]
-            Introduction: risk of cross-contamination in shared facilities; the guideline gives a case-by-case
-                approach to set threshold values; these can be used as a risk identification tool and also to
-                justify carry-over limits used in cleaning validation
-        HBEL 5.3 [not verified verbatim]
+        HBEL 1 [strength: may; verified against source/official/ema_hbel_2014.txt (2026-12-18)]
+            Introduction: risk of cross-contamination in shared facilities; a more scientific, case-by-case approach
+                is warranted; the guideline recommends an approach to set threshold levels, which can be used as a
+                risk identification tool and also to justify carry-over limits used in cleaning validation; its
+                general principles could be applied to active pharmaceutical ingredients where required; deviation
+                from the main approach can be accepted if adequately justified
+        HBEL 5.3 [strength: should; verified against source/official/ema_hbel_2014.txt (2026-12-18)]
             Therapeutic macromolecules and peptides: PDE limits for the active and intact product may not be
                 required because they degrade and denature under cleaning conditions; cross-contamination routes are
                 still assessed case by case
-        HBEL-QA Q6 [not verified verbatim]
-            The guideline is not intended to set cleaning limits at the level of the calculated HBEL; historical
-                cleaning limits may be retained (as alert limits) if they prevent excursions above the HBEL; results
-                beyond such limits are investigated
+        HBEL-QA Q6 [strength: should; verified against source/official/ema_hbel_qa_2018.txt (2026-12-18)]
+            The EMA guideline may be used to justify cleaning limits but is not intended to set cleaning limits at
+                the level of the calculated HBEL; for existing products, historically used cleaning limits should be
+                retained and can be considered alert limits if, given cleaning process capability, they give
+                sufficient assurance that excursions above the HBEL are prevented; a similar process applies to
+                products introduced into a facility for the first time; results above the alert limit should trigger
+                an investigation and, where appropriate, corrective action; repeated excursions indicating that the
+                cleaning method is not in control are not acceptable; statistical methods may be used
     
     Register rule (register/annex15.yaml):
         1. E1-E3.
@@ -2002,11 +2087,12 @@ def cleaning_limit_calculation(c: _Ctx) -> dict:
             checked, and labels every such result as company method.
         A15-CM-01 [interpretation]: Company method (IC-08, D12): A15 10.6 requires limits based on a toxicological
             evaluation but gives no formula; the EMA guideline says the PDE can justify carry-over limits (HBEL 1)
-            and the Q&A (Q6) says cleaning limits need not be set at the HBEL itself, so a stricter recorded limit
-            is compliant. A missing recorded limit is a finding (D26): the protocol must state acceptance criteria
-            (A15 10.11). For an inactivated macromolecule or peptide (A15 10.6.1, HBEL 5.3) no PDE is calculated,
-            but a company limit must still be recorded (D17). Severity recommendation while CM-1 is a company method
-            (D19).
+            and the Q&A (Q6) says the guideline is not intended to set cleaning limits at the level of the
+            calculated HBEL, and that historically used limits that prevent excursions above the HBEL should be
+            retained (as alert limits), so a stricter recorded limit is compliant. A missing recorded limit is a
+            finding (D26): the protocol must state acceptance criteria (A15 10.11). For an inactivated macromolecule
+            or peptide (A15 10.6.1, HBEL 5.3) no PDE is calculated, but a company limit must still be recorded
+            (D17). Severity recommendation while CM-1 is a company method (D19).
     
     Company methods (not regulation):
         CM-1 [company method]: approved at gate 2 (D12 = A, Steven, 2026-12-17): company method, not regulation
@@ -2058,32 +2144,34 @@ def residue_within_limit(c: _Ctx) -> dict:
     
     Severity: recommendation [interpretation: severity recommendation, conventions.severity S2]. Decision name: residue_within_limit. Type: calculation_check, form company_method.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.6 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.6 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Limits for the carry-over of product residues are based on a toxicological evaluation; the justification
                 for the selected limits is documented in a risk assessment with all supporting references; limits
                 are established for the removal of cleaning agents used; acceptance criteria consider the potential
                 cumulative effect of multiple items of equipment in the equipment train
-        A15 10.6.1 [not verified verbatim]
+        A15 10.6.1 [strength: may; verified against source/official/annex15_2015.txt (2026-12-18)]
             Therapeutic macromolecules and peptides are known to degrade and denature when exposed to pH extremes
                 and/or heat and may become pharmacologically inactive; a toxicological evaluation may therefore not
                 be applicable in these circumstances
-        A15 10.2 [not verified verbatim]
+        A15 10.2 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             A visual check for cleanliness is an important part of the acceptance criteria but generally not
                 acceptable alone; repeated cleaning and retesting until acceptable residue results are obtained is
                 not an acceptable approach
-        A15 10.12 [not verified verbatim]
+        A15 10.12 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Sampling is carried out by swabbing and/or rinsing or other means depending on the equipment; sampling
                 materials and method do not influence the result; recovery is shown to be possible from all product
                 contact materials sampled in the equipment with all sampling methods used
-        A15 9.1 [not verified verbatim]
+        A15 9.1 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             All analytical test methods used in qualification, validation or cleaning exercises are validated with
                 appropriate detection and quantification limits, where necessary (as in Part I Chapter 6)
-        HBEL 1 [not verified verbatim]
-            Introduction: risk of cross-contamination in shared facilities; the guideline gives a case-by-case
-                approach to set threshold values; these can be used as a risk identification tool and also to
-                justify carry-over limits used in cleaning validation
-        HBEL 5.3 [not verified verbatim]
+        HBEL 1 [strength: may; verified against source/official/ema_hbel_2014.txt (2026-12-18)]
+            Introduction: risk of cross-contamination in shared facilities; a more scientific, case-by-case approach
+                is warranted; the guideline recommends an approach to set threshold levels, which can be used as a
+                risk identification tool and also to justify carry-over limits used in cleaning validation; its
+                general principles could be applied to active pharmaceutical ingredients where required; deviation
+                from the main approach can be accepted if adequately justified
+        HBEL 5.3 [strength: should; verified against source/official/ema_hbel_2014.txt (2026-12-18)]
             Therapeutic macromolecules and peptides: PDE limits for the active and intact product may not be
                 required because they degrade and denature under cleaning conditions; cross-contamination routes are
                 still assessed case by case
@@ -2198,17 +2286,18 @@ def limit_matrix_complete(c: _Ctx) -> dict:
     
     Severity: recommendation [interpretation: severity recommendation, conventions.severity S2]. Decision name: limit_matrix_complete. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 10.6 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 10.6 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Limits for the carry-over of product residues are based on a toxicological evaluation; the justification
                 for the selected limits is documented in a risk assessment with all supporting references; limits
                 are established for the removal of cleaning agents used; acceptance criteria consider the potential
                 cumulative effect of multiple items of equipment in the equipment train
-        A15 10.10 [not verified verbatim]
+        A15 10.10 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is
-                provided for the selection of the worst-case product and the impact of new products on the site is
-                assessed; criteria include solubility, cleanability, toxicity and potency
-        HBEL-QA Q1 [not verified verbatim]
+                provided for the selection of the worst-case product and the impact of new products to the site is
+                assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and
+                potency
+        HBEL-QA Q1 [strength: should; verified against source/official/ema_hbel_qa_2018.txt (2026-12-18)]
             Health-based exposure limits (HBELs) are set for all medicinal products and reassessed over the product
                 life cycle
     
@@ -2256,13 +2345,17 @@ def change_assessed_before_implementation(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: change_assessed_before_implementation. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 P [not verified verbatim]
-            Principles of qualification and validation for facilities, equipment, utilities and processes;
-                manufacturers control critical aspects through qualification and validation over the life cycle;
-                planned changes that may affect quality are formally documented and their impact on validated status
-                assessed; computerised systems are validated under Annex 11; ICH Q8–Q11 concepts apply
-        A15 11.4 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 P [strength: must; verified against source/official/annex15_2015.txt (2026-12-18)]
+            Principles of qualification and validation for the facilities, equipment, utilities and processes used
+                to manufacture medicinal products; may also be used as optional supplementary guidance for active
+                substances, without additional requirements to Part II; it is a GMP requirement that manufacturers
+                control the critical aspects of their operations through qualification and validation over the life
+                cycle of product and process; planned changes that may affect product quality should be formally
+                documented and their impact on the validated status or control strategy assessed; computerised
+                systems should be validated under Annex 11; ICH Q8–Q11 concepts and guidance should be taken into
+                account
+        A15 11.4 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Quality risk management is used to evaluate planned changes to determine the potential impact on product
                 quality, the pharmaceutical quality system, documentation, validation, regulatory status,
                 calibration, maintenance and any other system, to avoid unintended consequences and to plan any
@@ -2307,8 +2400,8 @@ def change_approved_before_implementation(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: change_approved_before_implementation. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 11.5 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 11.5 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Changes are authorised and approved by the responsible persons or relevant functional personnel in
                 accordance with the pharmaceutical quality system
     
@@ -2349,22 +2442,27 @@ def revalidation_before_release(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: revalidation_before_release. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 11.4 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 11.4 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Quality risk management is used to evaluate planned changes to determine the potential impact on product
                 quality, the pharmaceutical quality system, documentation, validation, regulatory status,
                 calibration, maintenance and any other system, to avoid unintended consequences and to plan any
                 necessary process validation, verification or requalification
-        A15 5.16 [not verified verbatim]
-            Concurrent validation: in exceptional circumstances, with a strong benefit–risk ratio for the patient,
-                validation may run concurrently with routine production and batches may be released before the
-                validation programme is complete; the decision is justified, documented in the VMP for visibility
-                and approved by authorised personnel
-        FDA-PV V [not verified verbatim]
-            Concurrent release of PPQ batches is expected to be used rarely (for example infrequently made products,
-                very short half-life products, medically necessary drugs in shortage in coordination with FDA); the
-                circumstances and rationale are described in the PPQ protocol; lots released concurrently comply
-                with all CGMPs and the lot release criteria of the protocol
+        A15 5.16 [strength: must; verified against source/official/annex15_2015.txt (2026-12-18)]
+            Concurrent validation: in exceptional circumstances, where there is a strong benefit–risk ratio for the
+                patient, it may be acceptable not to complete a validation programme before routine production
+                starts, and concurrent validation could be used; the decision to carry out concurrent validation
+                must be justified, documented in the VMP for visibility and approved by authorised personnel
+        FDA-PV V [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            Concurrent release of PPQ batches (release before complete execution of the protocol) is expected to be
+                used rarely, for example for infrequently used processes (limited demand, short half-life products)
+                or medically necessary drugs made in coordination with FDA to alleviate short supply; circumstances
+                and rationale should be fully described in the PPQ protocol; any lot released concurrently must
+                comply with all CGMPs, regulatory approval requirements and PPQ protocol lot release criteria;
+                concurrent release should be accompanied by oversight of the distributed batch for rapid customer
+                feedback; concurrently released lots must be assessed in light of any negative PPQ finding and
+                appropriate corrective action must be taken; evaluation of each batch for the stability program is
+                recommended
     
     Register rule (register/annex15.yaml):
         1. E1-E3.
@@ -2419,16 +2517,17 @@ def cleaning_revalidation_after_change(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: cleaning_revalidation_after_change. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 11.4 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 11.4 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Quality risk management is used to evaluate planned changes to determine the potential impact on product
                 quality, the pharmaceutical quality system, documentation, validation, regulatory status,
                 calibration, maintenance and any other system, to avoid unintended consequences and to plan any
                 necessary process validation, verification or requalification
-        A15 10.10 [not verified verbatim]
+        A15 10.10 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Where a worst-case product approach is used as a cleaning validation model, a scientific rationale is
-                provided for the selection of the worst-case product and the impact of new products on the site is
-                assessed; criteria include solubility, cleanability, toxicity and potency
+                provided for the selection of the worst-case product and the impact of new products to the site is
+                assessed; criteria for determining the worst case may include solubility, cleanability, toxicity and
+                potency
     
     Register rule (register/annex15.yaml):
         1. E1-E3.
@@ -2476,22 +2575,27 @@ def requalification_before_use_after_change(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: requalification_before_use_after_change. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        A15 11.4 [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        A15 11.4 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             Quality risk management is used to evaluate planned changes to determine the potential impact on product
                 quality, the pharmaceutical quality system, documentation, validation, regulatory status,
                 calibration, maintenance and any other system, to avoid unintended consequences and to plan any
                 necessary process validation, verification or requalification
-        A15 3.13 [not verified verbatim]
+        A15 3.13 [strength: should; verified against source/official/annex15_2015.txt (2026-12-18)]
             PQ normally follows the successful completion of IQ and OQ; in some cases it may be performed together
                 with OQ or with process validation
-        FDA-PV IV.D [not verified verbatim]
-            Stage 3 continued process verification: an ongoing program collects and analyses product and process
-                data to keep the process in control; data are statistically trended and reviewed by trained
-                personnel (a statistician is recommended for the data collection plan); monitoring is maintained at
-                the PPQ level until variability is understood; qualification status of equipment and utilities is
-                maintained through monitoring, maintenance and calibration and assessed periodically to determine
-                whether requalification is needed
+        FDA-PV IV.D [strength: must; verified against source/official/fda_process_validation_2011.txt (2026-12-18)]
+            Stage 3 continued process verification: continual assurance that the process remains in a state of
+                control during commercial manufacture; an ongoing program to collect and analyse product and process
+                data relating to product quality must be established; data should be statistically trended and
+                reviewed by trained personnel, and the quality unit should review the information; a statistician or
+                person trained in statistical process control is recommended to develop the data collection plan;
+                monitoring and sampling at the level established during process qualification are recommended until
+                sufficient data give significant variability estimates, then adjusted; a description of a planned
+                change, a justified rationale, an implementation plan and quality unit approval before
+                implementation must be documented; qualification status of facility, utilities and equipment must be
+                maintained through routine monitoring, maintenance and calibration, and qualification data should be
+                assessed periodically to determine whether, and to what extent, requalification should be performed
     
     Register rule (register/annex15.yaml):
         1. E1-E3.
@@ -2568,8 +2672,8 @@ def quality_unit_approval_of_procedure_change(c: _Ctx) -> dict:
     
     Severity: mandatory. Decision name: quality_unit_approval_of_procedure_change. Type: status_check.
     
-    Source paragraphs (source/annex15_extract.md; a summary in own words, not the verbatim text):
-        P211 211.100(a) [not verified verbatim]
+    Source paragraphs (source/annex15_extract.md; a summary in own words, checked against the official text):
+        P211 211.100(a) [strength: must; verified against source/official/cfr21_211_selected.txt (2026-12-18)]
             There are written procedures for production and process control designed to assure identity, strength,
                 quality and purity; they include all requirements of subpart F; they and any changes are drafted,
                 reviewed and approved by the appropriate organisational units and reviewed and approved by the
@@ -2586,8 +2690,15 @@ def quality_unit_approval_of_procedure_change(c: _Ctx) -> dict:
         D6 [gate decision, decided by Steven on 2026-12-17]: A assessment and approval by the responsible persons
             (A15 11.4, 11.5) before implementation for every change; quality unit approval additionally before
             implementation of procedure changes (211.100(a))
+        D35 [gate decision, decided by Steven on 2026-12-18]: A keep D6; a planned change to the process counts as a
+            change to production and process control procedures (211.100(a)) and is marked procedure_change = true
     
-    Interpretations: none.
+    Interpretations:
+        A15-CC-09 [interpretation]: A planned change to the process counts as a change to the production and process
+            control procedures of 211.100(a), so the export marks it procedure_change = true and the quality unit
+            approves it before implementation (D35). This is also what FDA-PV IV.D requires for changes arising from
+            continued process verification (description, rationale, implementation plan and quality unit approval
+            before implementation, citing 211.100).
     """
     c.e1_e3()                                                                     # 1.
     c_set = [ch for ch in c["changes"]                                            # 2.

@@ -72,3 +72,8 @@ Last updated: 2026-12-17
 - Verbatim official texts for B3 stored in source/official/ (Steven approved extraction via his Chrome). N6 done. Waiting for N4 and N5. Annex 1, Annex 11 and Part 11 still to fetch for B1/B2.
 - B3 N5 done. Waiting for N4 (cases), then N7 comparison and probes.
 - B3 N7: 2643/2643 agree, mutation caught. One open divergence outside the cases (D33). Next: D33 decision, N8 report and docs, then PR.
+- B3 verbatim check done (docs/verbatim-check-annex15.md): corrections and modal-word convention go to Steven.
+- Steven decided: apply all B3 extract corrections, strength column per row, D33 A (ignore). Analyst applying; then reference repair (D33), DMN/docstring regeneration, new cases, N7 rerun, N8.
+- B3 N8 done (pending the extract corrections, D33 and the 1-ppm rounding cases). Then rerun everything and open the PR (gate 3).
+- Register v0.4.2. Proposals P1–P6 from the re-assessment go to Steven. Parser updates, D33 reference repair and new cases in progress.
+- B3 complete and verified (register v0.4.3, 2660/2660, extract verified verbatim). PR opened for gate 3.

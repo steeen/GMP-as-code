@@ -109,8 +109,10 @@ EXTRA_REQUIRED = {
     "A15-QS-05": ["d3:major_open_ok", "d19:recommendation"],
     "A15-QS-06": ["d10:impact_assessed_ok", "d10:first_after_end", "d10:after_first_after_end_ignored",
                   "d10:at_start_excluded", "d10:during_execution", "d19:recommendation"],
-    "A15-RQ-01": ["d5:last_requalification_base", "extra:class_exact"],
+    "A15-RQ-01": ["d5:last_requalification_base", "extra:class_exact", "d33:unneeded_null_ignored",
+                  "d33:needed_null_missing", "d33:unneeded_non_integer_invalid"],
     "A15-PV-01": ["d8:concurrent_before_manufacture"],
+    "A15-PV-03": ["d34:mandatory"],
     "A15-PV-02": ["d2:pq_not_required", "d21:pv_level", "d20:initial_cycle_only", "ic07:conditional_release_not_qualifying",
                   "extra:per_process"],
     "A15-OV-01": ["d9:mixed", "d19:mixed"],
@@ -123,12 +125,14 @@ EXTRA_REQUIRED = {
     "A15-CM-01": ["d12:company_method", "d14:boundary_at", "d14:boundary_above", "d14:rounded_not_exact",
                   "d17:inactivation_recorded_ok", "d17:inactivation_without_recorded", "d26:no_recorded_finding",
                   "d27:products_table", "extra:r2_examples", "extra:r3_large", "extra:r3_small", "extra:no_pde_limits",
-                  "v6:triple_not_named_ok"],
+                  "v6:triple_not_named_ok", "rounding:f1_below", "rounding:f1_above", "rounding:f2_below",
+                  "rounding:f2_above"],
     "A15-CM-02": ["d12:company_method", "d13:recovery_cap", "d14:double_rounding", "d14:boundary_at",
                   "d14:boundary_above", "d17:no_limit_finding", "d17:recorded_applied", "d26:calculated_applied",
                   "d27:products_table", "d28:loq_suffix", "d28:both_suffixes", "d28:below_loq_only_loq", "d28:loq_at",
                   "extra:area_exceeds_shared", "extra:area_equal_ok", "extra:rinse_f5", "extra:f3_calculated_stricter",
-                  "extra:f3_recorded_stricter", "precedence:e2_before_na"],
+                  "extra:f3_recorded_stricter", "precedence:e2_before_na", "rounding:f4_below", "rounding:f4_above",
+                  "rounding:f5_below", "rounding:f5_above"],
     "A15-CM-03": ["d16:pairwise", "d27:products_table"],
     "A15-CC-01": ["d6:every_change", "d7:per_impact"],
     "A15-CC-02": ["d6:every_change"],
@@ -136,7 +140,7 @@ EXTRA_REQUIRED = {
     "A15-CC-04": ["d25:verified_accepted", "d18:validation_run_excluded", "d7:per_impact"],
     "A15-CC-08": ["d21:anchor_released_on", "d21:unreleased_ppq_skipped", "d22:before_first_batch",
                   "d31:same_change_only", "d7:per_impact"],
-    "A15-CC-09": ["d6:procedure_changes_only"],
+    "A15-CC-09": ["d6:procedure_changes_only", "d35:process_change_marked_procedure"],
 }
 BOUNDARY_EXEMPT = {"A15-QS-05", "A15-CM-03", "A15-RQ-01", "A15-OV-02", "A15-CL-05", "A15-CM-01"}  # no date/number
 # comparison of their own (QS-05, CM-03), or covered by limit:* / d14:* tags
@@ -144,7 +148,7 @@ GLOBAL_REQUIRED = ["call:export_evaluation_date_ignored", "call:export_company_p
                    "call:params_absent_not_needed"]
 
 OK_SUFFIX = ("_ok",)
-C_TAGS = {"boundary:at", "boundary:below", "d14:boundary_at", "d28:loq_at", "v17:not_checked", "v17:flags_ok",
+C_TAGS = {"d33:unneeded_null_ignored", "boundary:at", "boundary:below", "d14:boundary_at", "d28:loq_at", "v17:not_checked", "v17:flags_ok",
           "v16:superseded_old_cycle_ok", "v13:cycle_type_scoped_ok", "v13:equal_ok", "v13:not_all_named"}
 
 
@@ -293,7 +297,8 @@ def required_tags(rid, r, conv, params_spec) -> set[str]:
                                            "wrong_type", "min", "max")}
         req |= {f"limit:{p}:{k}" for k in ("below", "at", "above")}
         if params_spec[p]["type"].startswith("mapping"):
-            req |= {f"param:{p}:{k}" for k in ("key_missing", "key_null", "key_empty", "unneeded_invalid")}
+            req |= {f"param:{p}:{k}" for k in ("key_missing", "key_null", "key_empty", "unneeded_invalid",
+                                               "unneeded_null")}
             req.add("e3:invalid_before_missing")
     if params:
         req.add("e2:before_e3")
@@ -355,14 +360,21 @@ def tag_outcome_ok(tag: str, outcome: str) -> str | None:
                            "extra:area_exceeds_shared", "extra:out_of_scope_element_validated"})
     if must_inv:
         return None if outcome == INV else f"tag {tag} needs invalid_input"
+    if re.match(r"param:.*:unneeded_null$", tag) or tag.startswith("rounding:"):
+        return None if outcome == C else f"tag {tag} needs compliant"
+    if tag == "d33:unneeded_non_integer_invalid":
+        return None if outcome == INV else f"tag {tag} needs invalid_input"
     if tag in {"precedence:na_before_e3", "ic06:not_applicable"}:
         return None if outcome == NA else f"tag {tag} needs not_applicable"
-    if re.match(r"param:.*:(missing|null|key_missing|key_null)$", tag) or tag == "precedence:e3_before_overflow":
+    if re.match(r"param:.*:(missing|null|key_missing|key_null)$", tag) or tag in {"precedence:e3_before_overflow",
+                                                                                 "d33:needed_null_missing"}:
         return None if outcome == PM else f"tag {tag} needs parameter_missing"
     if tag in C_TAGS or tag.startswith(("v1:", "v10u:", "eval:")) or tag == "call:params_absent_not_needed":
         return None if outcome == C else f"tag {tag} needs compliant"
     if is_ok:   # a valid input: any rule-step outcome
         return None if outcome not in (INV, PM) else f"tag {tag} needs a valid input"
+    if tag in {"d34:mandatory", "d35:process_change_marked_procedure"}:
+        return None if outcome == NC else f"tag {tag} needs non_compliant"
     if tag in {"boundary:above", "d14:boundary_above"}:
         return None if outcome in (NC, RNM) else f"tag {tag} needs a finding"
     if (tag.startswith(("null_allowed:", "limit:", "d32:", "step:", "v5:", "v4:")) or tag in {"v12:at", "overflow:max_ok"}
@@ -535,7 +547,7 @@ def main() -> int:
             continue
         for t in cov:
             all_tags.add(t)
-            known = (t in allowed[rid] or t in GLOBAL_REQUIRED or t.startswith(("extra:", "boundary:"))
+            known = (t in allowed[rid] or t in GLOBAL_REQUIRED or t.startswith(("extra:", "boundary:", "rounding:"))
                      or re.match(r"d\d+:", t) or t.endswith("_ok") or t.startswith("v12:")
                      or t in {"v13:not_all_named", "v17:not_checked", "v6:stage_id_scoped_ok"})
             if not known:
