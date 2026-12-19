@@ -7,16 +7,19 @@ other way: from a paragraph of the regulation to the requirements that cite it.
 Sources : register/*.yaml (requirements, executable, decision), docs/glossary.md (topic names per id prefix),
           traceability.csv, traceability_annex11.csv, traceability_annex15.csv (DMN decisions, reference functions,
           cases, results, gate decisions), the DMN files, the reference modules and the source extracts (line numbers).
-Output  : docs/logic-index.md
+Outputs : docs/logic-index.md
+          docs/decision-tables/<dmn file>.md   every DMN decision table as a readable table, one page per DMN file
 
 Nothing in the output is typed by hand: every name, link and line number is read from the files above, so the index
 cannot drift from the code.
 
 Usage:  python tools/build_logic_index.py          regenerate docs/logic-index.md
-        python tools/build_logic_index.py --check  exit 1 if docs/logic-index.md is out of date (used in CI)
+        python tools/build_logic_index.py --check  exit 1 if an output is out of date or a stale page exists (used in CI)
 """
 import csv
+import html
 import re
+import xml.etree.ElementTree as ET
 import sys
 from collections import OrderedDict
 from pathlib import Path
@@ -25,6 +28,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = "docs/logic-index.md"
+TABLES_DIR = "docs/decision-tables"
+DMN_NS = {"d": "https://www.omg.org/spec/DMN/20191111/MODEL/"}
 
 BRANCHES = [
     {
@@ -164,8 +169,8 @@ def dmn_links_b23(row):
         for name in names:
             if name not in decs:
                 sys.exit(f"FAIL — decision {name!r} named in traceability not found in {path}")
-            links.append(f"[{cell(name)}](../{path}#L{decs[name][1]})")
-        out.append(f"`{Path(path).name}`: " + ", ".join(links))
+            links.append(f"[{cell(name)}]({readable(path, decs[name][0])})")
+        out.append(f"[`{Path(path).name}`](../{path}): " + ", ".join(links))
     return "<br>".join(out)
 
 
@@ -175,11 +180,16 @@ def dmn_links_b1(req, row):
     for path in paths:
         decs = dmn_decisions(path)
         # every decision of the file in order, except those named after another requirement (shared files)
-        chosen = [(name, ln) for name, (did, ln) in decs.items()
+        chosen = [(name, did) for name, (did, ln) in decs.items()
                   if not any(other != req["id"] and other in name for other in re.findall(r"A1-[A-Z]+-\d+", name))]
-        links = ", ".join(f"[{cell(name)}](../{path}#L{ln})" for name, ln in chosen)
-        out.append(f"`{Path(path).name}`: {links}")
+        links = ", ".join(f"[{cell(name)}]({readable(path, did)})" for name, did in chosen)
+        out.append(f"[`{Path(path).name}`](../{path}): {links}")
     return "<br>".join(out) if out else None
+
+
+def readable(dmn_path, decision_id):
+    """Link from docs/logic-index.md to the readable version of one decision table."""
+    return f"decision-tables/{Path(dmn_path).stem}.md#{decision_id.lower()}"
 
 
 def reference_link(branch, req, row):
@@ -211,6 +221,137 @@ def topic_of(req_id, topics):
     if prefix not in topics:
         sys.exit(f"FAIL — prefix {prefix} of {req_id} has no topic name in docs/glossary.md")
     return prefix, topics[prefix]
+
+
+# --- readable decision tables ------------------------------------------------------------
+HIT_POLICY = {
+    "FIRST": "**First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result.",
+    "UNIQUE": "**Unique match**: at most one row can match the inputs; that row gives the result.",
+    "COLLECT": "**Collect**: every row whose conditions hold applies, and all their results are collected.",
+}
+
+LEGEND = [
+    "## How to read these tables",
+    "",
+    "- Each row is one rule. Read it from left to right: **if** every condition in the *When* columns holds, **then** the",
+    "  *Then* columns give the result. *Why* is the explanation stored with the row in the DMN file.",
+    "- **any** means the row puts no condition on that input.",
+    "- `yes` / `no` are true / false; **empty** means no value (null).",
+    "- `≤ cleaned_on` compares the input with another input; `X contains v` means the list X holds the value v, `X lacks v` that it does not.",
+    "- A `status` of `findings` means \"no outcome yet, continue with the next table\"; any other status is the outcome itself.",
+    "- The Python glue named at the top of each page does what a table cannot: it checks the inputs, walks through lists,",
+    "  counts and does date and decimal arithmetic. Every step from conditions to an outcome is in the tables.",
+    "",
+]
+
+
+def _strip_prose(text):
+    """The short explanation of a description: the text before the generated regulatory prose."""
+    text = " ".join((text or "").split())
+    text = text.split(" || ")[0]
+    for marker in (" Hit policy ", " Requirements:", " Requirement ", " Source:"):
+        if marker in text and not text.startswith(marker.strip()):
+            text = text.split(marker)[0]
+    return text.strip()
+
+
+def _segment(text, label, stops=(" Interpretations:", " Basis:")):
+    text = " ".join((text or "").split())
+    if label not in text:
+        return None
+    seg = text.split(label, 1)[1]
+    for stop in stops:
+        seg = seg.split(stop)[0]
+    return seg.strip().rstrip(".")
+
+
+def feel(expr):
+    """A FEEL cell in plainer words, for a reader who is not a developer."""
+    e = " ".join((expr or "").split())
+    if e in ("-", ""):
+        return "any"
+    if e == "true":
+        return "`yes`"
+    if e == "false":
+        return "`no`"
+    if e == "null":
+        return "**empty**"
+    e = re.sub(r'not\(list contains\((\w+), "([^"]+)"\)\)', r"\1 lacks \2", e)
+    e = re.sub(r'list contains\((\w+), "([^"]+)"\)', r"\1 contains \2", e)
+    e = e.replace("<=", "≤").replace(">=", "≥").replace("!=", "≠")
+    e = re.sub(r'"([^"]*)"', r"\1", e)
+    return "`" + e.replace("|", "\\|").replace("`", "'") + "`"
+
+
+def render_dmn(path, back):
+    root = ET.parse(ROOT / path).getroot()
+    lines_of = {did: ln for name, (did, ln) in dmn_decisions(path).items()}
+    stem = Path(path).stem
+    out = [
+        f"# {root.get('name')} — readable decision tables",
+        "",
+        f"<!-- Generated by tools/build_logic_index.py from {path}. Do not edit by hand. -->",
+        "",
+        f"Source: [`{path}`](../../{path}) (DMN 1.3, XML). Back to the [logic index](../logic-index.md)"
+        + (f" ({back})" if back else "") + ".",
+        "",
+    ]
+    desc = _strip_prose(root.findtext("d:description", default="", namespaces=DMN_NS))
+    if desc:
+        out += [desc, ""]
+    out += LEGEND
+    decisions = root.findall("d:decision", DMN_NS)
+    out += ["## Decisions in this file", ""]
+    for d in decisions:
+        out.append(f"- [{cell(d.get('name'))}](#{d.get('id').lower()})")
+    out.append("")
+    for d in decisions:
+        did, name = d.get("id"), d.get("name")
+        ddesc_raw = d.findtext("d:description", default="", namespaces=DMN_NS)
+        out += [f'<a id="{did.lower()}"></a>', "", f"## {name}", ""]
+        ddesc = _strip_prose(ddesc_raw)
+        if ddesc:
+            out += [ddesc, ""]
+        for label, title in (("Gate decisions:", "Gate decisions"), ("Interpretations:", "Interpretations")):
+            seg = _segment(ddesc_raw, label, stops=(" Interpretations:", " Basis:") if label != "Interpretations:" else (" Basis:",))
+            if seg:
+                out += [f"*{title}:* {seg}", ""]
+        table = d.find("d:decisionTable", DMN_NS)
+        if table is None:
+            out += ["(no decision table)", ""]
+            continue
+        hp = table.get("hitPolicy", "UNIQUE")
+        out += [HIT_POLICY.get(hp, hp) + f" XML: [line {lines_of[did]}](../../{path}#L{lines_of[did]}).", ""]
+        inputs = [i.get("label") for i in table.findall("d:input", DMN_NS)]
+        outputs = [o.get("label") or o.get("name") for o in table.findall("d:output", DMN_NS)]
+        head = ["#"] + [f"When `{i}`" for i in inputs] + [f"Then `{o}`" for o in outputs] + ["Why"]
+        out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+        for n, r in enumerate(table.findall("d:rule", DMN_NS), 1):
+            ins = [feel(e.findtext("d:text", default="", namespaces=DMN_NS)) for e in r.findall("d:inputEntry", DMN_NS)]
+            outs = [feel(e.findtext("d:text", default="", namespaces=DMN_NS)) for e in r.findall("d:outputEntry", DMN_NS)]
+            why = cell(_strip_prose(r.findtext("d:description", default="", namespaces=DMN_NS)))
+            out.append("| " + " | ".join([str(n)] + ins + outs + [why]) + " |")
+        out.append("")
+    return "\n".join(out).rstrip() + "\n"
+
+
+def build_tables():
+    """One readable page per DMN file, keyed by output path."""
+    pages = {}
+    reqs_per_file = {}
+    for b in BRANCHES:
+        _, trace = traceability(b["traceability"])
+        for req, row in trace.items():
+            spec = row.get("dmn_decisions") or row.get("rule") or ""
+            for path in re.findall(r"rules/[\w.]+\.dmn", spec):
+                reqs_per_file.setdefault(path, [])
+                if req not in reqs_per_file[path]:
+                    reqs_per_file[path].append(req)
+    for path in sorted(str(p.relative_to(ROOT)) for p in (ROOT / "rules").glob("*.dmn")):
+        reqs = reqs_per_file.get(path, [])
+        back = ", ".join(f"[{r}](../logic-index.md#{anchor(r)})" for r in sorted(reqs))
+        pages[f"{TABLES_DIR}/{Path(path).stem}.md"] = render_dmn(path, back)
+    return pages
 
 
 # --- build -------------------------------------------------------------------------------
@@ -336,7 +477,13 @@ def build():
         "| 5 | Both implementations against the expected outcomes, case by case | `checks/compare*.py` → `checks/comparison*.csv` |",
         "| 6 | Paragraph → requirement → DMN decision → reference function → cases | `traceability*.csv`, and this page |",
         "",
-        "In the tables below, **Paragraph** opens the extract row, **DMN decisions** opens the decision table at its line,",
+        "**What DMN is.** DMN (Decision Model and Notation) is an open standard of the Object Management Group for writing",
+        "decisions as decision tables: each row says \"if these conditions hold, this is the outcome\". It is not a",
+        "programming language. A `.dmn` file is XML that tools such as Camunda Modeler or [demo.bpmn.io](https://demo.bpmn.io/dmn)",
+        "show as tables; the conditions in the cells are written in FEEL, a small expression language of the standard. The",
+        "same tables are generated here as readable pages in [`decision-tables/`](decision-tables/), one page per DMN file.",
+        "",
+        "In the tables below, **Paragraph** opens the extract row, **DMN decisions** opens the readable decision table (the file name opens the XML),",
         "**Python reference** opens the function, and **Cases** gives the number of test cases and how many pass in the",
         "comparison. **Gate decisions** are the decisions Steven took on ambiguous points (see",
         "[ambiguities](ambiguities.md)). Not executable requirements are folded under each topic.",
@@ -353,16 +500,23 @@ def build():
 
 
 def main():
-    content = build()
-    path = ROOT / OUT
+    outputs = {OUT: build()}
+    outputs.update(build_tables())
+    existing = {str(p.relative_to(ROOT)) for p in (ROOT / TABLES_DIR).glob("*.md")} if (ROOT / TABLES_DIR).exists() else set()
+    stale_pages = sorted(existing - set(outputs))
     if "--check" in sys.argv:
-        if not path.exists() or path.read_text(encoding="utf-8") != content:
-            print(f"FAIL — {OUT} is out of date, run `python tools/build_logic_index.py`")
+        stale = [p for p, c in outputs.items() if not (ROOT / p).exists() or (ROOT / p).read_text(encoding="utf-8") != c]
+        if stale or stale_pages:
+            print("FAIL — out of date, run `python tools/build_logic_index.py`:", ", ".join(stale + stale_pages))
             sys.exit(1)
-        print(f"PASS — {OUT} is up to date")
+        print(f"PASS — {OUT} and {len(outputs) - 1} decision table pages are up to date")
         return
-    path.write_text(content, encoding="utf-8")
-    print("written:", OUT)
+    (ROOT / TABLES_DIR).mkdir(exist_ok=True)
+    for p in stale_pages:
+        (ROOT / p).unlink()
+    for p, c in outputs.items():
+        (ROOT / p).write_text(c, encoding="utf-8")
+    print(f"written: {OUT} and {len(outputs) - 1} pages in {TABLES_DIR}/")
 
 
 if __name__ == "__main__":
