@@ -2,7 +2,7 @@
 # tools/build_overview.py generates docs/overview-status.md, docs/regulatory-map.svg and docs/status.svg
 # from this file, the register and the check results. Edit this file, then run the generator.
 
-as_of: "2026-12-18"
+as_of: "2026-12-19"
 focus: "Pharmaceutical production (EU GMP / PIC/S first, US 21 CFR alongside)"
 
 # Status values: done | in_progress | next | planned
@@ -35,8 +35,8 @@ domains:
   - id: B3
     name: "Qualification and validation"
     lifecycle: equipment
-    status: in_progress
-    note: "N1–N8 done; awaiting gate 3"
+    status: done
+    note: "N1-N8 done and verified (103 requirements, 27 executable, 2660 cases, 2660/2660 agree); gate 3 passed (Steven merged PR #10, 2026-12-18); D32 still open"
     disciplines: [validation, qa]
     eu: ["Annex 15 (2015)"]
     us: ["21 CFR 211.63-211.68", "FDA Process Validation Guidance (2011)"]
@@ -47,7 +47,8 @@ domains:
   - id: B4
     name: "Batch record review and release"
     lifecycle: production
-    status: planned
+    status: next
+    note: "Branch graph drafted (graphs/branch-4-batch-release.md), awaiting gate 1"
     disciplines: [production, qa]
     eu: ["Chapter 5", "Annex 16 (QP certification)"]
     us: ["21 CFR 211.186-211.192"]
