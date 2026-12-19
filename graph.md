@@ -6,7 +6,9 @@ Each branch has its own graph in `graphs/`. The main session acts as project man
 |---|---|---|
 | B1 Cleanrooms and environmental monitoring (Annex 1) | [graphs/branch-1-annex1.md](graphs/branch-1-annex1.md) | executed |
 | B2 Computerised systems (Annex 11, 21 CFR Part 11) | [graphs/branch-2-annex11-part11.md](graphs/branch-2-annex11-part11.md) | N1–N8 done · gate 3 passed (Steven, 2026-12-17) |
-| B3 Qualification and validation (Annex 15, 21 CFR 211, FDA PV 2011) | [graphs/branch-3-annex15.md](graphs/branch-3-annex15.md) | gate 1 and gate 2 passed (2026-12-17) · N1–N8 done (2026-12-18) · awaiting gate 3 |
+| B3 Qualification and validation (Annex 15, 21 CFR 211, FDA PV 2011) | [graphs/branch-3-annex15.md](graphs/branch-3-annex15.md) | gate 1 and gate 2 passed (2026-12-17) · N1–N8 done (2026-12-18) · gate 3 passed (Steven merged PR #10, 2026-12-18) · open: D32 |
+| Retrofit: prose next to code for B1 and B2 | [graphs/retrofit-prose-b1-b2.md](graphs/retrofit-prose-b1-b2.md) | draft, awaiting gate 1 (2026-12-19) |
+| B4 Batch record review and release (Chapters 4 and 5, Annex 16, 21 CFR 211.186–211.192) | [graphs/branch-4-batch-release.md](graphs/branch-4-batch-release.md) | draft, awaiting gate 1 (2026-12-19) |
 
 ## Confirmed rules for every branch
 

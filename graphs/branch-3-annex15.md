@@ -1,6 +1,6 @@
 # Graph — Branch 3: qualification and validation (EU GMP Annex 15, 21 CFR 211 and FDA process validation)
 
-Status: **gate 1 passed (Steven, 2026-12-17), with cleaning limit calculation added to scope** · gate 2 passed (Steven, 2026-12-17, all recommended options) · N1–N8 done (2026-12-18) · awaiting gate 3 · open: D32
+Status: **gate 1 passed (Steven, 2026-12-17), with cleaning limit calculation added to scope** · gate 2 passed (Steven, 2026-12-17, all recommended options) · N1–N8 done (2026-12-18) · gate 3 passed (Steven merged PR #10, 2026-12-18) · open: D32
 Level: **Large** (several deliverables, multi-session, objectively verifiable)
 Workflow: `docs/agent-workflow.md`; the main session is the project manager (`CLAUDE.md`).
 

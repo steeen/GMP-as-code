@@ -1,6 +1,6 @@
 # GMP as code — GMP regulations as executable rules
 
-This project turns defined parts of the GMP regulations into a requirements register, executable decision rules and test cases. Every outcome can be traced back to the paragraph it comes from. **Branch 1** covers cleanroom classification and environmental monitoring (EU GMP Annex 1). **Branch 2** checks a computerised system's configuration export against EU GMP Annex 11 and 21 CFR Part 11 (built, verified and released on 2026-12-17). **Branch 3** checks a site's validation status export against EU GMP Annex 15, 21 CFR 211, the FDA process validation guidance and the EMA HBEL guideline, including cleaning limit calculation (built and verified; awaiting release at gate 3).
+This project turns defined parts of the GMP regulations into a requirements register, executable decision rules and test cases. Every outcome can be traced back to the paragraph it comes from. **Branch 1** covers cleanroom classification and environmental monitoring (EU GMP Annex 1). **Branch 2** checks a computerised system's configuration export against EU GMP Annex 11 and 21 CFR Part 11 (built, verified and released on 2026-12-17). **Branch 3** checks a site's validation status export against EU GMP Annex 15, 21 CFR 211, the FDA process validation guidance and the EMA HBEL guideline, including cleaning limit calculation (built, verified and released on 2026-12-18).
 
 [![checks](https://github.com/steeen/GMP-as-code/actions/workflows/checks.yml/badge.svg)](https://github.com/steeen/GMP-as-code/actions/workflows/checks.yml)
 
