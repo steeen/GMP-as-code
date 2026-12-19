@@ -283,6 +283,71 @@ def feel(expr):
     return "`" + e.replace("|", "\\|").replace("`", "'") + "`"
 
 
+def _register_index():
+    """Requirement id -> (title, severity) and field name -> [(register path, meaning)] from all registers."""
+    reqs, fields = {}, {}
+
+    def add(name, path, meaning):
+        fields.setdefault(name, [])
+        if (path, meaning) not in fields[name]:
+            fields[name].append((path, " ".join(str(meaning).split())))
+
+    def flat(node, path):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if isinstance(v, (str, int, float, bool)):
+                    add(k, ".".join(path + [k]), v)
+                else:
+                    flat(v, path + [k])
+        elif isinstance(node, list):
+            for x in node:
+                flat(x, path)
+
+    for b in BRANCHES:
+        reg = yaml.safe_load(read(b["register"]))
+        conv = reg.get("conventions", {})
+        for key in ("export_model", "config_model"):
+            if key in conv:
+                flat(conv[key], [b["register"].split("/")[-1].split(".")[0] + ":" + key])
+        for name, spec in (conv.get("company_parameters") or {}).items():
+            if isinstance(spec, dict):
+                add(name, "company_parameters." + name,
+                    f"company parameter, no default: {spec.get('type', '')}; {spec.get('ref', '')}".strip("; "))
+        for name, meaning in (conv.get("derived") or {}).items():
+            if isinstance(meaning, str):
+                add(name, "derived." + name, meaning)
+        for r in reg["requirements"]:
+            reqs[r["id"]] = (r["title"], r.get("severity", "mandatory" if r.get("executable") else "—"))
+            for sec in ("inputs", "parameters"):
+                for name, meaning in (r.get(sec) or {}).items():
+                    if isinstance(meaning, (str, int, float)):
+                        add(name, f"{r['id']}.{sec}.{name}", meaning)
+    return reqs, fields
+
+
+REQS, FIELDS = None, None
+
+
+def field_meaning(label, req_ids):
+    """Meaning of a DMN input from the register, or None when the Python glue computes it.
+
+    The DMN input name is either a register field name, or a register field name with the object it belongs to in front
+    (event_cleaned_on = cleaned_on of a cleaning event). A prefix is accepted only when it names a section of the
+    register path, so a short field name never picks up a meaning from an unrelated section."""
+    parts = label.split("_")
+    for k in range(len(parts)):
+        name, prefix = "_".join(parts[k:]), "_".join(parts[:k])
+        cands = FIELDS.get(name, [])
+        if k:
+            cands = [c for c in cands if any(seg.rstrip("s").endswith(prefix) or seg.startswith(prefix)
+                                             for seg in re.split(r"[.:]", c[0]))]
+        if not cands:
+            continue
+        own = [c for c in cands if c[0].split(".")[0] in req_ids]
+        return (own or cands)[0]
+    return None
+
+
 def render_dmn(path, back):
     root = ET.parse(ROOT / path).getroot()
     lines_of = {did: ln for name, (did, ln) in dmn_decisions(path).items()}
@@ -301,6 +366,11 @@ def render_dmn(path, back):
         out += [desc, ""]
     out += LEGEND
     decisions = root.findall("d:decision", DMN_NS)
+    produced_by = {}  # output name -> (decision id, decision name) of the table in this file that produces it
+    for d in decisions:
+        t = d.find("d:decisionTable", DMN_NS)
+        for o in (t.findall("d:output", DMN_NS) if t is not None else []):
+            produced_by.setdefault(o.get("name") or o.get("label"), (d.get("id"), d.get("name")))
     out += ["## Decisions in this file", ""]
     for d in decisions:
         out.append(f"- [{cell(d.get('name'))}](#{d.get('id').lower()})")
@@ -309,6 +379,10 @@ def render_dmn(path, back):
         did, name = d.get("id"), d.get("name")
         ddesc_raw = d.findtext("d:description", default="", namespaces=DMN_NS)
         out += [f'<a id="{did.lower()}"></a>', "", f"## {name}", ""]
+        req_ids = [r for r in dict.fromkeys(re.findall(r"(?:A1|A15|CS)-[A-Z]+-\d+", name)) if r in REQS]
+        for r in req_ids:
+            title, sev = REQS[r]
+            out += [f"Part of **[{r}](../logic-index.md#{anchor(r)})** — {cell(title)} *({sev})*", ""]
         ddesc = _strip_prose(ddesc_raw)
         if ddesc:
             out += [ddesc, ""]
@@ -331,12 +405,24 @@ def render_dmn(path, back):
             outs = [feel(e.findtext("d:text", default="", namespaces=DMN_NS)) for e in r.findall("d:outputEntry", DMN_NS)]
             why = cell(_strip_prose(r.findtext("d:description", default="", namespaces=DMN_NS)))
             out.append("| " + " | ".join([str(n)] + ins + outs + [why]) + " |")
-        out.append("")
+        out += ["", "<details>", "<summary>What the inputs mean</summary>", ""]
+        for i in inputs:
+            src = produced_by.get(i)
+            m = field_meaning(i, req_ids)
+            if src and src[0] != did:
+                out.append(f"- `{i}`: the result of the table [{cell(src[1])}](#{src[0].lower()}) on this page.")
+            elif m:
+                out.append(f"- `{i}`: {' '.join(m[1].split())} *(register: `{m[0]}`)*")
+            else:
+                out.append(f"- `{i}`: worked out by the Python glue from the register fields; see the explanation above.")
+        out += ["", "</details>", ""]
     return "\n".join(out).rstrip() + "\n"
 
 
 def build_tables():
     """One readable page per DMN file, keyed by output path."""
+    global REQS, FIELDS
+    REQS, FIELDS = _register_index()
     pages = {}
     reqs_per_file = {}
     for b in BRANCHES:
@@ -464,6 +550,7 @@ def build():
         "     files, the reference modules and the source extracts. Do not edit by hand. -->",
         "",
         "Use this page to go from a topic or a paragraph of the regulation to the code that checks it, in one click.",
+        "New to the project, or not a GMP or software specialist? Start with [how the rules work](how-the-rules-work.md).",
         "",
         "## How one rule is built",
         "",

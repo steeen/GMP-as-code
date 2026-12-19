@@ -50,9 +50,19 @@ Table 6 of EU GMP Annex 1 (paragraph 9.30). Values taken from source/tables.yaml
 | 15 | `D` | `contact_plate` | `50` | `limit` | Table 6 (9.30): 50 cfu (contact_plate_cfu_plate) |
 | 16 | `D` | `glove_print` | **empty** | `no_limit_in_table` | Table 6 (9.30): empty cell, 'no limit in the table' |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `grade`: A|B|C|D *(register: `A1-CLS-01.inputs.grade`)*
+- `method`: air|settle_plate|contact_plate *(register: `A1-QUAL-01.inputs.method`)*
+
+</details>
+
 <a id="effective_action_limit_viable"></a>
 
 ## Effective action limit viable (A1-EM-02)
+
+Part of **[A1-EM-02](../logic-index.md#a1-em-02)** — Monitoring of viable contamination: action limit according to Table 6 and alert level *(mandatory)*
 
 Steps 3-5 of A1-EM-02. step = 'continue' if there is an effective action limit; otherwise the outcome to stop with.
 
@@ -67,9 +77,21 @@ Steps 3-5 of A1-EM-02. step = 'continue' if there is an effective action limit; 
 | 5 | `limit` | any | `> table_limit` | any | **empty** | `invalid_input` | Step 5: company limit looser than the table |
 | 6 | `limit` | any | any | any | `stricter_action_limit` | `continue` | Step 5: L = S |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `cell_status`: the result of the table [Table 6 - viable action limit](#table_6) on this page.
+- `grade`: A|B|C|D *(register: `A1-EM-02.inputs.grade`)*
+- `stricter_action_limit`: optional, integer >= 0 *(register: `A1-EM-02.inputs.stricter_action_limit`)*
+- `alert_level`: optional, integer >= 0 *(register: `A1-EM-02.inputs.alert_level`)*
+
+</details>
+
 <a id="monitoring_viable"></a>
 
 ## Monitoring viable (A1-EM-02)
+
+Part of **[A1-EM-02](../logic-index.md#a1-em-02)** — Monitoring of viable contamination: action limit according to Table 6 and alert level *(mandatory)*
 
 Steps 6-7 of A1-EM-02.
 
@@ -83,3 +105,12 @@ Steps 6-7 of A1-EM-02.
 | 4 | `continue` | any | `> action_limit` | `action_excursion` | Step 7: above the action limit |
 | 5 | `continue` | `not(null)` | `> alert_level` | `alert_excursion` | Step 7: above the alert level |
 | 6 | `continue` | any | any | `within_limits` | Step 7 |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `step`: the result of the table [Effective action limit viable (A1-EM-02)](#effective_action_limit_viable) on this page.
+- `alert_level`: optional, integer >= 0 *(register: `A1-EM-02.inputs.alert_level`)*
+- `cfu`: integer >= 0 *(register: `A1-EM-02.inputs.cfu`)*
+
+</details>

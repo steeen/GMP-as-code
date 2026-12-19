@@ -27,6 +27,8 @@ Implements A15-RQ-01 of register/annex15.yaml v0.4.3 (decisions: requalification
 
 ## A15-RQ-01 per item
 
+Part of **[A15-RQ-01](../logic-index.md#a15-rq-01)** — Each item in GMP use is requalified or periodically evaluated within the interval for its class *(mandatory)*
+
 Steps 2 and 4 of A15-RQ-01: U = items in GMP use; base of the interval (IC-06, D5). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
 *Gate decisions:* D5 (chosen: A a requalification or a documented periodic evaluation (A15 4.1 'evaluated'); base gmp_use_since; last_requalification_date is authoritative (IC-14)), D33 (chosen: A ignore it (a needed key with null still counts as lacking -> parameter_missing))
@@ -41,9 +43,19 @@ Steps 2 and 4 of A15-RQ-01: U = items in GMP use; base of the interval (IC-06, D
 | 2 | any | **empty** | `yes` | `item_gmp_use_since` | No previous requalification: base = gmp_use_since (IC-06) |
 | 3 | any | any | `yes` | `item_last_requalification_date` | base = last_requalification_date (requalification or periodic evaluation, D5) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `item_in_gmp_use`: worked out by the Python glue from the register fields; see the explanation above.
+- `item_last_requalification_date`: ISO date (event) of the last requalification or documented periodic evaluation, or null = none *(register: `annex15:export_model.items.last_requalification_date`)*
+
+</details>
+
 <a id="a15_rq_01_scope"></a>
 
 ## A15-RQ-01 scope
+
+Part of **[A15-RQ-01](../logic-index.md#a15-rq-01)** — Each item in GMP use is requalified or periodically evaluated within the interval for its class *(mandatory)*
 
 Step 2 of A15-RQ-01: U empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -58,9 +70,18 @@ Step 2 of A15-RQ-01: U empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: U empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_rq_01_due_date"></a>
 
 ## A15-RQ-01 due date
+
+Part of **[A15-RQ-01](../logic-index.md#a15-rq-01)** — Each item in GMP use is requalified or periodically evaluated within the interval for its class *(mandatory)*
 
 Steps 4-6 of A15-RQ-01, per object. The glue computes computed_due_date = base_date + requalification_interval_days_by_class[item_class] calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date (conventions.comparison).
 
@@ -75,3 +96,11 @@ Steps 4-6 of A15-RQ-01, per object. The glue computes computed_due_date = base_d
 | 1 | `no` | any | `invalid_input` | `no` | Step 4: due date after 9999-12-31 -> invalid_input |
 | 2 | any | `≤ computed_due_date` | `findings` | `no` | Step 5: evaluation_date <= due_date: no finding |
 | 3 | any | any | `findings` | `yes` | Step 5: evaluation_date > due_date: finding |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `due_date_in_range`: worked out by the Python glue from the register fields; see the explanation above.
+- `evaluation_date`: ISO date *(register: `A15-RQ-01.inputs.evaluation_date`)*
+
+</details>

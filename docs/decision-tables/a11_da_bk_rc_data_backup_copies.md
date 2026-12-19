@@ -32,6 +32,8 @@ Implements CS-DA-02, CS-BK-01, CS-BK-02, CS-RC-01, CS-RC-02, CS-RC-03 of registe
 
 ## CS-DA-02 per record type
 
+Part of **[CS-DA-02](../logic-index.md#cs-da-02)** — Critical manually entered data get an accuracy check (second person or validated electronic means) *(mandatory)*
+
 Steps 2 and 4 of CS-DA-02: in_scope = GMP-relevant record type with critical manual entry (set C); finding = in C and manual_entry_accuracy_check == none.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L4).
@@ -42,9 +44,20 @@ Steps 2 and 4 of CS-DA-02: in_scope = GMP-relevant record type with critical man
 | 2 | `yes` | `yes` | any | `yes` | `no` | In C with second_person or electronic check |
 | 3 | any | any | any | `no` | `no` | Not in C (not GMP-relevant or not critical; IC-04) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `record_gmp_relevant`: boolean (company determination from the risk assessment) *(register: `annex11_part11:config_model.record_types.gmp_relevant`)*
+- `record_critical_manual_entry`: boolean (company determination: critical data entered manually) *(register: `annex11_part11:config_model.record_types.critical_manual_entry`)*
+- `record_manual_entry_accuracy_check`: none | second_person | electronic *(register: `annex11_part11:config_model.record_types.manual_entry_accuracy_check`)*
+
+</details>
+
 <a id="cs-da-02_scope"></a>
 
 ## CS-DA-02 scope
+
+Part of **[CS-DA-02](../logic-index.md#cs-da-02)** — Critical manually entered data get an accuracy check (second person or validated electronic means) *(mandatory)*
 
 Step 3 of CS-DA-02: C empty -> not_applicable.
 
@@ -55,9 +68,18 @@ Step 3 of CS-DA-02: C empty -> not_applicable.
 | 1 | `0` | `not_applicable` | No element in scope -> not_applicable |
 | 2 | any | `findings` | Continue: findings from the per-element table |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `critical_record_type_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs_bk_01"></a>
 
 ## CS-BK-01 backup_schedule
+
+Part of **[CS-BK-01](../logic-index.md#cs-bk-01)** — Regular backups are scheduled, at most every max_backup_interval_hours *(mandatory)*
 
 Steps 1-5 of CS-BK-01.
 
@@ -72,9 +94,20 @@ Steps 1-5 of CS-BK-01.
 | 5 | any | `≤ max_backup_interval_hours` | any | `findings` | `[]` | Step 4: interval_hours <= max_backup_interval_hours -> compliant |
 | 6 | any | any | any | `findings` | `[backup.interval_hours]` | Step 5: otherwise finding backup.interval_hours |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `backup_scheduled`: boolean *(register: `annex11_part11:config_model.backup.scheduled`)*
+- `backup_interval_hours`: integer >= 1, or null (null allowed only when scheduled is false) *(register: `annex11_part11:config_model.backup.interval_hours`)*
+- `parameter_status`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-bk-02_pre"></a>
 
 ## CS-BK-02 pre-checks and base
+
+Part of **[CS-BK-02](../logic-index.md#cs-bk-02)** — Restore is tested at least every restore_test_interval_days *(mandatory)*
 
 Steps 2-5 of CS-BK-02: not yet in GMP use, date after the evaluation date, E3 for restore_test_interval_days, base of the interval (IC-06).
 
@@ -89,9 +122,20 @@ Steps 2-5 of CS-BK-02: not yet in GMP use, date after the evaluation date, E3 fo
 | 5 | any | **empty** | any | `findings` | `system_operational_since` | Step 5: never done -> base = operational_since (IC-06) |
 | 6 | any | any | any | `findings` | `backup_last_successful_restore_test_date` | Step 5: base = backup.last_successful_restore_test_date |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_operational_since`: ISO date: start of GMP use *(register: `annex11_part11:config_model.system.operational_since`)*
+- `backup_last_successful_restore_test_date`: ISO date, or null = never *(register: `annex11_part11:config_model.backup.last_successful_restore_test_date`)*
+- `parameter_status`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-bk-02_status"></a>
 
 ## CS-BK-02 status
+
+Part of **[CS-BK-02](../logic-index.md#cs-bk-02)** — Restore is tested at least every restore_test_interval_days *(mandatory)*
 
 Steps 6-8 of CS-BK-02. The glue computes computed_due_date = base_date + restore_test_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.
 
@@ -103,9 +147,19 @@ Steps 6-8 of CS-BK-02. The glue computes computed_due_date = base_date + restore
 | 2 | any | `≤ computed_due_date` | `findings` | `computed_due_date` | `[]` | Step 7: evaluation_date <= due_date -> compliant |
 | 3 | any | any | `findings` | `computed_due_date` | `[backup.last_successful_restore_test_date]` | Step 7: otherwise non_compliant, finding backup.last_successful_restore_test_date |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `due_date_in_range`: worked out by the Python glue from the register fields; see the explanation above.
+- `evaluation_date`: ISO date *(register: `CS-BK-02.inputs.evaluation_date`)*
+
+</details>
+
 <a id="cs-rc-01"></a>
 
 ## CS-RC-01 record_copy_human_readable
+
+Part of **[CS-RC-01](../logic-index.md#cs-rc-01)** — Accurate and complete human-readable copies (printouts) of records can be produced *(mandatory)*
 
 Rule of CS-RC-01 (Accurate and complete human-readable copies (printouts) of records can be produced).
 
@@ -116,9 +170,18 @@ Rule of CS-RC-01 (Accurate and complete human-readable copies (printouts) of rec
 | 1 | `yes` | `findings` | `[]` | Rule: compliant condition holds, no finding |
 | 2 | any | `findings` | `[records_export.human_readable]` | Otherwise finding records_export.human_readable |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `records_export_human_readable`: boolean: complete records can be printed on paper, or exported to a printable document (for example PDF), readable without the application *(register: `annex11_part11:config_model.records_export.human_readable`)*
+
+</details>
+
 <a id="cs-rc-02"></a>
 
 ## CS-RC-02 record_copy_electronic
+
+Part of **[CS-RC-02](../logic-index.md#cs-rc-02)** — Accurate and complete electronic copies of records can be produced *(mandatory)*
 
 Rule of CS-RC-02 (Accurate and complete electronic copies of records can be produced).
 
@@ -129,9 +192,18 @@ Rule of CS-RC-02 (Accurate and complete electronic copies of records can be prod
 | 1 | `yes` | `findings` | `[]` | Rule: compliant condition holds, no finding |
 | 2 | any | `findings` | `[records_export.electronic]` | Otherwise finding records_export.electronic |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `records_export_electronic`: boolean: complete records can be exported in an electronic, machine-readable format *(register: `annex11_part11:config_model.records_export.electronic`)*
+
+</details>
+
 <a id="cs-rc-03"></a>
 
 ## CS-RC-03 printout_change_indicator
+
+Part of **[CS-RC-03](../logic-index.md#cs-rc-03)** — Printouts of batch release records show whether data were changed since original entry *(mandatory)*
 
 Rule of CS-RC-03 (Printouts of batch release records show whether data were changed since original entry).
 
@@ -141,3 +213,10 @@ Rule of CS-RC-03 (Printouts of batch release records show whether data were chan
 |---|---|---|---|---|
 | 1 | `yes` | `findings` | `[]` | Rule: compliant condition holds, no finding |
 | 2 | any | `findings` | `[records_export.printout_shows_changes]` | Otherwise finding records_export.printout_shows_changes |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `records_export_printout_shows_changes`: boolean: printouts indicate whether data were changed since original entry *(register: `annex11_part11:config_model.records_export.printout_shows_changes`)*
+
+</details>

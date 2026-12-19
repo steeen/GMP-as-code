@@ -34,9 +34,17 @@ Paragraph 4.29 / table 5 note 1: clean-up in less than 20 minutes (guidance valu
 |---|---|---|
 | 1 | `20` | Guidance value: 'less than' this value |
 
+<details>
+<summary>What the inputs mean</summary>
+
+
+</details>
+
 <a id="clean_up"></a>
 
 ## Clean-up (A1-CU-01)
+
+Part of **[A1-CU-01](../logic-index.md#a1-cu-01)** — Clean-up to at-rest limits *(mandatory)*
 
 minutes < guidance value -> within_guidance; the guidance value itself is therefore already above_guidance.
 
@@ -46,3 +54,10 @@ minutes < guidance value -> within_guidance; the guidance value itself is theref
 |---|---|---|---|
 | 1 | `< guidance_minutes` | `within_guidance` | strictly less than the guidance value |
 | 2 | any | `above_guidance` | equal to or above the guidance value |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `minutes`: number >= 0 *(register: `A1-CU-01.inputs.minutes`)*
+
+</details>

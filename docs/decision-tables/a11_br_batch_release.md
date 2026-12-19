@@ -26,6 +26,8 @@ Implements CS-BR-01, CS-BR-02 of register/annex11_part11.yaml v0.2.3 (decisions:
 
 ## CS-BR-01 per user
 
+Part of **[CS-BR-01](../logic-index.md#cs-br-01)** — Only Qualified Persons can certify batch release *(mandatory)*
+
 Step 2 of CS-BR-01: active user who can release batches and is not a Qualified Person.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_br_batch_release.dmn#L4).
@@ -35,9 +37,20 @@ Step 2 of CS-BR-01: active user who can release batches and is not a Qualified P
 | 1 | `active` | `user_effective_permissions contains release_batch` | `no` | `yes` | Active non-QP user with release_batch -> finding |
 | 2 | any | any | any | `no` | No finding |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `user_status`: active | disabled *(register: `annex11_part11:config_model.users.status`)*
+- `user_effective_permissions`: worked out by the Python glue from the register fields; see the explanation above.
+- `user_qualified_person`: boolean *(register: `annex11_part11:config_model.users.qualified_person`)*
+
+</details>
+
 <a id="cs_br_02"></a>
 
 ## CS-BR-02 batch_release_signature
+
+Part of **[CS-BR-02](../logic-index.md#cs-br-02)** — Batch release is recorded with an electronic signature that identifies the releasing person *(mandatory)*
 
 Steps 1-3 of CS-BR-02.
 
@@ -48,3 +61,11 @@ Steps 1-3 of CS-BR-02.
 | 1 | `yes` | `no` | `invalid_input` | `[]` | Step 1: signature required but electronic signatures not used -> invalid_input (inconsistent) |
 | 2 | `yes` | any | `findings` | `[]` | Step 3: batch release requires a signature -> compliant |
 | 3 | any | any | `findings` | `[signatures.batch_release_requires_signature]` | Step 3: otherwise finding signatures.batch_release_requires_signature |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `signatures_batch_release_requires_signature`: boolean *(register: `annex11_part11:config_model.signatures.batch_release_requires_signature`)*
+- `system_electronic_signatures_used`: boolean *(register: `annex11_part11:config_model.system.electronic_signatures_used`)*
+
+</details>

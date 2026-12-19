@@ -49,9 +49,20 @@ Table 1 of EU GMP Annex 1 (paragraph 4.27). Values taken from source/tables.yaml
 | 15 | `D` | `in_operation` | `0.5` | **empty** | `not_predetermined_b` | Table 1 (4.27): empty cell, 'not predetermined (b)' |
 | 16 | `D` | `in_operation` | `5.0` | **empty** | `not_predetermined_b` | Table 1 (4.27): empty cell, 'not predetermined (b)' |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `grade`: A|B|C|D *(register: `A1-CLS-01.inputs.grade`)*
+- `state`: at_rest|in_operation *(register: `A1-CLS-01.inputs.state`)*
+- `size`: 0.5|5.0 *(register: `A1-CLS-01.inputs.size`)*
+
+</details>
+
 <a id="classification"></a>
 
 ## Classification (A1-CLS-01)
+
+Part of **[A1-CLS-01](../logic-index.md#a1-cls-01)** — Classification by total particles according to Table 1 *(mandatory)*
 
 Steps 3-5 of the rule of A1-CLS-01.
 
@@ -65,3 +76,12 @@ Steps 3-5 of the rule of A1-CLS-01.
 | 4 | `not_predetermined_b` | any | **empty** | `limit_not_set` | Step 5: 'not predetermined (b)' without company_limit |
 | 5 | `not_predetermined_b` | `≤ company_limit` | any | `compliant` | Step 5: comparison with the company_limit |
 | 6 | `not_predetermined_b` | any | any | `non_compliant` | Step 5: above the company_limit |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `cell_status`: the result of the table [Table 1 - classification limit](#table_1) on this page.
+- `concentration`: integer >= 0, particles per m3 *(register: `A1-CLS-01.inputs.concentration`)*
+- `company_limit`: optional, integer > 0; only used for cells with footnote (b) *(register: `A1-CLS-01.inputs.company_limit`)*
+
+</details>

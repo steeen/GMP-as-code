@@ -40,6 +40,13 @@ conventions.company_parameters and V8: kind (integer, or mapping of non-empty st
 | 3 | `min_cleaning_validation_runs` | `integer` | `1` | `100` | min_cleaning_validation_runs: integer 1..100 (no default; origin acceptance_criterion_3) |
 | 4 | `min_recovery_percent` | `integer` | `1` | `100` | min_recovery_percent: integer 1..100 (no default; origin added_by_analyst) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `parameter_name`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="company_parameter_check_e3"></a>
 
 ## Company parameter check (E3)
@@ -53,6 +60,13 @@ E3. parameter_status comes from the V8 validation in the glue: 'invalid' (a need
 | 1 | `invalid` | `invalid_input` | E3: a parameter present and invalid -> invalid_input |
 | 2 | `missing` | `parameter_missing` | E3: then a parameter absent or a needed key lacking -> parameter_missing |
 | 3 | any | `findings` | E3 passed: continue with the rule steps |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `parameter_status`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
 
 <a id="severity_per_requirement"></a>
 
@@ -92,6 +106,13 @@ Severity of every executable requirement (conventions.severity S1-S5, decision D
 | 26 | `A15-CC-08` | `mandatory` | An item requiring requalification after a change is requalified before it is used for a batch |
 | 27 | `A15-CC-09` | `mandatory` | A change to a production or process control procedure is approved by the quality unit before implementation |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `requirement_id`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="finding_routing_s1_s3"></a>
 
 ## Finding routing (S1-S3)
@@ -107,6 +128,14 @@ Which output list a finding goes to. finding_label is null except for severity m
 | 3 | `mixed` | `mandatory` | `findings_mandatory` | S3: finding labelled mandatory |
 | 4 | `mixed` | `recommendation` | `findings_recommendation` | S3: finding labelled recommendation |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `severity`: the result of the table [Severity per requirement](#severity_per_requirement) on this page.
+- `finding_label`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="outcome_from_findings_s1_s3"></a>
 
 ## Outcome from findings (S1-S3)
@@ -120,3 +149,11 @@ Outcome once the rule steps have produced their findings (routed by 'Finding rou
 | 1 | `> 0` | any | `non_compliant` | S1/S3: any mandatory finding -> non_compliant |
 | 2 | any | `> 0` | `recommendation_not_met` | S2/S3: otherwise any recommendation finding -> recommendation_not_met |
 | 3 | any | any | `compliant` | No finding -> compliant |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `mandatory_finding_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `recommendation_finding_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>

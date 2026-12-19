@@ -37,9 +37,18 @@ Paragraph 4.32: maximum interval between (re)qualifications, in calendar months.
 | 3 | `C` | `12` | Grade C: 12 months |
 | 4 | `D` | `12` | Grade D: 12 months |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `grade`: A|B|C|D *(register: `A1-CLS-01.inputs.grade`)*
+
+</details>
+
 <a id="requalification_status"></a>
 
 ## Requalification status (A1-REQ-01)
+
+Part of **[A1-REQ-01](../logic-index.md#a1-req-01)** — Maximum requalification interval *(mandatory)*
 
 Steps 1 (date order), 3 and 4 of A1-REQ-01.
 
@@ -50,3 +59,10 @@ Steps 1 (date order), 3 and 4 of A1-REQ-01.
 | 1 | `< last_date` | `invalid_input` | **empty** | Step 1: evaluation date before the last qualification; due_date empty (step 4) |
 | 2 | `≤ computed_due_date` | `valid` | `computed_due_date` | Step 3: on or before the due date |
 | 3 | any | `expired` | `computed_due_date` | Step 3: after the due date |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `evaluation_date`: ISO date YYYY-MM-DD on which the status is determined *(register: `A1-REQ-01.inputs.evaluation_date`)*
+
+</details>

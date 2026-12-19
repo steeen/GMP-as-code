@@ -40,6 +40,8 @@ Implements A15-CC-01, A15-CC-02, A15-CC-03, A15-CC-04, A15-CC-08, A15-CC-09 of r
 
 ## A15-CC-01 impact concluded
 
+Part of **[A15-CC-01](../logic-index.md#a15-cc-01)** — An implemented change was assessed for impact on validated status, per affected object, before implementation *(mandatory)*
+
 Step 3 of A15-CC-01: an impact with revalidation_required == null is not concluded (D7). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
 *Gate decisions:* D6 (chosen: A assessment and approval by the responsible persons (A15 11.4, 11.5) before implementation for every change; quality unit approval additionally before implementation of procedure changes (211.100(a))), D7 (chosen: A per affected object (changes[].impacts, each with its own approval date))
@@ -53,9 +55,18 @@ Step 3 of A15-CC-01: an impact with revalidation_required == null is not conclud
 | 1 | **empty** | `no` | Not concluded |
 | 2 | any | `yes` | Concluded (true or false) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `impact_revalidation_required`: boolean, or null = not concluded: requalification (item) or revalidation (process, cleaning procedure) needed for this object *(register: `annex15:export_model.changes.impacts.revalidation_required`)*
+
+</details>
+
 <a id="a15_cc_01_per_change"></a>
 
 ## A15-CC-01 per change
+
+Part of **[A15-CC-01](../logic-index.md#a15-cc-01)** — An implemented change was assessed for impact on validated status, per affected object, before implementation *(mandatory)*
 
 Steps 2-3 of A15-CC-01 (D6, D7). unconcluded_impact_count is counted by the glue from 'impact concluded'. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -73,9 +84,20 @@ Steps 2-3 of A15-CC-01 (D6, D7). unconcluded_impact_count is counted by the glue
 | 4 | any | any | `> 0` | `yes` | `yes` | An impact not concluded |
 | 5 | any | any | any | `yes` | `no` | Assessed on or before implementation, every impact concluded |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `change_implemented`: worked out by the Python glue from the register fields; see the explanation above.
+- `change_assessment_date`: ISO date (event) of the documented assessment of impact on validated status (A15 11.4), or null *(register: `annex15:export_model.changes.assessment_date`)*
+- `unconcluded_impact_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cc_01_scope"></a>
 
 ## A15-CC-01 scope
+
+Part of **[A15-CC-01](../logic-index.md#a15-cc-01)** — An implemented change was assessed for impact on validated status, per affected object, before implementation *(mandatory)*
 
 Step 2 of A15-CC-01: C empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -90,9 +112,18 @@ Step 2 of A15-CC-01: C empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: C empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cc_02_per_change"></a>
 
 ## A15-CC-02 per change
+
+Part of **[A15-CC-02](../logic-index.md#a15-cc-02)** — An implemented change was authorised by the responsible persons before implementation *(mandatory)*
 
 Steps 2-3 of A15-CC-02 (D6). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -109,9 +140,19 @@ Steps 2-3 of A15-CC-02 (D6). The glue calls this table once per element and repo
 | 3 | any | `> change_implementation_date` | `yes` | `yes` | Approved after implementation |
 | 4 | any | any | `yes` | `no` | Approved on or before implementation |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `change_implemented`: worked out by the Python glue from the register fields; see the explanation above.
+- `change_change_approval_date`: ISO date (event) of authorisation by the responsible persons as defined in the PQS (A15 11.5), or null *(register: `annex15:export_model.changes.change_approval_date`)*
+
+</details>
+
 <a id="a15_cc_02_scope"></a>
 
 ## A15-CC-02 scope
+
+Part of **[A15-CC-02](../logic-index.md#a15-cc-02)** — An implemented change was authorised by the responsible persons before implementation *(mandatory)*
 
 Step 2 of A15-CC-02: C empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -126,9 +167,18 @@ Step 2 of A15-CC-02: C empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: C empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cc_03_per_batch_after_change"></a>
 
 ## A15-CC-03 per batch after change
+
+Part of **[A15-CC-03](../logic-index.md#a15-cc-03)** — Batches made after a change requiring process revalidation are released only after the revalidation is approved *(mandatory)*
 
 Steps 2-4 of A15-CC-03 (D7, D23). The glue pairs each impact with each batch whose process_id equals the impact's object_id. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -149,9 +199,25 @@ Steps 2-4 of A15-CC-03 (D7, D23). The glue pairs each impact with each batch who
 | 7 | any | any | any | any | any | any | `yes` | `≤ batch_manufactured_on` | `yes` | `no` | PPQ batch under a concurrent decision approved on or before manufacture (D23) |
 | 8 | any | any | any | any | any | any | any | any | `yes` | `yes` | Released before the revalidation was approved |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `change_implemented`: worked out by the Python glue from the register fields; see the explanation above.
+- `impact_object_type`: item | process | cleaning_procedure *(register: `annex15:export_model.changes.impacts.object_type`)*
+- `impact_revalidation_required`: boolean, or null = not concluded: requalification (item) or revalidation (process, cleaning procedure) needed for this object *(register: `annex15:export_model.changes.impacts.revalidation_required`)*
+- `batch_manufactured_on`: ISO date (event): start of manufacture *(register: `annex15:export_model.batches.manufactured_on`)*
+- `batch_released_on`: ISO date (event) of release for commercial distribution (QP certification / quality unit release), or null; (order manufactured_on <= released_on) *(register: `annex15:export_model.batches.released_on`)*
+- `impact_revalidation_approved_date`: ISO date (event) of approval of that requalification/revalidation report, or null *(register: `annex15:export_model.changes.impacts.revalidation_approved_date`)*
+- `batch_ppq_batch`: boolean: the batch is a validation (PPQ or revalidation) batch of its process *(register: `annex15:export_model.batches.ppq_batch`)*
+- `impact_concurrent_validation_approved_date`: ISO date (event) of an approved decision to release revalidation batches concurrently, or null; not null only if object_type == process *(register: `annex15:export_model.changes.impacts.concurrent_validation_approved_date`)*
+
+</details>
+
 <a id="a15_cc_03_scope"></a>
 
 ## A15-CC-03 scope
+
+Part of **[A15-CC-03](../logic-index.md#a15-cc-03)** — Batches made after a change requiring process revalidation are released only after the revalidation is approved *(mandatory)*
 
 Step 2 of A15-CC-03: X empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -166,9 +232,18 @@ Step 2 of A15-CC-03: X empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: X empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cc_04_per_cleaning_after_change"></a>
 
 ## A15-CC-04 per cleaning after change
+
+Part of **[A15-CC-04](../logic-index.md#a15-cc-04)** — Routine cleaning after a change requiring cleaning revalidation happens only after the revalidation is approved (or is verified) *(mandatory)*
 
 Steps 2-3 of A15-CC-04 (D7, D18, D25). The glue pairs each impact with each cleaning event whose procedure_id equals the impact's object_id. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -189,9 +264,24 @@ Steps 2-3 of A15-CC-04 (D7, D18, D25). The glue pairs each impact with each clea
 | 7 | any | any | any | any | any | any | `≤ event_cleaned_on` | `yes` | `no` | Revalidation approved on or before the cleaning |
 | 8 | any | any | any | any | any | any | any | `yes` | `yes` | Cleaned before the revalidation was approved, not verified |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `change_implemented`: worked out by the Python glue from the register fields; see the explanation above.
+- `impact_object_type`: item | process | cleaning_procedure *(register: `annex15:export_model.changes.impacts.object_type`)*
+- `impact_revalidation_required`: boolean, or null = not concluded: requalification (item) or revalidation (process, cleaning procedure) needed for this object *(register: `annex15:export_model.changes.impacts.revalidation_required`)*
+- `event_validation_run`: boolean: the event is a run of the cleaning validation itself *(register: `annex15:export_model.cleaning_events.validation_run`)*
+- `event_cleaned_on`: ISO date (event) *(register: `annex15:export_model.cleaning_events.cleaned_on`)*
+- `event_cleaning_verified`: boolean: the cleaning was verified by analytical testing against the acceptance criteria (A15 10.3, cleaning verification) *(register: `annex15:export_model.cleaning_events.cleaning_verified`)*
+- `impact_revalidation_approved_date`: ISO date (event) of approval of that requalification/revalidation report, or null *(register: `annex15:export_model.changes.impacts.revalidation_approved_date`)*
+
+</details>
+
 <a id="a15_cc_04_scope"></a>
 
 ## A15-CC-04 scope
+
+Part of **[A15-CC-04](../logic-index.md#a15-cc-04)** — Routine cleaning after a change requiring cleaning revalidation happens only after the revalidation is approved (or is verified) *(mandatory)*
 
 Step 2 of A15-CC-04: X empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -206,9 +296,18 @@ Step 2 of A15-CC-04: X empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: X empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cc_08_concurrent_decision_of_the_change"></a>
 
 ## A15-CC-08 concurrent decision of the change
+
+Part of **[A15-CC-08](../logic-index.md#a15-cc-08)** — An item requiring requalification after a change is requalified before it is used for a batch *(mandatory)*
 
 Step 3 of A15-CC-08 (D21, D31): a process impact of the same change, on the batch's process (joined by the glue), whose concurrent decision was approved on or before manufacture. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -223,9 +322,19 @@ Step 3 of A15-CC-08 (D21, D31): a process impact of the same change, on the batc
 | 1 | `process` | `≤ batch_manufactured_on` | `yes` | Concurrent release accepted (A15-CC-03) |
 | 2 | any | any | `no` | No accepted concurrent decision |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `impact_object_type`: item | process | cleaning_procedure *(register: `annex15:export_model.changes.impacts.object_type`)*
+- `impact_concurrent_validation_approved_date`: ISO date (event) of an approved decision to release revalidation batches concurrently, or null; not null only if object_type == process *(register: `annex15:export_model.changes.impacts.concurrent_validation_approved_date`)*
+
+</details>
+
 <a id="a15_cc_08_element"></a>
 
 ## A15-CC-08 element
+
+Part of **[A15-CC-08](../logic-index.md#a15-cc-08)** — An item requiring requalification after a change is requalified before it is used for a batch *(mandatory)*
 
 Step 2 of A15-CC-08 (D22). The glue pairs each impact with each batch whose process has the impact's object_id in its item_ids. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -243,9 +352,21 @@ Step 2 of A15-CC-08 (D22). The glue pairs each impact with each batch whose proc
 | 4 | any | any | any | `< change_implementation_date` | `no` | Batch made before implementation |
 | 5 | any | any | any | any | `yes` | In X |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `change_implemented`: worked out by the Python glue from the register fields; see the explanation above.
+- `impact_object_type`: item | process | cleaning_procedure *(register: `annex15:export_model.changes.impacts.object_type`)*
+- `impact_revalidation_required`: boolean, or null = not concluded: requalification (item) or revalidation (process, cleaning procedure) needed for this object *(register: `annex15:export_model.changes.impacts.revalidation_required`)*
+- `batch_manufactured_on`: ISO date (event): start of manufacture *(register: `annex15:export_model.batches.manufactured_on`)*
+
+</details>
+
 <a id="a15_cc_08_scope"></a>
 
 ## A15-CC-08 scope
+
+Part of **[A15-CC-08](../logic-index.md#a15-cc-08)** — An item requiring requalification after a change is requalified before it is used for a batch *(mandatory)*
 
 Step 2 of A15-CC-08: X empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -260,9 +381,18 @@ Step 2 of A15-CC-08: X empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: X empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cc_08_anchor"></a>
 
 ## A15-CC-08 anchor
+
+Part of **[A15-CC-08](../logic-index.md#a15-cc-08)** — An item requiring requalification after a change is requalified before it is used for a batch *(mandatory)*
 
 Step 3 of A15-CC-08 (D21, D31). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -279,9 +409,21 @@ Step 3 of A15-CC-08 (D21, D31). The glue calls this table once per element and r
 | 3 | `yes` | `yes` | any | any | `no` | `batch_released_on` | PPQ batch of a PQ-with-PV item: anchor released_on |
 | 4 | any | any | any | any | `no` | `batch_manufactured_on` | Otherwise: anchor manufactured_on |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `item_pq_with_process_validation_applies`: worked out by the Python glue from the register fields; see the explanation above.
+- `batch_ppq_batch`: boolean: the batch is a validation (PPQ or revalidation) batch of its process *(register: `annex15:export_model.batches.ppq_batch`)*
+- `batch_released_on`: ISO date (event) of release for commercial distribution (QP certification / quality unit release), or null; (order manufactured_on <= released_on) *(register: `annex15:export_model.batches.released_on`)*
+- `concurrent_decision_accepted`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cc_08_requalification_approved"></a>
 
 ## A15-CC-08 requalification approved
+
+Part of **[A15-CC-08](../logic-index.md#a15-cc-08)** — An item requiring requalification after a change is requalified before it is used for a batch *(mandatory)*
 
 Step 4 of A15-CC-08 (IC-14: impact approval authoritative). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -297,9 +439,19 @@ Step 4 of A15-CC-08 (IC-14: impact approval authoritative). The glue calls this 
 | 2 | `> anchor_date` | any | `yes` | Requalification approved after the anchor |
 | 3 | any | any | `no` | Approved on or before the anchor |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `impact_revalidation_approved_date`: ISO date (event) of approval of that requalification/revalidation report, or null *(register: `annex15:export_model.changes.impacts.revalidation_approved_date`)*
+- `anchor_date`: the result of the table [A15-CC-08 anchor](#a15_cc_08_anchor) on this page.
+
+</details>
+
 <a id="a15_cc_09_per_change"></a>
 
 ## A15-CC-09 per change
+
+Part of **[A15-CC-09](../logic-index.md#a15-cc-09)** — A change to a production or process control procedure is approved by the quality unit before implementation *(mandatory)*
 
 Steps 2-3 of A15-CC-09 (D6, 211.100(a)). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -317,9 +469,20 @@ Steps 2-3 of A15-CC-09 (D6, 211.100(a)). The glue calls this table once per elem
 | 4 | any | any | `> change_implementation_date` | `yes` | `yes` | Quality unit approval after implementation |
 | 5 | any | any | any | `yes` | `no` | Approved by the quality unit on or before implementation |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `change_implemented`: worked out by the Python glue from the register fields; see the explanation above.
+- `change_procedure_change`: boolean: the change modifies a written production or process control procedure (211.100(a)); a planned change to the process counts as such a change and is marked true (D35) *(register: `annex15:export_model.changes.procedure_change`)*
+- `change_quality_unit_approval_date`: ISO date (event) of review and approval by the quality control unit (211.100(a)), or null *(register: `annex15:export_model.changes.quality_unit_approval_date`)*
+
+</details>
+
 <a id="a15_cc_09_scope"></a>
 
 ## A15-CC-09 scope
+
+Part of **[A15-CC-09](../logic-index.md#a15-cc-09)** — A change to a production or process control procedure is approved by the quality unit before implementation *(mandatory)*
 
 Step 2 of A15-CC-09: C empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -333,3 +496,10 @@ Step 2 of A15-CC-09: C empty -> not_applicable. element_count is the number of e
 |---|---|---|---|
 | 1 | `0` | `not_applicable` | Step 2: C empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>

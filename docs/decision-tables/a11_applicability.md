@@ -40,6 +40,13 @@ applies_if "system.holds_batch_release_records == true" of CS-RC-03.
 | 2 | `not(true)` | `not_applicable` | Condition 1 false: system.holds_batch_release_records == true |
 | 3 | `yes` | `applicable` | All conditions true |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_holds_batch_release_records`: boolean: the system holds records that support batch release (A11 8.2) *(register: `annex11_part11:config_model.system.holds_batch_release_records`)*
+
+</details>
+
 <a id="scope_part11_300_scope"></a>
 
 ## Applicability part11_300_scope
@@ -58,6 +65,15 @@ applies_if "system.electronic_signatures_used == true and signatures.method == n
 | 6 | `yes` | `non_biometric` | `signatures_components lacks user_id` | `not_applicable` | Condition 3 false: signatures.components contains user_id |
 | 7 | `yes` | `non_biometric` | `signatures_components contains user_id and signatures_components lacks password` | `not_applicable` | Condition 4 false: signatures.components contains password |
 | 8 | `yes` | `non_biometric` | `signatures_components contains user_id and signatures_components contains password` | `applicable` | All conditions true |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_electronic_signatures_used`: boolean *(register: `annex11_part11:config_model.system.electronic_signatures_used`)*
+- `signatures_method`: non_biometric | biometric (biometric = purely biometric; non_biometric = at least one non-biometric component, a biometric component may also be configured) *(register: `annex11_part11:config_model.signatures.method`)*
+- `signatures_components`: list of values from vocabularies.signature_components (only meaningful when method == non_biometric) *(register: `annex11_part11:config_model.signatures.components`)*
+
+</details>
 
 <a id="scope_part11_300_scope_local_passwords"></a>
 
@@ -80,6 +96,16 @@ applies_if "system.electronic_signatures_used == true and signatures.method == n
 | 9 | `yes` | `non_biometric` | `signatures_components contains user_id and signatures_components contains password` | `not(local)` | `not_applicable` | Condition 5 false: security.password_authentication == local |
 | 10 | `yes` | `non_biometric` | `signatures_components contains user_id and signatures_components contains password` | `local` | `applicable` | All conditions true |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_electronic_signatures_used`: boolean *(register: `annex11_part11:config_model.system.electronic_signatures_used`)*
+- `signatures_method`: non_biometric | biometric (biometric = purely biometric; non_biometric = at least one non-biometric component, a biometric component may also be configured) *(register: `annex11_part11:config_model.signatures.method`)*
+- `signatures_components`: list of values from vocabularies.signature_components (only meaningful when method == non_biometric) *(register: `annex11_part11:config_model.signatures.components`)*
+- `security_password_authentication`: local | external (external = delegated to a directory or identity provider) *(register: `annex11_part11:config_model.security.password_authentication`)*
+
+</details>
+
 <a id="scope_electronic_signatures"></a>
 
 ## Applicability electronic_signatures
@@ -93,6 +119,13 @@ applies_if "system.electronic_signatures_used == true" of CS-ES-01, CS-ES-02, CS
 | 1 | **empty** | `pending` | Input of condition 1 (system.electronic_signatures_used) not validated yet |
 | 2 | `not(true)` | `not_applicable` | Condition 1 false: system.electronic_signatures_used == true |
 | 3 | `yes` | `applicable` | All conditions true |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_electronic_signatures_used`: boolean *(register: `annex11_part11:config_model.system.electronic_signatures_used`)*
+
+</details>
 
 <a id="scope_non_biometric_signatures"></a>
 
@@ -110,6 +143,14 @@ applies_if "system.electronic_signatures_used == true and signatures.method == n
 | 4 | `yes` | `not(non_biometric)` | `not_applicable` | Condition 2 false: signatures.method == non_biometric |
 | 5 | `yes` | `non_biometric` | `applicable` | All conditions true |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_electronic_signatures_used`: boolean *(register: `annex11_part11:config_model.system.electronic_signatures_used`)*
+- `signatures_method`: non_biometric | biometric (biometric = purely biometric; non_biometric = at least one non-biometric component, a biometric component may also be configured) *(register: `annex11_part11:config_model.signatures.method`)*
+
+</details>
+
 <a id="scope_batch_certification"></a>
 
 ## Applicability batch_certification
@@ -123,3 +164,10 @@ applies_if "system.used_for_batch_certification == true" of CS-BR-01, CS-BR-02.
 | 1 | **empty** | `pending` | Input of condition 1 (system.used_for_batch_certification) not validated yet |
 | 2 | `not(true)` | `not_applicable` | Condition 1 false: system.used_for_batch_certification == true |
 | 3 | `yes` | `applicable` | All conditions true |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_used_for_batch_certification`: boolean: the system is used to certify and release batches (A11 15) *(register: `annex11_part11:config_model.system.used_for_batch_certification`)*
+
+</details>

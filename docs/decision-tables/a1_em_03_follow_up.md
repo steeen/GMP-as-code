@@ -25,6 +25,8 @@ Requirement A1-EM-03 from register/annex1.yaml. Decision 'follow_up'. The action
 
 ## Follow-up (A1-EM-03)
 
+Part of **[A1-EM-03](../logic-index.md#a1-em-03)** — Follow-up after a monitoring result *(mandatory)*
+
 Required actions per monitoring outcome (9.13, Table 6 footnote c, Table 5 footnote a). Any other value -> invalid_input.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a1_em_03_follow_up.dmn#L4).
@@ -39,3 +41,10 @@ Required actions per monitoring outcome (9.13, Table 6 footnote c, Table 5 footn
 | 6 | `no_signal` | `[]` | `actions` | No action |
 | 7 | `no_limit` | `[]` | `actions` | No action |
 | 8 | any | **empty** | `invalid_input` | Any other value |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `outcome`: an outcome of A1-EM-01, A1-EM-02 or A1-EM-04 *(register: `A1-EM-03.inputs.outcome`)*
+
+</details>

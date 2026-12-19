@@ -36,6 +36,8 @@ Implements A15-PV-01, A15-PV-02, A15-PV-03, A15-OV-01, A15-OV-02 of register/ann
 
 ## A15-PV-01 per batch
 
+Part of **[A15-PV-01](../logic-index.md#a15-pv-01)** — A commercial batch is released only when its process validation is approved, or under pre-defined concurrent validation *(mandatory)*
+
 Steps 2-4 of A15-PV-01 (D8). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
 *Gate decisions:* D8 (chosen: A on or before manufactured_on of the batch (pre-defined, A15 5.14, FDA-PV V))
@@ -51,9 +53,21 @@ Steps 2-4 of A15-PV-01 (D8). The glue calls this table once per element and repo
 | 3 | any | any | `yes` | `≤ batch_manufactured_on` | `yes` | `no` | PPQ batch under a concurrent decision approved on or before manufacture (D8) |
 | 4 | any | any | any | any | `yes` | `yes` | Released without approved validation or pre-defined concurrent release |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `batch_released_on`: ISO date (event) of release for commercial distribution (QP certification / quality unit release), or null; (order manufactured_on <= released_on) *(register: `annex15:export_model.batches.released_on`)*
+- `process_validation_report_approved_date`: ISO date (event) of the approved report concluding the process is validated (PPQ report), or null *(register: `annex15:export_model.processes.validation_report_approved_date`)*
+- `batch_ppq_batch`: boolean: the batch is a validation (PPQ or revalidation) batch of its process *(register: `annex15:export_model.batches.ppq_batch`)*
+- `process_concurrent_validation_approved_date`: ISO date (event) of the approved, justified decision to use concurrent validation (A15 5.16), or null *(register: `annex15:export_model.processes.concurrent_validation_approved_date`)*
+
+</details>
+
 <a id="a15_pv_01_scope"></a>
 
 ## A15-PV-01 scope
+
+Part of **[A15-PV-01](../logic-index.md#a15-pv-01)** — A commercial batch is released only when its process validation is approved, or under pre-defined concurrent validation *(mandatory)*
 
 Step 2 of A15-PV-01: B empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -68,9 +82,18 @@ Step 2 of A15-PV-01: B empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: B empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_pv_02_per_process"></a>
 
 ## A15-PV-02 per process
+
+Part of **[A15-PV-02](../logic-index.md#a15-pv-02)** — Equipment, facilities and utilities used for process validation are qualified before validation starts *(mandatory)*
 
 Step 2 of A15-PV-02: P = processes with validation_start_date. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -85,9 +108,18 @@ Step 2 of A15-PV-02: P = processes with validation_start_date. The glue calls th
 | 1 | **empty** | `no` | Validation not started |
 | 2 | any | `yes` | Validation started: in P |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `process_validation_start_date`: ISO date (event), or null = not started *(register: `annex15:export_model.processes.validation_start_date`)*
+
+</details>
+
 <a id="a15_pv_02_scope"></a>
 
 ## A15-PV-02 scope
+
+Part of **[A15-PV-02](../logic-index.md#a15-pv-02)** — Equipment, facilities and utilities used for process validation are qualified before validation starts *(mandatory)*
 
 Step 2 of A15-PV-02: P empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -102,9 +134,18 @@ Step 2 of A15-PV-02: P empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: P empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_pv_02_per_item_of_a_process"></a>
 
 ## A15-PV-02 per item of a process
+
+Part of **[A15-PV-02](../logic-index.md#a15-pv-02)** — Equipment, facilities and utilities used for process validation are qualified before validation starts *(mandatory)*
 
 Step 3 of A15-PV-02 (D21). item_qualified_at_validation_start = qualified_on(i, validation_start_date, pv_level(i)) from the tables 'Qualified on' of a15_derived.dmn. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -119,9 +160,18 @@ Step 3 of A15-PV-02 (D21). item_qualified_at_validation_start = qualified_on(i, 
 | 1 | `no` | `yes` | Item not qualified to pv_level at validation start |
 | 2 | any | `no` | Qualified |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `item_qualified_at_validation_start`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_pv_03_per_process"></a>
 
 ## A15-PV-03 per process
+
+Part of **[A15-PV-03](../logic-index.md#a15-pv-03)** — Process validation starts only under a protocol approved on or before its start *(mandatory)*
 
 Steps 2-3 of A15-PV-03. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -138,9 +188,19 @@ Steps 2-3 of A15-PV-03. The glue calls this table once per element and reports t
 | 3 | any | `> process_validation_start_date` | `yes` | `yes` | Protocol approved after the start |
 | 4 | any | any | `yes` | `no` | Protocol approved on or before the start |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `process_validation_start_date`: ISO date (event), or null = not started *(register: `annex15:export_model.processes.validation_start_date`)*
+- `process_validation_protocol_approved_date`: ISO date (event), or null *(register: `annex15:export_model.processes.validation_protocol_approved_date`)*
+
+</details>
+
 <a id="a15_pv_03_scope"></a>
 
 ## A15-PV-03 scope
+
+Part of **[A15-PV-03](../logic-index.md#a15-pv-03)** — Process validation starts only under a protocol approved on or before its start *(mandatory)*
 
 Step 2 of A15-PV-03: P empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -155,9 +215,18 @@ Step 2 of A15-PV-03: P empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: P empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_ov_01_per_process"></a>
 
 ## A15-OV-01 per process
+
+Part of **[A15-OV-01](../logic-index.md#a15-ov-01)** — Each commercial process has an approved ongoing process verification plan (timely from the start of commercial supply) *(mixed)*
 
 Steps 2-4 of A15-OV-01 (severity mixed, D9). finding_label routes the finding (S3). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -175,9 +244,19 @@ Steps 2-4 of A15-OV-01 (severity mixed, D9). finding_label routes the finding (S
 | 4 | any | `> process_commercial_since` | `yes` | `yes` | `recommendation` | Step 4: plan approved after commercial_since -> recommendation finding (D9) |
 | 5 | any | any | `yes` | `no` | **empty** | Plan approved on or before commercial_since |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `process_commercial_since`: ISO date of first commercial release of the process (may be after evaluation_date), or null *(register: `annex15:export_model.processes.commercial_since`)*
+- `process_cpv_plan_approved_date`: ISO date (event) of the approved ongoing/continued process verification protocol or plan, or null *(register: `annex15:export_model.processes.cpv_plan_approved_date`)*
+
+</details>
+
 <a id="a15_ov_01_scope"></a>
 
 ## A15-OV-01 scope
+
+Part of **[A15-OV-01](../logic-index.md#a15-ov-01)** — Each commercial process has an approved ongoing process verification plan (timely from the start of commercial supply) *(mixed)*
 
 Step 2 of A15-OV-01: P empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -192,9 +271,18 @@ Step 2 of A15-OV-01: P empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: P empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_ov_02_per_process"></a>
 
 ## A15-OV-02 per process
+
+Part of **[A15-OV-02](../logic-index.md#a15-ov-02)** — Ongoing process verification data are reviewed at least every cpv_review_interval_days *(mandatory)*
 
 Steps 2 and 4 of A15-OV-02: P and the base of the interval (IC-06, D9). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -211,9 +299,19 @@ Steps 2 and 4 of A15-OV-02: P and the base of the interval (IC-06, D9). The glue
 | 3 | any | **empty** | `yes` | `process_commercial_since` | No review yet: base = commercial_since (IC-06) |
 | 4 | any | any | `yes` | `process_last_cpv_review_date` | base = last_cpv_review_date |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `process_commercial_since`: ISO date of first commercial release of the process (may be after evaluation_date), or null *(register: `annex15:export_model.processes.commercial_since`)*
+- `process_last_cpv_review_date`: ISO date (event) of the last documented review of ongoing process verification data, or null *(register: `annex15:export_model.processes.last_cpv_review_date`)*
+
+</details>
+
 <a id="a15_ov_02_scope"></a>
 
 ## A15-OV-02 scope
+
+Part of **[A15-OV-02](../logic-index.md#a15-ov-02)** — Ongoing process verification data are reviewed at least every cpv_review_interval_days *(mandatory)*
 
 Step 2 of A15-OV-02: P empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -228,9 +326,18 @@ Step 2 of A15-OV-02: P empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: P empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_ov_02_due_date"></a>
 
 ## A15-OV-02 due date
+
+Part of **[A15-OV-02](../logic-index.md#a15-ov-02)** — Ongoing process verification data are reviewed at least every cpv_review_interval_days *(mandatory)*
 
 Steps 4-6 of A15-OV-02, per object. The glue computes computed_due_date = base_date + cpv_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date (conventions.comparison).
 
@@ -245,3 +352,11 @@ Steps 4-6 of A15-OV-02, per object. The glue computes computed_due_date = base_d
 | 1 | `no` | any | `invalid_input` | `no` | Step 4: due date after 9999-12-31 -> invalid_input |
 | 2 | any | `≤ computed_due_date` | `findings` | `no` | Step 5: evaluation_date <= due_date: no finding |
 | 3 | any | any | `findings` | `yes` | Step 5: evaluation_date > due_date: finding |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `due_date_in_range`: worked out by the Python glue from the register fields; see the explanation above.
+- `evaluation_date`: ISO date *(register: `A15-OV-02.inputs.evaluation_date`)*
+
+</details>

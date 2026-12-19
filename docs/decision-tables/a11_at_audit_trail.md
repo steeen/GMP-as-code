@@ -37,6 +37,8 @@ Implements CS-AT-01, CS-AT-02, CS-AT-03, CS-AT-04, CS-AT-05, CS-AT-06, CS-AT-07,
 
 ## CS-AT-01 per record type
 
+Part of **[CS-AT-01](../logic-index.md#cs-at-01)** — Audit trail is enabled for every GMP-relevant record type *(mandatory)*
+
 Steps 2-3 of CS-AT-01: in_scope = gmp_relevant; finding = gmp_relevant and audit trail disabled.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_at_audit_trail.dmn#L4).
@@ -47,9 +49,19 @@ Steps 2-3 of CS-AT-01: in_scope = gmp_relevant; finding = gmp_relevant and audit
 | 2 | `yes` | any | `yes` | `no` | GMP-relevant, audit trail enabled |
 | 3 | any | any | `no` | `no` | Not GMP-relevant: ignored (IC-04) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `record_gmp_relevant`: boolean (company determination from the risk assessment) *(register: `annex11_part11:config_model.record_types.gmp_relevant`)*
+- `record_audit_trail_enabled`: boolean *(register: `annex11_part11:config_model.record_types.audit_trail_enabled`)*
+
+</details>
+
 <a id="cs-at-01_scope"></a>
 
 ## CS-AT-01 scope
+
+Part of **[CS-AT-01](../logic-index.md#cs-at-01)** — Audit trail is enabled for every GMP-relevant record type *(mandatory)*
 
 Step 2 of CS-AT-01: no GMP-relevant record type -> not_applicable.
 
@@ -60,9 +72,18 @@ Step 2 of CS-AT-01: no GMP-relevant record type -> not_applicable.
 | 1 | `0` | `not_applicable` | No element in scope -> not_applicable |
 | 2 | any | `findings` | Continue: findings from the per-element table |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `gmp_relevant_record_type_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs_at_02_item"></a>
 
 ## CS-AT-02 per role
+
+Part of **[CS-AT-02](../logic-index.md#cs-at-02)** — Audit trail entries cannot be edited or deleted *(mandatory)*
 
 Step 2 of CS-AT-02: a role whose permissions contain edit_audit_trail or delete_audit_trail.
 
@@ -73,9 +94,18 @@ Step 2 of CS-AT-02: a role whose permissions contain edit_audit_trail or delete_
 | 1 | `(role_permissions contains edit_audit_trail or role_permissions contains delete_audit_trail)` | `yes` | Role can edit or delete audit trail entries |
 | 2 | any | `no` | No finding |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `role_permissions`: list of values from vocabularies.permissions (may be empty) *(register: `annex11_part11:config_model.roles.permissions`)*
+
+</details>
+
 <a id="cs_at_03_item"></a>
 
 ## CS-AT-03 per user
+
+Part of **[CS-AT-03](../logic-index.md#cs-at-03)** — GMP users cannot disable the audit trail or change the system time *(recommendation)*
 
 Step 2 of CS-AT-03: active user whose effective permissions contain (disable_audit_trail or change_system_time) and at least one value of gmp_permissions (create_record, modify_record, delete_record, approve_record, sign, release_batch).
 
@@ -86,9 +116,19 @@ Step 2 of CS-AT-03: active user whose effective permissions contain (disable_aud
 | 1 | `active` | `(user_effective_permissions contains disable_audit_trail or user_effective_permissions contains change_system_time) and (user_effective_permissions contains create_record or user_effective_permissions contains modify_record or user_effective_permissions contains delete_record or user_effective_permissions contains approve_record or user_effective_permissions contains sign or user_effective_permissions contains release_batch)` | `yes` | Active GMP user who can disable the audit trail or change the system time |
 | 2 | any | any | `no` | No finding (disabled accounts are ignored, IC-08) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `user_status`: active | disabled *(register: `annex11_part11:config_model.users.status`)*
+- `user_effective_permissions`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-at-04"></a>
 
 ## CS-AT-04 audit_trail_event_coverage
+
+Part of **[CS-AT-04](../logic-index.md#cs-at-04)** — The audit trail records create, modify, delete and confirm actions *(mandatory)*
 
 Rule of CS-AT-04 (The audit trail records create, modify, delete and confirm actions).
 
@@ -102,9 +142,18 @@ Rule of CS-AT-04 (The audit trail records create, modify, delete and confirm act
 | 4 | `audit_trail_events lacks confirm` | `confirm` | Required value confirm missing |
 | 5 | any | **empty** | Always matches; its null finding is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `audit_trail_events`: list of values from vocabularies.audit_trail_events *(register: `annex11_part11:config_model.audit_trail.events`)*
+
+</details>
+
 <a id="cs-at-05"></a>
 
 ## CS-AT-05 audit_trail_field_coverage
+
+Part of **[CS-AT-05](../logic-index.md#cs-at-05)** — Each audit trail entry records who, when, which record, what action, old value and new value *(mandatory)*
 
 Rule of CS-AT-05 (Each audit trail entry records who, when, which record, what action, old value and new value).
 
@@ -120,9 +169,18 @@ Rule of CS-AT-05 (Each audit trail entry records who, when, which record, what a
 | 6 | `audit_trail_fields lacks new_value` | `new_value` | Required value new_value missing |
 | 7 | any | **empty** | Always matches; its null finding is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `audit_trail_fields`: list of values from vocabularies.audit_trail_fields *(register: `annex11_part11:config_model.audit_trail.fields`)*
+
+</details>
+
 <a id="cs_at_06_item"></a>
 
 ## CS-AT-06 per record type
+
+Part of **[CS-AT-06](../logic-index.md#cs-at-06)** — A reason is required when a GMP-relevant record is modified or deleted *(recommendation)*
 
 Steps 2-3 of CS-AT-06: in_scope = gmp_relevant; finding = gmp_relevant and no enforced reason.
 
@@ -134,9 +192,19 @@ Steps 2-3 of CS-AT-06: in_scope = gmp_relevant; finding = gmp_relevant and no en
 | 2 | `yes` | any | `yes` | `no` | GMP-relevant, reason required |
 | 3 | any | any | `no` | `no` | Not GMP-relevant: ignored (IC-04) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `record_gmp_relevant`: boolean (company determination from the risk assessment) *(register: `annex11_part11:config_model.record_types.gmp_relevant`)*
+- `record_reason_for_change_required`: boolean: the system enforces a reason when a record is modified or deleted *(register: `annex11_part11:config_model.record_types.reason_for_change_required`)*
+
+</details>
+
 <a id="cs-at-06_scope"></a>
 
 ## CS-AT-06 scope
+
+Part of **[CS-AT-06](../logic-index.md#cs-at-06)** — A reason is required when a GMP-relevant record is modified or deleted *(recommendation)*
 
 Step 2 of CS-AT-06: no GMP-relevant record type -> not_applicable.
 
@@ -147,9 +215,18 @@ Step 2 of CS-AT-06: no GMP-relevant record type -> not_applicable.
 | 1 | `0` | `not_applicable` | No element in scope -> not_applicable |
 | 2 | any | `findings` | Continue: findings from the per-element table |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `gmp_relevant_record_type_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs_at_07_item"></a>
 
 ## CS-AT-07 per record type
+
+Part of **[CS-AT-07](../logic-index.md#cs-at-07)** — The audit trail is retained at least as long as the records it covers *(mandatory)*
 
 Steps 3-4 of CS-AT-07. null retention = indefinite. A record type retained longer than the audit trail (or indefinitely while the audit trail is not) is a finding.
 
@@ -163,9 +240,20 @@ Steps 3-4 of CS-AT-07. null retention = indefinite. A record type retained longe
 | 4 | `yes` | any | `> audit_trail_retention_days` | `yes` | `yes` | Step 4: record retention > audit trail retention -> finding |
 | 5 | `yes` | any | any | `yes` | `no` | Record retention <= audit trail retention |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `record_gmp_relevant`: boolean (company determination from the risk assessment) *(register: `annex11_part11:config_model.record_types.gmp_relevant`)*
+- `audit_trail_retention_days`: integer >= 1, or null = retained indefinitely *(register: `annex11_part11:config_model.audit_trail.retention_days`)*
+- `record_retention_days`: integer >= 1, or null = retained indefinitely *(register: `annex11_part11:config_model.record_types.retention_days`)*
+
+</details>
+
 <a id="cs-at-07_scope"></a>
 
 ## CS-AT-07 scope
+
+Part of **[CS-AT-07](../logic-index.md#cs-at-07)** — The audit trail is retained at least as long as the records it covers *(mandatory)*
 
 Step 2 of CS-AT-07: G (GMP-relevant record types) empty -> not_applicable.
 
@@ -176,9 +264,18 @@ Step 2 of CS-AT-07: G (GMP-relevant record types) empty -> not_applicable.
 | 1 | `0` | `not_applicable` | No element in scope -> not_applicable |
 | 2 | any | `findings` | Continue: findings from the per-element table |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `gmp_relevant_record_type_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-at-08"></a>
 
 ## CS-AT-08 audit_trail_export
+
+Part of **[CS-AT-08](../logic-index.md#cs-at-08)** — The audit trail is available in human-readable form and as an electronic copy *(mixed)*
 
 Rule of CS-AT-08 (The audit trail is available in human-readable form and as an electronic copy).
 
@@ -190,9 +287,19 @@ Rule of CS-AT-08 (The audit trail is available in human-readable form and as an 
 | 2 | any | `no` | `audit_trail.export_electronic` | `recommendation` | Step 3: audit_trail.export_electronic false -> recommendation finding (D2) |
 | 3 | any | any | **empty** | **empty** | Always matches; its null finding is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `audit_trail_export_human_readable`: boolean: printable on paper or exportable to a printable document, readable without the application *(register: `annex11_part11:config_model.audit_trail.export_human_readable`)*
+- `audit_trail_export_electronic`: boolean: exportable in a machine-readable format *(register: `annex11_part11:config_model.audit_trail.export_electronic`)*
+
+</details>
+
 <a id="cs-at-09_pre"></a>
 
 ## CS-AT-09 pre-checks and base
+
+Part of **[CS-AT-09](../logic-index.md#cs-at-09)** — The audit trail is reviewed at least every audit_trail_review_interval_days *(mandatory)*
 
 Steps 2-5 of CS-AT-09: not yet in GMP use, date after the evaluation date, E3 for audit_trail_review_interval_days, base of the interval (IC-06).
 
@@ -207,9 +314,20 @@ Steps 2-5 of CS-AT-09: not yet in GMP use, date after the evaluation date, E3 fo
 | 5 | any | **empty** | any | `findings` | `system_operational_since` | Step 5: never done -> base = operational_since (IC-06) |
 | 6 | any | any | any | `findings` | `audit_trail_last_review_date` | Step 5: base = audit_trail.last_review_date |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_operational_since`: ISO date: start of GMP use *(register: `annex11_part11:config_model.system.operational_since`)*
+- `audit_trail_last_review_date`: ISO date, or null = never reviewed *(register: `annex11_part11:config_model.audit_trail.last_review_date`)*
+- `parameter_status`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-at-09_status"></a>
 
 ## CS-AT-09 status
+
+Part of **[CS-AT-09](../logic-index.md#cs-at-09)** — The audit trail is reviewed at least every audit_trail_review_interval_days *(mandatory)*
 
 Steps 6-8 of CS-AT-09. The glue computes computed_due_date = base_date + audit_trail_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.
 
@@ -220,3 +338,11 @@ Steps 6-8 of CS-AT-09. The glue computes computed_due_date = base_date + audit_t
 | 1 | `no` | any | `invalid_input` | **empty** | `[]` | Step 6: due date after 9999-12-31 -> invalid_input |
 | 2 | any | `≤ computed_due_date` | `findings` | `computed_due_date` | `[]` | Step 7: evaluation_date <= due_date -> compliant |
 | 3 | any | any | `findings` | `computed_due_date` | `[audit_trail.last_review_date]` | Step 7: otherwise non_compliant, finding audit_trail.last_review_date |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `due_date_in_range`: worked out by the Python glue from the register fields; see the explanation above.
+- `evaluation_date`: ISO date *(register: `CS-AT-09.inputs.evaluation_date`)*
+
+</details>

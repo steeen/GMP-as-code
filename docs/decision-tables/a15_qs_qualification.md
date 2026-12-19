@@ -43,6 +43,8 @@ Implements A15-QS-01, A15-QS-02, A15-QS-03, A15-QS-04, A15-QS-05, A15-QS-06 of r
 
 ## A15-QS-01 stage in scope
 
+Part of **[A15-QS-01](../logic-index.md#a15-qs-01)** — A qualification stage starts only after the lower levels of its cycle are released (or combined in the same document) *(mandatory)*
+
 Step 2 of A15-QS-01: S = active stages with execution_start_date != null. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
 *Gate decisions:* D1 (chosen: A only with a combined document or an approved conditional release (A15 2.5, 2.10, 3.10, 3.13)), D20 (chosen: A stages carry cycle_id, cycle_type and superseded; order checked within a cycle; the initial cycle must be complete, requalification and post_change cycles may be partial (a level no active stage of the cycle covers counts as satisfied); qualification for first use judged on the initial cycle), D32 (OPEN, not decided; current behaviour C: Order of conditional_release_date relative to the execution and report dates of the same stage (V13))
@@ -57,9 +59,19 @@ Step 2 of A15-QS-01: S = active stages with execution_start_date != null. The gl
 | 2 | any | **empty** | `no` | Not started: not in S |
 | 3 | any | any | `yes` | Active and started: in S |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `stage_superseded`: boolean: true = replaced by a repeat or cancelled; ignored by A15-QS-01 and derived.qualified_on *(register: `annex15:export_model.items.stages.superseded`)*
+- `stage_execution_start_date`: ISO date (event), or null = not started *(register: `annex15:export_model.items.stages.execution_start_date`)*
+
+</details>
+
 <a id="a15_qs_01_scope"></a>
 
 ## A15-QS-01 scope
+
+Part of **[A15-QS-01](../logic-index.md#a15-qs-01)** — A qualification stage starts only after the lower levels of its cycle are released (or combined in the same document) *(mandatory)*
 
 Step 2 of A15-QS-01: S empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -74,9 +86,18 @@ Step 2 of A15-QS-01: S empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: S empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_01_preceding_stage"></a>
 
 ## A15-QS-01 preceding stage
+
+Part of **[A15-QS-01](../logic-index.md#a15-qs-01)** — A qualification stage starts only after the lower levels of its cycle are released (or combined in the same document) *(mandatory)*
 
 Step 3 of A15-QS-01, per stage s in S, level k below its lowest level, and other stage t of the same item: in_p = t is in P (active, same cycle_id as s, covers contain k); not_released = release_date(t) == null or release_date(t) > s.execution_start_date. A conditional release on or before the start counts (D1). No order of the conditional release relative to t's own dates is checked (D32 open, current behaviour C). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -95,9 +116,22 @@ Step 3 of A15-QS-01, per stage s in S, level k below its lowest level, and other
 | 5 | any | any | any | `≤ stage_execution_start_date` | any | `yes` | `no` | In P, released on or before the start of s (report or conditional release, D1) |
 | 6 | any | any | any | any | any | `yes` | `yes` | In P, released after the start of s |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `preceding_same_cycle`: worked out by the Python glue from the register fields; see the explanation above.
+- `preceding_superseded`: worked out by the Python glue from the register fields; see the explanation above.
+- `preceding_covers_level`: worked out by the Python glue from the register fields; see the explanation above.
+- `preceding_release_date`: worked out by the Python glue from the register fields; see the explanation above.
+- `stage_execution_start_date`: ISO date (event), or null = not started *(register: `annex15:export_model.items.stages.execution_start_date`)*
+
+</details>
+
 <a id="a15_qs_01_lower_level"></a>
 
 ## A15-QS-01 lower level
+
+Part of **[A15-QS-01](../logic-index.md#a15-qs-01)** — A qualification stage starts only after the lower levels of its cycle are released (or combined in the same document) *(mandatory)*
 
 Step 3 of A15-QS-01, per stage s in S and level k: is k below the lowest level of s, and is it a finding. preceding_stage_count = |P|; unreleased_preceding_count = stages of P not released in time. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -115,9 +149,22 @@ Step 3 of A15-QS-01, per stage s in S and level k: is k below the lowest level o
 | 4 | any | any | any | any | `> 0` | `yes` | A stage of P not released on or before the start: finding |
 | 5 | any | any | any | any | any | `no` | Every stage of P released in time |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `level_order`: worked out by the Python glue from the register fields; see the explanation above.
+- `stage_lowest_level_order`: worked out by the Python glue from the register fields; see the explanation above.
+- `stage_cycle_type`: initial | requalification | post_change; within an item, at most one cycle_id has cycle_type initial (V16) *(register: `annex15:export_model.items.stages.cycle_type`)*
+- `preceding_stage_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `unreleased_preceding_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_02_per_stage"></a>
 
 ## A15-QS-02 per stage
+
+Part of **[A15-QS-02](../logic-index.md#a15-qs-02)** — A qualification stage is executed only under a protocol approved on or before its start *(mandatory)*
 
 Steps 2-3 of A15-QS-02 (superseded stages included: they were executed). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -134,9 +181,19 @@ Steps 2-3 of A15-QS-02 (superseded stages included: they were executed). The glu
 | 3 | any | `> stage_execution_start_date` | `yes` | `yes` | Step 3: protocol approved after the start |
 | 4 | any | any | `yes` | `no` | Protocol approved on or before the start (same day compliant) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `stage_execution_start_date`: ISO date (event), or null = not started *(register: `annex15:export_model.items.stages.execution_start_date`)*
+- `stage_protocol_approved_date`: ISO date (event), or null *(register: `annex15:export_model.items.stages.protocol_approved_date`)*
+
+</details>
+
 <a id="a15_qs_02_scope"></a>
 
 ## A15-QS-02 scope
+
+Part of **[A15-QS-02](../logic-index.md#a15-qs-02)** — A qualification stage is executed only under a protocol approved on or before its start *(mandatory)*
 
 Step 2 of A15-QS-02: S empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -151,9 +208,18 @@ Step 2 of A15-QS-02: S empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: S empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_03_per_deviation"></a>
 
 ## A15-QS-03 per deviation
+
+Part of **[A15-QS-03](../logic-index.md#a15-qs-03)** — Deviations raised in a qualification stage are resolved when its report is approved (critical ones closed) *(mandatory)*
 
 Steps 2-4 of A15-QS-03 (D4). stage_report_approved_date is the report approval of the deviation's stage (looked up by the glue; null when there is no stage). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -173,9 +239,24 @@ Steps 2-4 of A15-QS-03 (D4). stage_report_approved_date is the report approval o
 | 6 | any | any | any | any | any | any | `yes` | `yes` | `no` | Step 4: major or minor, justified in the report (D4) |
 | 7 | any | any | any | any | any | any | any | `yes` | `yes` | Step 4: major or minor, neither closed in time nor justified |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `deviation_object_type`: item | process | cleaning_procedure *(register: `annex15:export_model.deviations.object_type`)*
+- `deviation_has_stage`: worked out by the Python glue from the register fields; see the explanation above.
+- `stage_report_approved_date`: ISO date (event), or null; (order execution_end_date <= report_approved_date); not null only if execution_end_date is not null *(register: `annex15:export_model.items.stages.report_approved_date`)*
+- `deviation_status`: open | closed *(register: `annex15:export_model.deviations.status`)*
+- `deviation_closed_date`: ISO date (event), or null; not null exactly when status == closed *(register: `annex15:export_model.deviations.closed_date`)*
+- `deviation_classification`: critical | major | minor (company classification) *(register: `annex15:export_model.deviations.classification`)*
+- `deviation_justified_in_report`: boolean: the qualification report documents and justifies this deviation as not affecting the conclusion (A15 2.8, 2.10) *(register: `annex15:export_model.deviations.justified_in_report`)*
+
+</details>
+
 <a id="a15_qs_03_scope"></a>
 
 ## A15-QS-03 scope
+
+Part of **[A15-QS-03](../logic-index.md#a15-qs-03)** — Deviations raised in a qualification stage are resolved when its report is approved (critical ones closed) *(mandatory)*
 
 Step 2 of A15-QS-03: D empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -190,9 +271,18 @@ Step 2 of A15-QS-03: D empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: D empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_04_per_item"></a>
 
 ## A15-QS-04 per item
+
+Part of **[A15-QS-04](../logic-index.md#a15-qs-04)** — An item is qualified to its final level (initial cycle) before GMP use, or before first commercial release when PQ is done with process validation *(mandatory)*
 
 Steps 2-4 of A15-QS-04 (D2, D20, D21, D30). The glue evaluates qualified_on with the tables 'Qualified on' of a15_derived.dmn at gmp_use_since with pv_level, and at the first commercial release with final_level (null when there is no first commercial release). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -209,9 +299,22 @@ Steps 2-4 of A15-QS-04 (D2, D20, D21, D30). The glue evaluates qualified_on with
 | 3 | any | any | `yes` | `not(null)` | `no` | `yes` | `yes` | Step 4: PQ with process validation, not qualified to final_level at the first commercial release |
 | 4 | any | any | any | any | any | `yes` | `no` | Qualified |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `item_in_gmp_use`: worked out by the Python glue from the register fields; see the explanation above.
+- `item_qualified_at_gmp_use`: worked out by the Python glue from the register fields; see the explanation above.
+- `item_pq_with_process_validation_applies`: worked out by the Python glue from the register fields; see the explanation above.
+- `item_first_commercial_release`: worked out by the Python glue from the register fields; see the explanation above.
+- `item_qualified_at_first_commercial_release`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_04_scope"></a>
 
 ## A15-QS-04 scope
+
+Part of **[A15-QS-04](../logic-index.md#a15-qs-04)** — An item is qualified to its final level (initial cycle) before GMP use, or before first commercial release when PQ is done with process validation *(mandatory)*
 
 Step 2 of A15-QS-04: U empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -226,9 +329,18 @@ Step 2 of A15-QS-04: U empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: U empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_05_per_item"></a>
 
 ## A15-QS-05 per item
+
+Part of **[A15-QS-05](../logic-index.md#a15-qs-05)** — No item in GMP use has an open critical deviation *(recommendation)*
 
 Step 2 of A15-QS-05: U = items in GMP use. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -243,9 +355,18 @@ Step 2 of A15-QS-05: U = items in GMP use. The glue calls this table once per el
 | 1 | `yes` | `yes` | In GMP use: in U |
 | 2 | any | `no` | Not in GMP use |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `item_in_gmp_use`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_05_scope"></a>
 
 ## A15-QS-05 scope
+
+Part of **[A15-QS-05](../logic-index.md#a15-qs-05)** — No item in GMP use has an open critical deviation *(recommendation)*
 
 Step 2 of A15-QS-05: U empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -260,9 +381,18 @@ Step 2 of A15-QS-05: U empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: U empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_05_per_deviation"></a>
 
 ## A15-QS-05 per deviation
+
+Part of **[A15-QS-05](../logic-index.md#a15-qs-05)** — No item in GMP use has an open critical deviation *(recommendation)*
 
 Step 3 of A15-QS-05 (D3). object_in_gmp_use = in_gmp_use of the referenced item (null when the deviation is not on an item). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -277,9 +407,21 @@ Step 3 of A15-QS-05 (D3). object_in_gmp_use = in_gmp_use of the referenced item 
 | 1 | `item` | `yes` | `critical` | `open` | `yes` | Open critical deviation on an item in GMP use |
 | 2 | any | any | any | any | `no` | No finding |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `deviation_object_type`: item | process | cleaning_procedure *(register: `annex15:export_model.deviations.object_type`)*
+- `object_in_gmp_use`: worked out by the Python glue from the register fields; see the explanation above.
+- `deviation_classification`: critical | major | minor (company classification) *(register: `annex15:export_model.deviations.classification`)*
+- `deviation_status`: open | closed *(register: `annex15:export_model.deviations.status`)*
+
+</details>
+
 <a id="a15_qs_06_stage_in_scope"></a>
 
 ## A15-QS-06 stage in scope
+
+Part of **[A15-QS-06](../logic-index.md#a15-qs-06)** — Instruments used in a qualification stage were in calibration during its execution *(recommendation)*
 
 Step 2 of A15-QS-06: stages with start and end dates. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -295,9 +437,19 @@ Step 2 of A15-QS-06: stages with start and end dates. The glue calls this table 
 | 2 | any | **empty** | `no` | Still in execution: not evaluated |
 | 3 | any | any | `yes` | Executed: every instrument id gives a pair in X |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `stage_execution_start_date`: ISO date (event), or null = not started *(register: `annex15:export_model.items.stages.execution_start_date`)*
+- `stage_execution_end_date`: ISO date (event), or null = not finished; (order execution_start_date <= execution_end_date); not null only if execution_start_date is not null *(register: `annex15:export_model.items.stages.execution_end_date`)*
+
+</details>
+
 <a id="a15_qs_06_scope"></a>
 
 ## A15-QS-06 scope
+
+Part of **[A15-QS-06](../logic-index.md#a15-qs-06)** — Instruments used in a qualification stage were in calibration during its execution *(recommendation)*
 
 Step 2 of A15-QS-06: X empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -312,9 +464,18 @@ Step 2 of A15-QS-06: X empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: X empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_qs_06_calibration_covers"></a>
 
 ## A15-QS-06 calibration covers
+
+Part of **[A15-QS-06](../logic-index.md#a15-qs-06)** — Instruments used in a qualification stage were in calibration during its execution *(recommendation)*
 
 Step 3 of A15-QS-06, per calibration of the instrument (D10). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -329,9 +490,22 @@ Step 3 of A15-QS-06, per calibration of the instrument (D10). The glue calls thi
 | 1 | `pass` | `≤ stage_execution_start_date` | `≥ stage_execution_end_date` | any | any | `yes` | As-left pass, calibrated on or before the start, valid until on or after the end |
 | 2 | any | any | any | any | any | `no` | Does not cover the execution period |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `calibration_as_left_result`: pass | fail: condition after adjustment, valid until valid_until *(register: `annex15:export_model.instruments.calibrations.as_left_result`)*
+- `calibration_calibrated_on`: ISO date (event) *(register: `annex15:export_model.instruments.calibrations.calibrated_on`)*
+- `calibration_valid_until`: ISO date (may be after evaluation_date); (order calibrated_on <= valid_until) *(register: `annex15:export_model.instruments.calibrations.valid_until`)*
+- `stage_execution_start_date`: ISO date (event), or null = not started *(register: `annex15:export_model.items.stages.execution_start_date`)*
+- `stage_execution_end_date`: ISO date (event), or null = not finished; (order execution_start_date <= execution_end_date); not null only if execution_start_date is not null *(register: `annex15:export_model.items.stages.execution_end_date`)*
+
+</details>
+
 <a id="a15_qs_06_calibration_after_end"></a>
 
 ## A15-QS-06 calibration after end
+
+Part of **[A15-QS-06](../logic-index.md#a15-qs-06)** — Instruments used in a qualification stage were in calibration during its execution *(recommendation)*
 
 Step 4 of A15-QS-06: candidates for T (calibrated_on > end); the glue takes the earliest. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -346,9 +520,19 @@ Step 4 of A15-QS-06: candidates for T (calibrated_on > end); the glue takes the 
 | 1 | `> stage_execution_end_date` | any | `yes` | Calibrated after the end of execution |
 | 2 | any | any | `no` | Not after the end |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `calibration_calibrated_on`: ISO date (event) *(register: `annex15:export_model.instruments.calibrations.calibrated_on`)*
+- `stage_execution_end_date`: ISO date (event), or null = not finished; (order execution_start_date <= execution_end_date); not null only if execution_start_date is not null *(register: `annex15:export_model.items.stages.execution_end_date`)*
+
+</details>
+
 <a id="a15_qs_06_calibration_in_doubt"></a>
 
 ## A15-QS-06 calibration in doubt
+
+Part of **[A15-QS-06](../logic-index.md#a15-qs-06)** — Instruments used in a qualification stage were in calibration during its execution *(recommendation)*
 
 Step 4 of A15-QS-06: W = calibrations with calibrated_on > start and (T == null or calibrated_on <= T); a pair is put in doubt by an as-found fail without impact assessment in W (D10). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -365,9 +549,22 @@ Step 4 of A15-QS-06: W = calibrations with calibrated_on > start and (T == null 
 | 3 | any | any | any | `fail` | `no` | `yes` | In W: as-found fail without impact assessment |
 | 4 | any | any | any | any | any | `no` | In W, no doubt |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `calibration_calibrated_on`: ISO date (event) *(register: `annex15:export_model.instruments.calibrations.calibrated_on`)*
+- `stage_execution_start_date`: ISO date (event), or null = not started *(register: `annex15:export_model.items.stages.execution_start_date`)*
+- `first_calibration_after_end`: worked out by the Python glue from the register fields; see the explanation above.
+- `calibration_as_found_result`: pass | fail: condition found before any adjustment *(register: `annex15:export_model.instruments.calibrations.as_found_result`)*
+- `calibration_impact_assessed`: boolean: for an as-found fail, the impact on use since the previous calibration was assessed and documented *(register: `annex15:export_model.instruments.calibrations.impact_assessed`)*
+
+</details>
+
 <a id="a15_qs_06_per_pair"></a>
 
 ## A15-QS-06 per pair
+
+Part of **[A15-QS-06](../logic-index.md#a15-qs-06)** — Instruments used in a qualification stage were in calibration during its execution *(recommendation)*
 
 Step 5 of A15-QS-06. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -382,3 +579,11 @@ Step 5 of A15-QS-06. The glue calls this table once per element and reports the 
 | 1 | `0` | any | `yes` | Not covered by an as-left pass calibration |
 | 2 | any | `> 0` | `yes` | Put in doubt |
 | 3 | any | any | `no` | Covered, no doubt |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `covering_calibration_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `doubting_calibration_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>

@@ -34,6 +34,8 @@ Implements CS-PW-01, CS-PW-02, CS-PW-03, CS-PW-04, CS-PW-05, CS-PW-06, CS-PW-07,
 
 ## CS-PW-01 per account
 
+Part of **[CS-PW-01](../logic-index.md#cs-pw-01)** — No two accounts have the same user id *(mandatory)*
+
 Steps 2-3 of CS-PW-01. The glue groups all accounts (active and disabled, IC-08) by user_id_key (ASCII A-Z -> a-z only, IC-09) and passes the size of the account's group.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_pw_passwords.dmn#L4).
@@ -43,9 +45,18 @@ Steps 2-3 of CS-PW-01. The glue groups all accounts (active and disabled, IC-08)
 | 1 | `> 1` | `yes` | Collision: more than one account with the same user_id_key -> finding |
 | 2 | any | `no` | Unique user id |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `user_id_key_account_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs_pw_02_pre"></a>
 
 ## CS-PW-02 pre-checks and base
+
+Part of **[CS-PW-02](../logic-index.md#cs-pw-02)** — Passwords expire after at most max_password_age_days, or never expire with a current periodic credential check *(mandatory)*
 
 Steps 1-5 of CS-PW-02 (D6a, D8).
 
@@ -61,9 +72,21 @@ Steps 1-5 of CS-PW-02 (D6a, D8).
 | 6 | **empty** | any | any | any | `findings` | `yes` | `system_operational_since` | Step 5: never checked -> base = operational_since |
 | 7 | any | any | any | any | `findings` | `yes` | `credential_review_last_date` | Step 5: base = credential_review.last_date |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `credential_review_last_date`: ISO date of the last documented periodic check of all issued identification codes and passwords, or null = never *(register: `annex11_part11:config_model.credential_review.last_date`)*
+- `parameter_status`: worked out by the Python glue from the register fields; see the explanation above.
+- `security_password_max_age_days`: integer >= 1, or null = passwords never expire *(register: `annex11_part11:config_model.security.password_max_age_days`)*
+- `system_operational_since`: ISO date: start of GMP use *(register: `annex11_part11:config_model.system.operational_since`)*
+
+</details>
+
 <a id="cs_pw_02_status"></a>
 
 ## CS-PW-02 status
+
+Part of **[CS-PW-02](../logic-index.md#cs-pw-02)** — Passwords expire after at most max_password_age_days, or never expire with a current periodic credential check *(mandatory)*
 
 Steps 5-7 of CS-PW-02. The glue computes computed_due_date = base_date + credential_review_interval_days calendar days (due_date_in_range false if after 9999-12-31). No due_date output (see the register).
 
@@ -76,9 +99,20 @@ Steps 5-7 of CS-PW-02. The glue computes computed_due_date = base_date + credent
 | 3 | any | any | `≤ computed_due_date` | `findings` | `[]` | Step 6: periodic credential check current -> compliant |
 | 4 | any | any | any | `findings` | `[credential_review.last_date, security.password_max_age_days]` | Step 7: otherwise non_compliant |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `periodic_check_needed`: the result of the table [CS-PW-02 pre-checks and base](#cs_pw_02_pre) on this page.
+- `due_date_in_range`: worked out by the Python glue from the register fields; see the explanation above.
+- `evaluation_date`: ISO date *(register: `CS-PW-02.inputs.evaluation_date`)*
+
+</details>
+
 <a id="cs-pw-03"></a>
 
 ## CS-PW-03 password_length
+
+Part of **[CS-PW-03](../logic-index.md#cs-pw-03)** — Passwords have at least min_password_length characters *(mandatory)*
 
 Rule of CS-PW-03 (Passwords have at least min_password_length characters).
 
@@ -89,9 +123,18 @@ Rule of CS-PW-03 (Passwords have at least min_password_length characters).
 | 1 | `≥ min_password_length` | `findings` | `[]` | Step 2: compliant condition holds, no finding |
 | 2 | any | `findings` | `[security.password_min_length]` | Otherwise finding security.password_min_length |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_password_min_length`: integer >= 0 *(register: `annex11_part11:config_model.security.password_min_length`)*
+
+</details>
+
 <a id="cs-pw-04"></a>
 
 ## CS-PW-04 password_complexity
+
+Part of **[CS-PW-04](../logic-index.md#cs-pw-04)** — Passwords require at least min_password_character_classes character classes *(mandatory)*
 
 Rule of CS-PW-04 (Passwords require at least min_password_character_classes character classes).
 
@@ -102,9 +145,18 @@ Rule of CS-PW-04 (Passwords require at least min_password_character_classes char
 | 1 | `≥ min_password_character_classes` | `findings` | `[]` | Step 2: compliant condition holds, no finding |
 | 2 | any | `findings` | `[security.password_character_classes_required]` | Otherwise finding security.password_character_classes_required |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_password_character_classes_required`: integer 0..4 (classes: upper case, lower case, digit, symbol) *(register: `annex11_part11:config_model.security.password_character_classes_required`)*
+
+</details>
+
 <a id="cs_pw_05"></a>
 
 ## CS-PW-05 account_lockout
+
+Part of **[CS-PW-05](../logic-index.md#cs-pw-05)** — Accounts lock after at most max_failed_login_attempts consecutive failed log-ins *(mandatory)*
 
 Steps 2-3 of CS-PW-05 (D6b: no lockout is non_compliant).
 
@@ -116,9 +168,18 @@ Steps 2-3 of CS-PW-05 (D6b: no lockout is non_compliant).
 | 2 | `> max_failed_login_attempts` | `findings` | `[security.lockout_threshold]` | Step 2: threshold above the maximum -> finding |
 | 3 | any | `findings` | `[]` | Step 3: compliant |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_lockout_threshold`: integer >= 1 (account locked after this many consecutive failed log-ins), or null = no lockout *(register: `annex11_part11:config_model.security.lockout_threshold`)*
+
+</details>
+
 <a id="cs-pw-06"></a>
 
 ## CS-PW-06 failed_login_recording
+
+Part of **[CS-PW-06](../logic-index.md#cs-pw-06)** — Failed log-in attempts are recorded *(mandatory)*
 
 Rule of CS-PW-06 (Failed log-in attempts are recorded).
 
@@ -129,9 +190,18 @@ Rule of CS-PW-06 (Failed log-in attempts are recorded).
 | 1 | `yes` | `findings` | `[]` | Rule: compliant condition holds, no finding |
 | 2 | any | `findings` | `[security.failed_logins_logged]` | Otherwise finding security.failed_logins_logged |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_failed_logins_logged`: boolean *(register: `annex11_part11:config_model.security.failed_logins_logged`)*
+
+</details>
+
 <a id="cs-pw-07"></a>
 
 ## CS-PW-07 lockout_alert
+
+Part of **[CS-PW-07](../logic-index.md#cs-pw-07)** — Attempted unauthorised use is reported automatically to the security function *(mandatory)*
 
 Rule of CS-PW-07 (Attempted unauthorised use is reported automatically to the security function).
 
@@ -142,9 +212,18 @@ Rule of CS-PW-07 (Attempted unauthorised use is reported automatically to the se
 | 1 | `yes` | `findings` | `[]` | Rule: compliant condition holds, no finding |
 | 2 | any | `findings` | `[security.alert_on_lockout]` | Otherwise finding security.alert_on_lockout |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_alert_on_lockout`: boolean: the system automatically notifies the security function when an account is locked *(register: `annex11_part11:config_model.security.alert_on_lockout`)*
+
+</details>
+
 <a id="cs-pw-10_pre"></a>
 
 ## CS-PW-10 pre-checks and base
+
+Part of **[CS-PW-10](../logic-index.md#cs-pw-10)** — Issued identification codes and passwords are periodically checked at least every credential_review_interval_days *(mandatory)*
 
 Steps 2-5 of CS-PW-10: not yet in GMP use, date after the evaluation date, E3 for credential_review_interval_days, base of the interval (IC-06).
 
@@ -159,9 +238,20 @@ Steps 2-5 of CS-PW-10: not yet in GMP use, date after the evaluation date, E3 fo
 | 5 | any | **empty** | any | `findings` | `system_operational_since` | Step 5: never done -> base = operational_since (IC-06) |
 | 6 | any | any | any | `findings` | `credential_review_last_date` | Step 5: base = credential_review.last_date |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_operational_since`: ISO date: start of GMP use *(register: `annex11_part11:config_model.system.operational_since`)*
+- `credential_review_last_date`: ISO date of the last documented periodic check of all issued identification codes and passwords, or null = never *(register: `annex11_part11:config_model.credential_review.last_date`)*
+- `parameter_status`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-pw-10_status"></a>
 
 ## CS-PW-10 status
+
+Part of **[CS-PW-10](../logic-index.md#cs-pw-10)** — Issued identification codes and passwords are periodically checked at least every credential_review_interval_days *(mandatory)*
 
 Steps 6-8 of CS-PW-10. The glue computes computed_due_date = base_date + credential_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.
 
@@ -172,3 +262,11 @@ Steps 6-8 of CS-PW-10. The glue computes computed_due_date = base_date + credent
 | 1 | `no` | any | `invalid_input` | **empty** | `[]` | Step 6: due date after 9999-12-31 -> invalid_input |
 | 2 | any | `≤ computed_due_date` | `findings` | `computed_due_date` | `[]` | Step 7: evaluation_date <= due_date -> compliant |
 | 3 | any | any | `findings` | `computed_due_date` | `[credential_review.last_date]` | Step 7: otherwise non_compliant, finding credential_review.last_date |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `due_date_in_range`: worked out by the Python glue from the register fields; see the explanation above.
+- `evaluation_date`: ISO date *(register: `CS-PW-10.inputs.evaluation_date`)*
+
+</details>

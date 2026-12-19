@@ -52,9 +52,20 @@ Table 5 of EU GMP Annex 1 (paragraph 9.15). Values taken from source/tables.yaml
 | 15 | `D` | `in_operation` | `0.5` | **empty** | `not_predetermined_a` | Table 5 (9.15): empty cell, 'not predetermined (a)' |
 | 16 | `D` | `in_operation` | `5.0` | **empty** | `not_predetermined_a` | Table 5 (9.15): empty cell, 'not predetermined (a)' |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `grade`: the result of the table [Series parameters (A1-EM-04)](#series_parameters) on this page.
+- `state`: the result of the table [Series parameters (A1-EM-04)](#series_parameters) on this page.
+- `size`: the result of the table [Series parameters (A1-EM-04)](#series_parameters) on this page.
+
+</details>
+
 <a id="effective_action_limit"></a>
 
 ## Effective action limit particles (A1-EM-01)
+
+Part of **[A1-EM-01](../logic-index.md#a1-em-01)** — Monitoring of total particles: action limit according to Table 5 and alert level *(mandatory)*
 
 Step 3 of A1-EM-01. A company action limit may be stricter (9.9), not looser. step = 'continue' if there is an effective action limit; otherwise the outcome to stop with.
 
@@ -68,9 +79,19 @@ Step 3 of A1-EM-01. A company action limit may be stricter (9.9), not looser. st
 | 4 | `not_predetermined_a` | **empty** | **empty** | `limit_not_set` | Grade D in operation without company limit: stop |
 | 5 | `not_predetermined_a` | any | `stricter_action_limit` | `continue` | Grade D in operation: L = company limit |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `cell_status`: the result of the table [Table 5 - monitoring limit](#table_5) on this page.
+- `stricter_action_limit`: optional, integer >= 0; company-specific action limit (9.9: stricter is allowed) *(register: `A1-EM-01.inputs.stricter_action_limit`)*
+
+</details>
+
 <a id="monitoring_particles"></a>
 
 ## Monitoring of total particles (A1-EM-01)
+
+Part of **[A1-EM-01](../logic-index.md#a1-em-01)** — Monitoring of total particles: action limit according to Table 5 and alert level *(mandatory)*
 
 Steps 4-7 of A1-EM-01.
 
@@ -85,9 +106,20 @@ Steps 4-7 of A1-EM-01.
 | 5 | `continue` | `not(null)` | `> alert_level` | `alert_excursion` | Step 6: above the alert level |
 | 6 | `continue` | any | any | `within_limits` | Step 7 |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `step`: the result of the table [Effective action limit particles (A1-EM-01)](#effective_action_limit) on this page.
+- `alert_level`: optional, integer >= 0; company-specific (9.9, 9.10) *(register: `A1-EM-01.inputs.alert_level`)*
+- `concentration`: integer >= 0, particles per m3 *(register: `A1-EM-01.inputs.concentration`)*
+
+</details>
+
 <a id="series_parameters"></a>
 
 ## Series parameters (A1-EM-04)
+
+Part of **[A1-EM-04](../logic-index.md#a1-em-04)** — Series of low >= 5 um counts in grade A *(mandatory)*
 
 A1-EM-04 uses the action limit from Table 5 for grade A, in operation, >= 5 um.
 
@@ -97,9 +129,17 @@ A1-EM-04 uses the action limit from Table 5 for grade A, in operation, >= 5 um.
 |---|---|---|---|---|
 | 1 | `A` | `in_operation` | `5.0` | Table 5, grade A, in operation, 5 um |
 
+<details>
+<summary>What the inputs mean</summary>
+
+
+</details>
+
 <a id="grade_a_series"></a>
 
 ## Series of low counts grade A (A1-EM-04)
+
+Part of **[A1-EM-04](../logic-index.md#a1-em-04)** — Series of low >= 5 um counts in grade A *(mandatory)*
 
 Steps 2-5 of A1-EM-04. The glue code computes max_count (highest count) and longest_run_above_zero (longest run of consecutive counts > 0). 'Regular but not consecutive' remains a judgement by QA (open norm).
 
@@ -111,3 +151,12 @@ Steps 2-5 of A1-EM-04. The glue code computes max_count (highest count) and long
 | 2 | any | **empty** | any | `parameter_missing` | Step 3: no consecutive_threshold |
 | 3 | any | any | `≥ consecutive_threshold` | `investigate` | Step 4: at least threshold consecutive counts > 0 |
 | 4 | any | any | any | `no_signal` | Step 5 |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `max_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `consecutive_threshold`: integer >= 2; company parameter that makes 'consecutive or regular low-level counts' concrete *(register: `A1-EM-04.inputs.consecutive_threshold`)*
+- `longest_run_above_zero`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>

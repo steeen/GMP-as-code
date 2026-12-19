@@ -37,6 +37,8 @@ Implements A15-CL-01, A15-CL-02, A15-CL-03, A15-CL-04, A15-CL-05, A15-CL-06 of r
 
 ## A15-CL-01 per event
 
+Part of **[A15-CL-01](../logic-index.md#a15-cl-01)** — Routine cleaning uses a procedure validated for the previous product and the item, or is verified analytically *(mandatory)*
+
 Steps 2-4 of A15-CL-01 (D18, D25). event_previous_product_validated / event_item_validated: the glue looks up whether previous_product is in validated_products and item_id in validated_item_ids. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
 *Gate decisions:* D18 (chosen: A excluded from the routine cleaning checks (validation_run == true)), D25 (chosen: A an event is acceptable when the procedure is validated for the product and the item, or the cleaning was verified analytically)
@@ -52,9 +54,22 @@ Steps 2-4 of A15-CL-01 (D18, D25). event_previous_product_validated / event_item
 | 3 | any | any | any | any | `yes` | `yes` | `no` | Not covered, but verified analytically (A15 10.3, D25) |
 | 4 | any | any | any | any | any | `yes` | `yes` | Step 4: neither covered by validation nor verified |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `event_validation_run`: boolean: the event is a run of the cleaning validation itself *(register: `annex15:export_model.cleaning_events.validation_run`)*
+- `procedure_validation_report_approved_date`: ISO date (event), or null *(register: `annex15:export_model.cleaning_procedures.validation_report_approved_date`)*
+- `event_previous_product_validated`: worked out by the Python glue from the register fields; see the explanation above.
+- `event_item_validated`: worked out by the Python glue from the register fields; see the explanation above.
+- `event_cleaning_verified`: boolean: the cleaning was verified by analytical testing against the acceptance criteria (A15 10.3, cleaning verification) *(register: `annex15:export_model.cleaning_events.cleaning_verified`)*
+
+</details>
+
 <a id="a15_cl_01_scope"></a>
 
 ## A15-CL-01 scope
+
+Part of **[A15-CL-01](../logic-index.md#a15-cl-01)** — Routine cleaning uses a procedure validated for the previous product and the item, or is verified analytically *(mandatory)*
 
 Step 2 of A15-CL-01: R empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -69,9 +84,18 @@ Step 2 of A15-CL-01: R empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: R empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cl_02_per_event"></a>
 
 ## A15-CL-02 per event
+
+Part of **[A15-CL-02](../logic-index.md#a15-cl-02)** — Dirty hold time of routine cleaning is within the validated maximum *(mandatory)*
 
 Steps 2-3 of A15-CL-02 (D11, D18): routine events only; a maximum not established (null) cannot be met. Integers above 2^53 are passed as their rank among the two compared values (exact order). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -88,9 +112,20 @@ Steps 2-3 of A15-CL-02 (D11, D18): routine events only; a maximum not establishe
 | 3 | any | any | `> procedure_validated_max_dirty_hold_minutes` | `yes` | `yes` | Above the validated maximum |
 | 4 | any | any | any | `yes` | `no` | Within the validated maximum (equality compliant) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `event_validation_run`: boolean: the event is a run of the cleaning validation itself *(register: `annex15:export_model.cleaning_events.validation_run`)*
+- `procedure_validated_max_dirty_hold_minutes`: integer >= 0, or null = not established: validated dirty hold time (A15 10.8) *(register: `annex15:export_model.cleaning_procedures.validated_max_dirty_hold_minutes`)*
+- `event_dirty_hold_minutes`: integer >= 0: end of manufacture to start of cleaning *(register: `annex15:export_model.cleaning_events.dirty_hold_minutes`)*
+
+</details>
+
 <a id="a15_cl_02_scope"></a>
 
 ## A15-CL-02 scope
+
+Part of **[A15-CL-02](../logic-index.md#a15-cl-02)** — Dirty hold time of routine cleaning is within the validated maximum *(mandatory)*
 
 Step 2 of A15-CL-02: R empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -105,9 +140,18 @@ Step 2 of A15-CL-02: R empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: R empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cl_03_per_event"></a>
 
 ## A15-CL-03 per event
+
+Part of **[A15-CL-03](../logic-index.md#a15-cl-03)** — Equipment is not used after its validated clean hold time *(mandatory)*
 
 Steps 2-3 of A15-CL-03 (D11, D18): routine events only; a maximum not established (null) cannot be met. Integers above 2^53 are passed as their rank among the two compared values (exact order). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -125,9 +169,21 @@ Steps 2-3 of A15-CL-03 (D11, D18): routine events only; a maximum not establishe
 | 4 | any | any | any | `> procedure_validated_max_clean_hold_minutes` | `yes` | `yes` | Above the validated maximum |
 | 5 | any | any | any | any | `yes` | `no` | Within the validated maximum (equality compliant) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `event_validation_run`: boolean: the event is a run of the cleaning validation itself *(register: `annex15:export_model.cleaning_events.validation_run`)*
+- `event_clean_hold_ended_by`: use | reclean, or null; not null exactly when clean_hold_minutes is not null *(register: `annex15:export_model.cleaning_events.clean_hold_ended_by`)*
+- `procedure_validated_max_clean_hold_minutes`: integer >= 0, or null = not established: validated clean hold time (A15 10.8) *(register: `annex15:export_model.cleaning_procedures.validated_max_clean_hold_minutes`)*
+- `event_clean_hold_minutes`: integer >= 0: end of cleaning to the end of the clean hold, or null = hold not yet ended *(register: `annex15:export_model.cleaning_events.clean_hold_minutes`)*
+
+</details>
+
 <a id="a15_cl_03_scope"></a>
 
 ## A15-CL-03 scope
+
+Part of **[A15-CL-03](../logic-index.md#a15-cl-03)** — Equipment is not used after its validated clean hold time *(mandatory)*
 
 Step 2 of A15-CL-03: R empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -142,9 +198,18 @@ Step 2 of A15-CL-03: R empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: R empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cl_04_per_event"></a>
 
 ## A15-CL-04 per event
+
+Part of **[A15-CL-04](../logic-index.md#a15-cl-04)** — Campaign length before cleaning is within the validated maximum *(mandatory)*
 
 Steps 2-3 of A15-CL-04 (D11, D18): routine events only; a maximum not established (null) cannot be met. Integers above 2^53 are passed as their rank among the two compared values (exact order). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -161,9 +226,20 @@ Steps 2-3 of A15-CL-04 (D11, D18): routine events only; a maximum not establishe
 | 3 | any | any | `> procedure_validated_max_campaign_batches` | `yes` | `yes` | Above the validated maximum |
 | 4 | any | any | any | `yes` | `no` | Within the validated maximum (equality compliant) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `event_validation_run`: boolean: the event is a run of the cleaning validation itself *(register: `annex15:export_model.cleaning_events.validation_run`)*
+- `procedure_validated_max_campaign_batches`: integer >= 1, or null = not established: validated maximum campaign length (A15 10.9) *(register: `annex15:export_model.cleaning_procedures.validated_max_campaign_batches`)*
+- `event_campaign_batches`: integer >= 1: batches made in the campaign that ended with this cleaning *(register: `annex15:export_model.cleaning_events.campaign_batches`)*
+
+</details>
+
 <a id="a15_cl_04_scope"></a>
 
 ## A15-CL-04 scope
+
+Part of **[A15-CL-04](../logic-index.md#a15-cl-04)** — Campaign length before cleaning is within the validated maximum *(mandatory)*
 
 Step 2 of A15-CL-04: R empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -178,9 +254,18 @@ Step 2 of A15-CL-04: R empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: R empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cl_05_per_procedure"></a>
 
 ## A15-CL-05 per procedure
+
+Part of **[A15-CL-05](../logic-index.md#a15-cl-05)** — A validated cleaning procedure passed at least min_cleaning_validation_runs validation runs *(mandatory)*
 
 Step 2 of A15-CL-05: V = procedures with an approved validation report. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -195,9 +280,18 @@ Step 2 of A15-CL-05: V = procedures with an approved validation report. The glue
 | 1 | **empty** | `no` | Not validated |
 | 2 | any | `yes` | Validated: in V |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `procedure_validation_report_approved_date`: ISO date (event), or null *(register: `annex15:export_model.cleaning_procedures.validation_report_approved_date`)*
+
+</details>
+
 <a id="a15_cl_05_scope"></a>
 
 ## A15-CL-05 scope
+
+Part of **[A15-CL-05](../logic-index.md#a15-cl-05)** — A validated cleaning procedure passed at least min_cleaning_validation_runs validation runs *(mandatory)*
 
 Step 2 of A15-CL-05: V empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -212,9 +306,18 @@ Step 2 of A15-CL-05: V empty -> not_applicable. element_count is the number of e
 | 1 | `0` | `not_applicable` | Step 2: V empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cl_05_runs"></a>
 
 ## A15-CL-05 runs
+
+Part of **[A15-CL-05](../logic-index.md#a15-cl-05)** — A validated cleaning procedure passed at least min_cleaning_validation_runs validation runs *(mandatory)*
 
 Step 4 of A15-CL-05 (after E3). The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -229,9 +332,19 @@ Step 4 of A15-CL-05 (after E3). The glue calls this table once per element and r
 | 1 | `< min_cleaning_validation_runs` | any | `yes` | Fewer passed runs than the company minimum |
 | 2 | any | any | `no` | At least the company minimum |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `procedure_validation_runs_passed`: integer >= 0: runs of the cleaning validation that met the acceptance criteria (A15 10.13) *(register: `annex15:export_model.cleaning_procedures.validation_runs_passed`)*
+- `min_cleaning_validation_runs`: integer 1..100, company parameter, no default *(register: `A15-CL-05.parameters.min_cleaning_validation_runs`)*
+
+</details>
+
 <a id="a15_cl_06_scope"></a>
 
 ## A15-CL-06 scope
+
+Part of **[A15-CL-06](../logic-index.md#a15-cl-06)** — Recovery of the sampling method is at least min_recovery_percent for every residue result *(recommendation)*
 
 Step 2 of A15-CL-06: residue_results empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -246,9 +359,18 @@ Step 2 of A15-CL-06: residue_results empty -> not_applicable. element_count is t
 | 1 | `0` | `not_applicable` | Step 2: residue_results empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cl_06_per_result"></a>
 
 ## A15-CL-06 per result
+
+Part of **[A15-CL-06](../logic-index.md#a15-cl-06)** — Recovery of the sampling method is at least min_recovery_percent for every residue result *(recommendation)*
 
 Step 4 of A15-CL-06. The glue compares the decimal recovery_percent exactly (rational, R1) with min_recovery_percent and passes the result as less / equal / greater. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -262,3 +384,10 @@ Step 4 of A15-CL-06. The glue compares the decimal recovery_percent exactly (rat
 |---|---|---|---|
 | 1 | `less` | `yes` | recovery_percent < min_recovery_percent |
 | 2 | any | `no` | At least the minimum |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `result_recovery_compared_with_minimum`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>

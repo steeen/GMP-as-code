@@ -50,6 +50,13 @@ source/annex15_tables.yaml unit_conversions: exact SI factors used by F1 (mg per
 | 2 | `ug_per_mg` | `1000` | ug_per_mg = 1000 (No regulatory numbers. Unit conversions are exact SI definitions; rounding is a register convention (D14).) |
 | 3 | `percent` | `100` | percent = 100 (No regulatory numbers. Unit conversions are exact SI definitions; rounding is a register convention (D14).) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `conversion_name`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cm_1_rounding"></a>
 
 ## CM-1 rounding
@@ -67,9 +74,18 @@ source/annex15_tables.yaml rounding (conventions.arithmetic R2, R5; D14). Decisi
 | 1 | `reported_limits` | `round_down` | `3` | reported_limits: round_down to 3 significant figures (R2, F2/F4/F5 and reported maco) |
 | 2 | `corrected_results_display` | `round_up` | `3` | corrected_results_display: round_up to 3 significant figures (R5, display only) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `rounding_purpose`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cm_01_scope"></a>
 
 ## A15-CM-01 scope
+
+Part of **[A15-CM-01](../logic-index.md#a15-cm-01)** — Every cleaning limit is documented and, for a PDE basis, not higher than the calculated limit (company method CM-1) *(recommendation)*
 
 Step 2 of A15-CM-01: cleaning_limits empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -84,9 +100,18 @@ Step 2 of A15-CM-01: cleaning_limits empty -> not_applicable. element_count is t
 | 1 | `0` | `not_applicable` | Step 2: cleaning_limits empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cm_01_per_limit"></a>
 
 ## A15-CM-01 per limit
+
+Part of **[A15-CM-01](../logic-index.md#a15-cm-01)** — Every cleaning limit is documented and, for a PDE basis, not higher than the calculated limit (company method CM-1) *(recommendation)*
 
 Steps 3-5 of A15-CM-01 (D17, D26). calculated = the limit is in L (F1, F2 computed and reported). recorded_compared_with_calculated = recorded_limit_ug_per_cm2 compared exactly with the rounded F2. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -104,9 +129,20 @@ Steps 3-5 of A15-CM-01 (D17, D26). calculated = the limit is in L (F1, F2 comput
 | 4 | `inactivation_justified` | `no` | any | `no` | `yes` | Inactivation justified, no recorded limit: finding (D17) |
 | 5 | any | any | any | `no` | `no` | Inactivation justified with a recorded limit |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `previous_hbel_basis`: worked out by the Python glue from the register fields; see the explanation above.
+- `limit_recorded_limit_present`: worked out by the Python glue from the register fields; see the explanation above.
+- `recorded_compared_with_calculated`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cm_02_sampled_area"></a>
 
 ## A15-CM-02 sampled area
+
+Part of **[A15-CM-02](../logic-index.md#a15-cm-02)** — Each residue result, corrected for recovery, is within its sample limit (company method CM-1) *(recommendation)*
 
 Step 1 of A15-CM-02: a result with sampled_area_cm2 > shared_surface_area_cm2 of its limit -> invalid_input. The glue compares the decimals exactly.
 
@@ -121,9 +157,18 @@ Step 1 of A15-CM-02: a result with sampled_area_cm2 > shared_surface_area_cm2 of
 | 1 | `greater` | `invalid_input` | Step 1: sampled area larger than the shared surface |
 | 2 | any | `findings` | Continue |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `sampled_area_compared_with_shared_area`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cm_02_scope"></a>
 
 ## A15-CM-02 scope
+
+Part of **[A15-CM-02](../logic-index.md#a15-cm-02)** — Each residue result, corrected for recovery, is within its sample limit (company method CM-1) *(recommendation)*
 
 Step 3 of A15-CM-02: residue_results empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -138,9 +183,18 @@ Step 3 of A15-CM-02: residue_results empty -> not_applicable. element_count is t
 | 1 | `0` | `not_applicable` | Step 3: residue_results empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cm_02_applied_limit_f3"></a>
 
 ## A15-CM-02 applied limit (F3)
+
+Part of **[A15-CM-02](../logic-index.md#a15-cm-02)** — Each residue result, corrected for recovery, is within its sample limit (company method CM-1) *(recommendation)*
 
 Step 4 of A15-CM-02: F3 = applied_ug_per_cm2 and limit_source: hbel_basis(previous_product) == pde: F2 with source calculated if recorded_limit_ug_per_cm2 == null or F2 <= recorded, otherwise recorded with source recorded; hbel_basis == inactivation_justified: recorded with source recorded, no applied limit if recorded == null The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -158,9 +212,20 @@ Step 4 of A15-CM-02: F3 = applied_ug_per_cm2 and limit_source: hbel_basis(previo
 | 4 | `inactivation_justified` | `yes` | any | `recorded` | `yes` | Inactivation justified: the recorded limit applies (D17) |
 | 5 | any | any | any | **empty** | `no` | Inactivation justified, no recorded limit: no applied limit |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `previous_hbel_basis`: worked out by the Python glue from the register fields; see the explanation above.
+- `limit_recorded_limit_present`: worked out by the Python glue from the register fields; see the explanation above.
+- `calculated_compared_with_recorded`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cm_02_sample_limit_formula"></a>
 
 ## A15-CM-02 sample limit formula
+
+Part of **[A15-CM-02](../logic-index.md#a15-cm-02)** — Each residue result, corrected for recovery, is within its sample limit (company method CM-1) *(recommendation)*
 
 Step 5 of A15-CM-02: F4 = swab_limit_ug = round_down_3sf(applied_ug_per_cm2 * sampled_area_cm2) [µg per swab]; F5 = rinse_limit_ug_per_ml = round_down_3sf(applied_ug_per_cm2 * sampled_area_cm2 / rinse_volume_ml) [µg/mL] The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -175,9 +240,18 @@ Step 5 of A15-CM-02: F4 = swab_limit_ug = round_down_3sf(applied_ug_per_cm2 * sa
 | 1 | `swab` | `F4` | Swab: F4 |
 | 2 | `rinse` | `F5` | Rinse: F5 |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `result_sample_type`: swab | rinse *(register: `annex15:export_model.residue_results.sample_type`)*
+
+</details>
+
 <a id="a15_cm_02_corrected_value_basis"></a>
 
 ## A15-CM-02 corrected value basis
+
+Part of **[A15-CM-02](../logic-index.md#a15-cm-02)** — Each residue result, corrected for recovery, is within its sample limit (company method CM-1) *(recommendation)*
 
 Step 5 of A15-CM-02: F6 = corrected = value * 100 / min(recovery_percent, 100), value = loq if below_loq == true, otherwise measured [same unit as measured; exact, not rounded] The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -192,9 +266,18 @@ Step 5 of A15-CM-02: F6 = corrected = value * 100 / min(recovery_percent, 100), 
 | 1 | `yes` | `loq` | Below LOQ: compared at the LOQ (D28) |
 | 2 | `no` | `measured` | Measured value |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `result_below_loq`: boolean: the result is below the limit of quantitation *(register: `annex15:export_model.residue_results.below_loq`)*
+
+</details>
+
 <a id="a15_cm_02_per_result"></a>
 
 ## A15-CM-02 per result
+
+Part of **[A15-CM-02](../logic-index.md#a15-cm-02)** — Each residue result, corrected for recovery, is within its sample limit (company method CM-1) *(recommendation)*
 
 Steps 4-5 of A15-CM-02.
 
@@ -211,9 +294,21 @@ Steps 4-5 of A15-CM-02.
 | 3 | `yes` | `no` | any | `greater` | `exceeds` | Step 5: corrected result above the sample limit |
 | 4 | any | any | any | any | **empty** | Always matches; its null suffix is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `result_has_applied_limit`: worked out by the Python glue from the register fields; see the explanation above.
+- `result_below_loq`: boolean: the result is below the limit of quantitation *(register: `annex15:export_model.residue_results.below_loq`)*
+- `corrected_loq_compared_with_sample_limit`: worked out by the Python glue from the register fields; see the explanation above.
+- `corrected_compared_with_sample_limit`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cm_03_per_pair"></a>
 
 ## A15-CM-03 per pair
+
+Part of **[A15-CM-03](../logic-index.md#a15-cm-03)** — A cleaning limit exists for every ordered pair of distinct products on a shared equipment train *(recommendation)*
 
 Steps 2-3 of A15-CM-03 (D16): per train and ordered pair of distinct products; the glue looks up whether a cleaning limit with that train_id, previous_product and next_product exists. The glue calls this table once per element and reports the element's finding text (ids joined by '/') when is_finding is true.
 
@@ -228,9 +323,18 @@ Steps 2-3 of A15-CM-03 (D16): per train and ordered pair of distinct products; t
 | 1 | `no` | `yes` | No limit for the ordered pair: finding |
 | 2 | any | `no` | Limit exists |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `limit_exists`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="a15_cm_03_scope"></a>
 
 ## A15-CM-03 scope
+
+Part of **[A15-CM-03](../logic-index.md#a15-cm-03)** — A cleaning limit exists for every ordered pair of distinct products on a shared equipment train *(recommendation)*
 
 Step 2 of A15-CM-03: X empty -> not_applicable. element_count is the number of elements the per-element table put in scope (counted by the glue).
 
@@ -244,3 +348,10 @@ Step 2 of A15-CM-03: X empty -> not_applicable. element_count is the number of e
 |---|---|---|---|
 | 1 | `0` | `not_applicable` | Step 2: X empty -> not_applicable |
 | 2 | any | `findings` | Continue with the rule steps |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `element_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>

@@ -27,6 +27,8 @@ Implements CS-CC-01, CS-PR-01 of register/annex11_part11.yaml v0.2.3 (decisions:
 
 ## CS-CC-01 per change
 
+Part of **[CS-CC-01](../logic-index.md#cs-cc-01)** — Every configuration change in the system's change log refers to a change control *(mandatory)*
+
 Step 2 of CS-CC-01. The glue passes whether change_control_ref is null and its visible length = number of characters other than space, tab, carriage return and line feed.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_cc_pr_change_review.dmn#L4).
@@ -37,9 +39,19 @@ Step 2 of CS-CC-01. The glue passes whether change_control_ref is null and its v
 | 2 | any | `0` | `yes` | Empty or whitespace-only reference -> finding |
 | 3 | any | any | `no` | Reference present |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `change_control_ref_is_null`: worked out by the Python glue from the register fields; see the explanation above.
+- `change_control_ref_visible_length`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-pr-01_pre"></a>
 
 ## CS-PR-01 pre-checks and base
+
+Part of **[CS-PR-01](../logic-index.md#cs-pr-01)** — The system is periodically evaluated at least every periodic_review_interval_days *(mandatory)*
 
 Steps 2-5 of CS-PR-01: not yet in GMP use, date after the evaluation date, E3 for periodic_review_interval_days, base of the interval (IC-06).
 
@@ -54,9 +66,20 @@ Steps 2-5 of CS-PR-01: not yet in GMP use, date after the evaluation date, E3 fo
 | 5 | any | **empty** | any | `findings` | `system_operational_since` | Step 5: never done -> base = operational_since (IC-06) |
 | 6 | any | any | any | `findings` | `periodic_review_last_date` | Step 5: base = periodic_review.last_date |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_operational_since`: ISO date: start of GMP use *(register: `annex11_part11:config_model.system.operational_since`)*
+- `periodic_review_last_date`: ISO date, or null = never *(register: `annex11_part11:config_model.periodic_review.last_date`)*
+- `parameter_status`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-pr-01_status"></a>
 
 ## CS-PR-01 status
+
+Part of **[CS-PR-01](../logic-index.md#cs-pr-01)** — The system is periodically evaluated at least every periodic_review_interval_days *(mandatory)*
 
 Steps 6-8 of CS-PR-01. The glue computes computed_due_date = base_date + periodic_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.
 
@@ -67,3 +90,11 @@ Steps 6-8 of CS-PR-01. The glue computes computed_due_date = base_date + periodi
 | 1 | `no` | any | `invalid_input` | **empty** | `[]` | Step 6: due date after 9999-12-31 -> invalid_input |
 | 2 | any | `≤ computed_due_date` | `findings` | `computed_due_date` | `[]` | Step 7: evaluation_date <= due_date -> compliant |
 | 3 | any | any | `findings` | `computed_due_date` | `[periodic_review.last_date]` | Step 7: otherwise non_compliant, finding periodic_review.last_date |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `due_date_in_range`: worked out by the Python glue from the register fields; see the explanation above.
+- `evaluation_date`: ISO date *(register: `CS-PR-01.inputs.evaluation_date`)*
+
+</details>

@@ -45,9 +45,19 @@ Table 2 of EU GMP Annex 1 (paragraph 4.31). Values taken from source/tables.yaml
 | 11 | `D` | `settle_plate` | `100` | `limit` | Table 2 (4.31): 100 cfu (settle_plate_cfu_4h) |
 | 12 | `D` | `contact_plate` | `50` | `limit` | Table 2 (4.31): 50 cfu (contact_plate_cfu_plate) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `grade`: A|B|C|D *(register: `A1-CLS-01.inputs.grade`)*
+- `method`: air|settle_plate|contact_plate *(register: `A1-QUAL-01.inputs.method`)*
+
+</details>
+
 <a id="qualification"></a>
 
 ## Qualification (A1-QUAL-01)
+
+Part of **[A1-QUAL-01](../logic-index.md#a1-qual-01)** — Microbial limits during qualification according to Table 2 *(mandatory)*
 
 Step 2 of A1-QUAL-01: cfu <= limit -> compliant. 'glove_print' is not in Table 2 and is rejected as invalid_input by input validation (step 1).
 
@@ -57,3 +67,10 @@ Step 2 of A1-QUAL-01: cfu <= limit -> compliant. 'glove_print' is not in Table 2
 |---|---|---|---|
 | 1 | `≤ table_limit` | `compliant` | cfu less than or equal to the limit |
 | 2 | any | `non_compliant` | above the limit (for 0 = 'no growth': any growth) |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `cfu`: integer >= 0 *(register: `A1-QUAL-01.inputs.cfu`)*
+
+</details>

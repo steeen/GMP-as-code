@@ -48,6 +48,13 @@ derived.level: iq = 1, oq = 2, pq = 3. Used to find the lowest level of a stage 
 | 2 | `oq` | `2` | derived.level: oq = 2 |
 | 3 | `pq` | `3` | derived.level: pq = 3 |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `level`: iq = 1, oq = 2, pq = 3 *(register: `derived.level`)*
+
+</details>
+
 <a id="qualification_levels_of_an_item"></a>
 
 ## Qualification levels of an item
@@ -65,6 +72,14 @@ derived.final_level (of an item: pq if pq_required == true, otherwise oq) and de
 | 1 | `yes` | `yes` | `pq` | `oq` | `yes` | pq_required and pq_with_process_validation: final pq, pv_level oq |
 | 2 | `yes` | any | `pq` | `pq` | `no` | pq_required: final and pv_level pq |
 | 3 | any | any | `oq` | `oq` | `no` | pq_required == false: OQ is final (D2); pq_with_process_validation not read |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `item_pq_required`: boolean (company determination, A15 3.13: false = OQ is the final qualification level for this item) *(register: `annex15:export_model.items.pq_required`)*
+- `item_pq_with_process_validation`: boolean (company determination, A15 3.13: PQ is performed together with process validation); only read when pq_required == true *(register: `annex15:export_model.items.pq_with_process_validation`)*
+
+</details>
 
 <a id="in_gmp_use"></a>
 
@@ -84,6 +99,13 @@ derived.in_gmp_use: in_gmp_use(item) is true exactly when gmp_use_since != null 
 | 2 | `≤ evaluation_date` | `yes` | gmp_use_since <= evaluation_date: in GMP use |
 | 3 | any | `no` | gmp_use_since after evaluation_date: planned, not in use yet |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `item_gmp_use_since`: ISO date: start of GMP use (may be after evaluation_date: planned), or null = not intended for GMP use yet *(register: `annex15:export_model.items.gmp_use_since`)*
+
+</details>
+
 <a id="implemented"></a>
 
 ## Implemented
@@ -101,6 +123,13 @@ derived.implemented: a change is implemented when implementation_date != null an
 | 1 | **empty** | `no` | implementation_date null: not scheduled |
 | 2 | `≤ evaluation_date` | `yes` | implementation_date <= evaluation_date: implemented |
 | 3 | any | `no` | implementation_date after evaluation_date: planned |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `change_implementation_date`: ISO date (may be after evaluation_date: planned), or null = not scheduled *(register: `annex15:export_model.changes.implementation_date`)*
+
+</details>
 
 <a id="release_date_of_a_stage"></a>
 
@@ -122,6 +151,14 @@ derived.release_date: of a stage: the earlier of report_approved_date and condit
 | 4 | `≤ stage_conditional_release_date` | any | `stage_report_approved_date` | Report approved on or before the conditional release: the earlier is the report |
 | 5 | any | any | `stage_conditional_release_date` | Conditional release earlier than the report |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `stage_report_approved_date`: ISO date (event), or null; (order execution_end_date <= report_approved_date); not null only if execution_end_date is not null *(register: `annex15:export_model.items.stages.report_approved_date`)*
+- `stage_conditional_release_date`: ISO date (event) of an approved conditional release to the next stage (A15 2.10), or null; no order relative to the execution and report dates is checked (open decision D32) *(register: `annex15:export_model.items.stages.conditional_release_date`)*
+
+</details>
+
 <a id="initial_cycle_stage"></a>
 
 ## Initial cycle stage
@@ -140,6 +177,14 @@ derived.active_stage (a stage with superseded == false) and derived.initial_cycl
 | 2 | any | `initial` | `yes` | Active stage of the initial cycle |
 | 3 | any | any | `no` | Requalification or post_change cycle: ignored for qualification (D20) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `stage_superseded`: boolean: true = replaced by a repeat or cancelled; ignored by A15-QS-01 and derived.qualified_on *(register: `annex15:export_model.items.stages.superseded`)*
+- `stage_cycle_type`: initial | requalification | post_change; within an item, at most one cycle_id has cycle_type initial (V16) *(register: `annex15:export_model.items.stages.cycle_type`)*
+
+</details>
+
 <a id="qualified_on_level"></a>
 
 ## Qualified on: level
@@ -157,6 +202,15 @@ derived.qualified_on (a): qualified_on(item, d, L) is true exactly when (a) ever
 | 1 | `> target_level_order` | any | any | `no` | Level above L: not required |
 | 2 | any | any | `0` | `yes` | (a) level <= L not covered by any stage of the initial cycle |
 | 3 | any | any | any | `no` | (a) level covered |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `level_order`: the result of the table [Qualification level order](#qualification_level_order) on this page.
+- `target_level_order`: worked out by the Python glue from the register fields; see the explanation above.
+- `covering_stage_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
 
 <a id="qualified_on_stage"></a>
 
@@ -177,6 +231,16 @@ derived.qualified_on (b): every stage of the initial cycle whose covers contain 
 | 3 | any | any | `≤ check_date` | any | `no` | (b) report approved on or before d |
 | 4 | any | any | any | any | `yes` | (b) report approved after d: not qualified on d |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `stage_lowest_level_order`: worked out by the Python glue from the register fields; see the explanation above.
+- `target_level_order`: worked out by the Python glue from the register fields; see the explanation above.
+- `stage_report_approved_date`: ISO date (event), or null; (order execution_end_date <= report_approved_date); not null only if execution_end_date is not null *(register: `annex15:export_model.items.stages.report_approved_date`)*
+- `check_date`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="qualified_on_result"></a>
 
 ## Qualified on: result
@@ -193,6 +257,14 @@ derived.qualified_on: (a) no level missing and (b) no stage blocking.
 |---|---|---|---|---|
 | 1 | `0` | `0` | `yes` | (a) and (b) hold: qualified_on is true |
 | 2 | any | any | `no` | Otherwise qualified_on is false |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `missing_level_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `blocking_stage_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
 
 <a id="first_commercial_release_batch"></a>
 
@@ -216,3 +288,15 @@ derived.first_commercial_release: of an item: the earliest released_on of the ba
 | 6 | any | any | any | any | any | **empty** | `no` | PPQ batch under an approved concurrent decision, no PV report: excluded (D21, D30) |
 | 7 | `< process_validation_report_approved_date` | any | any | any | any | any | `no` | PPQ batch released under the concurrent decision before the PV report: excluded (D30) |
 | 8 | any | any | any | any | any | any | `yes` | PPQ batch released on or after the PV report approval counts (D30) |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `batch_released_on`: ISO date (event) of release for commercial distribution (QP certification / quality unit release), or null; (order manufactured_on <= released_on) *(register: `annex15:export_model.batches.released_on`)*
+- `batch_manufactured_on`: ISO date (event): start of manufacture *(register: `annex15:export_model.batches.manufactured_on`)*
+- `item_gmp_use_since`: ISO date: start of GMP use (may be after evaluation_date: planned), or null = not intended for GMP use yet *(register: `annex15:export_model.items.gmp_use_since`)*
+- `batch_ppq_batch`: boolean: the batch is a validation (PPQ or revalidation) batch of its process *(register: `annex15:export_model.batches.ppq_batch`)*
+- `process_concurrent_validation_approved_date`: ISO date (event) of the approved, justified decision to use concurrent validation (A15 5.16), or null *(register: `annex15:export_model.processes.concurrent_validation_approved_date`)*
+- `process_validation_report_approved_date`: ISO date (event) of the approved report concluding the process is validated (PPQ report), or null *(register: `annex15:export_model.processes.validation_report_approved_date`)*
+
+</details>

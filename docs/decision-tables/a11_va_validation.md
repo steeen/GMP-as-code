@@ -26,6 +26,8 @@ Implements CS-VA-01, CS-VA-02 of register/annex11_part11.yaml v0.2.3 (decisions:
 
 ## CS-VA-01 application_validated
 
+Part of **[CS-VA-01](../logic-index.md#cs-va-01)** — The application is validated before and during GMP use *(mandatory)*
+
 Rule of CS-VA-01 (The application is validated before and during GMP use).
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_va_validation.dmn#L4).
@@ -36,9 +38,19 @@ Rule of CS-VA-01 (The application is validated before and during GMP use).
 | 2 | any | `validated` | `findings` | `[]` | Step 3/4: compliant condition holds, no finding |
 | 3 | any | any | `findings` | `[system.validation_status]` | Otherwise finding system.validation_status |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_operational_since`: ISO date: start of GMP use *(register: `annex11_part11:config_model.system.operational_since`)*
+- `system_validation_status`: validated | validation_in_progress | not_validated *(register: `annex11_part11:config_model.system.validation_status`)*
+
+</details>
+
 <a id="cs-va-02"></a>
 
 ## CS-VA-02 infrastructure_qualification
+
+Part of **[CS-VA-02](../logic-index.md#cs-va-02)** — The IT infrastructure is qualified *(mandatory)*
 
 Rule of CS-VA-02 (The IT infrastructure is qualified).
 
@@ -49,3 +61,11 @@ Rule of CS-VA-02 (The IT infrastructure is qualified).
 | 1 | `> evaluation_date` | any | `not_applicable` | `[]` | Step 2: operational_since > evaluation_date -> not_applicable |
 | 2 | any | `yes` | `findings` | `[]` | Step 3/4: compliant condition holds, no finding |
 | 3 | any | any | `findings` | `[system.infrastructure_qualified]` | Otherwise finding system.infrastructure_qualified |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `system_operational_since`: ISO date: start of GMP use *(register: `annex11_part11:config_model.system.operational_since`)*
+- `system_infrastructure_qualified`: boolean *(register: `annex11_part11:config_model.system.infrastructure_qualified`)*
+
+</details>

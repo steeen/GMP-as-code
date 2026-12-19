@@ -35,6 +35,8 @@ Implements CS-ES-01, CS-ES-02, CS-ES-03, CS-ES-04, CS-ES-05, CS-ES-06, CS-ES-07,
 
 ## CS-ES-01 signature_name
 
+Part of **[CS-ES-01](../logic-index.md#cs-es-01)** — Signed records show the printed name of the signer *(mandatory)*
+
 Rule of CS-ES-01 (Signed records show the printed name of the signer).
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_es_signatures.dmn#L4).
@@ -44,9 +46,18 @@ Rule of CS-ES-01 (Signed records show the printed name of the signer).
 | 1 | `signatures_display_fields contains printed_name` | `findings` | `[]` | Rule: compliant condition holds, no finding |
 | 2 | any | `findings` | `[printed_name]` | Otherwise finding printed_name |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `signatures_display_fields`: list of values from vocabularies.signature_display_fields *(register: `annex11_part11:config_model.signatures.display_fields`)*
+
+</details>
+
 <a id="cs-es-03"></a>
 
 ## CS-ES-03 signature_meaning
+
+Part of **[CS-ES-03](../logic-index.md#cs-es-03)** — Signed records show the meaning of the signature *(mandatory)*
 
 Rule of CS-ES-03 (Signed records show the meaning of the signature).
 
@@ -57,9 +68,18 @@ Rule of CS-ES-03 (Signed records show the meaning of the signature).
 | 1 | `signatures_display_fields contains meaning` | `findings` | `[]` | Rule: compliant condition holds, no finding |
 | 2 | any | `findings` | `[meaning]` | Otherwise finding meaning |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `signatures_display_fields`: list of values from vocabularies.signature_display_fields *(register: `annex11_part11:config_model.signatures.display_fields`)*
+
+</details>
+
 <a id="cs-es-02"></a>
 
 ## CS-ES-02 signature_date_time
+
+Part of **[CS-ES-02](../logic-index.md#cs-es-02)** — Signed records show the date and time of signing *(mandatory)*
 
 Rule of CS-ES-02 (Signed records show the date and time of signing).
 
@@ -71,9 +91,18 @@ Rule of CS-ES-02 (Signed records show the date and time of signing).
 | 2 | `signatures_display_fields lacks time` | `time` | time not displayed |
 | 3 | any | **empty** | Always matches; its null finding is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `signatures_display_fields`: list of values from vocabularies.signature_display_fields *(register: `annex11_part11:config_model.signatures.display_fields`)*
+
+</details>
+
 <a id="cs-es-04"></a>
 
 ## CS-ES-04 signature_display
+
+Part of **[CS-ES-04](../logic-index.md#cs-es-04)** — The signature manifestation appears on screen and on printouts of the record *(mandatory)*
 
 Rule of CS-ES-04 (The signature manifestation appears on screen and on printouts of the record).
 
@@ -85,9 +114,19 @@ Rule of CS-ES-04 (The signature manifestation appears on screen and on printouts
 | 2 | any | `no` | `signatures.shown_on_printout` | signatures.shown_on_printout is false |
 | 3 | any | any | **empty** | Always matches; its null finding is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `signatures_shown_on_screen`: boolean *(register: `annex11_part11:config_model.signatures.shown_on_screen`)*
+- `signatures_shown_on_printout`: boolean *(register: `annex11_part11:config_model.signatures.shown_on_printout`)*
+
+</details>
+
 <a id="cs-es-05"></a>
 
 ## CS-ES-05 signature_link
+
+Part of **[CS-ES-05](../logic-index.md#cs-es-05)** — Signatures are permanently linked to their record and cannot be removed, copied or transferred *(mandatory)*
 
 Rule of CS-ES-05 (Signatures are permanently linked to their record and cannot be removed, copied or transferred).
 
@@ -99,9 +138,19 @@ Rule of CS-ES-05 (Signatures are permanently linked to their record and cannot b
 | 2 | any | `yes` | `signatures.can_be_copied_or_transferred` | signatures.can_be_copied_or_transferred is true |
 | 3 | any | any | **empty** | Always matches; its null finding is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `signatures_can_be_removed`: boolean *(register: `annex11_part11:config_model.signatures.can_be_removed`)*
+- `signatures_can_be_copied_or_transferred`: boolean *(register: `annex11_part11:config_model.signatures.can_be_copied_or_transferred`)*
+
+</details>
+
 <a id="cs_es_06_item"></a>
 
 ## CS-ES-06 per account
+
+Part of **[CS-ES-06](../logic-index.md#cs-es-06)** — Each electronic signature belongs to one person and is never reused or reassigned *(mandatory)*
 
 Steps 2-4 of CS-ES-06 (D4). The glue passes the number of distinct person_ids of the account.
 
@@ -113,9 +162,21 @@ Steps 2-4 of CS-ES-06 (D4). The glue passes the number of distinct person_ids of
 | 2 | `yes` | any | `active` | `user_effective_permissions contains sign` | `yes` | Step 3 (B): active shared account that can sign -> finding |
 | 3 | any | any | any | any | `no` | No finding |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `user_shared`: boolean: the account is used by more than one person *(register: `annex11_part11:config_model.users.shared`)*
+- `user_distinct_person_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `user_status`: active | disabled *(register: `annex11_part11:config_model.users.status`)*
+- `user_effective_permissions`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-es-07"></a>
 
 ## CS-ES-07 signature_component_count
+
+Part of **[CS-ES-07](../logic-index.md#cs-es-07)** — Non-biometric signatures use at least two distinct components *(mandatory)*
 
 Rule of CS-ES-07 (Non-biometric signatures use at least two distinct components).
 
@@ -126,9 +187,18 @@ Rule of CS-ES-07 (Non-biometric signatures use at least two distinct components)
 | 1 | `≥ 2` | `findings` | `[]` | Step 2 (count computed by the glue): compliant condition holds, no finding |
 | 2 | any | `findings` | `[signatures.components]` | Otherwise finding signatures.components |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `signatures_distinct_component_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs_es_08"></a>
 
 ## CS-ES-08 signature_full_authentication
+
+Part of **[CS-ES-08](../logic-index.md#cs-es-08)** — The first signing in a session, and every signing outside a continuous session, uses all components *(mandatory)*
 
 Steps 1-4 of CS-ES-08. The glue counts, per list, the values that are not in components (extra) and the values of components that are not in the list (missing).
 
@@ -143,9 +213,21 @@ Steps 1-4 of CS-ES-08. The glue counts, per list, the values that are not in com
 | 5 | any | any | any | `> 0` | `findings` | `[signatures.non_continuous_signing_components]` | Step 3: signatures.non_continuous_signing_components incomplete |
 | 6 | any | any | any | any | `findings` | `[]` | Step 4: compliant |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `first_signing_extra_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `first_signing_missing_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `non_continuous_signing_extra_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `non_continuous_signing_missing_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs_es_09"></a>
 
 ## CS-ES-09 signature_subsequent_component
+
+Part of **[CS-ES-09](../logic-index.md#cs-es-09)** — Subsequent signings in a continuous session use at least one component only the owner can execute *(mandatory)*
 
 Steps 1-4 of CS-ES-09 (D5). owner_only_components = password, pin, biometric.
 
@@ -157,9 +239,19 @@ Steps 1-4 of CS-ES-09 (D5). owner_only_components = password, pin, biometric.
 | 2 | any | `(signatures_subsequent_signing_components contains password or signatures_subsequent_signing_components contains pin or signatures_subsequent_signing_components contains biometric)` | `findings` | `[]` | Step 3: at least one owner-only component -> compliant |
 | 3 | any | any | `findings` | `[signatures.subsequent_signing_components]` | Step 4: otherwise (also an empty list) -> finding |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `subsequent_signing_extra_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `signatures_subsequent_signing_components`: list of values from vocabularies.signature_components *(register: `annex11_part11:config_model.signatures.subsequent_signing_components`)*
+
+</details>
+
 <a id="cs_es_10_item"></a>
 
 ## CS-ES-10 per role
+
+Part of **[CS-ES-10](../logic-index.md#cs-es-10)** — Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords *(mandatory)*
 
 Step 2 of CS-ES-10: role whose permissions contain sign_on_behalf.
 
@@ -170,9 +262,18 @@ Step 2 of CS-ES-10: role whose permissions contain sign_on_behalf.
 | 1 | `role_permissions contains sign_on_behalf` | `yes` | Role can sign on behalf of another user |
 | 2 | any | `no` | No finding |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `role_permissions`: list of values from vocabularies.permissions (may be empty) *(register: `annex11_part11:config_model.roles.permissions`)*
+
+</details>
+
 <a id="cs-es-10"></a>
 
 ## CS-ES-10 signature_owner_only
+
+Part of **[CS-ES-10](../logic-index.md#cs-es-10)** — Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords *(mandatory)*
 
 Rule of CS-ES-10 (Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords).
 
@@ -182,3 +283,10 @@ Rule of CS-ES-10 (Signatures can be used only by their genuine owner: no signing
 |---|---|---|---|---|
 | 1 | `no` | `findings` | `[]` | Step 2 (system part): compliant condition holds, no finding |
 | 2 | any | `findings` | `[security.passwords_retrievable]` | Otherwise finding security.passwords_retrievable |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_passwords_retrievable`: boolean: an administrator can read a user's password in clear text *(register: `annex11_part11:config_model.security.passwords_retrievable`)*
+
+</details>

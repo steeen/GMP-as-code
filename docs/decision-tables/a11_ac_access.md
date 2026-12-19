@@ -30,6 +30,8 @@ Implements CS-AC-01, CS-AC-02, CS-AC-03, CS-AC-04, CS-AC-05, CS-AC-06 of registe
 
 ## CS-AC-01 authentication_enforced
 
+Part of **[CS-AC-01](../logic-index.md#cs-ac-01)** — Access requires authentication; no anonymous access *(mandatory)*
+
 Rule of CS-AC-01 (Access requires authentication; no anonymous access).
 
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 4](../../rules/a11_ac_access.dmn#L4).
@@ -40,9 +42,19 @@ Rule of CS-AC-01 (Access requires authentication; no anonymous access).
 | 2 | any | `yes` | `security.anonymous_access_enabled` | security.anonymous_access_enabled is true |
 | 3 | any | any | **empty** | Always matches; its null finding is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_authentication_required`: boolean *(register: `annex11_part11:config_model.security.authentication_required`)*
+- `security_anonymous_access_enabled`: boolean *(register: `annex11_part11:config_model.security.anonymous_access_enabled`)*
+
+</details>
+
 <a id="cs_ac_02_item"></a>
 
 ## CS-AC-02 per user
+
+Part of **[CS-AC-02](../logic-index.md#cs-ac-02)** — Active users hold only the roles approved for them *(mandatory)*
 
 Steps 2-3 of CS-AC-02. The glue passes whether an approved_access entry with the same user_id (exact) exists and how many of the user's roles are not in that entry's roles.
 
@@ -54,9 +66,20 @@ Steps 2-3 of CS-AC-02. The glue passes whether an approved_access entry with the
 | 2 | `active` | `yes` | `> 0` | `yes` | Active user holding a role that was not approved |
 | 3 | any | any | any | `no` | No finding (subset of approved roles, or disabled account) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `user_status`: active | disabled *(register: `annex11_part11:config_model.users.status`)*
+- `user_has_approval_record`: worked out by the Python glue from the register fields; see the explanation above.
+- `user_unapproved_role_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs_ac_03_item"></a>
 
 ## CS-AC-03 per user
+
+Part of **[CS-AC-03](../logic-index.md#cs-ac-03)** — Shared accounts hold read-only permissions at most *(mandatory)*
 
 Step 2 of CS-AC-03: active shared account whose effective permissions contain any value not in read_only_permissions (read_record, view_audit_trail). The list in the cell is vocabularies.permissions minus read_only_permissions.
 
@@ -67,9 +90,20 @@ Step 2 of CS-AC-03: active shared account whose effective permissions contain an
 | 1 | `active` | `yes` | `(user_effective_permissions contains create_record or user_effective_permissions contains modify_record or user_effective_permissions contains delete_record or user_effective_permissions contains approve_record or user_effective_permissions contains sign or user_effective_permissions contains release_batch or user_effective_permissions contains manage_users or user_effective_permissions contains manage_roles or user_effective_permissions contains configure_system or user_effective_permissions contains disable_audit_trail or user_effective_permissions contains change_system_time or user_effective_permissions contains edit_audit_trail or user_effective_permissions contains delete_audit_trail or user_effective_permissions contains sign_on_behalf)` | `yes` | Active shared account with a permission beyond read-only (D4) |
 | 2 | any | any | any | `no` | No finding |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `user_status`: active | disabled *(register: `annex11_part11:config_model.users.status`)*
+- `user_shared`: boolean: the account is used by more than one person *(register: `annex11_part11:config_model.users.shared`)*
+- `user_effective_permissions`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs_ac_04_item"></a>
 
 ## CS-AC-04 per user
+
+Part of **[CS-AC-04](../logic-index.md#cs-ac-04)** — No active user is both administrator and GMP user (segregation of duties) *(recommendation)*
 
 Step 2 of CS-AC-04: active user with at least one admin_permissions value and at least one gmp_permissions value.
 
@@ -80,9 +114,19 @@ Step 2 of CS-AC-04: active user with at least one admin_permissions value and at
 | 1 | `active` | `(user_effective_permissions contains manage_users or user_effective_permissions contains manage_roles or user_effective_permissions contains configure_system or user_effective_permissions contains disable_audit_trail or user_effective_permissions contains change_system_time) and (user_effective_permissions contains create_record or user_effective_permissions contains modify_record or user_effective_permissions contains delete_record or user_effective_permissions contains approve_record or user_effective_permissions contains sign or user_effective_permissions contains release_batch)` | `yes` | Active user who is both administrator and GMP user (IC-07) |
 | 2 | any | any | `no` | No finding |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `user_status`: active | disabled *(register: `annex11_part11:config_model.users.status`)*
+- `user_effective_permissions`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="cs-ac-05"></a>
 
 ## CS-AC-05 access_changes_logged
+
+Part of **[CS-AC-05](../logic-index.md#cs-ac-05)** — Creation, change and cancellation of access authorisations are recorded *(mandatory)*
 
 Rule of CS-AC-05 (Creation, change and cancellation of access authorisations are recorded).
 
@@ -96,9 +140,19 @@ Rule of CS-AC-05 (Creation, change and cancellation of access authorisations are
 | 4 | `security_access_change_events_logged lacks account_deleted` | `yes` | `account_deleted` | account_deleted required because account deletion is possible, not logged |
 | 5 | any | any | **empty** | Always matches; its null finding is dropped (no finding) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_access_change_events_logged`: list of values from vocabularies.access_change_events *(register: `annex11_part11:config_model.security.access_change_events_logged`)*
+- `security_account_deletion_possible`: boolean *(register: `annex11_part11:config_model.security.account_deletion_possible`)*
+
+</details>
+
 <a id="cs-ac-06"></a>
 
 ## CS-AC-06 inactivity_timeout
+
+Part of **[CS-AC-06](../logic-index.md#cs-ac-06)** — Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this *(recommendation)*
 
 Rule of CS-AC-06 (Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this).
 
@@ -110,3 +164,11 @@ Rule of CS-AC-06 (Sessions time out after at most max_inactivity_timeout_minutes
 | 2 | `> max_inactivity_timeout_minutes` | any | `security.session_inactivity_timeout_minutes` | Step 2: time-out > max_inactivity_timeout_minutes -> finding |
 | 3 | any | `yes` | `security.timeout_user_can_disable` | Step 3: users can disable the time-out -> finding |
 | 4 | any | any | **empty** | Always matches; its null finding is dropped (no finding) |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `security_session_inactivity_timeout_minutes`: integer >= 1, or null = no time-out *(register: `annex11_part11:config_model.security.session_inactivity_timeout_minutes`)*
+- `security_timeout_user_can_disable`: boolean *(register: `annex11_part11:config_model.security.timeout_user_can_disable`)*
+
+</details>

@@ -4,6 +4,7 @@
      files, the reference modules and the source extracts. Do not edit by hand. -->
 
 Use this page to go from a topic or a paragraph of the regulation to the code that checks it, in one click.
+New to the project, or not a GMP or software specialist? Start with [how the rules work](how-the-rules-work.md).
 
 ## How one rule is built
 

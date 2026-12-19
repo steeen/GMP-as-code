@@ -46,6 +46,13 @@ conventions.company_parameters: allowed integer range per company parameter (V8)
 | 9 | `periodic_review_interval_days` | `1` | `36500` | periodic_review_interval_days: integer 1..36500 (no default) |
 | 10 | `credential_review_interval_days` | `1` | `36500` | credential_review_interval_days: integer 1..36500 (no default) |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `parameter_name`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="parameter_check"></a>
 
 ## Company parameter check (E3)
@@ -59,6 +66,13 @@ E3 for requirements whose rule starts with '1. E1-E3.' and that have parameters 
 | 1 | `invalid` | `invalid_input` | E3: any parameter present and invalid -> invalid_input |
 | 2 | `missing` | `parameter_missing` | E3: then any parameter absent -> parameter_missing |
 | 3 | any | `findings` | E3 passed: continue with the rule steps |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `parameter_status`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
 
 <a id="severity"></a>
 
@@ -119,6 +133,13 @@ Severity of every executable requirement (conventions.severity, decision D2).
 | 47 | `CS-BR-01` | `mandatory` | Only Qualified Persons can certify batch release |
 | 48 | `CS-BR-02` | `mandatory` | Batch release is recorded with an electronic signature that identifies the releasing person |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `requirement_id`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="finding_routing"></a>
 
 ## Finding routing (S1-S3)
@@ -134,6 +155,14 @@ Which output list a finding goes to. finding_label is null for requirements whos
 | 3 | `mixed` | `mandatory` | `findings_mandatory` | S3: finding labelled mandatory |
 | 4 | `mixed` | `recommendation` | `findings_recommendation` | S3: finding labelled recommendation |
 
+<details>
+<summary>What the inputs mean</summary>
+
+- `severity`: the result of the table [Severity per requirement](#severity) on this page.
+- `finding_label`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
+
 <a id="outcome_from_findings"></a>
 
 ## Outcome from findings (S1-S3)
@@ -147,3 +176,11 @@ Outcome once the rule steps have produced their findings (routed by 'Finding rou
 | 1 | `> 0` | any | `non_compliant` | S1/S3: any mandatory finding -> non_compliant |
 | 2 | any | `> 0` | `recommendation_not_met` | S2/S3: otherwise any recommendation finding -> recommendation_not_met |
 | 3 | any | any | `compliant` | No finding -> compliant |
+
+<details>
+<summary>What the inputs mean</summary>
+
+- `mandatory_finding_count`: worked out by the Python glue from the register fields; see the explanation above.
+- `recommendation_finding_count`: worked out by the Python glue from the register fields; see the explanation above.
+
+</details>
