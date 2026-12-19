@@ -28,7 +28,7 @@ Subagents cannot start other subagents, so the main session coordinates every br
 After any change to a register, the rules, the tests or the roadmap:
 
 1. Update `docs/roadmap.yaml` if a branch changed status or scope (also its `as_of` date).
-2. Run `python tools/build_overview.py`.
+2. Run `python tools/build_overview.py` and `python tools/build_logic_index.py`.
 3. Update `docs/overview.md` and `docs/explanation.md` if the narrative changed.
 4. Run all checks (see `README.md`). CI fails if the generated overviews are out of date.
 
