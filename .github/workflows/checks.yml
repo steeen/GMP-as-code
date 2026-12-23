@@ -70,3 +70,5 @@ jobs:
         run: python tools/build_ambiguities.py --check
       - name: Overviews are up to date
         run: python tools/build_overview.py --check
+      - name: Logic index is up to date
+        run: python tools/build_logic_index.py --check
