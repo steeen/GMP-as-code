@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_data" name="CS-DA / CS-BK / CS-RC Manual entry checks, backup and restore, record copies" namespace="https://gmp-as-code/annex11/a11_data">
-  <description>Implements CS-DA-02, CS-BK-01, CS-BK-02, CS-RC-01, CS-RC-02, CS-RC-03 of register/annex11_part11.yaml v0.2.3 (decisions: manual_entry_check, backup_schedule, restore_test, record_copy_human_readable, record_copy_electronic, printout_change_indicator). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. </description>
+  <description>Implements CS-DA-02, CS-BK-01, CS-BK-02, CS-RC-01, CS-RC-02, CS-RC-03 of register/annex11_part11.yaml v0.2.3 (decisions: manual_entry_check, backup_schedule, restore_test, record_copy_human_readable, record_copy_electronic, printout_change_indicator). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself.  Requirements: CS-DA-02 (mandatory), CS-BK-01 (mandatory), CS-BK-02 (mandatory), CS-RC-01 (mandatory), CS-RC-02 (mandatory), CS-RC-03 (mandatory). Source: A11 6 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries" | A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically" | P11 11.10(c) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Protect records so they can be retrieved accurately and readily throughout the retention period" | A11 8.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Clear printed copies of electronically stored data can be obtained" | P11 11.10(b) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying" | A11 8.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "For records supporting batch release, printouts can indicate whether any data were changed since original entry". Gate decisions: D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input). Interpretations: IC-03, IC-04, IC-06. Basis: CS-DA-02: interpretation: shaped by gate decisions D1; interpretation text in the register | CS-BK-01: interpretation: open norm made concrete by company parameters (max_backup_interval_hours); interpretation text in the register | CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register | CS-RC-01: interpretation text in the register | CS-RC-02: interpretation: shaped by gate decisions D1 | CS-RC-03: interpretation: shaped by gate decisions D1.</description>
   <decision id="cs_da_02_item" name="CS-DA-02 per record type">
-    <description>Steps 2 and 4 of CS-DA-02: in_scope = GMP-relevant record type with critical manual entry (set C); finding = in C and manual_entry_accuracy_check == none. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <description>Steps 2 and 4 of CS-DA-02: in_scope = GMP-relevant record type with critical manual entry (set C); finding = in C and manual_entry_accuracy_check == none. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true. Requirements: CS-DA-02 (mandatory). Source: A11 6 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: IC-03, IC-04. Basis: CS-DA-02: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
     <informationRequirement id="ir_cs_da_02_item__in_record_gmp_relevant"><requiredInput href="#in_record_gmp_relevant"/></informationRequirement>
     <informationRequirement id="ir_cs_da_02_item__in_record_critical_manual_entry"><requiredInput href="#in_record_critical_manual_entry"/></informationRequirement>
     <informationRequirement id="ir_cs_da_02_item__in_record_manual_entry_accuracy_check"><requiredInput href="#in_record_manual_entry_accuracy_check"/></informationRequirement>
@@ -13,7 +13,7 @@
       <output id="out_7" label="in_scope" name="in_scope" typeRef="boolean"/>
       <output id="out_8" label="is_finding" name="is_finding" typeRef="boolean"/>
       <rule id="rule_9">
-        <description>Step 4: in C without accuracy check -&gt; finding</description>
+        <description>Step 4: in C without accuracy check -&gt; finding || Requirements: CS-DA-02 (mandatory). Source: A11 6 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries". Gate decisions: D1. Interpretations: IC-03, IC-04. Basis: CS-DA-02: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_10"><text>true</text></inputEntry>
         <inputEntry id="ie_11"><text>true</text></inputEntry>
         <inputEntry id="ie_12"><text>"none"</text></inputEntry>
@@ -21,7 +21,7 @@
         <outputEntry id="oe_14"><text>true</text></outputEntry>
       </rule>
       <rule id="rule_15">
-        <description>In C with second_person or electronic check</description>
+        <description>In C with second_person or electronic check || Requirements: CS-DA-02 (mandatory). Source: A11 6 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries". Gate decisions: D1. Interpretations: IC-03, IC-04. Basis: CS-DA-02: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_16"><text>true</text></inputEntry>
         <inputEntry id="ie_17"><text>true</text></inputEntry>
         <inputEntry id="ie_18"><text>-</text></inputEntry>
@@ -29,7 +29,7 @@
         <outputEntry id="oe_20"><text>false</text></outputEntry>
       </rule>
       <rule id="rule_21">
-        <description>Not in C (not GMP-relevant or not critical; IC-04)</description>
+        <description>Not in C (not GMP-relevant or not critical; IC-04) || Requirements: CS-DA-02 (mandatory). Source: A11 6 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries". Gate decisions: D1. Interpretations: IC-03, IC-04. Basis: CS-DA-02: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_22"><text>-</text></inputEntry>
         <inputEntry id="ie_23"><text>-</text></inputEntry>
         <inputEntry id="ie_24"><text>-</text></inputEntry>
@@ -39,25 +39,25 @@
     </decisionTable>
   </decision>
   <decision id="CS-DA-02_scope" name="CS-DA-02 scope">
-    <description>Step 3 of CS-DA-02: C empty -&gt; not_applicable.</description>
+    <description>Step 3 of CS-DA-02: C empty -&gt; not_applicable. Requirements: CS-DA-02 (mandatory). Source: A11 6 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: IC-03, IC-04. Basis: CS-DA-02: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
     <informationRequirement id="ir_CS-DA-02_scope__in_critical_record_type_count"><requiredInput href="#in_critical_record_type_count"/></informationRequirement>
     <decisionTable id="dt_CS-DA-02_scope" hitPolicy="FIRST">
       <input id="inp_27" label="critical_record_type_count"><inputExpression id="ie_28" typeRef="number"><text>critical_record_type_count</text></inputExpression></input>
       <output id="out_29" label="status" name="status" typeRef="string"/>
       <rule id="rule_30">
-        <description>No element in scope -&gt; not_applicable</description>
+        <description>No element in scope -&gt; not_applicable || Requirements: CS-DA-02 (mandatory). Source: A11 6 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries". Gate decisions: D1. Interpretations: IC-03, IC-04. Basis: CS-DA-02: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_31"><text>0</text></inputEntry>
         <outputEntry id="oe_32"><text>"not_applicable"</text></outputEntry>
       </rule>
       <rule id="rule_33">
-        <description>Continue: findings from the per-element table</description>
+        <description>Continue: findings from the per-element table || Requirements: CS-DA-02 (mandatory). Source: A11 6 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries". Gate decisions: D1. Interpretations: IC-03, IC-04. Basis: CS-DA-02: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_34"><text>-</text></inputEntry>
         <outputEntry id="oe_35"><text>"findings"</text></outputEntry>
       </rule>
     </decisionTable>
   </decision>
   <decision id="cs_bk_01" name="CS-BK-01 backup_schedule">
-    <description>Steps 1-5 of CS-BK-01. Hit policy FIRST.</description>
+    <description>Steps 1-5 of CS-BK-01. Hit policy FIRST. Requirements: CS-BK-01 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically" | P11 11.10(c) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Protect records so they can be retrieved accurately and readily throughout the retention period". Gate decisions: none. Interpretations: none. Basis: CS-BK-01: interpretation: open norm made concrete by company parameters (max_backup_interval_hours); interpretation text in the register.</description>
     <informationRequirement id="ir_cs_bk_01__in_backup_scheduled"><requiredInput href="#in_backup_scheduled"/></informationRequirement>
     <informationRequirement id="ir_cs_bk_01__in_backup_interval_hours"><requiredInput href="#in_backup_interval_hours"/></informationRequirement>
     <informationRequirement id="ir_cs_bk_01__in_parameter_status"><requiredInput href="#in_parameter_status"/></informationRequirement>
@@ -69,7 +69,7 @@
       <output id="out_42" label="status" name="status" typeRef="string"/>
       <output id="out_43" label="findings" name="findings"/>
       <rule id="rule_44">
-        <description>Step 1: scheduled == true and interval_hours == null -&gt; invalid_input</description>
+        <description>Step 1: scheduled == true and interval_hours == null -&gt; invalid_input || Requirements: CS-BK-01 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically" | P11 11.10(c) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Protect records so they can be retrieved accurately and readily throughout the retention period". Gate decisions: none. Interpretations: none. Basis: CS-BK-01: interpretation: open norm made concrete by company parameters (max_backup_interval_hours); interpretation text in the register.</description>
         <inputEntry id="ie_45"><text>true</text></inputEntry>
         <inputEntry id="ie_46"><text>null</text></inputEntry>
         <inputEntry id="ie_47"><text>-</text></inputEntry>
@@ -77,7 +77,7 @@
         <outputEntry id="oe_49"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_50">
-        <description>Step 2 (E3): max_backup_interval_hours invalid</description>
+        <description>Step 2 (E3): max_backup_interval_hours invalid || Requirements: CS-BK-01 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically" | P11 11.10(c) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Protect records so they can be retrieved accurately and readily throughout the retention period". Gate decisions: none. Interpretations: none. Basis: CS-BK-01: interpretation: open norm made concrete by company parameters (max_backup_interval_hours); interpretation text in the register.</description>
         <inputEntry id="ie_51"><text>-</text></inputEntry>
         <inputEntry id="ie_52"><text>-</text></inputEntry>
         <inputEntry id="ie_53"><text>"invalid"</text></inputEntry>
@@ -85,7 +85,7 @@
         <outputEntry id="oe_55"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_56">
-        <description>Step 2 (E3): max_backup_interval_hours absent</description>
+        <description>Step 2 (E3): max_backup_interval_hours absent || Requirements: CS-BK-01 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically" | P11 11.10(c) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Protect records so they can be retrieved accurately and readily throughout the retention period". Gate decisions: none. Interpretations: none. Basis: CS-BK-01: interpretation: open norm made concrete by company parameters (max_backup_interval_hours); interpretation text in the register.</description>
         <inputEntry id="ie_57"><text>-</text></inputEntry>
         <inputEntry id="ie_58"><text>-</text></inputEntry>
         <inputEntry id="ie_59"><text>"missing"</text></inputEntry>
@@ -93,7 +93,7 @@
         <outputEntry id="oe_61"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_62">
-        <description>Step 3: not scheduled -&gt; finding backup.scheduled</description>
+        <description>Step 3: not scheduled -&gt; finding backup.scheduled || Requirements: CS-BK-01 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically" | P11 11.10(c) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Protect records so they can be retrieved accurately and readily throughout the retention period". Gate decisions: none. Interpretations: none. Basis: CS-BK-01: interpretation: open norm made concrete by company parameters (max_backup_interval_hours); interpretation text in the register.</description>
         <inputEntry id="ie_63"><text>false</text></inputEntry>
         <inputEntry id="ie_64"><text>-</text></inputEntry>
         <inputEntry id="ie_65"><text>-</text></inputEntry>
@@ -101,7 +101,7 @@
         <outputEntry id="oe_67"><text>["backup.scheduled"]</text></outputEntry>
       </rule>
       <rule id="rule_68">
-        <description>Step 4: interval_hours &lt;= max_backup_interval_hours -&gt; compliant</description>
+        <description>Step 4: interval_hours &lt;= max_backup_interval_hours -&gt; compliant || Requirements: CS-BK-01 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically" | P11 11.10(c) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Protect records so they can be retrieved accurately and readily throughout the retention period". Gate decisions: none. Interpretations: none. Basis: CS-BK-01: interpretation: open norm made concrete by company parameters (max_backup_interval_hours); interpretation text in the register.</description>
         <inputEntry id="ie_69"><text>-</text></inputEntry>
         <inputEntry id="ie_70"><text>&lt;= max_backup_interval_hours</text></inputEntry>
         <inputEntry id="ie_71"><text>-</text></inputEntry>
@@ -109,7 +109,7 @@
         <outputEntry id="oe_73"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_74">
-        <description>Step 5: otherwise finding backup.interval_hours</description>
+        <description>Step 5: otherwise finding backup.interval_hours || Requirements: CS-BK-01 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically" | P11 11.10(c) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Protect records so they can be retrieved accurately and readily throughout the retention period". Gate decisions: none. Interpretations: none. Basis: CS-BK-01: interpretation: open norm made concrete by company parameters (max_backup_interval_hours); interpretation text in the register.</description>
         <inputEntry id="ie_75"><text>-</text></inputEntry>
         <inputEntry id="ie_76"><text>-</text></inputEntry>
         <inputEntry id="ie_77"><text>-</text></inputEntry>
@@ -119,7 +119,7 @@
     </decisionTable>
   </decision>
   <decision id="CS-BK-02_pre" name="CS-BK-02 pre-checks and base">
-    <description>Steps 2-5 of CS-BK-02: not yet in GMP use, date after the evaluation date, E3 for restore_test_interval_days, base of the interval (IC-06). Hit policy FIRST.</description>
+    <description>Steps 2-5 of CS-BK-02: not yet in GMP use, date after the evaluation date, E3 for restore_test_interval_days, base of the interval (IC-06). Hit policy FIRST. Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input). Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
     <informationRequirement id="ir_CS-BK-02_pre__in_system_operational_since"><requiredInput href="#in_system_operational_since"/></informationRequirement>
     <informationRequirement id="ir_CS-BK-02_pre__in_backup_last_successful_restore_test_date"><requiredInput href="#in_backup_last_successful_restore_test_date"/></informationRequirement>
     <informationRequirement id="ir_CS-BK-02_pre__in_parameter_status"><requiredInput href="#in_parameter_status"/></informationRequirement>
@@ -131,7 +131,7 @@
       <output id="out_86" label="status" name="status" typeRef="string"/>
       <output id="out_87" label="base_date" name="base_date" typeRef="date"/>
       <rule id="rule_88">
-        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable</description>
+        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_89"><text>&gt; evaluation_date</text></inputEntry>
         <inputEntry id="ie_90"><text>-</text></inputEntry>
         <inputEntry id="ie_91"><text>-</text></inputEntry>
@@ -139,7 +139,7 @@
         <outputEntry id="oe_93"><text>null</text></outputEntry>
       </rule>
       <rule id="rule_94">
-        <description>Step 3: backup.last_successful_restore_test_date after evaluation_date -&gt; invalid_input</description>
+        <description>Step 3: backup.last_successful_restore_test_date after evaluation_date -&gt; invalid_input || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_95"><text>-</text></inputEntry>
         <inputEntry id="ie_96"><text>&gt; evaluation_date</text></inputEntry>
         <inputEntry id="ie_97"><text>-</text></inputEntry>
@@ -147,7 +147,7 @@
         <outputEntry id="oe_99"><text>null</text></outputEntry>
       </rule>
       <rule id="rule_100">
-        <description>Step 4 (E3): restore_test_interval_days invalid</description>
+        <description>Step 4 (E3): restore_test_interval_days invalid || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_101"><text>-</text></inputEntry>
         <inputEntry id="ie_102"><text>-</text></inputEntry>
         <inputEntry id="ie_103"><text>"invalid"</text></inputEntry>
@@ -155,7 +155,7 @@
         <outputEntry id="oe_105"><text>null</text></outputEntry>
       </rule>
       <rule id="rule_106">
-        <description>Step 4 (E3): restore_test_interval_days absent</description>
+        <description>Step 4 (E3): restore_test_interval_days absent || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_107"><text>-</text></inputEntry>
         <inputEntry id="ie_108"><text>-</text></inputEntry>
         <inputEntry id="ie_109"><text>"missing"</text></inputEntry>
@@ -163,7 +163,7 @@
         <outputEntry id="oe_111"><text>null</text></outputEntry>
       </rule>
       <rule id="rule_112">
-        <description>Step 5: never done -&gt; base = operational_since (IC-06)</description>
+        <description>Step 5: never done -&gt; base = operational_since (IC-06) || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_113"><text>-</text></inputEntry>
         <inputEntry id="ie_114"><text>null</text></inputEntry>
         <inputEntry id="ie_115"><text>-</text></inputEntry>
@@ -171,7 +171,7 @@
         <outputEntry id="oe_117"><text>system_operational_since</text></outputEntry>
       </rule>
       <rule id="rule_118">
-        <description>Step 5: base = backup.last_successful_restore_test_date</description>
+        <description>Step 5: base = backup.last_successful_restore_test_date || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_119"><text>-</text></inputEntry>
         <inputEntry id="ie_120"><text>-</text></inputEntry>
         <inputEntry id="ie_121"><text>-</text></inputEntry>
@@ -181,7 +181,7 @@
     </decisionTable>
   </decision>
   <decision id="CS-BK-02_status" name="CS-BK-02 status">
-    <description>Steps 6-8 of CS-BK-02. The glue computes computed_due_date = base_date + restore_test_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.</description>
+    <description>Steps 6-8 of CS-BK-02. The glue computes computed_due_date = base_date + restore_test_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant. Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input). Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
     <informationRequirement id="ir_CS-BK-02_status__in_due_date_in_range"><requiredInput href="#in_due_date_in_range"/></informationRequirement>
     <informationRequirement id="ir_CS-BK-02_status__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
     <informationRequirement id="ir_CS-BK-02_status__in_computed_due_date"><requiredInput href="#in_computed_due_date"/></informationRequirement>
@@ -192,7 +192,7 @@
       <output id="out_129" label="due_date" name="due_date" typeRef="date"/>
       <output id="out_130" label="findings" name="findings"/>
       <rule id="rule_131">
-        <description>Step 6: due date after 9999-12-31 -&gt; invalid_input</description>
+        <description>Step 6: due date after 9999-12-31 -&gt; invalid_input || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_132"><text>false</text></inputEntry>
         <inputEntry id="ie_133"><text>-</text></inputEntry>
         <outputEntry id="oe_134"><text>"invalid_input"</text></outputEntry>
@@ -200,7 +200,7 @@
         <outputEntry id="oe_136"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_137">
-        <description>Step 7: evaluation_date &lt;= due_date -&gt; compliant</description>
+        <description>Step 7: evaluation_date &lt;= due_date -&gt; compliant || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_138"><text>-</text></inputEntry>
         <inputEntry id="ie_139"><text>&lt;= computed_due_date</text></inputEntry>
         <outputEntry id="oe_140"><text>"findings"</text></outputEntry>
@@ -208,7 +208,7 @@
         <outputEntry id="oe_142"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_143">
-        <description>Step 7: otherwise non_compliant, finding backup.last_successful_restore_test_date</description>
+        <description>Step 7: otherwise non_compliant, finding backup.last_successful_restore_test_date || Requirements: CS-BK-02 (mandatory). Source: A11 7.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically". Gate decisions: D1, D8. Interpretations: IC-06. Basis: CS-BK-02: interpretation: open norm made concrete by company parameters (restore_test_interval_days); interpretation: shaped by gate decisions D1, D8; interpretation text in the register.</description>
         <inputEntry id="ie_144"><text>-</text></inputEntry>
         <inputEntry id="ie_145"><text>-</text></inputEntry>
         <outputEntry id="oe_146"><text>"findings"</text></outputEntry>
@@ -218,20 +218,20 @@
     </decisionTable>
   </decision>
   <decision id="CS-RC-01" name="CS-RC-01 record_copy_human_readable">
-    <description>Rule of CS-RC-01 (Accurate and complete human-readable copies (printouts) of records can be produced). Hit policy FIRST.</description>
+    <description>Rule of CS-RC-01 (Accurate and complete human-readable copies (printouts) of records can be produced). Hit policy FIRST. Requirements: CS-RC-01 (mandatory). Source: A11 8.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Clear printed copies of electronically stored data can be obtained" | P11 11.10(b) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying". Gate decisions: none. Interpretations: none. Basis: CS-RC-01: interpretation text in the register.</description>
     <informationRequirement id="ir_CS-RC-01__in_records_export_human_readable"><requiredInput href="#in_records_export_human_readable"/></informationRequirement>
     <decisionTable id="dt_CS-RC-01" hitPolicy="FIRST">
       <input id="inp_149" label="records_export_human_readable"><inputExpression id="ie_150" typeRef="boolean"><text>records_export_human_readable</text></inputExpression></input>
       <output id="out_151" label="status" name="status" typeRef="string"/>
       <output id="out_152" label="findings" name="findings"/>
       <rule id="rule_153">
-        <description>Rule: compliant condition holds, no finding</description>
+        <description>Rule: compliant condition holds, no finding || Requirements: CS-RC-01 (mandatory). Source: A11 8.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Clear printed copies of electronically stored data can be obtained" | P11 11.10(b) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying". Gate decisions: none. Interpretations: none. Basis: CS-RC-01: interpretation text in the register.</description>
         <inputEntry id="ie_154"><text>true</text></inputEntry>
         <outputEntry id="oe_155"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_156"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_157">
-        <description>Otherwise finding records_export.human_readable</description>
+        <description>Otherwise finding records_export.human_readable || Requirements: CS-RC-01 (mandatory). Source: A11 8.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Clear printed copies of electronically stored data can be obtained" | P11 11.10(b) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying". Gate decisions: none. Interpretations: none. Basis: CS-RC-01: interpretation text in the register.</description>
         <inputEntry id="ie_158"><text>-</text></inputEntry>
         <outputEntry id="oe_159"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_160"><text>["records_export.human_readable"]</text></outputEntry>
@@ -239,20 +239,20 @@
     </decisionTable>
   </decision>
   <decision id="CS-RC-02" name="CS-RC-02 record_copy_electronic">
-    <description>Rule of CS-RC-02 (Accurate and complete electronic copies of records can be produced). Hit policy FIRST.</description>
+    <description>Rule of CS-RC-02 (Accurate and complete electronic copies of records can be produced). Hit policy FIRST. Requirements: CS-RC-02 (mandatory). Source: P11 11.10(b) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-RC-02: interpretation: shaped by gate decisions D1.</description>
     <informationRequirement id="ir_CS-RC-02__in_records_export_electronic"><requiredInput href="#in_records_export_electronic"/></informationRequirement>
     <decisionTable id="dt_CS-RC-02" hitPolicy="FIRST">
       <input id="inp_161" label="records_export_electronic"><inputExpression id="ie_162" typeRef="boolean"><text>records_export_electronic</text></inputExpression></input>
       <output id="out_163" label="status" name="status" typeRef="string"/>
       <output id="out_164" label="findings" name="findings"/>
       <rule id="rule_165">
-        <description>Rule: compliant condition holds, no finding</description>
+        <description>Rule: compliant condition holds, no finding || Requirements: CS-RC-02 (mandatory). Source: P11 11.10(b) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying". Gate decisions: D1. Interpretations: none. Basis: CS-RC-02: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_166"><text>true</text></inputEntry>
         <outputEntry id="oe_167"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_168"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_169">
-        <description>Otherwise finding records_export.electronic</description>
+        <description>Otherwise finding records_export.electronic || Requirements: CS-RC-02 (mandatory). Source: P11 11.10(b) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying". Gate decisions: D1. Interpretations: none. Basis: CS-RC-02: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_170"><text>-</text></inputEntry>
         <outputEntry id="oe_171"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_172"><text>["records_export.electronic"]</text></outputEntry>
@@ -260,20 +260,20 @@
     </decisionTable>
   </decision>
   <decision id="CS-RC-03" name="CS-RC-03 printout_change_indicator">
-    <description>Rule of CS-RC-03 (Printouts of batch release records show whether data were changed since original entry). Hit policy FIRST.</description>
+    <description>Rule of CS-RC-03 (Printouts of batch release records show whether data were changed since original entry). Hit policy FIRST. Requirements: CS-RC-03 (mandatory). Source: A11 8.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "For records supporting batch release, printouts can indicate whether any data were changed since original entry". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-RC-03: interpretation: shaped by gate decisions D1.</description>
     <informationRequirement id="ir_CS-RC-03__in_records_export_printout_shows_changes"><requiredInput href="#in_records_export_printout_shows_changes"/></informationRequirement>
     <decisionTable id="dt_CS-RC-03" hitPolicy="FIRST">
       <input id="inp_173" label="records_export_printout_shows_changes"><inputExpression id="ie_174" typeRef="boolean"><text>records_export_printout_shows_changes</text></inputExpression></input>
       <output id="out_175" label="status" name="status" typeRef="string"/>
       <output id="out_176" label="findings" name="findings"/>
       <rule id="rule_177">
-        <description>Rule: compliant condition holds, no finding</description>
+        <description>Rule: compliant condition holds, no finding || Requirements: CS-RC-03 (mandatory). Source: A11 8.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "For records supporting batch release, printouts can indicate whether any data were changed since original entry". Gate decisions: D1. Interpretations: none. Basis: CS-RC-03: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_178"><text>true</text></inputEntry>
         <outputEntry id="oe_179"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_180"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_181">
-        <description>Otherwise finding records_export.printout_shows_changes</description>
+        <description>Otherwise finding records_export.printout_shows_changes || Requirements: CS-RC-03 (mandatory). Source: A11 8.2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "For records supporting batch release, printouts can indicate whether any data were changed since original entry". Gate decisions: D1. Interpretations: none. Basis: CS-RC-03: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_182"><text>-</text></inputEntry>
         <outputEntry id="oe_183"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_184"><text>["records_export.printout_shows_changes"]</text></outputEntry>

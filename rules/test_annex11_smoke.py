@@ -2,7 +2,10 @@
 
 Written from the register text only (own examples; no test-case file is read). Two parts:
   1. the DMN files and the engine tables agree with the register (every number, vocabulary value,
-     severity, applies_if, input list and parameter range);
+     severity, applies_if, input list and parameter range); provenance: every decision and every rule row carries
+     its paragraph ids, their extract text, strength and verification, its gate decisions and interpretations
+     (project principle: the prose stays next to the code), checked against the register and
+     source/annex11_part11_extract.md parsed here;
   2. behaviour per requirement: one compliant baseline export plus small changes per rule step.
 """
 from __future__ import annotations
@@ -66,8 +69,8 @@ def test_all_dmn_files_load():
 def test_dmn_files_equal_generator_output():
     """The committed .dmn files are exactly what the generator makes from the register."""
     import generate_annex11_dmn as gen
-    for name, build in gen.FILES.items():
-        assert (HERE / name).read_text(encoding="utf-8") == build().xml().replace(gen.NS_OLD, gen.NS_NEW), name
+    for name in gen.FILES:
+        assert (HERE / name).read_text(encoding="utf-8") == gen.build(name), name
 
 
 def test_every_file_names_its_requirements():
@@ -284,6 +287,152 @@ def test_applicability_tables_equal_register():
             expected = (value if value in ("true", "false") else f'"{value}"') if op == "==" else \
                 f'list contains({eng.v(path)}, "{value}")'
             assert expected in final[col], (rid, cond)
+
+
+# ---------------------------------------------------------------------- provenance (prose next to code)
+def _extract():
+    out = {}
+    for line in (HERE.parent / "source" / "annex11_part11_extract.md").read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("| ") and len(cells) == 6 and cells[0] not in ("Paragraph", "Src") \
+                and not set(cells[0]) <= set("-"):
+            out[cells[0]] = (cells[1], cells[3], cells[5])   # content, strength, verification
+    return out
+
+
+EXTRACT = _extract()
+DECISIONS = CONV["decisions"]
+
+
+def _paras(rid):
+    return [p.strip() for p in REQ[rid]["source"]["paragraph"].split(";")]
+
+
+def _section(text, start, end):
+    return text.split(start, 1)[1].split(end, 1)[0]
+
+
+def _check_provenance(text, where, long=False):
+    """Returns the requirement ids the prose names (empty for a register convention)."""
+    if "Register convention (" in text:
+        assert "Basis: register convention." in text and "Requirements:" not in text, where
+        return []
+    assert "Requirements: " in text, ("no provenance", where)
+    rids = re.findall(r"CS-[A-Z]{2}-\d{2}", _section(text, "Requirements: ", ". Source: "))
+    assert rids and set(rids) <= set(EXECUTABLE), where
+    for rid in rids:
+        assert f"{rid} ({REQ[rid]['severity']})" in text, (where, rid)
+    source = _section(text, ". Source: ", ". Gate decisions: ")
+    expected = list(dict.fromkeys(p for rid in rids for p in _paras(rid)))
+    assert [item.split(" [")[0] for item in source.split(" | ")] == expected, where
+    for p in expected:
+        content, strength, verification = EXTRACT[p]
+        assert strength and verification.startswith("verified against "), p
+        assert f'{p} [{strength}] [{verification}]: "{content}"' in source, (where, p)
+    decs = list(dict.fromkeys(d for rid in rids for d in REQ[rid].get("gate_decisions") or []))
+    shown = _section(text, ". Gate decisions: ", ". Interpretations: ")
+    if not decs:
+        assert shown == "none", where
+    else:
+        assert re.findall(r"\bD\d+[a-z]?\b(?= \(|,|$)", shown) == decs, (where, shown)
+        for d in decs:
+            if long:
+                assert f"{d} (chosen: {DECISIONS[d]['chosen']})" in shown, (where, d)
+    ics = sorted({i for rid in rids for i in re.findall(
+        r"IC-\d{2}", str(REQ[rid].get("rule", "")) + " " + str(REQ[rid].get("interpretation", "")))})
+    assert _section(text, ". Interpretations: ", ". Basis: ") == (", ".join(ics) if ics else "none"), where
+    basis = text.split(". Basis: ", 1)[1]
+    for rid in rids:
+        own = basis.split(f"{rid}: ", 1)[1].split(" | CS-")[0]
+        r = REQ[rid]
+        flagged = False
+        if r["severity"] == "recommendation":
+            assert "interpretation: reported as recommendation (D2" in own, where
+            flagged = True
+        if r["severity"] == "mixed":
+            assert "interpretation: mixed severity (D2" in own, where
+            flagged = True
+        for prm in r.get("parameters") or {}:
+            assert prm in own, (where, prm)
+            flagged = True
+        if r["type"] == "open_norm_parameterised":
+            assert "interpretation: open norm made concrete by company parameters" in own, where
+        if r.get("gate_decisions"):
+            assert "interpretation: shaped by gate decisions " + ", ".join(r["gate_decisions"]) in own, where
+            flagged = True
+        if r.get("interpretation"):
+            assert "interpretation text in the register" in own, where
+            flagged = True
+        if not flagged:
+            assert own.startswith("regulation text as written"), where
+    return rids
+
+
+def _decisions_with_prose(file):
+    root = et.parse(HERE / file).getroot()
+    for d in root.findall("d:decision", NS):
+        rules = []
+        for r in d.findall("d:decisionTable/d:rule", NS):
+            note = r.find("d:description", NS)
+            rules.append(([e.find("d:text", NS).text for e in r.findall("d:inputEntry", NS)],
+                          note.text if note is not None else ""))
+        yield d.get("id"), d.get("name"), d.find("d:description", NS).text, rules
+
+
+def _expected_rids(file, ident, name, desc):
+    """Requirement ids a decision must carry, from its name or (applicability) its applies_if and the register."""
+    m = re.match(r"(CS-[A-Z]{2}-\d{2}) ", name)
+    if m:
+        return [m.group(1)]
+    if file == "a11_applicability.dmn":
+        text = re.match(r'applies_if "([^"]+)"', desc).group(1)
+        return [r for r in EXECUTABLE if REQ[r].get("applies_if") == text]
+    return None   # a11_common.dmn: a register convention, rows checked below
+
+
+def test_every_decision_and_rule_carries_its_prose():
+    covered = set()
+    for file in DMN_FILES:
+        root = et.parse(HERE / file).getroot()
+        covered |= set(_check_provenance(root.find("d:description", NS).text, file, long=True))
+        for ident, name, desc, rules in _decisions_with_prose(file):
+            rids = _check_provenance(desc, (file, name), long=True)
+            assert rids == _expected_rids(file, ident, name, desc) or (rids == [] and file == "a11_common.dmn"), \
+                (file, name, rids)
+            assert rules, (file, name)
+            for k, (ins, note) in enumerate(rules):
+                assert note and " || " in note, (file, name, k)
+                row = _check_provenance(note.split(" || ", 1)[1], (file, name, k))
+                if name == "Company parameter ranges":
+                    prm = ins[0].strip('"')
+                    assert row == [r for r in EXECUTABLE if prm in (REQ[r].get("parameters") or {})], (name, prm)
+                elif name == "Severity per requirement":
+                    assert row == [ins[0].strip('"')], (name, k)
+                elif file == "a11_common.dmn":
+                    assert row == [], (name, k)
+                else:
+                    assert row == rids, (file, name, k)
+                covered |= set(row)
+    assert covered == set(EXECUTABLE)
+
+
+def test_every_paragraph_of_the_register_is_in_the_extract():
+    for rid in EXECUTABLE:
+        for p in _paras(rid):
+            assert p in EXTRACT, (rid, p)
+
+
+def test_provenance_check_catches_a_missing_paragraph():
+    """Mutation of the provenance test: dropping one paragraph's text, a gate decision, an interpretation or a
+    strength must be detected."""
+    _, name, desc, _ = next(d for d in _decisions_with_prose("a11_pw_passwords.dmn") if d[1].startswith("CS-PW-01"))
+    _check_provenance(desc, name, long=True)
+    content = EXTRACT["P11 11.300(a)"][0]
+    for mutated in (desc.replace(content, "x"), desc.replace("D3 (chosen", "Dx (chosen"),
+                    desc.replace("IC-08, IC-09", "IC-08"), desc.replace("11.300(a) [must]", "11.300(a) [should]"),
+                    desc.replace("interpretation text in the register", "")):
+        with pytest.raises(AssertionError):
+            _check_provenance(mutated, name, long=True)
 
 
 # ====================================================================== part 2: behaviour

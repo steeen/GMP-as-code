@@ -85,7 +85,7 @@ Deliberately *not* in DMN, and why:
 
 ```bash
 cd rules
-python3 -m pytest -q test_smoke.py          # smoke tests (30 tests)
+python3 -m pytest -q test_smoke.py          # smoke tests (34 tests)
 python3 -c "from dmn_engine import evaluate; print(evaluate('classification', {'grade':'A','state':'at_rest','size':'0.5','concentration':3520}))"
 ```
 
@@ -97,14 +97,34 @@ the DMN engine for valid inputs gives `DMNError`: that is a programming error, w
 as invalid input.
 
 `test_smoke.py` also checks that the numbers in the DMN lookup tables are exactly equal to
-`source/tables.yaml`.
+`source/tables.yaml`, that the `.dmn` files are byte-identical to the generator output, and the prose below.
+
+## Prose next to the code (provenance)
+
+Every file, decision table and rule row carries, generated from `register/annex1.yaml`,
+`source/annex1_extract.md` and `source/tables.yaml` (never typed): the requirement ids with their register
+type, every source paragraph id with its strength (`[should]`, `[must]`, from the extract's Strength column),
+its verification status ("verified against source/official/annex1_2022.txt (2026-12-23)") and its extract text;
+the table notes the register cites (`table 6 footnote (c)`, `table 5 footnote (a)`, `table 5 note 2`),
+resolved through `source/tables.yaml` to their paragraph (9.30, 9.15) and note text; the source table
+(`Data: source/tables.yaml table_1 "..." (paragraph 4.27)`); `Gate decisions: none` and
+`Interpretations: none` (the Annex 1 register records neither); and per requirement the basis flags:
+`interpretation (register open_norm): "..."` and `interpretation: open norm made concrete by a company
+parameter (consecutive_threshold)` for A1-EM-04, `uses the limit of A1-EM-01`, or `regulation text as written`.
+A rule row reads `<step note> || <provenance>`. An empty lookup cell also shows the footnote text of its letter.
+The prose lives only in `<description>` elements; the tables are unchanged by it. `test_smoke.py` parses the
+register, the extract and `tables.yaml` itself and fails when any decision or rule row lacks its prose or
+shows other paragraphs, text, strength, verification, notes or basis than these give; a mutation test checks
+that a dropped paragraph text, a changed strength, a dropped note or a wrong paragraph id is noticed.
 
 ## Changing the files
 
-The `.dmn` files are the executable source of truth. They were generated with `generate_dmn.py` from
-`source/tables.yaml` (numbers) and the table definitions in that script (this avoids typing errors and
-adds a DRD layout). The script does not run during evaluation. If you edit a `.dmn` file in the Modeler,
-make the same change in the script, or stop running the script.
+The `.dmn` files are the executable source of truth. They are generated with `python3 rules/generate_dmn.py`
+(one command) from `source/tables.yaml` (numbers), the register and the extract (prose) and the table
+definitions in that script (this avoids typing errors and adds a DRD layout). After a change to the extract
+summaries or the register, rerun that command; `test_dmn_files_equal_generator_output` fails until you do.
+The script does not run during evaluation. If you edit a `.dmn` file in the Modeler, make the same change in
+the script, or stop running the script.
 
 ## Known limitations
 
@@ -207,10 +227,30 @@ In Python, and only this:
    two unbounded export integers are compared, both are replaced by their rank among the two when either
    exceeds 2^53.
 
-## Checks (`test_annex11_smoke.py`, 192 tests)
+## Prose next to the code (provenance)
+
+Every file, decision table and rule row carries, generated from `register/annex11_part11.yaml` and
+`source/annex11_part11_extract.md` (never typed): the requirement ids with their severity, every source paragraph
+id with its strength, verification status and extract text, the gate decisions (with the chosen option in file
+and table descriptions, ids only in rule rows), the interpretation ids (IC-xx) cited by the requirement's rule
+or interpretation text, and per requirement the basis flags: `interpretation: reported as recommendation (D2,
+S2)` / `mixed severity (D2, S3)`, `interpretation: open norm made concrete by company parameters (...)` or
+`company parameters (...)`, `interpretation: shaped by gate decisions ...`, `interpretation text in the
+register`, or `regulation text as written`. Tables named `CS-xx-nn ...` carry that requirement; each
+applicability table carries the requirements with its applies_if; in `a11_common.dmn` the E3, routing and
+outcome tables carry `Register convention (...)`, and each row of "Company parameter ranges" and "Severity per
+requirement" carries the requirements that use that parameter or have that severity. The prose is added by
+`annotate()` after a model is built, so it only touches `<description>` elements. After a change to the
+register or the extract, rerun `python3 rules/generate_annex11_dmn.py` (one command).
+
+## Checks (`test_annex11_smoke.py`, 195 tests)
 
 - every `a11_*.dmn` loads in pyDMNrules 1.4.5; ids unique; DMNDI shape for every decision and input;
-- the files are byte-identical to what `generate_annex11_dmn.py` makes from the register;
+- the files are byte-identical to what `generate_annex11_dmn.py` makes from the register and the extract;
+- prose: `test_every_decision_and_rule_carries_its_prose` parses the extract itself and fails when a decision
+  or rule row lacks its provenance or shows other requirements, paragraphs, text, strength, verification, gate
+  decisions, interpretations or basis flags than the register and extract give; a mutation test checks that a
+  dropped paragraph text, a changed decision id, a dropped IC id, a changed strength or a dropped flag is noticed;
 - every number in the tables is a register value (parameter ranges, CS-ES-07 minimum) or a structural
   count test (`0`, `> 0`, `> 1`); every string value is an outcome, vocabulary value, enum value, register
   path, requirement id, parameter name or one of the technical tokens; `status` outputs are outcomes or
