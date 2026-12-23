@@ -1,6 +1,6 @@
 # Graph — Branch 4: batch record review and release (EU GMP Chapters 4 and 5, Annex 16, 21 CFR 211.186–211.192)
 
-Status: **draft, awaiting gate 1** (proposed 2026-12-19)
+Status: **gate 1 passed (2026-12-23): Steven wrote "werk voort" while the gate 1 card recommended "both, retrofit first, then B4" with all questions answered A; recorded as that reading, Steven can still adjust** · Q1 = A, Q2 = A, Q3 = A · starts after the retrofit
 Level: **Large** (several deliverables, multi-session, objectively verifiable)
 Workflow: `docs/agent-workflow.md`; the main session is the project manager (`CLAUDE.md`).
 

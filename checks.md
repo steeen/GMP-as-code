@@ -123,3 +123,4 @@ The Python reference and the test generator both read `source/tables.yaml`. An e
 | N7 | Final comparison | pass | compare_annex15: 2660/2660 |
 | N7 | Mutation: reference kg→mg constant +1 (1 ppm), previously undetected | pass (caught) | 3 fails (CM-01-017, -020, -021); restored, rerun 2660/2660 |
 | all | Full check run before gate 3 | pass | every README check PASS; rules 315, reference 1096 |
+| gate 1 | Retrofit B1/B2 prose and B4 graphs | passed (reading) | Steven "werk voort" 2026-12-23 with the card open on "both, retrofit first, then B4", Q1–Q3 = A; not answered per question |

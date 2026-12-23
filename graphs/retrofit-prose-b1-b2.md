@@ -1,6 +1,6 @@
 # Graph — Retrofit: prose next to code for branches 1 and 2
 
-Status: **draft, awaiting gate 1** (proposed 2026-12-19)
+Status: **gate 1 passed (2026-12-23): Steven wrote "werk voort" while the gate 1 card recommended "both, retrofit first, then B4" with all questions answered A; recorded as that reading, Steven can still adjust** · Q1 = A, Q2 = A, Q3 = A · R1–R4 in progress
 Level: **Medium** (two implementations per branch, no rule change, objectively verifiable)
 Workflow: `docs/agent-workflow.md`; the main session is the project manager (`CLAUDE.md`).
 

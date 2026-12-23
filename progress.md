@@ -81,3 +81,4 @@ Last updated: 2026-12-17
 - B3 complete and verified (register v0.4.3, 2660/2660, extract verified verbatim). PR opened for gate 3.
 - 2026-12-18: Steven merged PR #10 (gate 3 for B3); roadmap B3 → done. D32 still open.
 - 2026-12-19: two graphs drafted for gate 1: `graphs/retrofit-prose-b1-b2.md` (prose next to code for B1 and B2, no rule change, with extract questions Q1–Q3) and `graphs/branch-4-batch-release.md` (batch record review and release, questions Q1–Q3). Proposed order: retrofit first, then B4. Nothing executed behind gate 1.
+- 2026-12-23: gate 1 for both graphs recorded. Steven wrote "werk voort" while the gate 1 card was open; recorded as the recommended option (retrofit first, then B4; all questions Q1–Q3 = A in both graphs). Steven can still adjust. Retrofit started: extract columns and types first (regulatory analyst), then R1 and R2 in parallel.
