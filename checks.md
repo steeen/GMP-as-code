@@ -124,3 +124,10 @@ The Python reference and the test generator both read `source/tables.yaml`. An e
 | N7 | Mutation: reference kg→mg constant +1 (1 ppm), previously undetected | pass (caught) | 3 fails (CM-01-017, -020, -021); restored, rerun 2660/2660 |
 | all | Full check run before gate 3 | pass | every README check PASS; rules 315, reference 1096 |
 | gate 1 | Retrofit B1/B2 prose and B4 graphs | passed (reading) | Steven "werk voort" 2026-12-23 with the card open on "both, retrofit first, then B4", Q1–Q3 = A; not answered per question |
+| retrofit extracts | B1/B2 Strength, Src, Verification columns; 4.32 and 11.10(k)(1) types | pass | check_extracts_official PASS (strength derived from source/official in code); 13/13 mutations caught; types used by no executability decision (all 23 CI steps unchanged with only the type edits) |
+| retrofit extracts | Re-read of B1/B2 summaries against source/official | 20 deviations → Steven | checks/extract_review.md Part 3; no limit value, id or quote differs; not applied |
+| R1 | DMN prose B1/B2 (18 files) | pass | rules pytest 322; prose tests with in-test mutations; mutation: paragraph text deleted from a generated file → 4 fails |
+| R2 | Reference docstrings B1/B2 | pass | reference pytest 1165; gen_annex1_docs/gen_annex11_docs --check exit 0; mutations (paragraph text deleted, docstring deleted) → 5 fails each |
+| R3 | Logic unchanged | pass | 20 files equal to HEAD before R1/R2 with descriptions/docstrings stripped (mutation `> 1`→`> 2` caught); comparison.csv and comparison_annex11.csv byte-identical; mutation reference `<=`→`<` in annex1 caught (2 fails) |
+| R3 | Merge of main (PR #12) | pass | logic index and 26 decision table pages regenerated; all 22 CI steps OK locally |
+| R4 | Documentation | pass | verification report B2 limits text current; READMEs, overview, explanations; all CI steps OK |

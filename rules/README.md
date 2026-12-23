@@ -1,17 +1,23 @@
 # rules/ — DMN decision tables
 
-This folder holds the DMN implementation of two registers:
+This folder holds the DMN implementation of three registers:
 
 - **Branch 1**: EU GMP Annex 1, `register/annex1.yaml` → `a1_*.dmn`, `dmn_engine.py`, `generate_dmn.py`,
   `test_smoke.py` (described first, below).
-- **Branch 2**: EU GMP Annex 11 (2011) and 21 CFR Part 11, `register/annex11_part11.yaml` v0.2.2 →
+- **Branch 2**: EU GMP Annex 11 (2011) and 21 CFR Part 11, `register/annex11_part11.yaml` v0.2.3 →
   `a11_*.dmn`, `annex11_dmn.py`, `generate_annex11_dmn.py`, `test_annex11_smoke.py` (see
   [Branch 2](#branch-2--annex-11--part-11-node-n5) below).
 - **Branch 3**: EU GMP Annex 15 (2015), 21 CFR 211.63–211.68 / 211.100(a), FDA process validation (2011) and EMA
-  HBEL (2014), `register/annex15.yaml` v0.4.2 → `a15_*.dmn`, `annex15_dmn.py`, `generate_annex15_dmn.py`,
+  HBEL (2014), `register/annex15.yaml` v0.4.3 → `a15_*.dmn`, `annex15_dmn.py`, `generate_annex15_dmn.py`,
   `test_annex15_smoke.py` (see [Branch 3](#branch-3--annex-15-node-n5) at the end).
 
-Run everything: `cd rules && python3 -m pytest -q`.
+Run everything: `cd rules && python3 -m pytest -q` (322 tests: 34 for branch 1, 195 for branch 2, 93 for branch 3).
+
+In all three branches every decision table and rule row carries the regulatory prose of its requirements (paragraph ids,
+strength, verification status, extract text, gate decisions, interpretations and basis flags), generated from the
+register and the extract and checked by a test that fails when it is missing or out of date. Branch 3 was built this
+way; branches 1 and 2 were retrofitted on 2026-12-23 with the logic unchanged (the files are identical once the
+`<description>` elements are removed).
 
 # Branch 1 — EU GMP Annex 1 as DMN decision tables (node N4)
 
@@ -141,12 +147,13 @@ the script, or stop running the script.
   must be Python `int` (not `bool`). Dates may be ISO strings or `datetime.date`.
 - pyDMNrules computes with floats internally. For the magnitudes used here (≤ 3 520 000) this is exact.
 - A due date after the year 9999 cannot be computed and gives `invalid_input`.
-- The Table 2 and Table 6 values for grade A are marked 'uncertain' in the source (see
-  `source/tables.yaml`). They have been taken over unchanged.
+- The Table 2 and Table 6 values for grade A ("no growth", stored as 0) were confirmed on a rendering of the PDF
+  pages; all values in `source/tables.yaml` are checked against `source/official/annex1_2022.txt` by
+  `checks/check_extracts_official.py`.
 
 # Branch 2 — Annex 11 / Part 11 (node N5)
 
-One of two independent implementations of `register/annex11_part11.yaml` v0.2.2 (the other is
+One of two independent implementations of `register/annex11_part11.yaml` v0.2.3 (the other is
 `reference/`). All 48 executable requirements are implemented. Built from the register, `docs/glossary.md`
 and the input schema only.
 
@@ -291,7 +298,7 @@ purpose.
 
 # Branch 3 — Annex 15 (node N5)
 
-One of two independent implementations of `register/annex15.yaml` v0.4.2 (the other is `reference/`). All 27
+One of two independent implementations of `register/annex15.yaml` v0.4.3 (the other is `reference/`). All 27
 executable requirements are implemented. Built from the register, `docs/glossary.md`, `source/annex15_extract.md`,
 `source/annex15_tables.yaml` and the export schema only.
 

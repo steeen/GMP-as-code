@@ -4,11 +4,18 @@ Independent Python implementations of the register, one module per branch:
 
 | Module | Branch | Specification | Tests |
 |---|---|---|---|
-| `annex1.py` | 1: EU GMP Annex 1 (2022) | `register/annex1.yaml`, `source/tables.yaml`, `source/annex1_extract.md` (docstrings) | `test_annex1.py` |
-| `annex11.py` | 2: EU GMP Annex 11 (2011) and 21 CFR Part 11 | `register/annex11_part11.yaml` (v0.2.3), `source/annex11_part11_extract.md` (docstrings) | `test_annex11.py` |
-| `annex15.py` | 3: EU GMP Annex 15 (2015), 21 CFR 211.63-211.68 / 211.100(a), FDA PV (2011), EMA HBEL (2014) | `register/annex15.yaml` (v0.4.2), `source/annex15_tables.yaml`, `source/annex15_extract.md` (docstrings) | `test_annex15.py` |
+| `annex1.py` | 1: EU GMP Annex 1 (2022) | `register/annex1.yaml`, `source/tables.yaml`, `source/annex1_extract.md` (docstrings) | `test_annex1.py` (115) |
+| `annex11.py` | 2: EU GMP Annex 11 (2011) and 21 CFR Part 11 | `register/annex11_part11.yaml` (v0.2.3), `source/annex11_part11_extract.md` (docstrings) | `test_annex11.py` (522) |
+| `annex15.py` | 3: EU GMP Annex 15 (2015), 21 CFR 211.63-211.68 / 211.100(a), FDA PV (2011), EMA HBEL (2014) | `register/annex15.yaml` (v0.4.3), `source/annex15_tables.yaml`, `source/annex15_extract.md` (docstrings) | `test_annex15.py` (528) |
 
-All are written without seeing the DMN rules (`rules/`) or the test cases (`tests/`).
+All are written without seeing the DMN rules (`rules/`) or the test cases (`tests/`). `cd reference && python -m pytest -q`
+runs all 1165 tests.
+
+In all three modules every rule function carries a generated docstring with the regulatory prose of its requirement
+(paragraph ids, extract text, strength, verification status, and the decisions, interpretations or company methods
+that shaped it, each flagged); a test per module fails when it is missing or out of date. Branch 3 was built this way;
+branches 1 and 2 were retrofitted on 2026-12-23 with the code unchanged (identical syntax tree once the docstrings are
+removed).
 
 ## Branch 1: Annex 1
 
@@ -130,7 +137,7 @@ python reference/gen_annex11_docs.py --check   # exit 1 if missing or out of dat
 
 ## Branch 3: Annex 15 (qualification, validation, cleaning limits)
 
-`annex15.py` implements the 27 executable requirements of `register/annex15.yaml` (v0.4.2) against a
+`annex15.py` implements the 27 executable requirements of `register/annex15.yaml` (v0.4.3) against a
 validation status export (shape: `tests/fixtures/annex15/schema.yaml`). Vocabularies and parameter ranges
 are read from the register; unit conversions, significant figures and the decimal format (V11) from
 `source/annex15_tables.yaml`. Company parameters come only from the caller and have no default.

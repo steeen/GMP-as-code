@@ -109,6 +109,10 @@ The DMN files can be opened in [Camunda Modeler](https://camunda.com/download/mo
 
 The DMN rules and the Python reference were built independently of each other, each from the register only. Both must give the expected outcome on every test case. An error in one of them becomes visible this way, as a mutation test confirmed (see `checks.md`).
 
+## The regulatory text next to the code
+
+In all three branches every DMN decision and rule row, and every reference rule function, carries its source paragraph ids, the obligation strength and extract text of each paragraph, its verification status against `source/official/`, and the ids of the gate decisions, interpretations or company methods that shaped it, each flagged as such. This prose is generated from the register and the extract (`rules/generate_dmn.py`, `rules/generate_annex11_dmn.py`, `rules/generate_annex15_dmn.py`; `reference/gen_annex1_docs.py`, `reference/gen_annex11_docs.py`, `reference/gen_annex15_docs.py`), never typed, and a test per branch fails when it is missing or out of date. Branch 3 was built this way; branches 1 and 2 were retrofitted on 2026-12-23 without any change to the logic: the DMN files are identical once the descriptions are removed, the reference modules are identical once the docstrings are removed, and the comparison files `checks/comparison.csv` and `checks/comparison_annex11.csv` are byte-identical.
+
 ## Running
 
 Requires Python 3.11 or later.
@@ -158,10 +162,10 @@ evaluate("follow_up", {"outcome": "action_excursion"})
 
 ## Limitations
 
-- The limit values were taken from the official PDF via web access. The check in code against the PDF itself is still open, as is the confirmation of the grade A row of Tables 2 and 6 (see `checks.md`).
+- The limit values in `source/tables.yaml` are checked in code against the verbatim Annex 1 text in `source/official/` (`checks/check_extracts_official.py`); the grade A row of Tables 2 and 6 ("no growth") was confirmed on a rendering of the PDF pages (see `checks.md`).
 - Company choices remain inputs: alert levels, stricter action limits, limits for grade D in operation, and the threshold for "consecutive counts". They are never filled in silently.
 - Open norms (trend analysis, setting alert levels) are in the register for traceability but are not executed.
-- Branch 2: the source extract summarises each paragraph in our own words and is not yet checked word for word. Branch 3: every extract row is verified against the verbatim texts in `source/official/` and records the strength of the wording (must, should, may, recommendation); see [the verbatim check](docs/verbatim-check-annex15.md). In branch 3 the cleaning limit formulas are a company method, not regulation (decision D12).
+- The extracts summarise each paragraph in our own words. In all three branches every extract row is verified against the verbatim texts in `source/official/` and records the strength of the wording (must, should, may, recommendation); paragraph ids, quoted passages and strengths are checked in code. For branches 1 and 2, 20 summary deviations found on 2026-12-23 (11 in Annex 1, 9 in Annex 11 and Part 11; `checks/extract_review.md`, Part 3) await Steven's decision and are not applied; no limit value, paragraph id or quote is affected. Branch 3: see [the verbatim check](docs/verbatim-check-annex15.md). In branch 3 the cleaning limit formulas are a company method, not regulation (decision D12).
 
 ## Source
 

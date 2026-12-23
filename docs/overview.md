@@ -8,6 +8,8 @@ GMP rules are written as prose: "the action limit for grade B air samples is 10 
 
 This project writes the deterministic part of GMP once, as **rules a computer can execute**, with every rule pointing back to its paragraph in the regulation. Measurements, records and system settings can then be checked automatically, the same way every time, with the evidence produced on the spot. What remains a judgement (is this "appropriate"? is this trend "adverse"?) stays with QA, but is listed explicitly instead of being hidden in prose.
 
+The regulation stays visible inside the code. In all three branches every decision table row and every reference function carries its paragraph id, the strength of the official wording (must, should, may), the summary of that paragraph with its verification status against the official text in `source/official/`, and the decisions or interpretations that shaped it, flagged as such. This text is generated from the register, never typed, and a test fails when it is missing or out of date.
+
 ## An intuitive picture
 
 Think of a **spell checker for GMP**.
