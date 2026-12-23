@@ -37,3 +37,32 @@ No summary contradicts its paragraph and no limit value differs. Steven approved
 Changing an extract row changes the generated prose in `rules/` and `reference/` (prose-next-to-code rule), so those files are regenerated after Steven's decision.
 
 Open points raised while applying (not part of the 10, for a later decision): 4.32 could be typed `interval + process requirement + open norm`; the 11.10(k) lead-in ("appropriate controls") could add `open norm` to 11.10(k)(1).
+
+## Part 3 — B1/B2 retrofit re-read (2026-12-23), for Steven
+
+While adding the Strength, Src and Verification columns (retrofit gate 1, Q1–Q3 = A), the regulatory analyst re-read every B1/B2 row against `source/official/`. No limit value, paragraph id or verbatim quote differs, and every code check passes. The summaries below differ from the official text; **none is applied** until Steven decides.
+
+| # | Row | Official text | Extract | Proposal |
+|---|---|---|---|---|
+| 1 | A11 P2 | "The application should be validated; IT infrastructure should be qualified." | "must be validated … must be qualified" | Use "should" (now contradicts Strength = should) |
+| 2 | A11 P3 | "there should be no resultant decrease … There should be no increase" | "must not decrease … must not increase" | Same as 1 |
+| 3 | A11 14 | "…may be signed electronically. Electronic signatures are expected to:" | Only the first sentence | Add "electronic signatures are expected to:" |
+| 4 | A11 2 | "all relevant personnel such as Process Owner, System Owner, Qualified Persons and IT" | Reads as a closed list | "All relevant personnel (such as …)" |
+| 5 | A11 16 | "based on risk and appropriate for a particular system and the business process … adequately documented and tested" | "risk-based … documented and tested" | Add "appropriate for the system and process" and "adequately" |
+| 6 | A11 11 | (no such sentence) | Adds "No interval is given" | Mark it as our note |
+| 7 | P11 11.10 | lead-in of 11.10 | Adds the 11.3(b)(4) definition of closed system; omits "create, modify, maintain, or transmit" | Cite it as the 11.3(b)(4) definition; add the verbs |
+| 8 | P11 11.10(b) | "Persons should contact the agency if there are any questions…" | Omitted | Add, or note as omitted |
+| 9 | P11 11.30 | "as necessary under the circumstances" | Omitted | Add |
+| 10 | 4.27 | Table 1 note (a): 5 µm classification "may be considered where indicated by the CCS or historical trends"; note (b): grade D in-operation limits set by the manufacturer on a risk assessment | Notes omitted | Add both; (b) is an obligation |
+| 11 | 4.30 | "homogeneous air speed … unless otherwise scientifically justified in the CCS" | "unless justified in the CCS" | Add "homogeneous" and "scientifically" |
+| 12 | 4.31 | Sampling locations based on a documented risk assessment; "both at rest and in operation"; Table 2 notes 1–4 | Only "limits according to Table 2" | Add the two states and notes 1 and 3 |
+| 13 | 4.32 | "following defined procedures"; "Appropriate requalification … or after changes … as appropriate. The significance of a change should be determined through the change management process", examples i–iii | "after relevant changes"; "appropriate" dropped; change management and examples omitted | Restore them (supports the open norm type of Q2) |
+| 14 | 9.9 | "Both viable and total particle alert levels should be established based on results of cleanroom qualification tests and periodically reviewed" | "both derived from qualification results and reviewed periodically" reads as alert levels and action limits; "Appropriate" dropped | Say the alert levels are based on qualification results and reviewed periodically |
+| 15 | 9.10 | "detected and addressed" | "detected" | Add "and addressed" |
+| 16 | 9.11 | "Monitoring procedures should define the approach to trending"; "include, but are not limited to"; (iv) flora type, numbers and predominance | Shortened | Add the procedure sentence and "not limited to" |
+| 17 | 9.13 | "operating procedures should prescribe …" | Actions stated directly | Add "procedures prescribe" |
+| 18 | 9.15 | Table 5 note (a) and note 1 | Only note 2 | Name notes (a) and 1 |
+| 19 | 9.17 | Correlation of each result with alert and action levels; procedures define actions on alarms, incl. additional microbial monitoring | Omitted | Add |
+| 20 | 9.30 | Table 6 notes (a), (b), 1 and 2 | Only footnote (c) | Name the omitted notes |
+
+Strength interpretation choices (branch 3 convention, strongest modal word wins): an Annex 1 paragraph includes its sub-items, tables and table notes (9.15 and 9.30 become `should` through their notes); 4.32 is `must` through "it is required for filling zones supplied with unidirectional airflow"; a sub-item without a verb takes its lead-in's modal word (A11 14(a)–(c) `should`, every Part 11 row `must`). Every row is marked verified (2026-12-23) with the deviations above open.
