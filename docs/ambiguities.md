@@ -6,7 +6,7 @@ This document collects, per branch, every point where the GMP texts in scope lea
 
 Each item shows three things side by side, the way an inspector would read it:
 
-1. **The text**: the paragraph as it stands in the source extract, linked to its row. The extracts are summaries in our own words. Each quote states its verification status: *not verified verbatim* (branches 1 and 2), or *verified against* the official text in `source/official/` (branch 3, see `docs/verbatim-check-annex15.md`). Branch 3 quotes also give the strength of the official wording: *must*, *should*, *may*, *recommendation* (FDA guidance "should", not required), *statement* or *definition*.
+1. **The text**: the paragraph as it stands in the source extract, linked to its row. The extracts are summaries in our own words. Each quote states its verification status: *verified against* the official text in `source/official/` (branches 1 and 2: `checks/extract_review.md`; branch 3: `docs/verbatim-check-annex15.md`), or *not verified verbatim*. Each quote also gives the strength of the official wording: *must*, *should*, *may*, *recommendation* (FDA guidance "should", not required; branch 3 only), *statement* or *definition*.
 2. **The reading**: the decision or interpretation, linked to its id in the register.
 3. **The code**: the DMN decision and the Python reference function that implement it. Where an implementation does not exist yet, the item says "not yet implemented".
 
@@ -68,47 +68,47 @@ Branch 1 was built before the gate workflow; its register has no `conventions.de
 
 #### B1 [conventions.comparison](../register/annex1.yaml#L19)
 
-> **[4.27](../source/annex1_extract.md?plain=1#L9)** (summary, not verified verbatim): Classify cleanrooms according to Table 1; measure particles >= 0.5 and >= 5 um at rest and in simulated operation
+> **[4.27](../source/annex1_extract.md?plain=1#L17)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Classify cleanrooms according to Table 1; measure particles >= 0.5 and >= 5 um at rest and in simulated operation
 >
-> **[4.31](../source/annex1_extract.md?plain=1#L12)** (summary, not verified verbatim): Microbial limits during qualification according to Table 2
+> **[4.31](../source/annex1_extract.md?plain=1#L20)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Microbial limits during qualification according to Table 2
 >
-> **[9.15](../source/annex1_extract.md?plain=1#L18)** (summary, not verified verbatim): Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A
+> **[9.15](../source/annex1_extract.md?plain=1#L26)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A
 >
-> **[9.9](../source/annex1_extract.md?plain=1#L14)** (summary, not verified verbatim): Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically
+> **[9.9](../source/annex1_extract.md?plain=1#L22)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically
 >
-> **[9.10](../source/annex1_extract.md?plain=1#L15)** (summary, not verified verbatim): Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected
+> **[9.10](../source/annex1_extract.md?plain=1#L23)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected
 >
-> **[9.30](../source/annex1_extract.md?plain=1#L20)** (summary, not verified verbatim): Table 6: maximum action limits for viable contamination; footnote (c): any growth in grade A leads to an investigation
+> **[9.30](../source/annex1_extract.md?plain=1#L28)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Table 6: maximum action limits for viable contamination; footnote (c): any growth in grade A leads to an investigation
 
 - **Reading:** A measurement is compliant as long as it is less than or equal to the limit. Above the limit is an exceedance. Equal to the limit is therefore compliant.
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A1-CLS-01](../register/annex1.yaml#L32) | [4.27](../source/annex1_extract.md?plain=1#L9) | DMN `rules/a1_cls_01_classification.dmn: classification`; reference `reference/annex1.py: classification` |
-| [A1-QUAL-01](../register/annex1.yaml#L51) | [4.31](../source/annex1_extract.md?plain=1#L12) | DMN `rules/a1_qual_01_qualification.dmn: qualification`; reference `reference/annex1.py: qualification` |
-| [A1-EM-01](../register/annex1.yaml#L96) | [9.15](../source/annex1_extract.md?plain=1#L18), [9.9](../source/annex1_extract.md?plain=1#L14), [9.10](../source/annex1_extract.md?plain=1#L15) | DMN `rules/a1_em_01_04_particles.dmn: effective_action_limit`, `rules/a1_em_01_04_particles.dmn: monitoring_particles`; reference `reference/annex1.py: monitoring_particles` |
-| [A1-EM-02](../register/annex1.yaml#L121) | [9.30](../source/annex1_extract.md?plain=1#L20), [9.9](../source/annex1_extract.md?plain=1#L14), [9.10](../source/annex1_extract.md?plain=1#L15) | DMN `rules/a1_em_02_viable.dmn: effective_action_limit_viable`, `rules/a1_em_02_viable.dmn: monitoring_viable`; reference `reference/annex1.py: monitoring_viable` |
+| [A1-CLS-01](../register/annex1.yaml#L32) | [4.27](../source/annex1_extract.md?plain=1#L17) | DMN `rules/a1_cls_01_classification.dmn: classification`; reference `reference/annex1.py: classification` |
+| [A1-QUAL-01](../register/annex1.yaml#L51) | [4.31](../source/annex1_extract.md?plain=1#L20) | DMN `rules/a1_qual_01_qualification.dmn: qualification`; reference `reference/annex1.py: qualification` |
+| [A1-EM-01](../register/annex1.yaml#L96) | [9.15](../source/annex1_extract.md?plain=1#L26), [9.9](../source/annex1_extract.md?plain=1#L22), [9.10](../source/annex1_extract.md?plain=1#L23) | DMN `rules/a1_em_01_04_particles.dmn: effective_action_limit`, `rules/a1_em_01_04_particles.dmn: monitoring_particles`; reference `reference/annex1.py: monitoring_particles` |
+| [A1-EM-02](../register/annex1.yaml#L121) | [9.30](../source/annex1_extract.md?plain=1#L28), [9.9](../source/annex1_extract.md?plain=1#L22), [9.10](../source/annex1_extract.md?plain=1#L23) | DMN `rules/a1_em_02_viable.dmn: effective_action_limit_viable`, `rules/a1_em_02_viable.dmn: monitoring_viable`; reference `reference/annex1.py: monitoring_viable` |
 
 #### B1 [conventions.no_growth](../register/annex1.yaml#L20)
 
-> **[4.31](../source/annex1_extract.md?plain=1#L12)** (summary, not verified verbatim): Microbial limits during qualification according to Table 2
+> **[4.31](../source/annex1_extract.md?plain=1#L20)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Microbial limits during qualification according to Table 2
 >
-> **[9.30](../source/annex1_extract.md?plain=1#L20)** (summary, not verified verbatim): Table 6: maximum action limits for viable contamination; footnote (c): any growth in grade A leads to an investigation
+> **[9.30](../source/annex1_extract.md?plain=1#L28)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Table 6: maximum action limits for viable contamination; footnote (c): any growth in grade A leads to an investigation
 >
-> **[9.9](../source/annex1_extract.md?plain=1#L14)** (summary, not verified verbatim): Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically
+> **[9.9](../source/annex1_extract.md?plain=1#L22)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically
 >
-> **[9.10](../source/annex1_extract.md?plain=1#L15)** (summary, not verified verbatim): Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected
+> **[9.10](../source/annex1_extract.md?plain=1#L23)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected
 
 - **Reading:** Limit 0 means 'no growth': any count >= 1 is an exceedance.
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A1-QUAL-01](../register/annex1.yaml#L51) | [4.31](../source/annex1_extract.md?plain=1#L12) | DMN `rules/a1_qual_01_qualification.dmn: qualification`; reference `reference/annex1.py: qualification` |
-| [A1-EM-02](../register/annex1.yaml#L121) | [9.30](../source/annex1_extract.md?plain=1#L20), [9.9](../source/annex1_extract.md?plain=1#L14), [9.10](../source/annex1_extract.md?plain=1#L15) | DMN `rules/a1_em_02_viable.dmn: effective_action_limit_viable`, `rules/a1_em_02_viable.dmn: monitoring_viable`; reference `reference/annex1.py: monitoring_viable` |
+| [A1-QUAL-01](../register/annex1.yaml#L51) | [4.31](../source/annex1_extract.md?plain=1#L20) | DMN `rules/a1_qual_01_qualification.dmn: qualification`; reference `reference/annex1.py: qualification` |
+| [A1-EM-02](../register/annex1.yaml#L121) | [9.30](../source/annex1_extract.md?plain=1#L28), [9.9](../source/annex1_extract.md?plain=1#L22), [9.10](../source/annex1_extract.md?plain=1#L23) | DMN `rules/a1_em_02_viable.dmn: effective_action_limit_viable`, `rules/a1_em_02_viable.dmn: monitoring_viable`; reference `reference/annex1.py: monitoring_viable` |
 
 #### B1 [A1-EM-04](../register/annex1.yaml#L161)
 
-> **[9.15](../source/annex1_extract.md?plain=1#L18)** (summary, not verified verbatim): Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A
+> **[9.15](../source/annex1_extract.md?plain=1#L26)** (strength *should*; summary, verified against source/official/annex1_2022.txt (2026-12-23)): Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A
 >
 > **table 5 note 2**: no row of its own in the extract (part of a cited table or note).
 
@@ -116,7 +116,7 @@ Branch 1 was built before the gate workflow; its register has no `conventions.de
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [A1-EM-04](../register/annex1.yaml#L161) | [9.15](../source/annex1_extract.md?plain=1#L18), table 5 note 2 | DMN `rules/a1_em_01_04_particles.dmn: series_parameters`, `rules/a1_em_01_04_particles.dmn: grade_a_series`; reference `reference/annex1.py: grade_a_series` |
+| [A1-EM-04](../register/annex1.yaml#L161) | [9.15](../source/annex1_extract.md?plain=1#L26), table 5 note 2 | DMN `rules/a1_em_01_04_particles.dmn: series_parameters`, `rules/a1_em_01_04_particles.dmn: grade_a_series`; reference `reference/annex1.py: grade_a_series` |
 
 ### B1 company methods
 
@@ -126,21 +126,21 @@ None: every calculation in this branch comes from the text itself.
 
 Not executable: no implementation; QA judges these against the text.
 
-| Requirement | Paragraph | Source text (summary, not verified verbatim) | Why it is not executable |
+| Requirement | Paragraph | Source text (summary verified against the official text; [strength]) | Why it is not executable |
 |---|---|---|---|
-| [A1-EM-05](../register/annex1.yaml#L181) | [9.9](../source/annex1_extract.md?plain=1#L14), [9.10](../source/annex1_extract.md?plain=1#L15) | 9.9: Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically / 9.10: Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected | Company-specific: alert levels and stricter action limits are passed as parameters to A1-EM-01 and A1-EM-02. The review frequency is defined in the SOP for environmental monitoring. |
-| [A1-EM-06](../register/annex1.yaml#L188) | [9.11](../source/annex1_extract.md?plain=1#L16) | 9.11: Trends to monitor: increasing excursions, consecutive alert excursions, regular isolated action excursions with a common cause, change in flora (spore formers, moulds) | Partly covered by A1-EM-04 (consecutive low counts). Increasing excursions, common causes and changes in flora call for a periodic trend analysis by QA. |
+| [A1-EM-05](../register/annex1.yaml#L181) | [9.9](../source/annex1_extract.md?plain=1#L22), [9.10](../source/annex1_extract.md?plain=1#L23) | 9.9 [should]: Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically / 9.10 [should]: Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected | Company-specific: alert levels and stricter action limits are passed as parameters to A1-EM-01 and A1-EM-02. The review frequency is defined in the SOP for environmental monitoring. |
+| [A1-EM-06](../register/annex1.yaml#L188) | [9.11](../source/annex1_extract.md?plain=1#L24) | 9.11 [should]: Trends to monitor: increasing excursions, consecutive alert excursions, regular isolated action excursions with a common cause, change in flora (spore formers, moulds) | Partly covered by A1-EM-04 (consecutive low counts). Increasing excursions, common causes and changes in flora call for a periodic trend analysis by QA. |
 
 ### B1 company parameters
 
 No parameter has a default value. Without it, the check does not pass: it gives `parameter_missing` or `limit_not_set`.
 
-| Parameter | Type | What the text leaves open | Used by | Source text (summary, not verified verbatim) | Implemented in |
+| Parameter | Type | What the text leaves open | Used by | Source text (summary verified against the official text; [strength]) | Implemented in |
 |---|---|---|---|---|---|
-| `company_limit` | optional, integer > 0; only used for cells with footnote (b) | Limit for cells Annex 1 leaves 'not predetermined' (grade D in operation) | [A1-CLS-01](../register/annex1.yaml#L32) | 4.27: Classify cleanrooms according to Table 1; measure particles >= 0.5 and >= 5 um at rest and in simulated operation | A1-CLS-01: DMN `rules/a1_cls_01_classification.dmn: classification`; reference `reference/annex1.py: classification` |
-| `stricter_action_limit` | optional, integer >= 0; company-specific action limit (9.9: stricter is allowed) | Stricter action limit than Table 5 or 6 (9.9 allows it) | [A1-EM-01](../register/annex1.yaml#L96), [A1-EM-02](../register/annex1.yaml#L121) | 9.15: Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A / 9.9: Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically / 9.10: Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected / 9.30: Table 6: maximum action limits for viable contamination; footnote (c): any growth in grade A leads to an investigation | A1-EM-01: DMN `rules/a1_em_01_04_particles.dmn: effective_action_limit`, `rules/a1_em_01_04_particles.dmn: monitoring_particles`; reference `reference/annex1.py: monitoring_particles` / A1-EM-02: DMN `rules/a1_em_02_viable.dmn: effective_action_limit_viable`, `rules/a1_em_02_viable.dmn: monitoring_viable`; reference `reference/annex1.py: monitoring_viable` |
-| `alert_level` | optional, integer >= 0; company-specific (9.9, 9.10) | Alert level, which Annex 1 requires but does not quantify (9.9, 9.10) | [A1-EM-01](../register/annex1.yaml#L96), [A1-EM-02](../register/annex1.yaml#L121) | 9.15: Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A / 9.9: Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically / 9.10: Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected / 9.30: Table 6: maximum action limits for viable contamination; footnote (c): any growth in grade A leads to an investigation | A1-EM-01: DMN `rules/a1_em_01_04_particles.dmn: effective_action_limit`, `rules/a1_em_01_04_particles.dmn: monitoring_particles`; reference `reference/annex1.py: monitoring_particles` / A1-EM-02: DMN `rules/a1_em_02_viable.dmn: effective_action_limit_viable`, `rules/a1_em_02_viable.dmn: monitoring_viable`; reference `reference/annex1.py: monitoring_viable` |
-| `consecutive_threshold` | integer >= 2; company parameter that makes 'consecutive or regular low-level counts' concrete | Number of consecutive low >= 5 um counts that triggers an investigation | [A1-EM-04](../register/annex1.yaml#L161) | 9.15: Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A | A1-EM-04: DMN `rules/a1_em_01_04_particles.dmn: series_parameters`, `rules/a1_em_01_04_particles.dmn: grade_a_series`; reference `reference/annex1.py: grade_a_series` |
+| `company_limit` | optional, integer > 0; only used for cells with footnote (b) | Limit for cells Annex 1 leaves 'not predetermined' (grade D in operation) | [A1-CLS-01](../register/annex1.yaml#L32) | 4.27 [should]: Classify cleanrooms according to Table 1; measure particles >= 0.5 and >= 5 um at rest and in simulated operation | A1-CLS-01: DMN `rules/a1_cls_01_classification.dmn: classification`; reference `reference/annex1.py: classification` |
+| `stricter_action_limit` | optional, integer >= 0; company-specific action limit (9.9: stricter is allowed) | Stricter action limit than Table 5 or 6 (9.9 allows it) | [A1-EM-01](../register/annex1.yaml#L96), [A1-EM-02](../register/annex1.yaml#L121) | 9.15 [should]: Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A / 9.9 [should]: Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically / 9.10 [should]: Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected / 9.30 [should]: Table 6: maximum action limits for viable contamination; footnote (c): any growth in grade A leads to an investigation | A1-EM-01: DMN `rules/a1_em_01_04_particles.dmn: effective_action_limit`, `rules/a1_em_01_04_particles.dmn: monitoring_particles`; reference `reference/annex1.py: monitoring_particles` / A1-EM-02: DMN `rules/a1_em_02_viable.dmn: effective_action_limit_viable`, `rules/a1_em_02_viable.dmn: monitoring_viable`; reference `reference/annex1.py: monitoring_viable` |
+| `alert_level` | optional, integer >= 0; company-specific (9.9, 9.10) | Alert level, which Annex 1 requires but does not quantify (9.9, 9.10) | [A1-EM-01](../register/annex1.yaml#L96), [A1-EM-02](../register/annex1.yaml#L121) | 9.15 [should]: Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A / 9.9 [should]: Set alert levels and action limits for viable and total particles; Tables 5 and 6 give maximum action limits; stricter limits allowed based on trends, process or CCS; both derived from qualification results and reviewed periodically / 9.10 [should]: Set alert levels (grade A total particles only; B, C, D) so that adverse trends are detected / 9.30 [should]: Table 6: maximum action limits for viable contamination; footnote (c): any growth in grade A leads to an investigation | A1-EM-01: DMN `rules/a1_em_01_04_particles.dmn: effective_action_limit`, `rules/a1_em_01_04_particles.dmn: monitoring_particles`; reference `reference/annex1.py: monitoring_particles` / A1-EM-02: DMN `rules/a1_em_02_viable.dmn: effective_action_limit_viable`, `rules/a1_em_02_viable.dmn: monitoring_viable`; reference `reference/annex1.py: monitoring_viable` |
+| `consecutive_threshold` | integer >= 2; company parameter that makes 'consecutive or regular low-level counts' concrete | Number of consecutive low >= 5 um counts that triggers an investigation | [A1-EM-04](../register/annex1.yaml#L161) | 9.15 [should]: Table 5: maximum total particle concentration for monitoring; note 2 on low >= 5 um counts in grade A | A1-EM-04: DMN `rules/a1_em_01_04_particles.dmn: series_parameters`, `rules/a1_em_01_04_particles.dmn: grade_a_series`; reference `reference/annex1.py: grade_a_series` |
 
 <a id="b2"></a>
 
@@ -154,55 +154,55 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 <details><summary>Source text (25 paragraphs)</summary>
 
-> **[P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68)** (summary, not verified verbatim): Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying
+> **[P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying
 >
-> **[P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71)** (summary, not verified verbatim): Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying
+> **[P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying
 >
-> **[P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L100)** (summary, not verified verbatim): No two individuals have the same combination of identification code and password
+> **[P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L104)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): No two individuals have the same combination of identification code and password
 >
-> **[P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101)** (summary, not verified verbatim): Identification code and password issuances are periodically checked, recalled or revised (for example password aging)
+> **[P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Identification code and password issuances are periodically checked, recalled or revised (for example password aging)
 >
-> **[P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103)** (summary, not verified verbatim): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management
+> **[P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management
 >
-> **[P11 11.50(a)(1)](../source/annex11_part11_extract.md?plain=1#L85)** (summary, not verified verbatim): Signed electronic records show the printed name of the signer
+> **[P11 11.50(a)(1)](../source/annex11_part11_extract.md?plain=1#L89)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Signed electronic records show the printed name of the signer
 >
-> **[P11 11.50(a)(3)](../source/annex11_part11_extract.md?plain=1#L87)** (summary, not verified verbatim): Signed electronic records show the meaning of the signature (for example review, approval, responsibility, authorship)
+> **[P11 11.50(a)(3)](../source/annex11_part11_extract.md?plain=1#L91)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Signed electronic records show the meaning of the signature (for example review, approval, responsibility, authorship)
 >
-> **[P11 11.50(b)](../source/annex11_part11_extract.md?plain=1#L88)** (summary, not verified verbatim): These three items are controlled like the electronic record and appear in every human-readable form of it (display, printout)
+> **[P11 11.50(b)](../source/annex11_part11_extract.md?plain=1#L92)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): These three items are controlled like the electronic record and appear in every human-readable form of it (display, printout)
 >
-> **[P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L90)** (summary, not verified verbatim): Each electronic signature is unique to one individual and is not reused by, or reassigned to, anyone else
+> **[P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L94)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Each electronic signature is unique to one individual and is not reused by, or reassigned to, anyone else
 >
-> **[P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L94)** (summary, not verified verbatim): Non-biometric signatures use at least two distinct identification components, such as an identification code and a password
+> **[P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L98)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Non-biometric signatures use at least two distinct identification components, such as an identification code and a password
 >
-> **[P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95)** (summary, not verified verbatim): In a series of signings during one continuous period of controlled system access, the first signing uses all components; later signings use at least one component that only the individual can execute and that is designed for that individual only
+> **[P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): In a series of signings during one continuous period of controlled system access, the first signing uses all components; later signings use at least one component that only the individual can execute and that is designed for that individual only
 >
-> **[P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L96)** (summary, not verified verbatim): Signings outside one continuous period of controlled system access each use all components
+> **[P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L100)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Signings outside one continuous period of controlled system access each use all components
 >
-> **[P11 11.200(a)(2)](../source/annex11_part11_extract.md?plain=1#L97)** (summary, not verified verbatim): Non-biometric signatures are used only by their genuine owners
+> **[P11 11.200(a)(2)](../source/annex11_part11_extract.md?plain=1#L101)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Non-biometric signatures are used only by their genuine owners
 >
-> **[A11 9](../source/annex11_part11_extract.md?plain=1#L46)** (summary, not verified verbatim): Based on a risk assessment, consider building in a system-generated audit trail of all GMP-relevant changes and deletions; the reason for a change or deletion of GMP-relevant data is documented; audit trails are available, convertible to an intelligible form and regularly reviewed
+> **[A11 9](../source/annex11_part11_extract.md?plain=1#L50)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Based on a risk assessment, consider building in a system-generated audit trail of all GMP-relevant changes and deletions; the reason for a change or deletion of GMP-relevant data is documented; audit trails are available, convertible to an intelligible form and regularly reviewed
 >
-> **[A11 12.4](../source/annex11_part11_extract.md?plain=1#L52)** (summary, not verified verbatim): Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time
+> **[A11 12.4](../source/annex11_part11_extract.md?plain=1#L56)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time
 >
-> **[A11 14(b)](../source/annex11_part11_extract.md?plain=1#L56)** (summary, not verified verbatim): Electronic signatures are permanently linked to their record
+> **[A11 14(b)](../source/annex11_part11_extract.md?plain=1#L60)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Electronic signatures are permanently linked to their record
 >
-> **[P11 11.70](../source/annex11_part11_extract.md?plain=1#L89)** (summary, not verified verbatim): Electronic and handwritten signatures on electronic records are linked to their records so that they cannot be excised, copied or otherwise transferred by ordinary means to falsify a record
+> **[P11 11.70](../source/annex11_part11_extract.md?plain=1#L93)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Electronic and handwritten signatures on electronic records are linked to their records so that they cannot be excised, copied or otherwise transferred by ordinary means to falsify a record
 >
-> **[A11 P2](../source/annex11_part11_extract.md?plain=1#L24)** (summary, not verified verbatim): The application must be validated and the IT infrastructure must be qualified
+> **[A11 P2](../source/annex11_part11_extract.md?plain=1#L28)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): The application must be validated and the IT infrastructure must be qualified
 >
-> **[A11 6](../source/annex11_part11_extract.md?plain=1#L41)** (summary, not verified verbatim): Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries
+> **[A11 6](../source/annex11_part11_extract.md?plain=1#L45)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Critical data entered manually get an additional accuracy check, by a second operator or a validated electronic means; risk management considers criticality and consequences of wrong entries
 >
-> **[A11 7.2](../source/annex11_part11_extract.md?plain=1#L43)** (summary, not verified verbatim): Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically
+> **[A11 7.2](../source/annex11_part11_extract.md?plain=1#L47)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically
 >
-> **[A11 8.2](../source/annex11_part11_extract.md?plain=1#L45)** (summary, not verified verbatim): For records supporting batch release, printouts can indicate whether any data were changed since original entry
+> **[A11 8.2](../source/annex11_part11_extract.md?plain=1#L49)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): For records supporting batch release, printouts can indicate whether any data were changed since original entry
 >
-> **[A11 10](../source/annex11_part11_extract.md?plain=1#L47)** (summary, not verified verbatim): Changes to a system, including its configuration, are made only in a controlled manner under a defined procedure
+> **[A11 10](../source/annex11_part11_extract.md?plain=1#L51)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Changes to a system, including its configuration, are made only in a controlled manner under a defined procedure
 >
-> **[A11 11](../source/annex11_part11_extract.md?plain=1#L48)** (summary, not verified verbatim): Systems are periodically evaluated to confirm they remain valid and GMP-compliant; where appropriate the evaluation covers functionality, deviation records, incidents, problems, upgrade history, performance, reliability, security and validation status reports. No interval is given
+> **[A11 11](../source/annex11_part11_extract.md?plain=1#L52)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Systems are periodically evaluated to confirm they remain valid and GMP-compliant; where appropriate the evaluation covers functionality, deviation records, incidents, problems, upgrade history, performance, reliability, security and validation status reports. No interval is given
 >
-> **[A11 12.3](../source/annex11_part11_extract.md?plain=1#L51)** (summary, not verified verbatim): Creation, change and cancellation of access authorisations are recorded
+> **[A11 12.3](../source/annex11_part11_extract.md?plain=1#L55)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Creation, change and cancellation of access authorisations are recorded
 >
-> **[A11 15](../source/annex11_part11_extract.md?plain=1#L58)** (summary, not verified verbatim): When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature
+> **[A11 15](../source/annex11_part11_extract.md?plain=1#L62)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature
 
 </details>
 
@@ -212,62 +212,62 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-RC-02](../register/annex11_part11.yaml#L677) | [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-RC-02`; reference `reference/annex11.py: record_copy_electronic` |
-| [CS-AT-02](../register/annex11_part11.yaml#L726) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: cs_at_02_item`; reference `reference/annex11.py: audit_trail_protected` |
-| [CS-AT-07](../register/annex11_part11.yaml#L823) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: cs_at_07_item`, `rules/a11_at_audit_trail.dmn: CS-AT-07_scope`; reference `reference/annex11.py: audit_trail_retention` |
-| [CS-TM-01](../register/annex11_part11.yaml#L901) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_tm_time.dmn: CS-TM-01`; reference `reference/annex11.py: timestamp_origin` |
-| [CS-TM-03](../register/annex11_part11.yaml#L935) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_tm_time.dmn: CS-TM-03`; reference `reference/annex11.py: clock_synchronisation` |
-| [CS-PW-01](../register/annex11_part11.yaml#L1165) | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L100) | DMN `rules/a11_pw_passwords.dmn: cs_pw_01_item`; reference `reference/annex11.py: unique_user_ids` |
-| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
-| [CS-PW-05](../register/annex11_part11.yaml#L1275) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: cs_pw_05`; reference `reference/annex11.py: account_lockout` |
-| [CS-PW-06](../register/annex11_part11.yaml#L1298) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: CS-PW-06`; reference `reference/annex11.py: failed_login_recording` |
-| [CS-PW-07](../register/annex11_part11.yaml#L1318) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: CS-PW-07`; reference `reference/annex11.py: lockout_alert` |
-| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
-| [CS-ES-01](../register/annex11_part11.yaml#L1437) | [P11 11.50(a)(1)](../source/annex11_part11_extract.md?plain=1#L85) | DMN `rules/a11_es_signatures.dmn: CS-ES-01`; reference `reference/annex11.py: signature_name` |
-| [CS-ES-03](../register/annex11_part11.yaml#L1471) | [P11 11.50(a)(3)](../source/annex11_part11_extract.md?plain=1#L87) | DMN `rules/a11_es_signatures.dmn: CS-ES-03`; reference `reference/annex11.py: signature_meaning` |
-| [CS-ES-04](../register/annex11_part11.yaml#L1487) | [P11 11.50(b)](../source/annex11_part11_extract.md?plain=1#L88) | DMN `rules/a11_es_signatures.dmn: CS-ES-04`; reference `reference/annex11.py: signature_display` |
-| [CS-ES-06](../register/annex11_part11.yaml#L1527) | [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L90) | DMN `rules/a11_es_signatures.dmn: cs_es_06_item`; reference `reference/annex11.py: signature_uniqueness` |
-| [CS-ES-07](../register/annex11_part11.yaml#L1552) | [P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L94) | DMN `rules/a11_es_signatures.dmn: CS-ES-07`; reference `reference/annex11.py: signature_component_count` |
-| [CS-ES-08](../register/annex11_part11.yaml#L1573) | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95), [P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L96) | DMN `rules/a11_es_signatures.dmn: cs_es_08`; reference `reference/annex11.py: signature_full_authentication` |
-| [CS-ES-09](../register/annex11_part11.yaml#L1596) | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95) | DMN `rules/a11_es_signatures.dmn: cs_es_09`; reference `reference/annex11.py: signature_subsequent_component` |
-| [CS-ES-10](../register/annex11_part11.yaml#L1620) | [P11 11.200(a)(2)](../source/annex11_part11_extract.md?plain=1#L97) | DMN `rules/a11_es_signatures.dmn: cs_es_10_item`, `rules/a11_es_signatures.dmn: CS-ES-10`; reference `reference/annex11.py: signature_owner_only` |
-| [CS-AT-01](../register/annex11_part11.yaml#L709) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: cs_at_01_item`, `rules/a11_at_audit_trail.dmn: CS-AT-01_scope`; reference `reference/annex11.py: audit_trail_enabled` |
-| [CS-AT-03](../register/annex11_part11.yaml#L744) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: cs_at_03_item`; reference `reference/annex11.py: audit_trail_settings_restricted` |
-| [CS-AT-04](../register/annex11_part11.yaml#L765) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-04`; reference `reference/annex11.py: audit_trail_event_coverage` |
-| [CS-AT-05](../register/annex11_part11.yaml#L785) | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-05`; reference `reference/annex11.py: audit_trail_field_coverage` |
-| [CS-AT-08](../register/annex11_part11.yaml#L846) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-08`; reference `reference/annex11.py: audit_trail_export` |
-| [CS-ES-05](../register/annex11_part11.yaml#L1508) | [A11 14(b)](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.70](../source/annex11_part11_extract.md?plain=1#L89) | DMN `rules/a11_es_signatures.dmn: CS-ES-05`; reference `reference/annex11.py: signature_link` |
-| [CS-VA-02](../register/annex11_part11.yaml#L407) | [A11 P2](../source/annex11_part11_extract.md?plain=1#L24) | DMN `rules/a11_va_validation.dmn: CS-VA-02`; reference `reference/annex11.py: infrastructure_qualification` |
-| [CS-DA-02](../register/annex11_part11.yaml#L558) | [A11 6](../source/annex11_part11_extract.md?plain=1#L41) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: cs_da_02_item`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-DA-02_scope`; reference `reference/annex11.py: manual_entry_check` |
-| [CS-BK-02](../register/annex11_part11.yaml#L622) | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L43) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_pre`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_status`; reference `reference/annex11.py: restore_test` |
-| [CS-RC-03](../register/annex11_part11.yaml#L691) | [A11 8.2](../source/annex11_part11_extract.md?plain=1#L45) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-RC-03`; reference `reference/annex11.py: printout_change_indicator` |
-| [CS-AT-06](../register/annex11_part11.yaml#L804) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46) | DMN `rules/a11_at_audit_trail.dmn: cs_at_06_item`, `rules/a11_at_audit_trail.dmn: CS-AT-06_scope`; reference `reference/annex11.py: reason_for_change` |
-| [CS-AT-09](../register/annex11_part11.yaml#L869) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-09_pre`, `rules/a11_at_audit_trail.dmn: CS-AT-09_status`; reference `reference/annex11.py: audit_trail_review` |
-| [CS-CC-01](../register/annex11_part11.yaml#L954) | [A11 10](../source/annex11_part11_extract.md?plain=1#L47) | DMN `rules/a11_cc_pr_change_review.dmn: cs_cc_01_item`; reference `reference/annex11.py: change_control_reference` |
-| [CS-PR-01](../register/annex11_part11.yaml#L982) | [A11 11](../source/annex11_part11_extract.md?plain=1#L48) | DMN `rules/a11_cc_pr_change_review.dmn: CS-PR-01_pre`, `rules/a11_cc_pr_change_review.dmn: CS-PR-01_status`; reference `reference/annex11.py: periodic_review_due` |
-| [CS-AC-05](../register/annex11_part11.yaml#L1100) | [A11 12.3](../source/annex11_part11_extract.md?plain=1#L51) | DMN `rules/a11_ac_access.dmn: CS-AC-05`; reference `reference/annex11.py: access_changes_logged` |
-| [CS-BR-01](../register/annex11_part11.yaml#L1696) | [A11 15](../source/annex11_part11_extract.md?plain=1#L58) | DMN `rules/a11_br_batch_release.dmn: cs_br_01_item`; reference `reference/annex11.py: batch_release_qp` |
-| [CS-BR-02](../register/annex11_part11.yaml#L1715) | [A11 15](../source/annex11_part11_extract.md?plain=1#L58) | DMN `rules/a11_br_batch_release.dmn: cs_br_02`; reference `reference/annex11.py: batch_release_signature` |
+| [CS-RC-02](../register/annex11_part11.yaml#L677) | [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-RC-02`; reference `reference/annex11.py: record_copy_electronic` |
+| [CS-AT-02](../register/annex11_part11.yaml#L726) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: cs_at_02_item`; reference `reference/annex11.py: audit_trail_protected` |
+| [CS-AT-07](../register/annex11_part11.yaml#L823) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: cs_at_07_item`, `rules/a11_at_audit_trail.dmn: CS-AT-07_scope`; reference `reference/annex11.py: audit_trail_retention` |
+| [CS-TM-01](../register/annex11_part11.yaml#L901) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_tm_time.dmn: CS-TM-01`; reference `reference/annex11.py: timestamp_origin` |
+| [CS-TM-03](../register/annex11_part11.yaml#L935) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_tm_time.dmn: CS-TM-03`; reference `reference/annex11.py: clock_synchronisation` |
+| [CS-PW-01](../register/annex11_part11.yaml#L1165) | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L104) | DMN `rules/a11_pw_passwords.dmn: cs_pw_01_item`; reference `reference/annex11.py: unique_user_ids` |
+| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
+| [CS-PW-05](../register/annex11_part11.yaml#L1275) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: cs_pw_05`; reference `reference/annex11.py: account_lockout` |
+| [CS-PW-06](../register/annex11_part11.yaml#L1298) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: CS-PW-06`; reference `reference/annex11.py: failed_login_recording` |
+| [CS-PW-07](../register/annex11_part11.yaml#L1318) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: CS-PW-07`; reference `reference/annex11.py: lockout_alert` |
+| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
+| [CS-ES-01](../register/annex11_part11.yaml#L1437) | [P11 11.50(a)(1)](../source/annex11_part11_extract.md?plain=1#L89) | DMN `rules/a11_es_signatures.dmn: CS-ES-01`; reference `reference/annex11.py: signature_name` |
+| [CS-ES-03](../register/annex11_part11.yaml#L1471) | [P11 11.50(a)(3)](../source/annex11_part11_extract.md?plain=1#L91) | DMN `rules/a11_es_signatures.dmn: CS-ES-03`; reference `reference/annex11.py: signature_meaning` |
+| [CS-ES-04](../register/annex11_part11.yaml#L1487) | [P11 11.50(b)](../source/annex11_part11_extract.md?plain=1#L92) | DMN `rules/a11_es_signatures.dmn: CS-ES-04`; reference `reference/annex11.py: signature_display` |
+| [CS-ES-06](../register/annex11_part11.yaml#L1527) | [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L94) | DMN `rules/a11_es_signatures.dmn: cs_es_06_item`; reference `reference/annex11.py: signature_uniqueness` |
+| [CS-ES-07](../register/annex11_part11.yaml#L1552) | [P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L98) | DMN `rules/a11_es_signatures.dmn: CS-ES-07`; reference `reference/annex11.py: signature_component_count` |
+| [CS-ES-08](../register/annex11_part11.yaml#L1573) | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99), [P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L100) | DMN `rules/a11_es_signatures.dmn: cs_es_08`; reference `reference/annex11.py: signature_full_authentication` |
+| [CS-ES-09](../register/annex11_part11.yaml#L1596) | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99) | DMN `rules/a11_es_signatures.dmn: cs_es_09`; reference `reference/annex11.py: signature_subsequent_component` |
+| [CS-ES-10](../register/annex11_part11.yaml#L1620) | [P11 11.200(a)(2)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_es_signatures.dmn: cs_es_10_item`, `rules/a11_es_signatures.dmn: CS-ES-10`; reference `reference/annex11.py: signature_owner_only` |
+| [CS-AT-01](../register/annex11_part11.yaml#L709) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: cs_at_01_item`, `rules/a11_at_audit_trail.dmn: CS-AT-01_scope`; reference `reference/annex11.py: audit_trail_enabled` |
+| [CS-AT-03](../register/annex11_part11.yaml#L744) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: cs_at_03_item`; reference `reference/annex11.py: audit_trail_settings_restricted` |
+| [CS-AT-04](../register/annex11_part11.yaml#L765) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-04`; reference `reference/annex11.py: audit_trail_event_coverage` |
+| [CS-AT-05](../register/annex11_part11.yaml#L785) | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-05`; reference `reference/annex11.py: audit_trail_field_coverage` |
+| [CS-AT-08](../register/annex11_part11.yaml#L846) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-08`; reference `reference/annex11.py: audit_trail_export` |
+| [CS-ES-05](../register/annex11_part11.yaml#L1508) | [A11 14(b)](../source/annex11_part11_extract.md?plain=1#L60), [P11 11.70](../source/annex11_part11_extract.md?plain=1#L93) | DMN `rules/a11_es_signatures.dmn: CS-ES-05`; reference `reference/annex11.py: signature_link` |
+| [CS-VA-02](../register/annex11_part11.yaml#L407) | [A11 P2](../source/annex11_part11_extract.md?plain=1#L28) | DMN `rules/a11_va_validation.dmn: CS-VA-02`; reference `reference/annex11.py: infrastructure_qualification` |
+| [CS-DA-02](../register/annex11_part11.yaml#L558) | [A11 6](../source/annex11_part11_extract.md?plain=1#L45) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: cs_da_02_item`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-DA-02_scope`; reference `reference/annex11.py: manual_entry_check` |
+| [CS-BK-02](../register/annex11_part11.yaml#L622) | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L47) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_pre`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_status`; reference `reference/annex11.py: restore_test` |
+| [CS-RC-03](../register/annex11_part11.yaml#L691) | [A11 8.2](../source/annex11_part11_extract.md?plain=1#L49) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-RC-03`; reference `reference/annex11.py: printout_change_indicator` |
+| [CS-AT-06](../register/annex11_part11.yaml#L804) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50) | DMN `rules/a11_at_audit_trail.dmn: cs_at_06_item`, `rules/a11_at_audit_trail.dmn: CS-AT-06_scope`; reference `reference/annex11.py: reason_for_change` |
+| [CS-AT-09](../register/annex11_part11.yaml#L869) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-09_pre`, `rules/a11_at_audit_trail.dmn: CS-AT-09_status`; reference `reference/annex11.py: audit_trail_review` |
+| [CS-CC-01](../register/annex11_part11.yaml#L954) | [A11 10](../source/annex11_part11_extract.md?plain=1#L51) | DMN `rules/a11_cc_pr_change_review.dmn: cs_cc_01_item`; reference `reference/annex11.py: change_control_reference` |
+| [CS-PR-01](../register/annex11_part11.yaml#L982) | [A11 11](../source/annex11_part11_extract.md?plain=1#L52) | DMN `rules/a11_cc_pr_change_review.dmn: CS-PR-01_pre`, `rules/a11_cc_pr_change_review.dmn: CS-PR-01_status`; reference `reference/annex11.py: periodic_review_due` |
+| [CS-AC-05](../register/annex11_part11.yaml#L1100) | [A11 12.3](../source/annex11_part11_extract.md?plain=1#L55) | DMN `rules/a11_ac_access.dmn: CS-AC-05`; reference `reference/annex11.py: access_changes_logged` |
+| [CS-BR-01](../register/annex11_part11.yaml#L1696) | [A11 15](../source/annex11_part11_extract.md?plain=1#L62) | DMN `rules/a11_br_batch_release.dmn: cs_br_01_item`; reference `reference/annex11.py: batch_release_qp` |
+| [CS-BR-02](../register/annex11_part11.yaml#L1715) | [A11 15](../source/annex11_part11_extract.md?plain=1#L62) | DMN `rules/a11_br_batch_release.dmn: cs_br_02`; reference `reference/annex11.py: batch_release_signature` |
 
 #### B2 D2: Keep the requirements (or rule parts) that the 2011 texts do not force?
 
 <details><summary>Source text (8 paragraphs)</summary>
 
-> **[A11 9](../source/annex11_part11_extract.md?plain=1#L46)** (summary, not verified verbatim): Based on a risk assessment, consider building in a system-generated audit trail of all GMP-relevant changes and deletions; the reason for a change or deletion of GMP-relevant data is documented; audit trails are available, convertible to an intelligible form and regularly reviewed
+> **[A11 9](../source/annex11_part11_extract.md?plain=1#L50)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Based on a risk assessment, consider building in a system-generated audit trail of all GMP-relevant changes and deletions; the reason for a change or deletion of GMP-relevant data is documented; audit trails are available, convertible to an intelligible form and regularly reviewed
 >
-> **[P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71)** (summary, not verified verbatim): Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying
+> **[P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying
 >
-> **[P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68)** (summary, not verified verbatim): Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying
+> **[P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Ability to generate accurate and complete copies of records in human-readable and electronic form for agency inspection, review and copying
 >
-> **[A11 12.1](../source/annex11_part11_extract.md?plain=1#L49)** (summary, not verified verbatim): Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)
+> **[A11 12.1](../source/annex11_part11_extract.md?plain=1#L53)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)
 >
-> **[P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L73)** (summary, not verified verbatim): Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation
+> **[P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L77)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation
 >
-> **[P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L70)** (summary, not verified verbatim): Limit system access to authorised individuals
+> **[P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L74)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Limit system access to authorised individuals
 >
-> **[A11 12.4](../source/annex11_part11_extract.md?plain=1#L52)** (summary, not verified verbatim): Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time
+> **[A11 12.4](../source/annex11_part11_extract.md?plain=1#L56)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time
 >
-> **[A11 14(c)](../source/annex11_part11_extract.md?plain=1#L57)** (summary, not verified verbatim): Electronic signatures include the time and date they were applied
+> **[A11 14(c)](../source/annex11_part11_extract.md?plain=1#L61)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Electronic signatures include the time and date they were applied
 
 </details>
 
@@ -281,23 +281,23 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-AT-03](../register/annex11_part11.yaml#L744) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: cs_at_03_item`; reference `reference/annex11.py: audit_trail_settings_restricted` |
-| [CS-AT-06](../register/annex11_part11.yaml#L804) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46) | DMN `rules/a11_at_audit_trail.dmn: cs_at_06_item`, `rules/a11_at_audit_trail.dmn: CS-AT-06_scope`; reference `reference/annex11.py: reason_for_change` |
-| [CS-AT-08](../register/annex11_part11.yaml#L846) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-08`; reference `reference/annex11.py: audit_trail_export` |
-| [CS-AC-04](../register/annex11_part11.yaml#L1079) | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L73) | DMN `rules/a11_ac_access.dmn: cs_ac_04_item`; reference `reference/annex11.py: segregation_of_duties` |
-| [CS-AC-06](../register/annex11_part11.yaml#L1118) | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L70) | DMN `rules/a11_ac_access.dmn: CS-AC-06`; reference `reference/annex11.py: inactivity_timeout` |
-| [CS-TM-02](../register/annex11_part11.yaml#L918) | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52), [A11 14(c)](../source/annex11_part11_extract.md?plain=1#L57), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_tm_time.dmn: CS-TM-02`; reference `reference/annex11.py: timestamp_time_zone` |
-| [CS-TM-03](../register/annex11_part11.yaml#L935) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_tm_time.dmn: CS-TM-03`; reference `reference/annex11.py: clock_synchronisation` |
+| [CS-AT-03](../register/annex11_part11.yaml#L744) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: cs_at_03_item`; reference `reference/annex11.py: audit_trail_settings_restricted` |
+| [CS-AT-06](../register/annex11_part11.yaml#L804) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50) | DMN `rules/a11_at_audit_trail.dmn: cs_at_06_item`, `rules/a11_at_audit_trail.dmn: CS-AT-06_scope`; reference `reference/annex11.py: reason_for_change` |
+| [CS-AT-08](../register/annex11_part11.yaml#L846) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-08`; reference `reference/annex11.py: audit_trail_export` |
+| [CS-AC-04](../register/annex11_part11.yaml#L1079) | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L77) | DMN `rules/a11_ac_access.dmn: cs_ac_04_item`; reference `reference/annex11.py: segregation_of_duties` |
+| [CS-AC-06](../register/annex11_part11.yaml#L1118) | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L74) | DMN `rules/a11_ac_access.dmn: CS-AC-06`; reference `reference/annex11.py: inactivity_timeout` |
+| [CS-TM-02](../register/annex11_part11.yaml#L918) | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56), [A11 14(c)](../source/annex11_part11_extract.md?plain=1#L61), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_tm_time.dmn: CS-TM-02`; reference `reference/annex11.py: timestamp_time_zone` |
+| [CS-TM-03](../register/annex11_part11.yaml#L935) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_tm_time.dmn: CS-TM-03`; reference `reference/annex11.py: clock_synchronisation` |
 
 #### B2 D3: Apply the 11.300 controls to every system with local passwords, or only within the 11.300 scope (electronic signatures based on identification code + password)?
 
-> **[P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L100)** (summary, not verified verbatim): No two individuals have the same combination of identification code and password
+> **[P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L104)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): No two individuals have the same combination of identification code and password
 >
-> **[P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101)** (summary, not verified verbatim): Identification code and password issuances are periodically checked, recalled or revised (for example password aging)
+> **[P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Identification code and password issuances are periodically checked, recalled or revised (for example password aging)
 >
-> **[A11 12.2](../source/annex11_part11_extract.md?plain=1#L50)** (summary, not verified verbatim): The extent of security controls depends on the criticality of the system
+> **[A11 12.2](../source/annex11_part11_extract.md?plain=1#L54)** (strength *statement*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): The extent of security controls depends on the criticality of the system
 >
-> **[P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103)** (summary, not verified verbatim): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management
+> **[P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management
 
 - **Register:** [D3](../register/annex11_part11.yaml#L308)
 - **Chosen:** B: only within the 11.300 scope (decided by Steven, 2026-12-17)
@@ -313,22 +313,22 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-PW-01](../register/annex11_part11.yaml#L1165) | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L100) | DMN `rules/a11_pw_passwords.dmn: cs_pw_01_item`; reference `reference/annex11.py: unique_user_ids` |
-| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
-| [CS-PW-03](../register/annex11_part11.yaml#L1229) | [A11 12.2](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: CS-PW-03`; reference `reference/annex11.py: password_length` |
-| [CS-PW-04](../register/annex11_part11.yaml#L1252) | [A11 12.2](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: CS-PW-04`; reference `reference/annex11.py: password_complexity` |
-| [CS-PW-05](../register/annex11_part11.yaml#L1275) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: cs_pw_05`; reference `reference/annex11.py: account_lockout` |
-| [CS-PW-06](../register/annex11_part11.yaml#L1298) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: CS-PW-06`; reference `reference/annex11.py: failed_login_recording` |
-| [CS-PW-07](../register/annex11_part11.yaml#L1318) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: CS-PW-07`; reference `reference/annex11.py: lockout_alert` |
-| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
+| [CS-PW-01](../register/annex11_part11.yaml#L1165) | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L104) | DMN `rules/a11_pw_passwords.dmn: cs_pw_01_item`; reference `reference/annex11.py: unique_user_ids` |
+| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
+| [CS-PW-03](../register/annex11_part11.yaml#L1229) | [A11 12.2](../source/annex11_part11_extract.md?plain=1#L54), [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: CS-PW-03`; reference `reference/annex11.py: password_length` |
+| [CS-PW-04](../register/annex11_part11.yaml#L1252) | [A11 12.2](../source/annex11_part11_extract.md?plain=1#L54), [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: CS-PW-04`; reference `reference/annex11.py: password_complexity` |
+| [CS-PW-05](../register/annex11_part11.yaml#L1275) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: cs_pw_05`; reference `reference/annex11.py: account_lockout` |
+| [CS-PW-06](../register/annex11_part11.yaml#L1298) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: CS-PW-06`; reference `reference/annex11.py: failed_login_recording` |
+| [CS-PW-07](../register/annex11_part11.yaml#L1318) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: CS-PW-07`; reference `reference/annex11.py: lockout_alert` |
+| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
 
 #### B2 D4: Shared accounts: allowed if read-only, or banned in systems that use electronic signatures?
 
-> **[A11 12.4](../source/annex11_part11_extract.md?plain=1#L52)** (summary, not verified verbatim): Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time
+> **[A11 12.4](../source/annex11_part11_extract.md?plain=1#L56)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time
 >
-> **[P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71)** (summary, not verified verbatim): Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying
+> **[P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying
 >
-> **[P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L90)** (summary, not verified verbatim): Each electronic signature is unique to one individual and is not reused by, or reassigned to, anyone else
+> **[P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L94)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Each electronic signature is unique to one individual and is not reused by, or reassigned to, anyone else
 
 - **Register:** [D4](../register/annex11_part11.yaml#L315)
 - **Chosen:** A: shared accounts allowed with read-only permissions (decided by Steven, 2026-12-17)
@@ -338,16 +338,16 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-AC-03](../register/annex11_part11.yaml#L1059) | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_ac_access.dmn: cs_ac_03_item`; reference `reference/annex11.py: shared_accounts` |
-| [CS-ES-06](../register/annex11_part11.yaml#L1527) | [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L90) | DMN `rules/a11_es_signatures.dmn: cs_es_06_item`; reference `reference/annex11.py: signature_uniqueness` |
+| [CS-AC-03](../register/annex11_part11.yaml#L1059) | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_ac_access.dmn: cs_ac_03_item`; reference `reference/annex11.py: shared_accounts` |
+| [CS-ES-06](../register/annex11_part11.yaml#L1527) | [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L94) | DMN `rules/a11_es_signatures.dmn: cs_es_06_item`; reference `reference/annex11.py: signature_uniqueness` |
 
 #### B2 D5: Which components count as executable only by the individual for later signings, and is biometric a signature component?
 
-> **[P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L94)** (summary, not verified verbatim): Non-biometric signatures use at least two distinct identification components, such as an identification code and a password
+> **[P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L98)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Non-biometric signatures use at least two distinct identification components, such as an identification code and a password
 >
-> **[P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95)** (summary, not verified verbatim): In a series of signings during one continuous period of controlled system access, the first signing uses all components; later signings use at least one component that only the individual can execute and that is designed for that individual only
+> **[P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): In a series of signings during one continuous period of controlled system access, the first signing uses all components; later signings use at least one component that only the individual can execute and that is designed for that individual only
 >
-> **[P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L96)** (summary, not verified verbatim): Signings outside one continuous period of controlled system access each use all components
+> **[P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L100)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Signings outside one continuous period of controlled system access each use all components
 
 - **Register:** [D5](../register/annex11_part11.yaml#L322)
 - **Chosen:** B: password, PIN or biometric (decided by Steven, 2026-12-17)
@@ -357,13 +357,13 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-ES-07](../register/annex11_part11.yaml#L1552) | [P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L94) | DMN `rules/a11_es_signatures.dmn: CS-ES-07`; reference `reference/annex11.py: signature_component_count` |
-| [CS-ES-08](../register/annex11_part11.yaml#L1573) | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95), [P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L96) | DMN `rules/a11_es_signatures.dmn: cs_es_08`; reference `reference/annex11.py: signature_full_authentication` |
-| [CS-ES-09](../register/annex11_part11.yaml#L1596) | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95) | DMN `rules/a11_es_signatures.dmn: cs_es_09`; reference `reference/annex11.py: signature_subsequent_component` |
+| [CS-ES-07](../register/annex11_part11.yaml#L1552) | [P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L98) | DMN `rules/a11_es_signatures.dmn: CS-ES-07`; reference `reference/annex11.py: signature_component_count` |
+| [CS-ES-08](../register/annex11_part11.yaml#L1573) | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99), [P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L100) | DMN `rules/a11_es_signatures.dmn: cs_es_08`; reference `reference/annex11.py: signature_full_authentication` |
+| [CS-ES-09](../register/annex11_part11.yaml#L1596) | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99) | DMN `rules/a11_es_signatures.dmn: cs_es_09`; reference `reference/annex11.py: signature_subsequent_component` |
 
 #### B2 D6a: Password expiry: can 'passwords never expire' be compliant with 11.300(b)?
 
-> **[P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101)** (summary, not verified verbatim): Identification code and password issuances are periodically checked, recalled or revised (for example password aging)
+> **[P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Identification code and password issuances are periodically checked, recalled or revised (for example password aging)
 
 - **Register:** [D6a](../register/annex11_part11.yaml#L329)
 - **Chosen:** B: yes, with a periodic check of identification codes and passwords (decided by Steven, 2026-12-17)
@@ -373,12 +373,12 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
-| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
+| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
+| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
 
 #### B2 D6b: Lockout: can 'no lockout' be compliant?
 
-> **[P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103)** (summary, not verified verbatim): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management
+> **[P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management
 
 - **Register:** [D6b](../register/annex11_part11.yaml#L336)
 - **Chosen:** A: no; lockout_threshold == null is non_compliant (decided by Steven, 2026-12-17)
@@ -386,11 +386,11 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-PW-05](../register/annex11_part11.yaml#L1275) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: cs_pw_05`; reference `reference/annex11.py: account_lockout` |
+| [CS-PW-05](../register/annex11_part11.yaml#L1275) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: cs_pw_05`; reference `reference/annex11.py: account_lockout` |
 
 #### B2 D6c: Is an automatic alert at lockout enough as immediate and urgent reporting?
 
-> **[P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103)** (summary, not verified verbatim): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management
+> **[P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management
 
 - **Register:** [D6c](../register/annex11_part11.yaml#L343)
 - **Chosen:** A: yes; alert_on_lockout == true is compliant (decided by Steven, 2026-12-17)
@@ -398,15 +398,15 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-PW-07](../register/annex11_part11.yaml#L1318) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | DMN `rules/a11_pw_passwords.dmn: CS-PW-07`; reference `reference/annex11.py: lockout_alert` |
+| [CS-PW-07](../register/annex11_part11.yaml#L1318) | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | DMN `rules/a11_pw_passwords.dmn: CS-PW-07`; reference `reference/annex11.py: lockout_alert` |
 
 #### B2 D7: An active account with no roles and no approval record: compliant or not?
 
-> **[A11 12.1](../source/annex11_part11_extract.md?plain=1#L49)** (summary, not verified verbatim): Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)
+> **[A11 12.1](../source/annex11_part11_extract.md?plain=1#L53)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)
 >
-> **[P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L70)** (summary, not verified verbatim): Limit system access to authorised individuals
+> **[P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L74)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Limit system access to authorised individuals
 >
-> **[P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L73)** (summary, not verified verbatim): Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation
+> **[P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L77)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation
 
 - **Register:** [D7](../register/annex11_part11.yaml#L350)
 - **Chosen:** B: non_compliant (decided by Steven, 2026-12-17)
@@ -415,17 +415,17 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-AC-02](../register/annex11_part11.yaml#L1036) | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L70), [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L73) | DMN `rules/a11_ac_access.dmn: cs_ac_02_item`; reference `reference/annex11.py: access_matches_approval` |
+| [CS-AC-02](../register/annex11_part11.yaml#L1036) | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L74), [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L77) | DMN `rules/a11_ac_access.dmn: cs_ac_02_item`; reference `reference/annex11.py: access_matches_approval` |
 
 #### B2 D8: Intervals in days or months; starting point without a previous event; missing export item?
 
-> **[A11 9](../source/annex11_part11_extract.md?plain=1#L46)** (summary, not verified verbatim): Based on a risk assessment, consider building in a system-generated audit trail of all GMP-relevant changes and deletions; the reason for a change or deletion of GMP-relevant data is documented; audit trails are available, convertible to an intelligible form and regularly reviewed
+> **[A11 9](../source/annex11_part11_extract.md?plain=1#L50)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Based on a risk assessment, consider building in a system-generated audit trail of all GMP-relevant changes and deletions; the reason for a change or deletion of GMP-relevant data is documented; audit trails are available, convertible to an intelligible form and regularly reviewed
 >
-> **[A11 7.2](../source/annex11_part11_extract.md?plain=1#L43)** (summary, not verified verbatim): Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically
+> **[A11 7.2](../source/annex11_part11_extract.md?plain=1#L47)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically
 >
-> **[A11 11](../source/annex11_part11_extract.md?plain=1#L48)** (summary, not verified verbatim): Systems are periodically evaluated to confirm they remain valid and GMP-compliant; where appropriate the evaluation covers functionality, deviation records, incidents, problems, upgrade history, performance, reliability, security and validation status reports. No interval is given
+> **[A11 11](../source/annex11_part11_extract.md?plain=1#L52)** (strength *should*; summary, verified against source/official/annex11_2011.txt (2026-12-23)): Systems are periodically evaluated to confirm they remain valid and GMP-compliant; where appropriate the evaluation covers functionality, deviation records, incidents, problems, upgrade history, performance, reliability, security and validation status reports. No interval is given
 >
-> **[P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101)** (summary, not verified verbatim): Identification code and password issuances are periodically checked, recalled or revised (for example password aging)
+> **[P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Identification code and password issuances are periodically checked, recalled or revised (for example password aging)
 
 - **Register:** [D8](../register/annex11_part11.yaml#L357)
 - **Chosen:** As provisional: days; first interval from operational_since; missing item = invalid_input (decided by Steven, 2026-12-17)
@@ -436,15 +436,15 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-AT-09](../register/annex11_part11.yaml#L869) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-09_pre`, `rules/a11_at_audit_trail.dmn: CS-AT-09_status`; reference `reference/annex11.py: audit_trail_review` |
-| [CS-BK-02](../register/annex11_part11.yaml#L622) | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L43) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_pre`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_status`; reference `reference/annex11.py: restore_test` |
-| [CS-PR-01](../register/annex11_part11.yaml#L982) | [A11 11](../source/annex11_part11_extract.md?plain=1#L48) | DMN `rules/a11_cc_pr_change_review.dmn: CS-PR-01_pre`, `rules/a11_cc_pr_change_review.dmn: CS-PR-01_status`; reference `reference/annex11.py: periodic_review_due` |
-| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
-| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
+| [CS-AT-09](../register/annex11_part11.yaml#L869) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-09_pre`, `rules/a11_at_audit_trail.dmn: CS-AT-09_status`; reference `reference/annex11.py: audit_trail_review` |
+| [CS-BK-02](../register/annex11_part11.yaml#L622) | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L47) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_pre`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_status`; reference `reference/annex11.py: restore_test` |
+| [CS-PR-01](../register/annex11_part11.yaml#L982) | [A11 11](../source/annex11_part11_extract.md?plain=1#L52) | DMN `rules/a11_cc_pr_change_review.dmn: CS-PR-01_pre`, `rules/a11_cc_pr_change_review.dmn: CS-PR-01_status`; reference `reference/annex11.py: periodic_review_due` |
+| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
+| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
 
 #### B2 D9: Handwritten signatures executed to electronic records (11.70): in scope or excluded?
 
-> **[P11 11.70](../source/annex11_part11_extract.md?plain=1#L89)** (summary, not verified verbatim): Electronic and handwritten signatures on electronic records are linked to their records so that they cannot be excised, copied or otherwise transferred by ordinary means to falsify a record
+> **[P11 11.70](../source/annex11_part11_extract.md?plain=1#L93)** (strength *must*; summary, verified against source/official/cfr21_11.txt (2026-12-23)): Electronic and handwritten signatures on electronic records are linked to their records so that they cannot be excised, copied or otherwise transferred by ordinary means to falsify a record
 
 - **Register:** [D9](../register/annex11_part11.yaml#L364)
 - **Chosen:** A: in scope as a process requirement, not executable (decided by Steven, 2026-12-17)
@@ -452,7 +452,7 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-ES-17](../register/annex11_part11.yaml#L1683) | [P11 11.70](../source/annex11_part11_extract.md?plain=1#L89) | not executable (no implementation; QA) |
+| [CS-ES-17](../register/annex11_part11.yaml#L1683) | [P11 11.70](../source/annex11_part11_extract.md?plain=1#L93) | not executable (no implementation; QA) |
 
 ### B2 cross-cutting interpretations
 
@@ -462,7 +462,7 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-AT-01](../register/annex11_part11.yaml#L709) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: cs_at_01_item`, `rules/a11_at_audit_trail.dmn: CS-AT-01_scope`; reference `reference/annex11.py: audit_trail_enabled` |
+| [CS-AT-01](../register/annex11_part11.yaml#L709) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: cs_at_01_item`, `rules/a11_at_audit_trail.dmn: CS-AT-01_scope`; reference `reference/annex11.py: audit_trail_enabled` |
 
 #### B2 [IC-02](../register/annex11_part11.yaml#L261)
 
@@ -475,9 +475,9 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-DA-02](../register/annex11_part11.yaml#L558) | [A11 6](../source/annex11_part11_extract.md?plain=1#L41) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: cs_da_02_item`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-DA-02_scope`; reference `reference/annex11.py: manual_entry_check` |
-| [CS-AT-02](../register/annex11_part11.yaml#L726) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | DMN `rules/a11_at_audit_trail.dmn: cs_at_02_item`; reference `reference/annex11.py: audit_trail_protected` |
-| [CS-ES-05](../register/annex11_part11.yaml#L1508) | [A11 14(b)](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.70](../source/annex11_part11_extract.md?plain=1#L89) | DMN `rules/a11_es_signatures.dmn: CS-ES-05`; reference `reference/annex11.py: signature_link` |
+| [CS-DA-02](../register/annex11_part11.yaml#L558) | [A11 6](../source/annex11_part11_extract.md?plain=1#L45) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: cs_da_02_item`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-DA-02_scope`; reference `reference/annex11.py: manual_entry_check` |
+| [CS-AT-02](../register/annex11_part11.yaml#L726) | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | DMN `rules/a11_at_audit_trail.dmn: cs_at_02_item`; reference `reference/annex11.py: audit_trail_protected` |
+| [CS-ES-05](../register/annex11_part11.yaml#L1508) | [A11 14(b)](../source/annex11_part11_extract.md?plain=1#L60), [P11 11.70](../source/annex11_part11_extract.md?plain=1#L93) | DMN `rules/a11_es_signatures.dmn: CS-ES-05`; reference `reference/annex11.py: signature_link` |
 
 #### B2 [IC-04](../register/annex11_part11.yaml#L267)
 
@@ -485,7 +485,7 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-DA-02](../register/annex11_part11.yaml#L558) | [A11 6](../source/annex11_part11_extract.md?plain=1#L41) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: cs_da_02_item`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-DA-02_scope`; reference `reference/annex11.py: manual_entry_check` |
+| [CS-DA-02](../register/annex11_part11.yaml#L558) | [A11 6](../source/annex11_part11_extract.md?plain=1#L45) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: cs_da_02_item`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-DA-02_scope`; reference `reference/annex11.py: manual_entry_check` |
 
 #### B2 [IC-05](../register/annex11_part11.yaml#L271)
 
@@ -498,11 +498,11 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-BK-02](../register/annex11_part11.yaml#L622) | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L43) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_pre`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_status`; reference `reference/annex11.py: restore_test` |
-| [CS-AT-09](../register/annex11_part11.yaml#L869) | [A11 9](../source/annex11_part11_extract.md?plain=1#L46) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-09_pre`, `rules/a11_at_audit_trail.dmn: CS-AT-09_status`; reference `reference/annex11.py: audit_trail_review` |
-| [CS-PR-01](../register/annex11_part11.yaml#L982) | [A11 11](../source/annex11_part11_extract.md?plain=1#L48) | DMN `rules/a11_cc_pr_change_review.dmn: CS-PR-01_pre`, `rules/a11_cc_pr_change_review.dmn: CS-PR-01_status`; reference `reference/annex11.py: periodic_review_due` |
-| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
-| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
+| [CS-BK-02](../register/annex11_part11.yaml#L622) | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L47) | DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_pre`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_status`; reference `reference/annex11.py: restore_test` |
+| [CS-AT-09](../register/annex11_part11.yaml#L869) | [A11 9](../source/annex11_part11_extract.md?plain=1#L50) | DMN `rules/a11_at_audit_trail.dmn: CS-AT-09_pre`, `rules/a11_at_audit_trail.dmn: CS-AT-09_status`; reference `reference/annex11.py: audit_trail_review` |
+| [CS-PR-01](../register/annex11_part11.yaml#L982) | [A11 11](../source/annex11_part11_extract.md?plain=1#L52) | DMN `rules/a11_cc_pr_change_review.dmn: CS-PR-01_pre`, `rules/a11_cc_pr_change_review.dmn: CS-PR-01_status`; reference `reference/annex11.py: periodic_review_due` |
+| [CS-PW-02](../register/annex11_part11.yaml#L1188) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
+| [CS-PW-10](../register/annex11_part11.yaml#L1355) | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
 
 #### B2 [IC-07](../register/annex11_part11.yaml#L277)
 
@@ -515,8 +515,8 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-PW-01](../register/annex11_part11.yaml#L1165) | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L100) | DMN `rules/a11_pw_passwords.dmn: cs_pw_01_item`; reference `reference/annex11.py: unique_user_ids` |
-| [CS-ES-06](../register/annex11_part11.yaml#L1527) | [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L90) | DMN `rules/a11_es_signatures.dmn: cs_es_06_item`; reference `reference/annex11.py: signature_uniqueness` |
+| [CS-PW-01](../register/annex11_part11.yaml#L1165) | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L104) | DMN `rules/a11_pw_passwords.dmn: cs_pw_01_item`; reference `reference/annex11.py: unique_user_ids` |
+| [CS-ES-06](../register/annex11_part11.yaml#L1527) | [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L94) | DMN `rules/a11_es_signatures.dmn: cs_es_06_item`; reference `reference/annex11.py: signature_uniqueness` |
 
 #### B2 [IC-09](../register/annex11_part11.yaml#L283)
 
@@ -524,7 +524,7 @@ Register: [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) v0.2
 
 | Requirement | Paragraph | Implemented in |
 |---|---|---|
-| [CS-PW-01](../register/annex11_part11.yaml#L1165) | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L100) | DMN `rules/a11_pw_passwords.dmn: cs_pw_01_item`; reference `reference/annex11.py: unique_user_ids` |
+| [CS-PW-01](../register/annex11_part11.yaml#L1165) | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L104) | DMN `rules/a11_pw_passwords.dmn: cs_pw_01_item`; reference `reference/annex11.py: unique_user_ids` |
 
 #### B2 [IC-10](../register/annex11_part11.yaml#L286)
 
@@ -539,38 +539,38 @@ None: every calculation in this branch comes from the text itself.
 
 Not executable: no implementation; QA judges these against the text.
 
-| Requirement | Paragraph | Source text (summary, not verified verbatim) | Why it is not executable |
+| Requirement | Paragraph | Source text (summary verified against the official text; [strength]) | Why it is not executable |
 |---|---|---|---|
-| [CS-VA-03](../register/annex11_part11.yaml#L425) | [A11 P3](../source/annex11_part11_extract.md?plain=1#L25) | A11 P3: When a computerised system replaces a manual operation, product quality, process control and quality assurance must not decrease, and the overall risk of the process must not increase | Assessed in the risk assessment and validation of the system. No configuration item. |
-| [CS-VA-04](../register/annex11_part11.yaml#L432) | [A11 4.1](../source/annex11_part11_extract.md?plain=1#L32) | A11 4.1: Validation documentation and reports cover the relevant life-cycle steps; standards, protocols, acceptance criteria, procedures and records are justified by risk assessment | Content of validation deliverables is out of scope of this branch (graph: out of scope). QA review. |
-| [CS-VA-08](../register/annex11_part11.yaml#L461) | [A11 4.5](../source/annex11_part11_extract.md?plain=1#L36) | A11 4.5: The regulated user takes reasonable steps to ensure the system was developed under an appropriate quality management system; the supplier is assessed appropriately | 'Reasonable steps' and 'appropriately' are open norms; supplier assessment is out of scope (graph). |
-| [CS-VA-10](../register/annex11_part11.yaml#L475) | [A11 4.7](../source/annex11_part11_extract.md?plain=1#L38) | A11 4.7: Evidence of appropriate test methods and scenarios; consider parameter limits, data limits and error handling; automated test tools and environments have documented adequacy assessments | QA judgement on the test strategy. The rules in this register can serve as such evidence for the configuration items they cover. |
-| [CS-RM-01](../register/annex11_part11.yaml#L498) | [A11 1](../source/annex11_part11_extract.md?plain=1#L26) | A11 1: Apply risk management over the whole life cycle, considering patient safety, data integrity and product quality; the extent of validation and data integrity controls follows a justified, documented risk assessment | Company process (ICH Q9). Its outcomes enter this register as inputs (record_types[].gmp_relevant, critical_manual_entry) and company parameters; they are never filled in by the rules. |
-| [CS-PE-01](../register/annex11_part11.yaml#L507) | [A11 2](../source/annex11_part11_extract.md?plain=1#L27) | A11 2: Process owner, system owner, Qualified Persons and IT cooperate closely; all personnel have appropriate qualifications, access levels and defined responsibilities | Organisational. Access levels are partly checked by CS-AC-02. |
-| [CS-SU-02](../register/annex11_part11.yaml#L528) | [A11 3.2](../source/annex11_part11_extract.md?plain=1#L29) | A11 3.2: Supplier competence and reliability are key selection factors; the need for an audit follows a risk assessment | Out of scope (graph): supplier audits. |
-| [CS-PR-02](../register/annex11_part11.yaml#L1012) | [A11 11](../source/annex11_part11_extract.md?plain=1#L48) | A11 11: Systems are periodically evaluated to confirm they remain valid and GMP-compliant; where appropriate the evaluation covers functionality, deviation records, incidents, problems, upgrade history, performance, reliability, security and validation status reports. No interval is given | 'Where appropriate' leaves the content to the company. The report of this register's checks can be an input to the periodic evaluation. |
-| [CS-AC-07](../register/annex11_part11.yaml#L1140) | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [A11 12.2](../source/annex11_part11_extract.md?plain=1#L50) | A11 12.1: Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas) / A11 12.2: The extent of security controls depends on the criticality of the system | The extent of controls is expressed through the company parameters of CS-AC-06 and CS-PW-02 to CS-PW-05 (which may be set per system criticality). Physical controls (keys, pass cards, server rooms) are checked on site, not in the export. |
-| [CS-AC-08](../register/annex11_part11.yaml#L1149) | [P11 11.10(f)](../source/annex11_part11_extract.md?plain=1#L72) | P11 11.10(f): Operational system checks enforce permitted sequencing of steps and events, as appropriate | 'As appropriate'; process-specific (for example workflows, batch record steps). Verified in validation. |
-| [CS-AC-09](../register/annex11_part11.yaml#L1156) | [P11 11.10(h)](../source/annex11_part11_extract.md?plain=1#L74) | P11 11.10(h): Device (for example terminal) checks determine the validity of the source of data input or operational instruction, as appropriate | 'As appropriate'; system-specific (terminal or instrument binding). Verified in validation. |
-| [CS-BC-01](../register/annex11_part11.yaml#L1400) | [A11 16](../source/annex11_part11_extract.md?plain=1#L59) | A11 16: For systems supporting critical processes, provisions (manual or alternative system) ensure continuity after a breakdown; the time to switch is risk-based; the provisions are documented and tested | Switch-over time is risk-based (open norm). Could become an interval check on the last continuity test in a later version. |
-| [CS-OS-01](../register/annex11_part11.yaml#L1414) | [P11 11.30](../source/annex11_part11_extract.md?plain=1#L79) | P11 11.30: Open systems: the controls of 11.10 as appropriate plus additional measures such as document encryption and appropriate digital signature standards, to ensure authenticity, integrity and confidentiality from creation to receipt | 'As necessary under the circumstances'. The fixtures of this branch are closed systems; open systems need a separate assessment. |
+| [CS-VA-03](../register/annex11_part11.yaml#L425) | [A11 P3](../source/annex11_part11_extract.md?plain=1#L29) | A11 P3 [should]: When a computerised system replaces a manual operation, product quality, process control and quality assurance must not decrease, and the overall risk of the process must not increase | Assessed in the risk assessment and validation of the system. No configuration item. |
+| [CS-VA-04](../register/annex11_part11.yaml#L432) | [A11 4.1](../source/annex11_part11_extract.md?plain=1#L36) | A11 4.1 [should]: Validation documentation and reports cover the relevant life-cycle steps; standards, protocols, acceptance criteria, procedures and records are justified by risk assessment | Content of validation deliverables is out of scope of this branch (graph: out of scope). QA review. |
+| [CS-VA-08](../register/annex11_part11.yaml#L461) | [A11 4.5](../source/annex11_part11_extract.md?plain=1#L40) | A11 4.5 [should]: The regulated user takes reasonable steps to ensure the system was developed under an appropriate quality management system; the supplier is assessed appropriately | 'Reasonable steps' and 'appropriately' are open norms; supplier assessment is out of scope (graph). |
+| [CS-VA-10](../register/annex11_part11.yaml#L475) | [A11 4.7](../source/annex11_part11_extract.md?plain=1#L42) | A11 4.7 [should]: Evidence of appropriate test methods and scenarios; consider parameter limits, data limits and error handling; automated test tools and environments have documented adequacy assessments | QA judgement on the test strategy. The rules in this register can serve as such evidence for the configuration items they cover. |
+| [CS-RM-01](../register/annex11_part11.yaml#L498) | [A11 1](../source/annex11_part11_extract.md?plain=1#L30) | A11 1 [should]: Apply risk management over the whole life cycle, considering patient safety, data integrity and product quality; the extent of validation and data integrity controls follows a justified, documented risk assessment | Company process (ICH Q9). Its outcomes enter this register as inputs (record_types[].gmp_relevant, critical_manual_entry) and company parameters; they are never filled in by the rules. |
+| [CS-PE-01](../register/annex11_part11.yaml#L507) | [A11 2](../source/annex11_part11_extract.md?plain=1#L31) | A11 2 [should]: Process owner, system owner, Qualified Persons and IT cooperate closely; all personnel have appropriate qualifications, access levels and defined responsibilities | Organisational. Access levels are partly checked by CS-AC-02. |
+| [CS-SU-02](../register/annex11_part11.yaml#L528) | [A11 3.2](../source/annex11_part11_extract.md?plain=1#L33) | A11 3.2 [should]: Supplier competence and reliability are key selection factors; the need for an audit follows a risk assessment | Out of scope (graph): supplier audits. |
+| [CS-PR-02](../register/annex11_part11.yaml#L1012) | [A11 11](../source/annex11_part11_extract.md?plain=1#L52) | A11 11 [should]: Systems are periodically evaluated to confirm they remain valid and GMP-compliant; where appropriate the evaluation covers functionality, deviation records, incidents, problems, upgrade history, performance, reliability, security and validation status reports. No interval is given | 'Where appropriate' leaves the content to the company. The report of this register's checks can be an input to the periodic evaluation. |
+| [CS-AC-07](../register/annex11_part11.yaml#L1140) | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [A11 12.2](../source/annex11_part11_extract.md?plain=1#L54) | A11 12.1 [should]: Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas) / A11 12.2 [statement]: The extent of security controls depends on the criticality of the system | The extent of controls is expressed through the company parameters of CS-AC-06 and CS-PW-02 to CS-PW-05 (which may be set per system criticality). Physical controls (keys, pass cards, server rooms) are checked on site, not in the export. |
+| [CS-AC-08](../register/annex11_part11.yaml#L1149) | [P11 11.10(f)](../source/annex11_part11_extract.md?plain=1#L76) | P11 11.10(f) [must]: Operational system checks enforce permitted sequencing of steps and events, as appropriate | 'As appropriate'; process-specific (for example workflows, batch record steps). Verified in validation. |
+| [CS-AC-09](../register/annex11_part11.yaml#L1156) | [P11 11.10(h)](../source/annex11_part11_extract.md?plain=1#L78) | P11 11.10(h) [must]: Device (for example terminal) checks determine the validity of the source of data input or operational instruction, as appropriate | 'As appropriate'; system-specific (terminal or instrument binding). Verified in validation. |
+| [CS-BC-01](../register/annex11_part11.yaml#L1400) | [A11 16](../source/annex11_part11_extract.md?plain=1#L63) | A11 16 [should]: For systems supporting critical processes, provisions (manual or alternative system) ensure continuity after a breakdown; the time to switch is risk-based; the provisions are documented and tested | Switch-over time is risk-based (open norm). Could become an interval check on the last continuity test in a later version. |
+| [CS-OS-01](../register/annex11_part11.yaml#L1414) | [P11 11.30](../source/annex11_part11_extract.md?plain=1#L83) | P11 11.30 [must]: Open systems: the controls of 11.10 as appropriate plus additional measures such as document encryption and appropriate digital signature standards, to ensure authenticity, integrity and confidentiality from creation to receipt | 'As necessary under the circumstances'. The fixtures of this branch are closed systems; open systems need a separate assessment. |
 
 ### B2 company parameters
 
 No parameter has a default value. Without it, the check does not pass: it gives `parameter_missing`.
 
-| Parameter | Type | What the text leaves open | Used by | Source text (summary, not verified verbatim) | Implemented in |
+| Parameter | Type | What the text leaves open | Used by | Source text (summary verified against the official text; [strength]) | Implemented in |
 |---|---|---|---|---|---|
-| [`max_password_age_days`](../register/annex11_part11.yaml#L245) | integer 1..36500 | Passwords row: 'Expiry and complexity meet the company parameters' (origin: candidate_table) | [CS-PW-02](../register/annex11_part11.yaml#L1188) | P11 11.300(b): Identification code and password issuances are periodically checked, recalled or revised (for example password aging) | CS-PW-02: DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
-| [`min_password_length`](../register/annex11_part11.yaml#L246) | integer 1..1024 | password length (origin: acceptance_criterion_3) | [CS-PW-03](../register/annex11_part11.yaml#L1229) | A11 12.2: The extent of security controls depends on the criticality of the system / P11 11.300(d): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management | CS-PW-03: DMN `rules/a11_pw_passwords.dmn: CS-PW-03`; reference `reference/annex11.py: password_length` |
-| [`min_password_character_classes`](../register/annex11_part11.yaml#L247) | integer 1..4 | Passwords row: 'Expiry and complexity meet the company parameters' (origin: candidate_table) | [CS-PW-04](../register/annex11_part11.yaml#L1252) | A11 12.2: The extent of security controls depends on the criticality of the system / P11 11.300(d): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management | CS-PW-04: DMN `rules/a11_pw_passwords.dmn: CS-PW-04`; reference `reference/annex11.py: password_complexity` |
-| [`max_failed_login_attempts`](../register/annex11_part11.yaml#L248) | integer 1..1000 | lockout threshold (origin: acceptance_criterion_3) | [CS-PW-05](../register/annex11_part11.yaml#L1275) | P11 11.300(d): Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management | CS-PW-05: DMN `rules/a11_pw_passwords.dmn: cs_pw_05`; reference `reference/annex11.py: account_lockout` |
-| [`max_inactivity_timeout_minutes`](../register/annex11_part11.yaml#L249) | integer 1..525600 | inactivity time-out (origin: acceptance_criterion_3) | [CS-AC-06](../register/annex11_part11.yaml#L1118) | A11 12.1: Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas) / P11 11.10(d): Limit system access to authorised individuals | CS-AC-06: DMN `rules/a11_ac_access.dmn: CS-AC-06`; reference `reference/annex11.py: inactivity_timeout` |
-| [`max_backup_interval_hours`](../register/annex11_part11.yaml#L250) | integer 1..876000 | makes 'regular back-ups' (A11 7.2) concrete; Backup row names only the schedule (origin: added_by_analyst) | [CS-BK-01](../register/annex11_part11.yaml#L600) | A11 7.2: Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically / P11 11.10(c): Protect records so they can be retrieved accurately and readily throughout the retention period | CS-BK-01: DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: cs_bk_01`; reference `reference/annex11.py: backup_schedule` |
-| [`restore_test_interval_days`](../register/annex11_part11.yaml#L251) | integer 1..36500 | Backup row: 'last restore test is within the company interval' (origin: candidate_table) | [CS-BK-02](../register/annex11_part11.yaml#L622) | A11 7.2: Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically | CS-BK-02: DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_pre`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_status`; reference `reference/annex11.py: restore_test` |
-| [`audit_trail_review_interval_days`](../register/annex11_part11.yaml#L252) | integer 1..36500 | audit trail review frequency (origin: acceptance_criterion_3) | [CS-AT-09](../register/annex11_part11.yaml#L869) | A11 9: Based on a risk assessment, consider building in a system-generated audit trail of all GMP-relevant changes and deletions; the reason for a change or deletion of GMP-relevant data is documented; audit trails are available, convertible to an intelligible form and regularly reviewed | CS-AT-09: DMN `rules/a11_at_audit_trail.dmn: CS-AT-09_pre`, `rules/a11_at_audit_trail.dmn: CS-AT-09_status`; reference `reference/annex11.py: audit_trail_review` |
-| [`periodic_review_interval_days`](../register/annex11_part11.yaml#L253) | integer 1..36500 | periodic review interval (origin: acceptance_criterion_3) | [CS-PR-01](../register/annex11_part11.yaml#L982) | A11 11: Systems are periodically evaluated to confirm they remain valid and GMP-compliant; where appropriate the evaluation covers functionality, deviation records, incidents, problems, upgrade history, performance, reliability, security and validation status reports. No interval is given | CS-PR-01: DMN `rules/a11_cc_pr_change_review.dmn: CS-PR-01_pre`, `rules/a11_cc_pr_change_review.dmn: CS-PR-01_status`; reference `reference/annex11.py: periodic_review_due` |
-| [`credential_review_interval_days`](../register/annex11_part11.yaml#L254) | integer 1..36500 | D6a = B: periodic check of identification codes and passwords (CS-PW-10; alternative in CS-PW-02) (origin: gate_2_decision) | [CS-PW-02](../register/annex11_part11.yaml#L1188), [CS-PW-10](../register/annex11_part11.yaml#L1355) | P11 11.300(b): Identification code and password issuances are periodically checked, recalled or revised (for example password aging) | CS-PW-02: DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` / CS-PW-10: DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
+| [`max_password_age_days`](../register/annex11_part11.yaml#L245) | integer 1..36500 | Passwords row: 'Expiry and complexity meet the company parameters' (origin: candidate_table) | [CS-PW-02](../register/annex11_part11.yaml#L1188) | P11 11.300(b) [must]: Identification code and password issuances are periodically checked, recalled or revised (for example password aging) | CS-PW-02: DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` |
+| [`min_password_length`](../register/annex11_part11.yaml#L246) | integer 1..1024 | password length (origin: acceptance_criterion_3) | [CS-PW-03](../register/annex11_part11.yaml#L1229) | A11 12.2 [statement]: The extent of security controls depends on the criticality of the system / P11 11.300(d) [must]: Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management | CS-PW-03: DMN `rules/a11_pw_passwords.dmn: CS-PW-03`; reference `reference/annex11.py: password_length` |
+| [`min_password_character_classes`](../register/annex11_part11.yaml#L247) | integer 1..4 | Passwords row: 'Expiry and complexity meet the company parameters' (origin: candidate_table) | [CS-PW-04](../register/annex11_part11.yaml#L1252) | A11 12.2 [statement]: The extent of security controls depends on the criticality of the system / P11 11.300(d) [must]: Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management | CS-PW-04: DMN `rules/a11_pw_passwords.dmn: CS-PW-04`; reference `reference/annex11.py: password_complexity` |
+| [`max_failed_login_attempts`](../register/annex11_part11.yaml#L248) | integer 1..1000 | lockout threshold (origin: acceptance_criterion_3) | [CS-PW-05](../register/annex11_part11.yaml#L1275) | P11 11.300(d) [must]: Transaction safeguards prevent unauthorised use of passwords and identification codes, and detect and report attempts in an immediate and urgent manner to the system security unit and, as appropriate, organisational management | CS-PW-05: DMN `rules/a11_pw_passwords.dmn: cs_pw_05`; reference `reference/annex11.py: account_lockout` |
+| [`max_inactivity_timeout_minutes`](../register/annex11_part11.yaml#L249) | integer 1..525600 | inactivity time-out (origin: acceptance_criterion_3) | [CS-AC-06](../register/annex11_part11.yaml#L1118) | A11 12.1 [should]: Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas) / P11 11.10(d) [must]: Limit system access to authorised individuals | CS-AC-06: DMN `rules/a11_ac_access.dmn: CS-AC-06`; reference `reference/annex11.py: inactivity_timeout` |
+| [`max_backup_interval_hours`](../register/annex11_part11.yaml#L250) | integer 1..876000 | makes 'regular back-ups' (A11 7.2) concrete; Backup row names only the schedule (origin: added_by_analyst) | [CS-BK-01](../register/annex11_part11.yaml#L600) | A11 7.2 [should]: Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically / P11 11.10(c) [must]: Protect records so they can be retrieved accurately and readily throughout the retention period | CS-BK-01: DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: cs_bk_01`; reference `reference/annex11.py: backup_schedule` |
+| [`restore_test_interval_days`](../register/annex11_part11.yaml#L251) | integer 1..36500 | Backup row: 'last restore test is within the company interval' (origin: candidate_table) | [CS-BK-02](../register/annex11_part11.yaml#L622) | A11 7.2 [should]: Regular back-ups of all relevant data; integrity, accuracy and ability to restore are checked during validation and monitored periodically | CS-BK-02: DMN `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_pre`, `rules/a11_da_bk_rc_data_backup_copies.dmn: CS-BK-02_status`; reference `reference/annex11.py: restore_test` |
+| [`audit_trail_review_interval_days`](../register/annex11_part11.yaml#L252) | integer 1..36500 | audit trail review frequency (origin: acceptance_criterion_3) | [CS-AT-09](../register/annex11_part11.yaml#L869) | A11 9 [should]: Based on a risk assessment, consider building in a system-generated audit trail of all GMP-relevant changes and deletions; the reason for a change or deletion of GMP-relevant data is documented; audit trails are available, convertible to an intelligible form and regularly reviewed | CS-AT-09: DMN `rules/a11_at_audit_trail.dmn: CS-AT-09_pre`, `rules/a11_at_audit_trail.dmn: CS-AT-09_status`; reference `reference/annex11.py: audit_trail_review` |
+| [`periodic_review_interval_days`](../register/annex11_part11.yaml#L253) | integer 1..36500 | periodic review interval (origin: acceptance_criterion_3) | [CS-PR-01](../register/annex11_part11.yaml#L982) | A11 11 [should]: Systems are periodically evaluated to confirm they remain valid and GMP-compliant; where appropriate the evaluation covers functionality, deviation records, incidents, problems, upgrade history, performance, reliability, security and validation status reports. No interval is given | CS-PR-01: DMN `rules/a11_cc_pr_change_review.dmn: CS-PR-01_pre`, `rules/a11_cc_pr_change_review.dmn: CS-PR-01_status`; reference `reference/annex11.py: periodic_review_due` |
+| [`credential_review_interval_days`](../register/annex11_part11.yaml#L254) | integer 1..36500 | D6a = B: periodic check of identification codes and passwords (CS-PW-10; alternative in CS-PW-02) (origin: gate_2_decision) | [CS-PW-02](../register/annex11_part11.yaml#L1188), [CS-PW-10](../register/annex11_part11.yaml#L1355) | P11 11.300(b) [must]: Identification code and password issuances are periodically checked, recalled or revised (for example password aging) | CS-PW-02: DMN `rules/a11_pw_passwords.dmn: cs_pw_02_pre`, `rules/a11_pw_passwords.dmn: cs_pw_02_status`; reference `reference/annex11.py: password_age` / CS-PW-10: DMN `rules/a11_pw_passwords.dmn: CS-PW-10_pre`, `rules/a11_pw_passwords.dmn: CS-PW-10_status`; reference `reference/annex11.py: credential_review` |
 
 <a id="b3"></a>
 

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_ac" name="CS-AC Access control" namespace="https://gmp-as-code/annex11/a11_ac">
-  <description>Implements CS-AC-01, CS-AC-02, CS-AC-03, CS-AC-04, CS-AC-05, CS-AC-06 of register/annex11_part11.yaml v0.2.3 (decisions: authentication_enforced, access_matches_approval, shared_accounts, segregation_of_duties, access_changes_logged, inactivity_timeout). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. </description>
+  <description>Implements CS-AC-01, CS-AC-02, CS-AC-03, CS-AC-04, CS-AC-05, CS-AC-06 of register/annex11_part11.yaml v0.2.3 (decisions: authentication_enforced, access_matches_approval, shared_accounts, segregation_of_duties, access_changes_logged, inactivity_timeout). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself.  Requirements: CS-AC-01 (mandatory), CS-AC-02 (mandatory), CS-AC-03 (mandatory), CS-AC-04 (recommendation), CS-AC-05 (mandatory), CS-AC-06 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals" | P11 11.10(g) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation" | A11 12.4 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time" | P11 11.10(e) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying" | A11 12.3 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Creation, change and cancellation of access authorisations are recorded". Gate decisions: D7 (chosen: B: non_compliant), D4 (chosen: A: shared accounts allowed with read-only permissions), D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant), D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-AC-01: regulation text as written (no interpretation recorded) | CS-AC-02: interpretation: shaped by gate decisions D7; interpretation text in the register | CS-AC-03: interpretation: shaped by gate decisions D4; interpretation text in the register | CS-AC-04: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: shaped by gate decisions D2; interpretation text in the register | CS-AC-05: interpretation: shaped by gate decisions D1; interpretation text in the register | CS-AC-06: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: open norm made concrete by company parameters (max_inactivity_timeout_minutes); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
   <decision id="CS-AC-01" name="CS-AC-01 authentication_enforced">
-    <description>Rule of CS-AC-01 (Access requires authentication; no anonymous access). Hit policy COLLECT: every matching rule adds its finding. </description>
+    <description>Rule of CS-AC-01 (Access requires authentication; no anonymous access). Hit policy COLLECT: every matching rule adds its finding.  Requirements: CS-AC-01 (mandatory). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: none. Interpretations: none. Basis: CS-AC-01: regulation text as written (no interpretation recorded).</description>
     <informationRequirement id="ir_CS-AC-01__in_security_authentication_required"><requiredInput href="#in_security_authentication_required"/></informationRequirement>
     <informationRequirement id="ir_CS-AC-01__in_security_anonymous_access_enabled"><requiredInput href="#in_security_anonymous_access_enabled"/></informationRequirement>
     <decisionTable id="dt_CS-AC-01" hitPolicy="COLLECT">
@@ -10,19 +10,19 @@
       <input id="inp_3" label="security_anonymous_access_enabled"><inputExpression id="ie_4" typeRef="boolean"><text>security_anonymous_access_enabled</text></inputExpression></input>
       <output id="out_5" label="finding" name="finding" typeRef="string"/>
       <rule id="rule_6">
-        <description>security.authentication_required is false</description>
+        <description>security.authentication_required is false || Requirements: CS-AC-01 (mandatory). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: none. Interpretations: none. Basis: CS-AC-01: regulation text as written (no interpretation recorded).</description>
         <inputEntry id="ie_7"><text>false</text></inputEntry>
         <inputEntry id="ie_8"><text>-</text></inputEntry>
         <outputEntry id="oe_9"><text>"security.authentication_required"</text></outputEntry>
       </rule>
       <rule id="rule_10">
-        <description>security.anonymous_access_enabled is true</description>
+        <description>security.anonymous_access_enabled is true || Requirements: CS-AC-01 (mandatory). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: none. Interpretations: none. Basis: CS-AC-01: regulation text as written (no interpretation recorded).</description>
         <inputEntry id="ie_11"><text>-</text></inputEntry>
         <inputEntry id="ie_12"><text>true</text></inputEntry>
         <outputEntry id="oe_13"><text>"security.anonymous_access_enabled"</text></outputEntry>
       </rule>
       <rule id="rule_14">
-        <description>Always matches; its null finding is dropped (no finding)</description>
+        <description>Always matches; its null finding is dropped (no finding) || Requirements: CS-AC-01 (mandatory). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: none. Interpretations: none. Basis: CS-AC-01: regulation text as written (no interpretation recorded).</description>
         <inputEntry id="ie_15"><text>-</text></inputEntry>
         <inputEntry id="ie_16"><text>-</text></inputEntry>
         <outputEntry id="oe_17"><text>null</text></outputEntry>
@@ -30,7 +30,7 @@
     </decisionTable>
   </decision>
   <decision id="cs_ac_02_item" name="CS-AC-02 per user">
-    <description>Steps 2-3 of CS-AC-02. The glue passes whether an approved_access entry with the same user_id (exact) exists and how many of the user's roles are not in that entry's roles. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <description>Steps 2-3 of CS-AC-02. The glue passes whether an approved_access entry with the same user_id (exact) exists and how many of the user's roles are not in that entry's roles. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true. Requirements: CS-AC-02 (mandatory). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals" | P11 11.10(g) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation". Gate decisions: D7 (chosen: B: non_compliant). Interpretations: none. Basis: CS-AC-02: interpretation: shaped by gate decisions D7; interpretation text in the register.</description>
     <informationRequirement id="ir_cs_ac_02_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
     <informationRequirement id="ir_cs_ac_02_item__in_user_has_approval_record"><requiredInput href="#in_user_has_approval_record"/></informationRequirement>
     <informationRequirement id="ir_cs_ac_02_item__in_user_unapproved_role_count"><requiredInput href="#in_user_unapproved_role_count"/></informationRequirement>
@@ -40,21 +40,21 @@
       <input id="inp_22" label="user_unapproved_role_count"><inputExpression id="ie_23" typeRef="number"><text>user_unapproved_role_count</text></inputExpression></input>
       <output id="out_24" label="is_finding" name="is_finding" typeRef="boolean"/>
       <rule id="rule_25">
-        <description>Active user without approval record (D7) -&gt; finding</description>
+        <description>Active user without approval record (D7) -&gt; finding || Requirements: CS-AC-02 (mandatory). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals" | P11 11.10(g) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation". Gate decisions: D7. Interpretations: none. Basis: CS-AC-02: interpretation: shaped by gate decisions D7; interpretation text in the register.</description>
         <inputEntry id="ie_26"><text>"active"</text></inputEntry>
         <inputEntry id="ie_27"><text>false</text></inputEntry>
         <inputEntry id="ie_28"><text>-</text></inputEntry>
         <outputEntry id="oe_29"><text>true</text></outputEntry>
       </rule>
       <rule id="rule_30">
-        <description>Active user holding a role that was not approved</description>
+        <description>Active user holding a role that was not approved || Requirements: CS-AC-02 (mandatory). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals" | P11 11.10(g) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation". Gate decisions: D7. Interpretations: none. Basis: CS-AC-02: interpretation: shaped by gate decisions D7; interpretation text in the register.</description>
         <inputEntry id="ie_31"><text>"active"</text></inputEntry>
         <inputEntry id="ie_32"><text>true</text></inputEntry>
         <inputEntry id="ie_33"><text>&gt; 0</text></inputEntry>
         <outputEntry id="oe_34"><text>true</text></outputEntry>
       </rule>
       <rule id="rule_35">
-        <description>No finding (subset of approved roles, or disabled account)</description>
+        <description>No finding (subset of approved roles, or disabled account) || Requirements: CS-AC-02 (mandatory). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals" | P11 11.10(g) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation". Gate decisions: D7. Interpretations: none. Basis: CS-AC-02: interpretation: shaped by gate decisions D7; interpretation text in the register.</description>
         <inputEntry id="ie_36"><text>-</text></inputEntry>
         <inputEntry id="ie_37"><text>-</text></inputEntry>
         <inputEntry id="ie_38"><text>-</text></inputEntry>
@@ -63,7 +63,7 @@
     </decisionTable>
   </decision>
   <decision id="cs_ac_03_item" name="CS-AC-03 per user">
-    <description>Step 2 of CS-AC-03: active shared account whose effective permissions contain any value not in read_only_permissions (read_record, view_audit_trail). The list in the cell is vocabularies.permissions minus read_only_permissions. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <description>Step 2 of CS-AC-03: active shared account whose effective permissions contain any value not in read_only_permissions (read_record, view_audit_trail). The list in the cell is vocabularies.permissions minus read_only_permissions. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true. Requirements: CS-AC-03 (mandatory). Source: A11 12.4 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time" | P11 11.10(e) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying". Gate decisions: D4 (chosen: A: shared accounts allowed with read-only permissions). Interpretations: none. Basis: CS-AC-03: interpretation: shaped by gate decisions D4; interpretation text in the register.</description>
     <informationRequirement id="ir_cs_ac_03_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
     <informationRequirement id="ir_cs_ac_03_item__in_user_shared"><requiredInput href="#in_user_shared"/></informationRequirement>
     <informationRequirement id="ir_cs_ac_03_item__in_user_effective_permissions"><requiredInput href="#in_user_effective_permissions"/></informationRequirement>
@@ -73,14 +73,14 @@
       <input id="inp_44" label="user_effective_permissions"><inputExpression id="ie_45" typeRef="string"><text>user_effective_permissions</text></inputExpression></input>
       <output id="out_46" label="is_finding" name="is_finding" typeRef="boolean"/>
       <rule id="rule_47">
-        <description>Active shared account with a permission beyond read-only (D4)</description>
+        <description>Active shared account with a permission beyond read-only (D4) || Requirements: CS-AC-03 (mandatory). Source: A11 12.4 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time" | P11 11.10(e) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying". Gate decisions: D4. Interpretations: none. Basis: CS-AC-03: interpretation: shaped by gate decisions D4; interpretation text in the register.</description>
         <inputEntry id="ie_48"><text>"active"</text></inputEntry>
         <inputEntry id="ie_49"><text>true</text></inputEntry>
         <inputEntry id="ie_50"><text>(list contains(user_effective_permissions, "create_record") or list contains(user_effective_permissions, "modify_record") or list contains(user_effective_permissions, "delete_record") or list contains(user_effective_permissions, "approve_record") or list contains(user_effective_permissions, "sign") or list contains(user_effective_permissions, "release_batch") or list contains(user_effective_permissions, "manage_users") or list contains(user_effective_permissions, "manage_roles") or list contains(user_effective_permissions, "configure_system") or list contains(user_effective_permissions, "disable_audit_trail") or list contains(user_effective_permissions, "change_system_time") or list contains(user_effective_permissions, "edit_audit_trail") or list contains(user_effective_permissions, "delete_audit_trail") or list contains(user_effective_permissions, "sign_on_behalf"))</text></inputEntry>
         <outputEntry id="oe_51"><text>true</text></outputEntry>
       </rule>
       <rule id="rule_52">
-        <description>No finding</description>
+        <description>No finding || Requirements: CS-AC-03 (mandatory). Source: A11 12.4 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Management systems for data and for documents record the identity of operators entering, changing, confirming or deleting data, with date and time" | P11 11.10(e) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Secure, computer-generated, time-stamped audit trails that independently record date and time of operator entries and actions that create, modify or delete records; changes must not obscure previously recorded information; audit trail documentation is retained at least as long as the subject records and is available for agency review and copying". Gate decisions: D4. Interpretations: none. Basis: CS-AC-03: interpretation: shaped by gate decisions D4; interpretation text in the register.</description>
         <inputEntry id="ie_53"><text>-</text></inputEntry>
         <inputEntry id="ie_54"><text>-</text></inputEntry>
         <inputEntry id="ie_55"><text>-</text></inputEntry>
@@ -89,7 +89,7 @@
     </decisionTable>
   </decision>
   <decision id="cs_ac_04_item" name="CS-AC-04 per user">
-    <description>Step 2 of CS-AC-04: active user with at least one admin_permissions value and at least one gmp_permissions value. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <description>Step 2 of CS-AC-04: active user with at least one admin_permissions value and at least one gmp_permissions value. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true. Requirements: CS-AC-04 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(g) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation". Gate decisions: D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant). Interpretations: none. Basis: CS-AC-04: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
     <informationRequirement id="ir_cs_ac_04_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
     <informationRequirement id="ir_cs_ac_04_item__in_user_effective_permissions"><requiredInput href="#in_user_effective_permissions"/></informationRequirement>
     <decisionTable id="dt_cs_ac_04_item" hitPolicy="FIRST">
@@ -97,13 +97,13 @@
       <input id="inp_59" label="user_effective_permissions"><inputExpression id="ie_60" typeRef="string"><text>user_effective_permissions</text></inputExpression></input>
       <output id="out_61" label="is_finding" name="is_finding" typeRef="boolean"/>
       <rule id="rule_62">
-        <description>Active user who is both administrator and GMP user (IC-07)</description>
+        <description>Active user who is both administrator and GMP user (IC-07) || Requirements: CS-AC-04 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(g) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation". Gate decisions: D2. Interpretations: none. Basis: CS-AC-04: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
         <inputEntry id="ie_63"><text>"active"</text></inputEntry>
         <inputEntry id="ie_64"><text>(list contains(user_effective_permissions, "manage_users") or list contains(user_effective_permissions, "manage_roles") or list contains(user_effective_permissions, "configure_system") or list contains(user_effective_permissions, "disable_audit_trail") or list contains(user_effective_permissions, "change_system_time")) and (list contains(user_effective_permissions, "create_record") or list contains(user_effective_permissions, "modify_record") or list contains(user_effective_permissions, "delete_record") or list contains(user_effective_permissions, "approve_record") or list contains(user_effective_permissions, "sign") or list contains(user_effective_permissions, "release_batch"))</text></inputEntry>
         <outputEntry id="oe_65"><text>true</text></outputEntry>
       </rule>
       <rule id="rule_66">
-        <description>No finding</description>
+        <description>No finding || Requirements: CS-AC-04 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(g) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Authority checks ensure only authorised individuals can use the system, sign records, access the operation or input/output device, alter a record, or perform the operation". Gate decisions: D2. Interpretations: none. Basis: CS-AC-04: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
         <inputEntry id="ie_67"><text>-</text></inputEntry>
         <inputEntry id="ie_68"><text>-</text></inputEntry>
         <outputEntry id="oe_69"><text>false</text></outputEntry>
@@ -111,7 +111,7 @@
     </decisionTable>
   </decision>
   <decision id="CS-AC-05" name="CS-AC-05 access_changes_logged">
-    <description>Rule of CS-AC-05 (Creation, change and cancellation of access authorisations are recorded). Hit policy COLLECT: every matching rule adds its finding. Step 2: required = {account_created, authorisation_changed, account_disabled}, plus account_deleted if account_deletion_possible.</description>
+    <description>Rule of CS-AC-05 (Creation, change and cancellation of access authorisations are recorded). Hit policy COLLECT: every matching rule adds its finding. Step 2: required = {account_created, authorisation_changed, account_disabled}, plus account_deleted if account_deletion_possible. Requirements: CS-AC-05 (mandatory). Source: A11 12.3 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Creation, change and cancellation of access authorisations are recorded". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-AC-05: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
     <informationRequirement id="ir_CS-AC-05__in_security_access_change_events_logged"><requiredInput href="#in_security_access_change_events_logged"/></informationRequirement>
     <informationRequirement id="ir_CS-AC-05__in_security_account_deletion_possible"><requiredInput href="#in_security_account_deletion_possible"/></informationRequirement>
     <decisionTable id="dt_CS-AC-05" hitPolicy="COLLECT">
@@ -119,31 +119,31 @@
       <input id="inp_72" label="security_account_deletion_possible"><inputExpression id="ie_73" typeRef="boolean"><text>security_account_deletion_possible</text></inputExpression></input>
       <output id="out_74" label="finding" name="finding" typeRef="string"/>
       <rule id="rule_75">
-        <description>Required event account_created not logged</description>
+        <description>Required event account_created not logged || Requirements: CS-AC-05 (mandatory). Source: A11 12.3 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Creation, change and cancellation of access authorisations are recorded". Gate decisions: D1. Interpretations: none. Basis: CS-AC-05: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_76"><text>not(list contains(security_access_change_events_logged, "account_created"))</text></inputEntry>
         <inputEntry id="ie_77"><text>-</text></inputEntry>
         <outputEntry id="oe_78"><text>"account_created"</text></outputEntry>
       </rule>
       <rule id="rule_79">
-        <description>Required event authorisation_changed not logged</description>
+        <description>Required event authorisation_changed not logged || Requirements: CS-AC-05 (mandatory). Source: A11 12.3 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Creation, change and cancellation of access authorisations are recorded". Gate decisions: D1. Interpretations: none. Basis: CS-AC-05: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_80"><text>not(list contains(security_access_change_events_logged, "authorisation_changed"))</text></inputEntry>
         <inputEntry id="ie_81"><text>-</text></inputEntry>
         <outputEntry id="oe_82"><text>"authorisation_changed"</text></outputEntry>
       </rule>
       <rule id="rule_83">
-        <description>Required event account_disabled not logged</description>
+        <description>Required event account_disabled not logged || Requirements: CS-AC-05 (mandatory). Source: A11 12.3 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Creation, change and cancellation of access authorisations are recorded". Gate decisions: D1. Interpretations: none. Basis: CS-AC-05: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_84"><text>not(list contains(security_access_change_events_logged, "account_disabled"))</text></inputEntry>
         <inputEntry id="ie_85"><text>-</text></inputEntry>
         <outputEntry id="oe_86"><text>"account_disabled"</text></outputEntry>
       </rule>
       <rule id="rule_87">
-        <description>account_deleted required because account deletion is possible, not logged</description>
+        <description>account_deleted required because account deletion is possible, not logged || Requirements: CS-AC-05 (mandatory). Source: A11 12.3 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Creation, change and cancellation of access authorisations are recorded". Gate decisions: D1. Interpretations: none. Basis: CS-AC-05: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_88"><text>not(list contains(security_access_change_events_logged, "account_deleted"))</text></inputEntry>
         <inputEntry id="ie_89"><text>true</text></inputEntry>
         <outputEntry id="oe_90"><text>"account_deleted"</text></outputEntry>
       </rule>
       <rule id="rule_91">
-        <description>Always matches; its null finding is dropped (no finding)</description>
+        <description>Always matches; its null finding is dropped (no finding) || Requirements: CS-AC-05 (mandatory). Source: A11 12.3 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Creation, change and cancellation of access authorisations are recorded". Gate decisions: D1. Interpretations: none. Basis: CS-AC-05: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_92"><text>-</text></inputEntry>
         <inputEntry id="ie_93"><text>-</text></inputEntry>
         <outputEntry id="oe_94"><text>null</text></outputEntry>
@@ -151,7 +151,7 @@
     </decisionTable>
   </decision>
   <decision id="CS-AC-06" name="CS-AC-06 inactivity_timeout">
-    <description>Rule of CS-AC-06 (Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this). Hit policy COLLECT: every matching rule adds its finding. E3 (parameter check) runs before, in a11_common.dmn.</description>
+    <description>Rule of CS-AC-06 (Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this). Hit policy COLLECT: every matching rule adds its finding. E3 (parameter check) runs before, in a11_common.dmn. Requirements: CS-AC-06 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant). Interpretations: none. Basis: CS-AC-06: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: open norm made concrete by company parameters (max_inactivity_timeout_minutes); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
     <informationRequirement id="ir_CS-AC-06__in_security_session_inactivity_timeout_minutes"><requiredInput href="#in_security_session_inactivity_timeout_minutes"/></informationRequirement>
     <informationRequirement id="ir_CS-AC-06__in_security_timeout_user_can_disable"><requiredInput href="#in_security_timeout_user_can_disable"/></informationRequirement>
     <informationRequirement id="ir_CS-AC-06__in_max_inactivity_timeout_minutes"><requiredInput href="#in_max_inactivity_timeout_minutes"/></informationRequirement>
@@ -160,25 +160,25 @@
       <input id="inp_97" label="security_timeout_user_can_disable"><inputExpression id="ie_98" typeRef="boolean"><text>security_timeout_user_can_disable</text></inputExpression></input>
       <output id="out_99" label="finding" name="finding" typeRef="string"/>
       <rule id="rule_100">
-        <description>Step 2: no time-out -&gt; finding</description>
+        <description>Step 2: no time-out -&gt; finding || Requirements: CS-AC-06 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: D2. Interpretations: none. Basis: CS-AC-06: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: open norm made concrete by company parameters (max_inactivity_timeout_minutes); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
         <inputEntry id="ie_101"><text>null</text></inputEntry>
         <inputEntry id="ie_102"><text>-</text></inputEntry>
         <outputEntry id="oe_103"><text>"security.session_inactivity_timeout_minutes"</text></outputEntry>
       </rule>
       <rule id="rule_104">
-        <description>Step 2: time-out &gt; max_inactivity_timeout_minutes -&gt; finding</description>
+        <description>Step 2: time-out &gt; max_inactivity_timeout_minutes -&gt; finding || Requirements: CS-AC-06 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: D2. Interpretations: none. Basis: CS-AC-06: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: open norm made concrete by company parameters (max_inactivity_timeout_minutes); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
         <inputEntry id="ie_105"><text>&gt; max_inactivity_timeout_minutes</text></inputEntry>
         <inputEntry id="ie_106"><text>-</text></inputEntry>
         <outputEntry id="oe_107"><text>"security.session_inactivity_timeout_minutes"</text></outputEntry>
       </rule>
       <rule id="rule_108">
-        <description>Step 3: users can disable the time-out -&gt; finding</description>
+        <description>Step 3: users can disable the time-out -&gt; finding || Requirements: CS-AC-06 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: D2. Interpretations: none. Basis: CS-AC-06: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: open norm made concrete by company parameters (max_inactivity_timeout_minutes); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
         <inputEntry id="ie_109"><text>-</text></inputEntry>
         <inputEntry id="ie_110"><text>true</text></inputEntry>
         <outputEntry id="oe_111"><text>"security.timeout_user_can_disable"</text></outputEntry>
       </rule>
       <rule id="rule_112">
-        <description>Always matches; its null finding is dropped (no finding)</description>
+        <description>Always matches; its null finding is dropped (no finding) || Requirements: CS-AC-06 (recommendation). Source: A11 12.1 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "Physical and/or logical controls restrict access to authorised persons (examples: keys, pass cards, personal codes with passwords, biometrics, restricted access to equipment and data storage areas)" | P11 11.10(d) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Limit system access to authorised individuals". Gate decisions: D2. Interpretations: none. Basis: CS-AC-06: interpretation: reported as recommendation (D2, conventions.severity S2); interpretation: open norm made concrete by company parameters (max_inactivity_timeout_minutes); interpretation: shaped by gate decisions D2; interpretation text in the register.</description>
         <inputEntry id="ie_113"><text>-</text></inputEntry>
         <inputEntry id="ie_114"><text>-</text></inputEntry>
         <outputEntry id="oe_115"><text>null</text></outputEntry>

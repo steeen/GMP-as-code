@@ -36,6 +36,10 @@ Part of **[CS-DA-02](../logic-index.md#cs-da-02)** — Critical manually entered
 
 Steps 2 and 4 of CS-DA-02: in_scope = GMP-relevant record type with critical manual entry (set C); finding = in C and manual_entry_accuracy_check == none.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* IC-03, IC-04
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L4).
 
 | # | When `record_gmp_relevant` | When `record_critical_manual_entry` | When `record_manual_entry_accuracy_check` | Then `in_scope` | Then `is_finding` | Why |
@@ -61,6 +65,10 @@ Part of **[CS-DA-02](../logic-index.md#cs-da-02)** — Critical manually entered
 
 Step 3 of CS-DA-02: C empty -> not_applicable.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* IC-03, IC-04
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 41](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L41).
 
 | # | When `critical_record_type_count` | Then `status` | Why |
@@ -82,6 +90,10 @@ Step 3 of CS-DA-02: C empty -> not_applicable.
 Part of **[CS-BK-01](../logic-index.md#cs-bk-01)** — Regular backups are scheduled, at most every max_backup_interval_hours *(mandatory)*
 
 Steps 1-5 of CS-BK-01.
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 59](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L59).
 
@@ -111,6 +123,10 @@ Part of **[CS-BK-02](../logic-index.md#cs-bk-02)** — Restore is tested at leas
 
 Steps 2-5 of CS-BK-02: not yet in GMP use, date after the evaluation date, E3 for restore_test_interval_days, base of the interval (IC-06).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 121](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L121).
 
 | # | When `system_operational_since` | When `backup_last_successful_restore_test_date` | When `parameter_status` | Then `status` | Then `base_date` | Why |
@@ -139,6 +155,10 @@ Part of **[CS-BK-02](../logic-index.md#cs-bk-02)** — Restore is tested at leas
 
 Steps 6-8 of CS-BK-02. The glue computes computed_due_date = base_date + restore_test_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 183](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L183).
 
 | # | When `due_date_in_range` | When `evaluation_date` | Then `status` | Then `due_date` | Then `findings` | Why |
@@ -163,6 +183,10 @@ Part of **[CS-RC-01](../logic-index.md#cs-rc-01)** — Accurate and complete hum
 
 Rule of CS-RC-01 (Accurate and complete human-readable copies (printouts) of records can be produced).
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 220](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L220).
 
 | # | When `records_export_human_readable` | Then `status` | Then `findings` | Why |
@@ -185,6 +209,10 @@ Part of **[CS-RC-02](../logic-index.md#cs-rc-02)** — Accurate and complete ele
 
 Rule of CS-RC-02 (Accurate and complete electronic copies of records can be produced).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 241](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L241).
 
 | # | When `records_export_electronic` | Then `status` | Then `findings` | Why |
@@ -206,6 +234,10 @@ Rule of CS-RC-02 (Accurate and complete electronic copies of records can be prod
 Part of **[CS-RC-03](../logic-index.md#cs-rc-03)** — Printouts of batch release records show whether data were changed since original entry *(mandatory)*
 
 Rule of CS-RC-03 (Printouts of batch release records show whether data were changed since original entry).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 262](../../rules/a11_da_bk_rc_data_backup_copies.dmn#L262).
 

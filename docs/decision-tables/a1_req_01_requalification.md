@@ -28,6 +28,10 @@ Requirement A1-REQ-01 from register/annex1.yaml. Decision 'requalification'. Two
 
 Paragraph 4.32: maximum interval between (re)qualifications, in calendar months.
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 4](../../rules/a1_req_01_requalification.dmn#L4).
 
 | # | When `grade` | Then `max_interval_months` | Why |
@@ -51,6 +55,10 @@ Paragraph 4.32: maximum interval between (re)qualifications, in calendar months.
 Part of **[A1-REQ-01](../logic-index.md#a1-req-01)** — Maximum requalification interval *(mandatory)*
 
 Steps 1 (date order), 3 and 4 of A1-REQ-01.
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 32](../../rules/a1_req_01_requalification.dmn#L32).
 

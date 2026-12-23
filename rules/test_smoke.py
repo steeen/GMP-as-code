@@ -114,3 +114,137 @@ def test_all_dmn_files_load():
     import pyDMNrules
     for file in sorted({f for f, _ in CHAINS.values()}):
         assert pyDMNrules.DMN().useXML((HERE / file).read_text(encoding="utf-8")) == {}
+
+
+# ====================================================================== provenance (prose next to code)
+# Parsed here independently of rules/generate_dmn.py: the register, source/annex1_extract.md and source/tables.yaml.
+import re  # noqa: E402
+
+ROOT = HERE.parent
+A1_REG = yaml.safe_load((ROOT / "register" / "annex1.yaml").read_text(encoding="utf-8"))
+A1_REQ = {r["id"]: r for r in A1_REG["requirements"]}
+A1_EXECUTABLE = [r["id"] for r in A1_REG["requirements"] if r.get("executable")]
+A1_TABLES = yaml.safe_load((ROOT / "source" / "tables.yaml").read_text(encoding="utf-8"))
+A1_FILES = sorted(p.name for p in HERE.glob("a1_*.dmn"))
+RID = r"A1-[A-Z]+-\d{2}"
+
+
+def _a1_extract():
+    out = {}
+    for line in (ROOT / "source" / "annex1_extract.md").read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("| ") and len(cells) == 6 and cells[0] not in ("Paragraph", "Src") \
+                and not set(cells[0]) <= set("-"):
+            out[cells[0]] = (cells[1], cells[3], cells[5])   # content, strength, verification
+    return out
+
+
+A1_EXTRACT = _a1_extract()
+
+
+def _a1_expected(rid):
+    """(paragraph ids, note fragments, data fragment) the prose of rid must show, from register + tables.yaml."""
+    paras, notes = [], []
+    for item in (t.strip() for t in A1_REQ[rid]["source"]["paragraph"].split(",")):
+        m = re.fullmatch(r"table (\d+) (?:footnote \(([a-z])\)|note (\d+))", item)
+        if m:
+            key = f"table_{m.group(1)}"
+            fkey = m.group(2) or f"note_{m.group(3)}"
+            parent = A1_TABLES[key]["paragraph"]
+            paras.append(parent)
+            notes.append(f'{item} = {key}.footnotes.{fkey}, part of {parent}: "{A1_TABLES[key]["footnotes"][fkey]}"')
+        else:
+            paras.append(item)
+    data = None
+    if A1_REQ[rid]["source"].get("table"):
+        key = A1_REQ[rid]["source"]["table"]
+        node = A1_TABLES
+        for part in key.split("."):
+            node = node[part]
+        title = f' "{node["title"]}"' if "title" in node else ""
+        data = f"source/tables.yaml {key}{title} (paragraph {node['paragraph']})"
+    return list(dict.fromkeys(paras)), notes, data
+
+
+def _check_a1_provenance(text, where):
+    m = re.search(r"Requirements: (.*?)\. Source: (.*?)\. (?:Table notes|Data|Gate decisions)", text)
+    assert m, ("no provenance", where)
+    rids = re.findall(RID, m.group(1))
+    assert rids and set(rids) <= set(A1_EXECUTABLE), where
+    shown = [item.split(" [")[0] for item in m.group(2).split(" | ")]
+    expected = list(dict.fromkeys(p for rid in rids for p in _a1_expected(rid)[0]))
+    assert shown == expected, (where, shown, expected)
+    for rid in rids:
+        assert f"{rid} (type {A1_REQ[rid]['type']})" in m.group(1), (where, rid)
+        paras, notes, data = _a1_expected(rid)
+        for p in paras:
+            content, strength, verification = A1_EXTRACT[p]
+            assert strength and verification.startswith("verified against "), (rid, p)
+            assert f'{p} [{strength}] [{verification}]: "{content}"' in text, (where, rid, p)
+        for note in notes:
+            assert note in text.split("Table notes (summaries in source/tables.yaml): ")[1], (where, note)
+        if data:
+            assert data in text.split("Data: ")[1], (where, data)
+        basis = text.split("Basis: ")[1]
+        own = basis.split(f"{rid}: ")[1].split(" | A1-")[0]
+        r = A1_REQ[rid]
+        if r.get("open_norm"):
+            assert f"interpretation (register open_norm): \"{' '.join(r['open_norm'].split())}\"" in own, where
+        if r["type"] == "open_norm_parameterised":
+            assert "interpretation: open norm made concrete by a company parameter" in own, where
+        if not (r.get("open_norm") or r.get("uses_limit_of") or r["type"] == "open_norm_parameterised"):
+            assert own.startswith("regulation text as written"), where
+    # register/annex1.yaml records no gate decisions or interpretation ids; extend the generator when it does.
+    assert "Gate decisions: none." in text and "Interpretations: none." in text, where
+
+
+def _a1_decisions(file):
+    root = et.parse(HERE / file).getroot()
+    for d in root.findall("d:decision", NS):
+        notes = [r.find("d:description", NS) for r in d.findall("d:decisionTable/d:rule", NS)]
+        yield d.get("name"), d.find("d:description", NS).text, [n.text if n is not None else "" for n in notes]
+
+
+def test_dmn_files_equal_generator_output():
+    """The committed .dmn files are byte-identical to what the generator makes (logic and prose)."""
+    import generate_dmn as gen
+    assert A1_FILES == sorted(gen.FILES)
+    for name in gen.FILES:
+        assert (HERE / name).read_text(encoding="utf-8") == gen.build(name), name
+
+
+def test_register_paragraphs_are_in_the_extract():
+    assert not any(k in r for r in A1_REQ.values() for k in ("gate_decisions", "interpretation"))
+    for rid in A1_EXECUTABLE:
+        for p in _a1_expected(rid)[0]:
+            assert p in A1_EXTRACT, (rid, p)
+
+
+def test_every_a1_decision_and_rule_carries_its_prose():
+    covered = set()
+    for file in A1_FILES:
+        root = et.parse(HERE / file).getroot()
+        _check_a1_provenance(root.find("d:description", NS).text, file)
+        for name, desc, notes in _a1_decisions(file):
+            _check_a1_provenance(desc, (file, name))
+            covered |= set(re.findall(RID, desc.split("Source:")[0]))
+            m = re.search(rf"\(({RID})\)$", name)
+            if m:   # a table named after its requirement carries that requirement's provenance
+                assert m.group(1) in desc.split("Source:")[0], name
+            assert notes, (file, name)
+            for k, note in enumerate(notes):
+                assert note and " || " in note, (file, name, k)
+                _check_a1_provenance(note.split(" || ", 1)[1], (file, name, k))
+    assert covered == set(A1_EXECUTABLE)
+
+
+def test_a1_provenance_check_catches_a_missing_paragraph():
+    """Mutation of the provenance test: dropping or changing one paragraph's text, strength or a note must fail."""
+    name, desc, _ = next(n for n in _a1_decisions("a1_em_03_follow_up.dmn"))
+    content = A1_EXTRACT["9.13"][0]
+    _check_a1_provenance(desc, name)
+    for mutated in (desc.replace(content, "x"), desc.replace("9.13 [should]", "9.13 [may]"),
+                    desc.replace(A1_TABLES["table_6"]["footnotes"]["c"], "x"),
+                    desc.replace(' | 9.15 [', ' | 9.16 [')):
+        with pytest.raises(AssertionError):
+            _check_a1_provenance(mutated, name)

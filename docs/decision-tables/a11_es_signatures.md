@@ -39,6 +39,10 @@ Part of **[CS-ES-01](../logic-index.md#cs-es-01)** — Signed records show the p
 
 Rule of CS-ES-01 (Signed records show the printed name of the signer).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_es_signatures.dmn#L4).
 
 | # | When `signatures_display_fields` | Then `status` | Then `findings` | Why |
@@ -60,6 +64,10 @@ Rule of CS-ES-01 (Signed records show the printed name of the signer).
 Part of **[CS-ES-03](../logic-index.md#cs-es-03)** — Signed records show the meaning of the signature *(mandatory)*
 
 Rule of CS-ES-03 (Signed records show the meaning of the signature).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 25](../../rules/a11_es_signatures.dmn#L25).
 
@@ -83,6 +91,10 @@ Part of **[CS-ES-02](../logic-index.md#cs-es-02)** — Signed records show the d
 
 Rule of CS-ES-02 (Signed records show the date and time of signing).
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 46](../../rules/a11_es_signatures.dmn#L46).
 
 | # | When `signatures_display_fields` | Then `finding` | Why |
@@ -105,6 +117,10 @@ Rule of CS-ES-02 (Signed records show the date and time of signing).
 Part of **[CS-ES-04](../logic-index.md#cs-es-04)** — The signature manifestation appears on screen and on printouts of the record *(mandatory)*
 
 Rule of CS-ES-04 (The signature manifestation appears on screen and on printouts of the record).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 69](../../rules/a11_es_signatures.dmn#L69).
 
@@ -130,6 +146,10 @@ Part of **[CS-ES-05](../logic-index.md#cs-es-05)** — Signatures are permanentl
 
 Rule of CS-ES-05 (Signatures are permanently linked to their record and cannot be removed, copied or transferred).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* IC-03
+
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 97](../../rules/a11_es_signatures.dmn#L97).
 
 | # | When `signatures_can_be_removed` | When `signatures_can_be_copied_or_transferred` | Then `finding` | Why |
@@ -153,6 +173,10 @@ Rule of CS-ES-05 (Signatures are permanently linked to their record and cannot b
 Part of **[CS-ES-06](../logic-index.md#cs-es-06)** — Each electronic signature belongs to one person and is never reused or reassigned *(mandatory)*
 
 Steps 2-4 of CS-ES-06 (D4). The glue passes the number of distinct person_ids of the account.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D4 (chosen: A: shared accounts allowed with read-only permissions)
+
+*Interpretations:* IC-08
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 125](../../rules/a11_es_signatures.dmn#L125).
 
@@ -180,6 +204,10 @@ Part of **[CS-ES-07](../logic-index.md#cs-es-07)** — Non-biometric signatures 
 
 Rule of CS-ES-07 (Non-biometric signatures use at least two distinct components).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D5 (chosen: B: password, PIN or biometric)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 163](../../rules/a11_es_signatures.dmn#L163).
 
 | # | When `signatures_distinct_component_count` | Then `status` | Then `findings` | Why |
@@ -201,6 +229,10 @@ Rule of CS-ES-07 (Non-biometric signatures use at least two distinct components)
 Part of **[CS-ES-08](../logic-index.md#cs-es-08)** — The first signing in a session, and every signing outside a continuous session, uses all components *(mandatory)*
 
 Steps 1-4 of CS-ES-08. The glue counts, per list, the values that are not in components (extra) and the values of components that are not in the list (missing).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D5 (chosen: B: password, PIN or biometric)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 184](../../rules/a11_es_signatures.dmn#L184).
 
@@ -231,6 +263,10 @@ Part of **[CS-ES-09](../logic-index.md#cs-es-09)** — Subsequent signings in a 
 
 Steps 1-4 of CS-ES-09 (D5). owner_only_components = password, pin, biometric.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D5 (chosen: B: password, PIN or biometric)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 253](../../rules/a11_es_signatures.dmn#L253).
 
 | # | When `subsequent_signing_extra_count` | When `signatures_subsequent_signing_components` | Then `status` | Then `findings` | Why |
@@ -255,6 +291,10 @@ Part of **[CS-ES-10](../logic-index.md#cs-es-10)** — Signatures can be used on
 
 Step 2 of CS-ES-10: role whose permissions contain sign_on_behalf.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 285](../../rules/a11_es_signatures.dmn#L285).
 
 | # | When `role_permissions` | Then `is_finding` | Why |
@@ -276,6 +316,10 @@ Step 2 of CS-ES-10: role whose permissions contain sign_on_behalf.
 Part of **[CS-ES-10](../logic-index.md#cs-es-10)** — Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords *(mandatory)*
 
 Rule of CS-ES-10 (Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 303](../../rules/a11_es_signatures.dmn#L303).
 

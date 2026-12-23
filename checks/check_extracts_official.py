@@ -11,6 +11,18 @@ that have one right answer:
    guidance values the extract names (4.29, 4.30, 9.17).
 4. It lists, for information, the official paragraphs of Annex 11 and of Part 11 Subparts B and C
    that have no row in the extract (coverage).
+5. Every row of both extracts has the six columns Paragraph | Content (summarised) | Type | Strength | Src |
+   Verification (the branch 3 format), a source key from the file's Src table, a verification mark naming the
+   official file of that source, and a Strength equal to the one derived here from the modal words of the
+   official paragraph (strength_of). The official paragraph is located in code:
+   - Annex 1: from its number to the next numbered paragraph, including its sub-items, tables and table notes;
+   - Annex 11: from its number to the next number; P1-P3 are the three Principle paragraphs in document order;
+     14(a)-(c) are the lettered items of 14, which also take the lead-in of 14 ("are expected to");
+   - Part 11: the paragraph plus the lead-ins of its parent levels, because sub-items such as 11.10(a) or
+     11.50(a)(1) have no verb of their own ("... shall include the following:").
+   Strength is the strongest class found: must (must, shall, "GMP requirement", "is/are required"), should
+   (should, "is/are expected", "need(s) to", "not acceptable"), may (may, could, can), else statement. These are
+   the word lists of the branch 3 convention (source/annex15_extract.md).
 
 Whether each summary renders its paragraph faithfully is a reading task; see
 checks/extract_review.md for that review.
@@ -44,8 +56,9 @@ def load(paths=None):
 
 
 def extract_ids(md):
+    """First column of every paragraph row (the Src table of the sources is skipped)."""
     return [m.group(1).strip() for m in re.finditer(r"^\| ([^|]+?) \|", md, re.M)
-            if m.group(1).strip() not in ("Paragraph", "---")]
+            if m.group(1).strip() not in ("Paragraph", "---", "Src") and not re.fullmatch(r"S\d+", m.group(1).strip())]
 
 
 def p11_index(text):
@@ -88,6 +101,148 @@ def a1_ids(text):
     return {m.group(1) for m in re.finditer(r"^(\d+\.\d+)\s?", text, re.M)}
 
 
+# ------------------------------------------------------------------ official paragraphs and strength
+PAGE_MARK = re.compile(r"^<<<PAGE \d+>>>$\n?", re.M)
+STRENGTH_WORDS = (
+    ("must", [r"\bmust\b", r"\bshall\b", r"\bGMP requirement\b", r"\b(?:is|are) required\b"]),
+    ("should", [r"\bshould\b", r"\b(?:is|are) expected\b", r"\bneeds? to\b", r"\bnot acceptable\b"]),
+    ("may", [r"\bmay\b", r"\bcould\b", r"\bcan\b"]),
+)
+STRENGTHS_B1_B2 = {"must", "should", "may", "statement"}
+VERIFICATION = re.compile(r"verified against source/official/(\S+) \((\d{4}-\d{2}-\d{2})\)")
+ROW_HEADER = "| Paragraph | Content (summarised) | Type | Strength | Src | Verification |"
+
+
+def modal_words(text):
+    """{strength class: [words found]} for the official text of one paragraph."""
+    return {name: [m.group(0) for p in pats for m in re.finditer(p, text, re.I)] for name, pats in STRENGTH_WORDS}
+
+
+def strength_of(text):
+    found = modal_words(text)
+    return next((name for name, _ in STRENGTH_WORDS if found[name]), "statement")
+
+
+def a1_paragraphs(text):
+    """Annex 1 paragraph id -> text from its number to the next numbered paragraph (tables and notes included)."""
+    out, cur, buf = {}, None, []
+    for line in PAGE_MARK.sub("", text).splitlines():
+        m = re.match(r"^(\d+\.\d+)\s", line)
+        if m:
+            if cur:
+                out.setdefault(cur, norm(" ".join(buf)))
+            cur, buf = m.group(1), [line]
+        elif cur:
+            buf.append(line)
+    if cur:
+        out.setdefault(cur, norm(" ".join(buf)))
+    return out
+
+
+A11_PRINCIPLE_STARTS = ("This annex applies", "The application should", "Where a computerised system replaces")
+
+
+def a11_paragraphs(text):
+    """Annex 11 row id -> official text; 14(a)-(c) carry the lead-in of 14."""
+    text = PAGE_MARK.sub("", text)
+    principle = text[text.index("\nPrinciple\n") + len("\nPrinciple\n"):text.index("\nGeneral\n")]
+    starts = [principle.index(s) for s in A11_PRINCIPLE_STARTS] + [len(principle)]
+    out = {f"A11 P{i + 1}": norm(principle[starts[i]:starts[i + 1]]) for i in range(3)}
+    cur, buf = None, []
+    for line in text[text.index("\nGeneral\n"):text.index("\nGlossary\n")].splitlines():
+        num, letter = re.match(r"^(\d+(?:\.\d+)?)[ .]", line), re.match(r"^([abc])\. ", line)
+        if num or (letter and cur and cur.startswith("A11 14")):
+            if cur:
+                out[cur] = norm(" ".join(buf))
+            cur = "A11 " + num.group(1).rstrip(".") if num else f"A11 14({letter.group(1)})"
+            buf = [line]
+        elif cur:
+            buf.append(line)
+    if cur:
+        out[cur] = norm(" ".join(buf))
+    for x in "abc":
+        out[f"A11 14({x})"] = out["A11 14"] + " " + out[f"A11 14({x})"]
+    return out
+
+
+def p11_paragraphs(text):
+    """Part 11 row id -> paragraph text plus the lead-ins of its parent levels."""
+    idx = p11_index(text)
+    out = {}
+    for key, own in idx.items():
+        sec, labels = key.split("(")[0], re.findall(r"\([^)]+\)", key)
+        parents = [sec + "".join(labels[:i]) for i in range(len(labels))]
+        lead_ins = [re.sub(r"\[\d+ FR [^\]]*\]", "", idx[p]) for p in parents]  # drop amendment notes
+        out["P11 " + key] = norm(" ".join(lead_ins + [own]))
+    return out
+
+
+def extract_rows(md):
+    """(line number, [cells]) for every paragraph row of the six-column tables; the Src table is skipped."""
+    rows, in_table = [], False
+    for n, line in enumerate(md.splitlines(), 1):
+        if line.startswith("| Paragraph |"):
+            in_table = line.strip() == ROW_HEADER
+            if not in_table:
+                rows.append((n, None))  # wrong header
+            continue
+        if not line.startswith("|"):
+            in_table = False
+            continue
+        if in_table and not line.startswith("|---"):
+            rows.append((n, [c.strip() for c in line.strip()[1:-1].split("|")]))
+    return rows
+
+
+# Src key of each extract -> official file in source/official/ (as OFFICIAL_FILE in check_register_annex15.py)
+OFFICIAL_FILE = {
+    "annex1_extract.md": {"S1": "annex1_2022.txt"},
+    "annex11_part11_extract.md": {"S1": "annex11_2011.txt", "S2": "cfr21_11.txt"},
+}
+
+
+def src_table(md):
+    return set(re.findall(r"^\| (S\d+) \| [^|]+ \| [^|]+ \|$", md, re.M))
+
+
+def check_columns(name, md, official_by_src, errors):
+    """Six columns, Src key, verification mark and Strength derived from the official paragraph."""
+    srcs = OFFICIAL_FILE[name]
+    if src_table(md) != set(srcs):
+        errors.append(f"{name}: Src table lists {sorted(src_table(md))}, expected {sorted(srcs)}")
+    rows = extract_rows(md)
+    if not rows:
+        errors.append(f"{name}: no rows under the header {ROW_HEADER}")
+    for n, cols in rows:
+        if cols is None:
+            errors.append(f"{name}:{n}: table header is not '{ROW_HEADER}'")
+            continue
+        if len(cols) != 6:
+            errors.append(f"{name}:{n}: {len(cols)} columns, expected 6")
+            continue
+        pid, _, _, strength, src, ver = cols
+        if src not in srcs:
+            errors.append(f"{name} {pid}: Src '{src}' is not in the Src table {sorted(srcs)}")
+            continue
+        vm = VERIFICATION.fullmatch(ver)
+        if not vm:
+            errors.append(f"{name} {pid}: verification must read 'verified against source/official/<file> (YYYY-MM-DD)'")
+        elif vm.group(1) != srcs[src]:
+            errors.append(f"{name} {pid}: verified against {vm.group(1)}, but {src} is {srcs[src]}")
+        if strength not in STRENGTHS_B1_B2:
+            errors.append(f"{name} {pid}: strength '{strength}' must be one of {sorted(STRENGTHS_B1_B2)}")
+            continue
+        official = official_by_src.get(srcs[src], {}).get(pid)
+        if official is None:
+            errors.append(f"{name} {pid}: no official paragraph found in {srcs[src]}")
+            continue
+        derived = strength_of(official)
+        if strength != derived:
+            found = {k: sorted(set(v)) for k, v in modal_words(official).items() if v}
+            errors.append(f"{name} {pid}: strength '{strength}', but the official text gives '{derived}' "
+                          f"(modal words {found or 'none'})")
+
+
 def table_rows(text, title):
     """Return {grade: [values]} for a table whose numeric rows follow `title` in the text layer."""
     start = text.index(title)
@@ -126,7 +281,7 @@ def check(data):
     for name, md, official in (("annex1_extract.md", data["ex1"], a1),
                                ("annex11_part11_extract.md", data["ex11"], a11 + "\n" + p11)):
         for line in md.splitlines():
-            if not line.startswith("| "):
+            if not line.startswith("| ") or re.match(r"^\| (Src|S\d+) \|", line):
                 continue
             for q in re.findall(r'"([^"]{12,})"', line):
                 if norm(q) not in norm(official):
@@ -185,6 +340,18 @@ def check(data):
         if needle not in a1:
             errors.append(f"expected official wording missing: {needle}")
 
+    # 5. Strength, Src and Verification columns
+    a1_para = a1_paragraphs(a1)
+    seq = list(a1_para)
+    for pid in extract_ids(data["ex1"]):  # the paragraph after each row is the next number: no split inside a row
+        if pid in seq and seq.index(pid) + 1 < len(seq):
+            nxt, (s, x) = seq[seq.index(pid) + 1], pid.split(".")
+            if nxt != f"{s}.{int(x) + 1}":
+                errors.append(f"annex1_2022.txt: paragraph {pid} is followed by {nxt}, expected {s}.{int(x) + 1}")
+    check_columns("annex1_extract.md", data["ex1"], {"annex1_2022.txt": a1_para}, errors)
+    check_columns("annex11_part11_extract.md", data["ex11"],
+                  {"annex11_2011.txt": a11_paragraphs(a11), "cfr21_11.txt": p11_paragraphs(p11)}, errors)
+
     # 4. coverage (information only)
     a11_paras = sorted(i for i in known_a11 if not re.fullmatch(r"A11 (3|4|7|8|12)", i))
     missing_a11 = [i for i in a11_paras if i not in ex11_ids]
@@ -202,7 +369,7 @@ def main():
     if errors:
         print("FAIL\n  - " + "\n  - ".join(errors))
         return 1
-    print("PASS — extract ids, quotes and Annex 1 table values match the official texts")
+    print("PASS — extract ids, quotes, Annex 1 table values and the strength of every row match the official texts")
     return 0
 
 

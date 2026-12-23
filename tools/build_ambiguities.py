@@ -6,7 +6,7 @@ Sources (read only, never changed):
   register/annex11_part11.yaml  branch 2 (Annex 11 / Part 11): gate decisions, interpretations, open norms, parameters
   register/annex15.yaml         branch 3 (Annex 15 / 211 / FDA PV / HBEL): idem, plus company methods and non-checks
   source/annex1_extract.md, source/annex11_part11_extract.md, source/annex15_extract.md
-                                paragraph text (summaries), verification status and (branch 3) strength
+                                paragraph text (summaries), verification status and strength
   rules/*.dmn, reference/annex1.py, reference/annex11.py, reference/annex15.py
                                 where each requirement is implemented (DMN decision, reference function)
 
@@ -89,10 +89,11 @@ def read_extract(path: Path) -> dict:
     """First-column paragraph id -> {line, text, status, strength}.
 
     Columns are found by the header row of each table ("Paragraph", "Content ...", optional "Strength", optional
-    "Verification"). Branch 3 extracts carry a verification status per row ("verified against source/official/<file>
+    "Verification"). The extracts carry a verification status per row ("verified against source/official/<file>
     (<date>)" or "not verified verbatim") and a strength per row (must, should, may, recommendation, statement,
-    definition). Branches 1 and 2 state once, in their 'Status:' line, that every row is a summary and not the verbatim
-    text. A file with neither is an error."""
+    definition); branches 1 and 2 since the prose retrofit (gate 1 Q1, 2026-12-23). A file without a verification
+    column may instead state once, in its 'Status:' line, that every row is a summary and not the verbatim text.
+    A file with neither is an error."""
     text = path.read_text(encoding="utf-8")
     status_line = next((l for l in text.splitlines() if l.startswith("Status:")), "")
     whole_file_summary = "not the verbatim text" in status_line
@@ -495,10 +496,11 @@ def render() -> str:
     w("Each item shows three things side by side, the way an inspector would read it:")
     w("")
     w("1. **The text**: the paragraph as it stands in the source extract, linked to its row. The extracts are "
-      "summaries in our own words. Each quote states its verification status: *not verified verbatim* (branches 1 "
-      "and 2), or *verified against* the official text in `source/official/` (branch 3, see "
-      "`docs/verbatim-check-annex15.md`). Branch 3 quotes also give the strength of the official wording: *must*, "
-      "*should*, *may*, *recommendation* (FDA guidance \"should\", not required), *statement* or *definition*.")
+      "summaries in our own words. Each quote states its verification status: *verified against* the official text "
+      "in `source/official/` (branches 1 and 2: `checks/extract_review.md`; branch 3: "
+      "`docs/verbatim-check-annex15.md`), or *not verified verbatim*. Each quote also gives the strength of the "
+      "official wording: *must*, *should*, *may*, *recommendation* (FDA guidance \"should\", not required; "
+      "branch 3 only), *statement* or *definition*.")
     w("2. **The reading**: the decision or interpretation, linked to its id in the register.")
     w("3. **The code**: the DMN decision and the Python reference function that implement it. Where an "
       f"implementation does not exist yet, the item says \"{NOT_YET}\".")

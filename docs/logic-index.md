@@ -57,7 +57,7 @@ Register [`register/annex1.yaml`](../register/annex1.yaml) · extract [`source/a
 
 | Requirement | What it checks | Paragraph | DMN decisions | Python reference | Cases |
 |---|---|---|---|---|---|
-| <a id="a1-cls-01"></a>**A1-CLS-01** | Classification by total particles according to Table 1 | [4.27](../source/annex1_extract.md?plain=1#L9) | [`a1_cls_01_classification.dmn`](../rules/a1_cls_01_classification.dmn): [Table 1 - classification limit](decision-tables/a1_cls_01_classification.md#table_1), [Classification (A1-CLS-01)](decision-tables/a1_cls_01_classification.md#classification) | [`classification`](../reference/annex1.py#L123) | 47 · 47/47 pass |
+| <a id="a1-cls-01"></a>**A1-CLS-01** | Classification by total particles according to Table 1 | [4.27](../source/annex1_extract.md?plain=1#L17) | [`a1_cls_01_classification.dmn`](../rules/a1_cls_01_classification.dmn): [Table 1 - classification limit](decision-tables/a1_cls_01_classification.md#table_1), [Classification (A1-CLS-01)](decision-tables/a1_cls_01_classification.md#classification) | [`classification`](../reference/annex1.py#L128) | 47 · 47/47 pass |
 
 <a id="b1-a1-qual"></a>
 
@@ -65,7 +65,7 @@ Register [`register/annex1.yaml`](../register/annex1.yaml) · extract [`source/a
 
 | Requirement | What it checks | Paragraph | DMN decisions | Python reference | Cases |
 |---|---|---|---|---|---|
-| <a id="a1-qual-01"></a>**A1-QUAL-01** | Microbial limits during qualification according to Table 2 | [4.31](../source/annex1_extract.md?plain=1#L12) | [`a1_qual_01_qualification.dmn`](../rules/a1_qual_01_qualification.dmn): [Table 2 - qualification limit](decision-tables/a1_qual_01_qualification.md#table_2), [Qualification (A1-QUAL-01)](decision-tables/a1_qual_01_qualification.md#qualification) | [`qualification`](../reference/annex1.py#L147) | 35 · 35/35 pass |
+| <a id="a1-qual-01"></a>**A1-QUAL-01** | Microbial limits during qualification according to Table 2 | [4.31](../source/annex1_extract.md?plain=1#L20) | [`a1_qual_01_qualification.dmn`](../rules/a1_qual_01_qualification.dmn): [Table 2 - qualification limit](decision-tables/a1_qual_01_qualification.md#table_2), [Qualification (A1-QUAL-01)](decision-tables/a1_qual_01_qualification.md#qualification) | [`qualification`](../reference/annex1.py#L189) | 35 · 35/35 pass |
 
 <a id="b1-a1-req"></a>
 
@@ -73,7 +73,7 @@ Register [`register/annex1.yaml`](../register/annex1.yaml) · extract [`source/a
 
 | Requirement | What it checks | Paragraph | DMN decisions | Python reference | Cases |
 |---|---|---|---|---|---|
-| <a id="a1-req-01"></a>**A1-REQ-01** | Maximum requalification interval | [4.32](../source/annex1_extract.md?plain=1#L13) | [`a1_req_01_requalification.dmn`](../rules/a1_req_01_requalification.dmn): [Maximum requalification interval](decision-tables/a1_req_01_requalification.md#requalification_interval), [Requalification status (A1-REQ-01)](decision-tables/a1_req_01_requalification.md#requalification_status) | [`requalification`](../reference/annex1.py#L167) | 15 · 15/15 pass |
+| <a id="a1-req-01"></a>**A1-REQ-01** | Maximum requalification interval | [4.32](../source/annex1_extract.md?plain=1#L21) | [`a1_req_01_requalification.dmn`](../rules/a1_req_01_requalification.dmn): [Maximum requalification interval](decision-tables/a1_req_01_requalification.md#requalification_interval), [Requalification status (A1-REQ-01)](decision-tables/a1_req_01_requalification.md#requalification_status) | [`requalification`](../reference/annex1.py#L231) | 15 · 15/15 pass |
 
 <a id="b1-a1-cu"></a>
 
@@ -81,7 +81,7 @@ Register [`register/annex1.yaml`](../register/annex1.yaml) · extract [`source/a
 
 | Requirement | What it checks | Paragraph | DMN decisions | Python reference | Cases |
 |---|---|---|---|---|---|
-| <a id="a1-cu-01"></a>**A1-CU-01** | Clean-up to at-rest limits | [4.29](../source/annex1_extract.md?plain=1#L10) | [`a1_cu_01_clean_up.dmn`](../rules/a1_cu_01_clean_up.dmn): [Clean-up guidance value](decision-tables/a1_cu_01_clean_up.md#clean_up_guidance), [Clean-up (A1-CU-01)](decision-tables/a1_cu_01_clean_up.md#clean_up) | [`clean_up`](../reference/annex1.py#L185) | 6 · 6/6 pass |
+| <a id="a1-cu-01"></a>**A1-CU-01** | Clean-up to at-rest limits | [4.29](../source/annex1_extract.md?plain=1#L18) | [`a1_cu_01_clean_up.dmn`](../rules/a1_cu_01_clean_up.dmn): [Clean-up guidance value](decision-tables/a1_cu_01_clean_up.md#clean_up_guidance), [Clean-up (A1-CU-01)](decision-tables/a1_cu_01_clean_up.md#clean_up) | [`clean_up`](../reference/annex1.py#L281) | 6 · 6/6 pass |
 
 <a id="b1-a1-em"></a>
 
@@ -89,19 +89,19 @@ Register [`register/annex1.yaml`](../register/annex1.yaml) · extract [`source/a
 
 | Requirement | What it checks | Paragraph | DMN decisions | Python reference | Cases |
 |---|---|---|---|---|---|
-| <a id="a1-em-01"></a>**A1-EM-01** | Monitoring of total particles: action limit according to Table 5 and alert level | [9.15](../source/annex1_extract.md?plain=1#L18), [9.9](../source/annex1_extract.md?plain=1#L14), [9.10](../source/annex1_extract.md?plain=1#L15) | [`a1_em_01_04_particles.dmn`](../rules/a1_em_01_04_particles.dmn): [Table 5 - monitoring limit](decision-tables/a1_em_01_04_particles.md#table_5), [Effective action limit particles (A1-EM-01)](decision-tables/a1_em_01_04_particles.md#effective_action_limit), [Monitoring of total particles (A1-EM-01)](decision-tables/a1_em_01_04_particles.md#monitoring_particles) | [`monitoring_particles`](../reference/annex1.py#L209) | 62 · 62/62 pass |
-| <a id="a1-em-02"></a>**A1-EM-02** | Monitoring of viable contamination: action limit according to Table 6 and alert level | [9.30](../source/annex1_extract.md?plain=1#L20), [9.9](../source/annex1_extract.md?plain=1#L14), [9.10](../source/annex1_extract.md?plain=1#L15) | [`a1_em_02_viable.dmn`](../rules/a1_em_02_viable.dmn): [Table 6 - viable action limit](decision-tables/a1_em_02_viable.md#table_6), [Effective action limit viable (A1-EM-02)](decision-tables/a1_em_02_viable.md#effective_action_limit_viable), [Monitoring viable (A1-EM-02)](decision-tables/a1_em_02_viable.md#monitoring_viable) | [`monitoring_viable`](../reference/annex1.py#L239) | 52 · 52/52 pass |
-| <a id="a1-em-03"></a>**A1-EM-03** | Follow-up after a monitoring result | [9.13](../source/annex1_extract.md?plain=1#L17), table 6 footnote (c), table 5 footnote (a) | [`a1_em_03_follow_up.dmn`](../rules/a1_em_03_follow_up.dmn): [Follow-up (A1-EM-03)](decision-tables/a1_em_03_follow_up.md#follow_up) | [`follow_up`](../reference/annex1.py#L274) | 10 · 10/10 pass |
-| <a id="a1-em-04"></a>**A1-EM-04** | Series of low >= 5 um counts in grade A | [9.15](../source/annex1_extract.md?plain=1#L18), table 5 note 2 | [`a1_em_01_04_particles.dmn`](../rules/a1_em_01_04_particles.dmn): [Table 5 - monitoring limit](decision-tables/a1_em_01_04_particles.md#table_5), [Series parameters (A1-EM-04)](decision-tables/a1_em_01_04_particles.md#series_parameters), [Series of low counts grade A (A1-EM-04)](decision-tables/a1_em_01_04_particles.md#grade_a_series) | [`grade_a_series`](../reference/annex1.py#L282) | 14 · 14/14 pass |
+| <a id="a1-em-01"></a>**A1-EM-01** | Monitoring of total particles: action limit according to Table 5 and alert level | [9.15](../source/annex1_extract.md?plain=1#L26), [9.9](../source/annex1_extract.md?plain=1#L22), [9.10](../source/annex1_extract.md?plain=1#L23) | [`a1_em_01_04_particles.dmn`](../rules/a1_em_01_04_particles.dmn): [Table 5 - monitoring limit](decision-tables/a1_em_01_04_particles.md#table_5), [Effective action limit particles (A1-EM-01)](decision-tables/a1_em_01_04_particles.md#effective_action_limit), [Monitoring of total particles (A1-EM-01)](decision-tables/a1_em_01_04_particles.md#monitoring_particles) | [`monitoring_particles`](../reference/annex1.py#L332) | 62 · 62/62 pass |
+| <a id="a1-em-02"></a>**A1-EM-02** | Monitoring of viable contamination: action limit according to Table 6 and alert level | [9.30](../source/annex1_extract.md?plain=1#L28), [9.9](../source/annex1_extract.md?plain=1#L22), [9.10](../source/annex1_extract.md?plain=1#L23) | [`a1_em_02_viable.dmn`](../rules/a1_em_02_viable.dmn): [Table 6 - viable action limit](decision-tables/a1_em_02_viable.md#table_6), [Effective action limit viable (A1-EM-02)](decision-tables/a1_em_02_viable.md#effective_action_limit_viable), [Monitoring viable (A1-EM-02)](decision-tables/a1_em_02_viable.md#monitoring_viable) | [`monitoring_viable`](../reference/annex1.py#L409) | 52 · 52/52 pass |
+| <a id="a1-em-03"></a>**A1-EM-03** | Follow-up after a monitoring result | [9.13](../source/annex1_extract.md?plain=1#L25), table 6 footnote (c), table 5 footnote (a) | [`a1_em_03_follow_up.dmn`](../rules/a1_em_03_follow_up.dmn): [Follow-up (A1-EM-03)](decision-tables/a1_em_03_follow_up.md#follow_up) | [`follow_up`](../reference/annex1.py#L486) | 10 · 10/10 pass |
+| <a id="a1-em-04"></a>**A1-EM-04** | Series of low >= 5 um counts in grade A | [9.15](../source/annex1_extract.md?plain=1#L26), table 5 note 2 | [`a1_em_01_04_particles.dmn`](../rules/a1_em_01_04_particles.dmn): [Table 5 - monitoring limit](decision-tables/a1_em_01_04_particles.md#table_5), [Series parameters (A1-EM-04)](decision-tables/a1_em_01_04_particles.md#series_parameters), [Series of low counts grade A (A1-EM-04)](decision-tables/a1_em_01_04_particles.md#grade_a_series) | [`grade_a_series`](../reference/annex1.py#L525) | 14 · 14/14 pass |
 
 <details>
 <summary>3 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="a1-em-05"></a>A1-EM-05 | Setting and periodically reviewing alert and action levels | [9.9](../source/annex1_extract.md?plain=1#L14), [9.10](../source/annex1_extract.md?plain=1#L15) |
-| <a id="a1-em-06"></a>A1-EM-06 | Trend monitoring | [9.11](../source/annex1_extract.md?plain=1#L16) |
-| <a id="a1-em-07"></a>A1-EM-07 | Continuous monitoring of grade A with alarms | [9.17](../source/annex1_extract.md?plain=1#L19) |
+| <a id="a1-em-05"></a>A1-EM-05 | Setting and periodically reviewing alert and action levels | [9.9](../source/annex1_extract.md?plain=1#L22), [9.10](../source/annex1_extract.md?plain=1#L23) |
+| <a id="a1-em-06"></a>A1-EM-06 | Trend monitoring | [9.11](../source/annex1_extract.md?plain=1#L24) |
+| <a id="a1-em-07"></a>A1-EM-07 | Continuous monitoring of grade A with alarms | [9.17](../source/annex1_extract.md?plain=1#L27) |
 
 </details>
 
@@ -110,17 +110,17 @@ Register [`register/annex1.yaml`](../register/annex1.yaml) · extract [`source/a
 
 | Paragraph | Requirements |
 |---|---|
-| [4.27](../source/annex1_extract.md?plain=1#L9) | [A1-CLS-01](#a1-cls-01) |
-| [4.29](../source/annex1_extract.md?plain=1#L10) | [A1-CU-01](#a1-cu-01) |
-| [4.31](../source/annex1_extract.md?plain=1#L12) | [A1-QUAL-01](#a1-qual-01) |
-| [4.32](../source/annex1_extract.md?plain=1#L13) | [A1-REQ-01](#a1-req-01) |
-| [9.9](../source/annex1_extract.md?plain=1#L14) | [A1-EM-01](#a1-em-01), [A1-EM-02](#a1-em-02), [A1-EM-05](#a1-em-05) |
-| [9.10](../source/annex1_extract.md?plain=1#L15) | [A1-EM-01](#a1-em-01), [A1-EM-02](#a1-em-02), [A1-EM-05](#a1-em-05) |
-| [9.11](../source/annex1_extract.md?plain=1#L16) | [A1-EM-06](#a1-em-06) |
-| [9.13](../source/annex1_extract.md?plain=1#L17) | [A1-EM-03](#a1-em-03) |
-| [9.15](../source/annex1_extract.md?plain=1#L18) | [A1-EM-01](#a1-em-01), [A1-EM-04](#a1-em-04) |
-| [9.17](../source/annex1_extract.md?plain=1#L19) | [A1-EM-07](#a1-em-07) |
-| [9.30](../source/annex1_extract.md?plain=1#L20) | [A1-EM-02](#a1-em-02) |
+| [4.27](../source/annex1_extract.md?plain=1#L17) | [A1-CLS-01](#a1-cls-01) |
+| [4.29](../source/annex1_extract.md?plain=1#L18) | [A1-CU-01](#a1-cu-01) |
+| [4.31](../source/annex1_extract.md?plain=1#L20) | [A1-QUAL-01](#a1-qual-01) |
+| [4.32](../source/annex1_extract.md?plain=1#L21) | [A1-REQ-01](#a1-req-01) |
+| [9.9](../source/annex1_extract.md?plain=1#L22) | [A1-EM-01](#a1-em-01), [A1-EM-02](#a1-em-02), [A1-EM-05](#a1-em-05) |
+| [9.10](../source/annex1_extract.md?plain=1#L23) | [A1-EM-01](#a1-em-01), [A1-EM-02](#a1-em-02), [A1-EM-05](#a1-em-05) |
+| [9.11](../source/annex1_extract.md?plain=1#L24) | [A1-EM-06](#a1-em-06) |
+| [9.13](../source/annex1_extract.md?plain=1#L25) | [A1-EM-03](#a1-em-03) |
+| [9.15](../source/annex1_extract.md?plain=1#L26) | [A1-EM-01](#a1-em-01), [A1-EM-04](#a1-em-04) |
+| [9.17](../source/annex1_extract.md?plain=1#L27) | [A1-EM-07](#a1-em-07) |
+| [9.30](../source/annex1_extract.md?plain=1#L28) | [A1-EM-02](#a1-em-02) |
 | table 6 footnote (c) | [A1-EM-03](#a1-em-03) |
 | table 5 footnote (a) | [A1-EM-03](#a1-em-03) |
 | table 5 note 2 | [A1-EM-04](#a1-em-04) |
@@ -168,7 +168,7 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-sc-01"></a>CS-SC-01 | Scope: computerised systems used in GMP activities; closed-system controls | [A11 P1](../source/annex11_part11_extract.md?plain=1#L23), [P11 11.10](../source/annex11_part11_extract.md?plain=1#L66) |
+| <a id="cs-sc-01"></a>CS-SC-01 | Scope: computerised systems used in GMP activities; closed-system controls | [A11 P1](../source/annex11_part11_extract.md?plain=1#L27), [P11 11.10](../source/annex11_part11_extract.md?plain=1#L70) |
 
 </details>
 
@@ -178,24 +178,24 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-va-01"></a>**CS-VA-01** | The application is validated before and during GMP use | mandatory | [A11 P2](../source/annex11_part11_extract.md?plain=1#L24), [P11 11.10(a)](../source/annex11_part11_extract.md?plain=1#L67) | [`a11_va_validation.dmn`](../rules/a11_va_validation.dmn): [CS-VA-01 application_validated](decision-tables/a11_va_validation.md#cs-va-01) | [`application_validated`](../reference/annex11.py#L546) | 30 · 30/30 pass | — |
-| <a id="cs-va-02"></a>**CS-VA-02** | The IT infrastructure is qualified | mandatory | [A11 P2](../source/annex11_part11_extract.md?plain=1#L24) | [`a11_va_validation.dmn`](../rules/a11_va_validation.dmn): [CS-VA-02 infrastructure_qualification](decision-tables/a11_va_validation.md#cs-va-02) | [`infrastructure_qualification`](../reference/annex11.py#L556) | 25 · 25/25 pass | D1 |
+| <a id="cs-va-01"></a>**CS-VA-01** | The application is validated before and during GMP use | mandatory | [A11 P2](../source/annex11_part11_extract.md?plain=1#L28), [P11 11.10(a)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_va_validation.dmn`](../rules/a11_va_validation.dmn): [CS-VA-01 application_validated](decision-tables/a11_va_validation.md#cs-va-01) | [`application_validated`](../reference/annex11.py#L551) | 30 · 30/30 pass | — |
+| <a id="cs-va-02"></a>**CS-VA-02** | The IT infrastructure is qualified | mandatory | [A11 P2](../source/annex11_part11_extract.md?plain=1#L28) | [`a11_va_validation.dmn`](../rules/a11_va_validation.dmn): [CS-VA-02 infrastructure_qualification](decision-tables/a11_va_validation.md#cs-va-02) | [`infrastructure_qualification`](../reference/annex11.py#L587) | 25 · 25/25 pass | D1 |
 
 <details>
 <summary>10 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-va-03"></a>CS-VA-03 | Replacing a manual operation does not reduce quality or increase risk | [A11 P3](../source/annex11_part11_extract.md?plain=1#L25) |
-| <a id="cs-va-04"></a>CS-VA-04 | Validation documentation covers the life cycle and is justified by risk | [A11 4.1](../source/annex11_part11_extract.md?plain=1#L32) |
-| <a id="cs-va-05"></a>CS-VA-05 | Validation documentation includes change control records and deviation reports | [A11 4.2](../source/annex11_part11_extract.md?plain=1#L33) |
-| <a id="cs-va-06"></a>CS-VA-06 | Inventory of systems and description of critical systems | [A11 4.3](../source/annex11_part11_extract.md?plain=1#L34) |
-| <a id="cs-va-07"></a>CS-VA-07 | User requirements based on risk, traceable through the life cycle | [A11 4.4](../source/annex11_part11_extract.md?plain=1#L35) |
-| <a id="cs-va-08"></a>CS-VA-08 | System developed under an appropriate QMS; supplier assessed | [A11 4.5](../source/annex11_part11_extract.md?plain=1#L36) |
-| <a id="cs-va-09"></a>CS-VA-09 | Quality and performance measures for bespoke or customised systems | [A11 4.6](../source/annex11_part11_extract.md?plain=1#L37) |
-| <a id="cs-va-10"></a>CS-VA-10 | Appropriate test methods and scenarios; adequacy of test tools | [A11 4.7](../source/annex11_part11_extract.md?plain=1#L38) |
-| <a id="cs-va-11"></a>CS-VA-11 | Data migration does not alter value and meaning | [A11 4.8](../source/annex11_part11_extract.md?plain=1#L39) |
-| <a id="cs-va-12"></a>CS-VA-12 | The system can discern invalid or altered records | [P11 11.10(a)](../source/annex11_part11_extract.md?plain=1#L67) |
+| <a id="cs-va-03"></a>CS-VA-03 | Replacing a manual operation does not reduce quality or increase risk | [A11 P3](../source/annex11_part11_extract.md?plain=1#L29) |
+| <a id="cs-va-04"></a>CS-VA-04 | Validation documentation covers the life cycle and is justified by risk | [A11 4.1](../source/annex11_part11_extract.md?plain=1#L36) |
+| <a id="cs-va-05"></a>CS-VA-05 | Validation documentation includes change control records and deviation reports | [A11 4.2](../source/annex11_part11_extract.md?plain=1#L37) |
+| <a id="cs-va-06"></a>CS-VA-06 | Inventory of systems and description of critical systems | [A11 4.3](../source/annex11_part11_extract.md?plain=1#L38) |
+| <a id="cs-va-07"></a>CS-VA-07 | User requirements based on risk, traceable through the life cycle | [A11 4.4](../source/annex11_part11_extract.md?plain=1#L39) |
+| <a id="cs-va-08"></a>CS-VA-08 | System developed under an appropriate QMS; supplier assessed | [A11 4.5](../source/annex11_part11_extract.md?plain=1#L40) |
+| <a id="cs-va-09"></a>CS-VA-09 | Quality and performance measures for bespoke or customised systems | [A11 4.6](../source/annex11_part11_extract.md?plain=1#L41) |
+| <a id="cs-va-10"></a>CS-VA-10 | Appropriate test methods and scenarios; adequacy of test tools | [A11 4.7](../source/annex11_part11_extract.md?plain=1#L42) |
+| <a id="cs-va-11"></a>CS-VA-11 | Data migration does not alter value and meaning | [A11 4.8](../source/annex11_part11_extract.md?plain=1#L43) |
+| <a id="cs-va-12"></a>CS-VA-12 | The system can discern invalid or altered records | [P11 11.10(a)](../source/annex11_part11_extract.md?plain=1#L71) |
 
 </details>
 
@@ -208,7 +208,7 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-rm-01"></a>CS-RM-01 | Risk management over the life cycle; extent of validation and data integrity controls based on risk | [A11 1](../source/annex11_part11_extract.md?plain=1#L26) |
+| <a id="cs-rm-01"></a>CS-RM-01 | Risk management over the life cycle; extent of validation and data integrity controls based on risk | [A11 1](../source/annex11_part11_extract.md?plain=1#L30) |
 
 </details>
 
@@ -221,8 +221,8 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-pe-01"></a>CS-PE-01 | Cooperation between process owner, system owner, QP and IT; defined responsibilities and access levels | [A11 2](../source/annex11_part11_extract.md?plain=1#L27) |
-| <a id="cs-pe-02"></a>CS-PE-02 | Personnel have the qualifications, education, training and experience for their tasks | [A11 2](../source/annex11_part11_extract.md?plain=1#L27), [P11 11.10(i)](../source/annex11_part11_extract.md?plain=1#L75) |
+| <a id="cs-pe-01"></a>CS-PE-01 | Cooperation between process owner, system owner, QP and IT; defined responsibilities and access levels | [A11 2](../source/annex11_part11_extract.md?plain=1#L31) |
+| <a id="cs-pe-02"></a>CS-PE-02 | Personnel have the qualifications, education, training and experience for their tasks | [A11 2](../source/annex11_part11_extract.md?plain=1#L31), [P11 11.10(i)](../source/annex11_part11_extract.md?plain=1#L79) |
 
 </details>
 
@@ -235,10 +235,10 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-su-01"></a>CS-SU-01 | Formal agreements with third parties (including internal IT) with clear responsibilities | [A11 3.1](../source/annex11_part11_extract.md?plain=1#L28) |
-| <a id="cs-su-02"></a>CS-SU-02 | Supplier competence and reliability; need for audit based on risk | [A11 3.2](../source/annex11_part11_extract.md?plain=1#L29) |
-| <a id="cs-su-03"></a>CS-SU-03 | Review of documentation supplied with off-the-shelf products | [A11 3.3](../source/annex11_part11_extract.md?plain=1#L30) |
-| <a id="cs-su-04"></a>CS-SU-04 | Supplier quality and audit information available to inspectors | [A11 3.4](../source/annex11_part11_extract.md?plain=1#L31) |
+| <a id="cs-su-01"></a>CS-SU-01 | Formal agreements with third parties (including internal IT) with clear responsibilities | [A11 3.1](../source/annex11_part11_extract.md?plain=1#L32) |
+| <a id="cs-su-02"></a>CS-SU-02 | Supplier competence and reliability; need for audit based on risk | [A11 3.2](../source/annex11_part11_extract.md?plain=1#L33) |
+| <a id="cs-su-03"></a>CS-SU-03 | Review of documentation supplied with off-the-shelf products | [A11 3.3](../source/annex11_part11_extract.md?plain=1#L34) |
+| <a id="cs-su-04"></a>CS-SU-04 | Supplier quality and audit information available to inspectors | [A11 3.4](../source/annex11_part11_extract.md?plain=1#L35) |
 
 </details>
 
@@ -248,16 +248,16 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-da-02"></a>**CS-DA-02** | Critical manually entered data get an accuracy check (second person or validated electronic means) | mandatory | [A11 6](../source/annex11_part11_extract.md?plain=1#L41) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-DA-02 per record type](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs_da_02_item), [CS-DA-02 scope](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-da-02_scope) | [`manual_entry_check`](../reference/annex11.py#L568) | 25 · 25/25 pass | D1 |
+| <a id="cs-da-02"></a>**CS-DA-02** | Critical manually entered data get an accuracy check (second person or validated electronic means) | mandatory | [A11 6](../source/annex11_part11_extract.md?plain=1#L45) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-DA-02 per record type](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs_da_02_item), [CS-DA-02 scope](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-da-02_scope) | [`manual_entry_check`](../reference/annex11.py#L621) | 25 · 25/25 pass | D1 |
 
 <details>
 <summary>3 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-da-01"></a>CS-DA-01 | Built-in checks for electronic data exchange | [A11 5](../source/annex11_part11_extract.md?plain=1#L40) |
-| <a id="cs-da-03"></a>CS-DA-03 | Data protected against damage and accessible, readable and accurate throughout the retention period | [A11 7.1](../source/annex11_part11_extract.md?plain=1#L42), [P11 11.10(c)](../source/annex11_part11_extract.md?plain=1#L69) |
-| <a id="cs-da-04"></a>CS-DA-04 | Configured retention of records meets the required retention period | [A11 7.1](../source/annex11_part11_extract.md?plain=1#L42), [P11 11.10(c)](../source/annex11_part11_extract.md?plain=1#L69), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) |
+| <a id="cs-da-01"></a>CS-DA-01 | Built-in checks for electronic data exchange | [A11 5](../source/annex11_part11_extract.md?plain=1#L44) |
+| <a id="cs-da-03"></a>CS-DA-03 | Data protected against damage and accessible, readable and accurate throughout the retention period | [A11 7.1](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(c)](../source/annex11_part11_extract.md?plain=1#L73) |
+| <a id="cs-da-04"></a>CS-DA-04 | Configured retention of records meets the required retention period | [A11 7.1](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(c)](../source/annex11_part11_extract.md?plain=1#L73), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) |
 
 </details>
 
@@ -267,15 +267,15 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-bk-01"></a>**CS-BK-01** | Regular backups are scheduled, at most every max_backup_interval_hours | mandatory | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L43), [P11 11.10(c)](../source/annex11_part11_extract.md?plain=1#L69) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-BK-01 backup_schedule](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs_bk_01) | [`backup_schedule`](../reference/annex11.py#L581) | 36 · 36/36 pass | — |
-| <a id="cs-bk-02"></a>**CS-BK-02** | Restore is tested at least every restore_test_interval_days | mandatory | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L43) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-BK-02 pre-checks and base](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-bk-02_pre), [CS-BK-02 status](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-bk-02_status) | [`restore_test`](../reference/annex11.py#L596) | 61 · 61/61 pass | D1 D8 |
+| <a id="cs-bk-01"></a>**CS-BK-01** | Regular backups are scheduled, at most every max_backup_interval_hours | mandatory | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L47), [P11 11.10(c)](../source/annex11_part11_extract.md?plain=1#L73) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-BK-01 backup_schedule](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs_bk_01) | [`backup_schedule`](../reference/annex11.py#L668) | 36 · 36/36 pass | — |
+| <a id="cs-bk-02"></a>**CS-BK-02** | Restore is tested at least every restore_test_interval_days | mandatory | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L47) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-BK-02 pre-checks and base](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-bk-02_pre), [CS-BK-02 status](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-bk-02_status) | [`restore_test`](../reference/annex11.py#L712) | 61 · 61/61 pass | D1 D8 |
 
 <details>
 <summary>1 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-bk-03"></a>CS-BK-03 | Backup integrity, accuracy and restorability checked during validation | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L43) |
+| <a id="cs-bk-03"></a>CS-BK-03 | Backup integrity, accuracy and restorability checked during validation | [A11 7.2](../source/annex11_part11_extract.md?plain=1#L47) |
 
 </details>
 
@@ -285,9 +285,9 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-rc-01"></a>**CS-RC-01** | Accurate and complete human-readable copies (printouts) of records can be produced | mandatory | [A11 8.1](../source/annex11_part11_extract.md?plain=1#L44), [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-RC-01 record_copy_human_readable](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-rc-01) | [`record_copy_human_readable`](../reference/annex11.py#L606) | 11 · 11/11 pass | — |
-| <a id="cs-rc-02"></a>**CS-RC-02** | Accurate and complete electronic copies of records can be produced | mandatory | [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-RC-02 record_copy_electronic](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-rc-02) | [`record_copy_electronic`](../reference/annex11.py#L613) | 8 · 8/8 pass | D1 |
-| <a id="cs-rc-03"></a>**CS-RC-03** | Printouts of batch release records show whether data were changed since original entry | mandatory | [A11 8.2](../source/annex11_part11_extract.md?plain=1#L45) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-RC-03 printout_change_indicator](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-rc-03) | [`printout_change_indicator`](../reference/annex11.py#L620) | 12 · 12/12 pass | D1 |
+| <a id="cs-rc-01"></a>**CS-RC-01** | Accurate and complete human-readable copies (printouts) of records can be produced | mandatory | [A11 8.1](../source/annex11_part11_extract.md?plain=1#L48), [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-RC-01 record_copy_human_readable](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-rc-01) | [`record_copy_human_readable`](../reference/annex11.py#L759) | 11 · 11/11 pass | — |
+| <a id="cs-rc-02"></a>**CS-RC-02** | Accurate and complete electronic copies of records can be produced | mandatory | [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-RC-02 record_copy_electronic](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-rc-02) | [`record_copy_electronic`](../reference/annex11.py#L790) | 8 · 8/8 pass | D1 |
+| <a id="cs-rc-03"></a>**CS-RC-03** | Printouts of batch release records show whether data were changed since original entry | mandatory | [A11 8.2](../source/annex11_part11_extract.md?plain=1#L49) | [`a11_da_bk_rc_data_backup_copies.dmn`](../rules/a11_da_bk_rc_data_backup_copies.dmn): [CS-RC-03 printout_change_indicator](decision-tables/a11_da_bk_rc_data_backup_copies.md#cs-rc-03) | [`printout_change_indicator`](../reference/annex11.py#L818) | 12 · 12/12 pass | D1 |
 
 <a id="b2-cs-at"></a>
 
@@ -295,15 +295,15 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-at-01"></a>**CS-AT-01** | Audit trail is enabled for every GMP-relevant record type | mandatory | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-01 per record type](decision-tables/a11_at_audit_trail.md#cs_at_01_item), [CS-AT-01 scope](decision-tables/a11_at_audit_trail.md#cs-at-01_scope) | [`audit_trail_enabled`](../reference/annex11.py#L631) | 19 · 19/19 pass | D1 |
-| <a id="cs-at-02"></a>**CS-AT-02** | Audit trail entries cannot be edited or deleted | mandatory | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-02 per role](decision-tables/a11_at_audit_trail.md#cs_at_02_item) | [`audit_trail_protected`](../reference/annex11.py#L642) | 18 · 18/18 pass | D1 |
-| <a id="cs-at-03"></a>**CS-AT-03** | GMP users cannot disable the audit trail or change the system time | recommendation | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-03 per user](decision-tables/a11_at_audit_trail.md#cs_at_03_item) | [`audit_trail_settings_restricted`](../reference/annex11.py#L650) | 32 · 32/32 pass | D1 D2 |
-| <a id="cs-at-04"></a>**CS-AT-04** | The audit trail records create, modify, delete and confirm actions | mandatory | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-04 audit_trail_event_coverage](decision-tables/a11_at_audit_trail.md#cs-at-04) | [`audit_trail_event_coverage`](../reference/annex11.py#L665) | 13 · 13/13 pass | D1 |
-| <a id="cs-at-05"></a>**CS-AT-05** | Each audit trail entry records who, when, which record, what action, old value and new value | mandatory | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-05 audit_trail_field_coverage](decision-tables/a11_at_audit_trail.md#cs-at-05) | [`audit_trail_field_coverage`](../reference/annex11.py#L673) | 11 · 11/11 pass | D1 |
-| <a id="cs-at-06"></a>**CS-AT-06** | A reason is required when a GMP-relevant record is modified or deleted | recommendation | [A11 9](../source/annex11_part11_extract.md?plain=1#L46) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-06 per record type](decision-tables/a11_at_audit_trail.md#cs_at_06_item), [CS-AT-06 scope](decision-tables/a11_at_audit_trail.md#cs-at-06_scope) | [`reason_for_change`](../reference/annex11.py#L681) | 19 · 19/19 pass | D1 D2 |
-| <a id="cs-at-07"></a>**CS-AT-07** | The audit trail is retained at least as long as the records it covers | mandatory | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-07 per record type](decision-tables/a11_at_audit_trail.md#cs_at_07_item), [CS-AT-07 scope](decision-tables/a11_at_audit_trail.md#cs-at-07_scope) | [`audit_trail_retention`](../reference/annex11.py#L692) | 30 · 30/30 pass | D1 |
-| <a id="cs-at-08"></a>**CS-AT-08** | The audit trail is available in human-readable form and as an electronic copy | mixed | [A11 9](../source/annex11_part11_extract.md?plain=1#L46), [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-08 audit_trail_export](decision-tables/a11_at_audit_trail.md#cs-at-08) | [`audit_trail_export`](../reference/annex11.py#L707) | 14 · 14/14 pass | D1 D2 |
-| <a id="cs-at-09"></a>**CS-AT-09** | The audit trail is reviewed at least every audit_trail_review_interval_days | mandatory | [A11 9](../source/annex11_part11_extract.md?plain=1#L46) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-09 pre-checks and base](decision-tables/a11_at_audit_trail.md#cs-at-09_pre), [CS-AT-09 status](decision-tables/a11_at_audit_trail.md#cs-at-09_status) | [`audit_trail_review`](../reference/annex11.py#L721) | 61 · 61/61 pass | D1 D8 |
+| <a id="cs-at-01"></a>**CS-AT-01** | Audit trail is enabled for every GMP-relevant record type | mandatory | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-01 per record type](decision-tables/a11_at_audit_trail.md#cs_at_01_item), [CS-AT-01 scope](decision-tables/a11_at_audit_trail.md#cs-at-01_scope) | [`audit_trail_enabled`](../reference/annex11.py#L851) | 19 · 19/19 pass | D1 |
+| <a id="cs-at-02"></a>**CS-AT-02** | Audit trail entries cannot be edited or deleted | mandatory | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-02 per role](decision-tables/a11_at_audit_trail.md#cs_at_02_item) | [`audit_trail_protected`](../reference/annex11.py#L896) | 18 · 18/18 pass | D1 |
+| <a id="cs-at-03"></a>**CS-AT-03** | GMP users cannot disable the audit trail or change the system time | recommendation | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-03 per user](decision-tables/a11_at_audit_trail.md#cs_at_03_item) | [`audit_trail_settings_restricted`](../reference/annex11.py#L934) | 32 · 32/32 pass | D1 D2 |
+| <a id="cs-at-04"></a>**CS-AT-04** | The audit trail records create, modify, delete and confirm actions | mandatory | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-04 audit_trail_event_coverage](decision-tables/a11_at_audit_trail.md#cs-at-04) | [`audit_trail_event_coverage`](../reference/annex11.py#L984) | 13 · 13/13 pass | D1 |
+| <a id="cs-at-05"></a>**CS-AT-05** | Each audit trail entry records who, when, which record, what action, old value and new value | mandatory | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-05 audit_trail_field_coverage](decision-tables/a11_at_audit_trail.md#cs-at-05) | [`audit_trail_field_coverage`](../reference/annex11.py#L1028) | 11 · 11/11 pass | D1 |
+| <a id="cs-at-06"></a>**CS-AT-06** | A reason is required when a GMP-relevant record is modified or deleted | recommendation | [A11 9](../source/annex11_part11_extract.md?plain=1#L50) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-06 per record type](decision-tables/a11_at_audit_trail.md#cs_at_06_item), [CS-AT-06 scope](decision-tables/a11_at_audit_trail.md#cs-at-06_scope) | [`reason_for_change`](../reference/annex11.py#L1067) | 19 · 19/19 pass | D1 D2 |
+| <a id="cs-at-07"></a>**CS-AT-07** | The audit trail is retained at least as long as the records it covers | mandatory | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-07 per record type](decision-tables/a11_at_audit_trail.md#cs_at_07_item), [CS-AT-07 scope](decision-tables/a11_at_audit_trail.md#cs-at-07_scope) | [`audit_trail_retention`](../reference/annex11.py#L1107) | 30 · 30/30 pass | D1 |
+| <a id="cs-at-08"></a>**CS-AT-08** | The audit trail is available in human-readable form and as an electronic copy | mixed | [A11 9](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-08 audit_trail_export](decision-tables/a11_at_audit_trail.md#cs-at-08) | [`audit_trail_export`](../reference/annex11.py#L1152) | 14 · 14/14 pass | D1 D2 |
+| <a id="cs-at-09"></a>**CS-AT-09** | The audit trail is reviewed at least every audit_trail_review_interval_days | mandatory | [A11 9](../source/annex11_part11_extract.md?plain=1#L50) | [`a11_at_audit_trail.dmn`](../rules/a11_at_audit_trail.dmn): [CS-AT-09 pre-checks and base](decision-tables/a11_at_audit_trail.md#cs-at-09_pre), [CS-AT-09 status](decision-tables/a11_at_audit_trail.md#cs-at-09_status) | [`audit_trail_review`](../reference/annex11.py#L1206) | 61 · 61/61 pass | D1 D8 |
 
 <a id="b2-cs-tm"></a>
 
@@ -311,9 +311,9 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-tm-01"></a>**CS-TM-01** | Time stamps are generated by the system clock, not by the client or the user | mandatory | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_tm_time.dmn`](../rules/a11_tm_time.dmn): [CS-TM-01 timestamp_origin](decision-tables/a11_tm_time.md#cs-tm-01) | [`timestamp_origin`](../reference/annex11.py#L731) | 8 · 8/8 pass | D1 |
-| <a id="cs-tm-02"></a>**CS-TM-02** | Time stamps include the time zone or UTC offset | recommendation | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52), [A11 14(c)](../source/annex11_part11_extract.md?plain=1#L57), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_tm_time.dmn`](../rules/a11_tm_time.dmn): [CS-TM-02 timestamp_time_zone](decision-tables/a11_tm_time.md#cs-tm-02) | [`timestamp_time_zone`](../reference/annex11.py#L738) | 8 · 8/8 pass | D2 |
-| <a id="cs-tm-03"></a>**CS-TM-03** | The system clock is synchronised with a reference time source | recommendation | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_tm_time.dmn`](../rules/a11_tm_time.dmn): [CS-TM-03 clock_synchronisation](decision-tables/a11_tm_time.md#cs-tm-03) | [`clock_synchronisation`](../reference/annex11.py#L745) | 8 · 8/8 pass | D1 D2 |
+| <a id="cs-tm-01"></a>**CS-TM-01** | Time stamps are generated by the system clock, not by the client or the user | mandatory | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_tm_time.dmn`](../rules/a11_tm_time.dmn): [CS-TM-01 timestamp_origin](decision-tables/a11_tm_time.md#cs-tm-01) | [`timestamp_origin`](../reference/annex11.py#L1254) | 8 · 8/8 pass | D1 |
+| <a id="cs-tm-02"></a>**CS-TM-02** | Time stamps include the time zone or UTC offset | recommendation | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56), [A11 14(c)](../source/annex11_part11_extract.md?plain=1#L61), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_tm_time.dmn`](../rules/a11_tm_time.dmn): [CS-TM-02 timestamp_time_zone](decision-tables/a11_tm_time.md#cs-tm-02) | [`timestamp_time_zone`](../reference/annex11.py#L1287) | 8 · 8/8 pass | D2 |
+| <a id="cs-tm-03"></a>**CS-TM-03** | The system clock is synchronised with a reference time source | recommendation | [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_tm_time.dmn`](../rules/a11_tm_time.dmn): [CS-TM-03 clock_synchronisation](decision-tables/a11_tm_time.md#cs-tm-03) | [`clock_synchronisation`](../reference/annex11.py#L1325) | 8 · 8/8 pass | D1 D2 |
 
 <a id="b2-cs-cc"></a>
 
@@ -321,14 +321,14 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-cc-01"></a>**CS-CC-01** | Every configuration change in the system's change log refers to a change control | mandatory | [A11 10](../source/annex11_part11_extract.md?plain=1#L47) | [`a11_cc_pr_change_review.dmn`](../rules/a11_cc_pr_change_review.dmn): [CS-CC-01 per change](decision-tables/a11_cc_pr_change_review.md#cs_cc_01_item) | [`change_control_reference`](../reference/annex11.py#L754) | 22 · 22/22 pass | D1 |
+| <a id="cs-cc-01"></a>**CS-CC-01** | Every configuration change in the system's change log refers to a change control | mandatory | [A11 10](../source/annex11_part11_extract.md?plain=1#L51) | [`a11_cc_pr_change_review.dmn`](../rules/a11_cc_pr_change_review.dmn): [CS-CC-01 per change](decision-tables/a11_cc_pr_change_review.md#cs_cc_01_item) | [`change_control_reference`](../reference/annex11.py#L1361) | 22 · 22/22 pass | D1 |
 
 <details>
 <summary>1 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-cc-02"></a>CS-CC-02 | Changes to the system and its configuration follow a defined change control procedure | [A11 10](../source/annex11_part11_extract.md?plain=1#L47) |
+| <a id="cs-cc-02"></a>CS-CC-02 | Changes to the system and its configuration follow a defined change control procedure | [A11 10](../source/annex11_part11_extract.md?plain=1#L51) |
 
 </details>
 
@@ -338,14 +338,14 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-pr-01"></a>**CS-PR-01** | The system is periodically evaluated at least every periodic_review_interval_days | mandatory | [A11 11](../source/annex11_part11_extract.md?plain=1#L48) | [`a11_cc_pr_change_review.dmn`](../rules/a11_cc_pr_change_review.dmn): [CS-PR-01 pre-checks and base](decision-tables/a11_cc_pr_change_review.md#cs-pr-01_pre), [CS-PR-01 status](decision-tables/a11_cc_pr_change_review.md#cs-pr-01_status) | [`periodic_review_due`](../reference/annex11.py#L767) | 61 · 61/61 pass | D1 D8 |
+| <a id="cs-pr-01"></a>**CS-PR-01** | The system is periodically evaluated at least every periodic_review_interval_days | mandatory | [A11 11](../source/annex11_part11_extract.md?plain=1#L52) | [`a11_cc_pr_change_review.dmn`](../rules/a11_cc_pr_change_review.dmn): [CS-PR-01 pre-checks and base](decision-tables/a11_cc_pr_change_review.md#cs-pr-01_pre), [CS-PR-01 status](decision-tables/a11_cc_pr_change_review.md#cs-pr-01_status) | [`periodic_review_due`](../reference/annex11.py#L1400) | 61 · 61/61 pass | D1 D8 |
 
 <details>
 <summary>1 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-pr-02"></a>CS-PR-02 | Content of the periodic evaluation | [A11 11](../source/annex11_part11_extract.md?plain=1#L48) |
+| <a id="cs-pr-02"></a>CS-PR-02 | Content of the periodic evaluation | [A11 11](../source/annex11_part11_extract.md?plain=1#L52) |
 
 </details>
 
@@ -355,21 +355,21 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-ac-01"></a>**CS-AC-01** | Access requires authentication; no anonymous access | mandatory | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L70) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-01 authentication_enforced](decision-tables/a11_ac_access.md#cs-ac-01) | [`authentication_enforced`](../reference/annex11.py#L777) | 13 · 13/13 pass | — |
-| <a id="cs-ac-02"></a>**CS-AC-02** | Active users hold only the roles approved for them | mandatory | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L70), [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L73) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-02 per user](decision-tables/a11_ac_access.md#cs_ac_02_item) | [`access_matches_approval`](../reference/annex11.py#L790) | 44 · 44/44 pass | D7 |
-| <a id="cs-ac-03"></a>**CS-AC-03** | Shared accounts hold read-only permissions at most | mandatory | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-03 per user](decision-tables/a11_ac_access.md#cs_ac_03_item) | [`shared_accounts`](../reference/annex11.py#L808) | 34 · 34/34 pass | D4 |
-| <a id="cs-ac-04"></a>**CS-AC-04** | No active user is both administrator and GMP user (segregation of duties) | recommendation | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L73) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-04 per user](decision-tables/a11_ac_access.md#cs_ac_04_item) | [`segregation_of_duties`](../reference/annex11.py#L819) | 31 · 31/31 pass | D2 |
-| <a id="cs-ac-05"></a>**CS-AC-05** | Creation, change and cancellation of access authorisations are recorded | mandatory | [A11 12.3](../source/annex11_part11_extract.md?plain=1#L51) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-05 access_changes_logged](decision-tables/a11_ac_access.md#cs-ac-05) | [`access_changes_logged`](../reference/annex11.py#L834) | 18 · 18/18 pass | D1 |
-| <a id="cs-ac-06"></a>**CS-AC-06** | Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this | recommendation | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L70) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-06 inactivity_timeout](decision-tables/a11_ac_access.md#cs-ac-06) | [`inactivity_timeout`](../reference/annex11.py#L845) | 32 · 32/32 pass | D2 |
+| <a id="cs-ac-01"></a>**CS-AC-01** | Access requires authentication; no anonymous access | mandatory | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L74) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-01 authentication_enforced](decision-tables/a11_ac_access.md#cs-ac-01) | [`authentication_enforced`](../reference/annex11.py#L1449) | 13 · 13/13 pass | — |
+| <a id="cs-ac-02"></a>**CS-AC-02** | Active users hold only the roles approved for them | mandatory | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L74), [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L77) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-02 per user](decision-tables/a11_ac_access.md#cs_ac_02_item) | [`access_matches_approval`](../reference/annex11.py#L1484) | 44 · 44/44 pass | D7 |
+| <a id="cs-ac-03"></a>**CS-AC-03** | Shared accounts hold read-only permissions at most | mandatory | [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-03 per user](decision-tables/a11_ac_access.md#cs_ac_03_item) | [`shared_accounts`](../reference/annex11.py#L1535) | 34 · 34/34 pass | D4 |
+| <a id="cs-ac-04"></a>**CS-AC-04** | No active user is both administrator and GMP user (segregation of duties) | recommendation | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L77) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-04 per user](decision-tables/a11_ac_access.md#cs_ac_04_item) | [`segregation_of_duties`](../reference/annex11.py#L1577) | 31 · 31/31 pass | D2 |
+| <a id="cs-ac-05"></a>**CS-AC-05** | Creation, change and cancellation of access authorisations are recorded | mandatory | [A11 12.3](../source/annex11_part11_extract.md?plain=1#L55) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-05 access_changes_logged](decision-tables/a11_ac_access.md#cs-ac-05) | [`access_changes_logged`](../reference/annex11.py#L1621) | 18 · 18/18 pass | D1 |
+| <a id="cs-ac-06"></a>**CS-AC-06** | Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this | recommendation | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L74) | [`a11_ac_access.dmn`](../rules/a11_ac_access.dmn): [CS-AC-06 inactivity_timeout](decision-tables/a11_ac_access.md#cs-ac-06) | [`inactivity_timeout`](../reference/annex11.py#L1656) | 32 · 32/32 pass | D2 |
 
 <details>
 <summary>3 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-ac-07"></a>CS-AC-07 | Physical security and the extent of security controls are proportionate to the criticality of the system | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49), [A11 12.2](../source/annex11_part11_extract.md?plain=1#L50) |
-| <a id="cs-ac-08"></a>CS-AC-08 | Operational system checks enforce permitted sequencing of steps and events | [P11 11.10(f)](../source/annex11_part11_extract.md?plain=1#L72) |
-| <a id="cs-ac-09"></a>CS-AC-09 | Device checks determine the validity of the source of data input | [P11 11.10(h)](../source/annex11_part11_extract.md?plain=1#L74) |
+| <a id="cs-ac-07"></a>CS-AC-07 | Physical security and the extent of security controls are proportionate to the criticality of the system | [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53), [A11 12.2](../source/annex11_part11_extract.md?plain=1#L54) |
+| <a id="cs-ac-08"></a>CS-AC-08 | Operational system checks enforce permitted sequencing of steps and events | [P11 11.10(f)](../source/annex11_part11_extract.md?plain=1#L76) |
+| <a id="cs-ac-09"></a>CS-AC-09 | Device checks determine the validity of the source of data input | [P11 11.10(h)](../source/annex11_part11_extract.md?plain=1#L78) |
 
 </details>
 
@@ -379,22 +379,22 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-pw-01"></a>**CS-PW-01** | No two accounts have the same user id | mandatory | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L100) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-01 per account](decision-tables/a11_pw_passwords.md#cs_pw_01_item) | [`unique_user_ids`](../reference/annex11.py#L862) | 38 · 38/38 pass | D1 D3 |
-| <a id="cs-pw-02"></a>**CS-PW-02** | Passwords expire after at most max_password_age_days, or never expire with a current periodic credential check | mandatory | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-02 pre-checks and base](decision-tables/a11_pw_passwords.md#cs_pw_02_pre), [CS-PW-02 status](decision-tables/a11_pw_passwords.md#cs_pw_02_status) | [`password_age`](../reference/annex11.py#L878) | 119 · 119/119 pass | D1 D3 D6a D8 |
-| <a id="cs-pw-03"></a>**CS-PW-03** | Passwords have at least min_password_length characters | mandatory | [A11 12.2](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-03 password_length](decision-tables/a11_pw_passwords.md#cs-pw-03) | [`password_length`](../reference/annex11.py#L904) | 56 · 56/56 pass | D3 |
-| <a id="cs-pw-04"></a>**CS-PW-04** | Passwords require at least min_password_character_classes character classes | mandatory | [A11 12.2](../source/annex11_part11_extract.md?plain=1#L50), [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-04 password_complexity](decision-tables/a11_pw_passwords.md#cs-pw-04) | [`password_complexity`](../reference/annex11.py#L914) | 53 · 53/53 pass | D3 |
-| <a id="cs-pw-05"></a>**CS-PW-05** | Accounts lock after at most max_failed_login_attempts consecutive failed log-ins | mandatory | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-05 account_lockout](decision-tables/a11_pw_passwords.md#cs_pw_05) | [`account_lockout`](../reference/annex11.py#L924) | 56 · 56/56 pass | D1 D3 D6b |
-| <a id="cs-pw-06"></a>**CS-PW-06** | Failed log-in attempts are recorded | mandatory | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-06 failed_login_recording](decision-tables/a11_pw_passwords.md#cs-pw-06) | [`failed_login_recording`](../reference/annex11.py#L936) | 36 · 36/36 pass | D1 D3 |
-| <a id="cs-pw-07"></a>**CS-PW-07** | Attempted unauthorised use is reported automatically to the security function | mandatory | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-07 lockout_alert](decision-tables/a11_pw_passwords.md#cs-pw-07) | [`lockout_alert`](../reference/annex11.py#L945) | 36 · 36/36 pass | D1 D3 D6c |
-| <a id="cs-pw-10"></a>**CS-PW-10** | Issued identification codes and passwords are periodically checked at least every credential_review_interval_days | mandatory | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-10 pre-checks and base](decision-tables/a11_pw_passwords.md#cs-pw-10_pre), [CS-PW-10 status](decision-tables/a11_pw_passwords.md#cs-pw-10_status) | [`credential_review`](../reference/annex11.py#L954) | 92 · 92/92 pass | D1 D3 D6a D8 |
+| <a id="cs-pw-01"></a>**CS-PW-01** | No two accounts have the same user id | mandatory | [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L104) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-01 per account](decision-tables/a11_pw_passwords.md#cs_pw_01_item) | [`unique_user_ids`](../reference/annex11.py#L1703) | 38 · 38/38 pass | D1 D3 |
+| <a id="cs-pw-02"></a>**CS-PW-02** | Passwords expire after at most max_password_age_days, or never expire with a current periodic credential check | mandatory | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-02 pre-checks and base](decision-tables/a11_pw_passwords.md#cs_pw_02_pre), [CS-PW-02 status](decision-tables/a11_pw_passwords.md#cs_pw_02_status) | [`password_age`](../reference/annex11.py#L1756) | 119 · 119/119 pass | D1 D3 D6a D8 |
+| <a id="cs-pw-03"></a>**CS-PW-03** | Passwords have at least min_password_length characters | mandatory | [A11 12.2](../source/annex11_part11_extract.md?plain=1#L54), [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-03 password_length](decision-tables/a11_pw_passwords.md#cs-pw-03) | [`password_length`](../reference/annex11.py#L1838) | 56 · 56/56 pass | D3 |
+| <a id="cs-pw-04"></a>**CS-PW-04** | Passwords require at least min_password_character_classes character classes | mandatory | [A11 12.2](../source/annex11_part11_extract.md?plain=1#L54), [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-04 password_complexity](decision-tables/a11_pw_passwords.md#cs-pw-04) | [`password_complexity`](../reference/annex11.py#L1880) | 53 · 53/53 pass | D3 |
+| <a id="cs-pw-05"></a>**CS-PW-05** | Accounts lock after at most max_failed_login_attempts consecutive failed log-ins | mandatory | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-05 account_lockout](decision-tables/a11_pw_passwords.md#cs_pw_05) | [`account_lockout`](../reference/annex11.py#L1924) | 56 · 56/56 pass | D1 D3 D6b |
+| <a id="cs-pw-06"></a>**CS-PW-06** | Failed log-in attempts are recorded | mandatory | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-06 failed_login_recording](decision-tables/a11_pw_passwords.md#cs-pw-06) | [`failed_login_recording`](../reference/annex11.py#L1971) | 36 · 36/36 pass | D1 D3 |
+| <a id="cs-pw-07"></a>**CS-PW-07** | Attempted unauthorised use is reported automatically to the security function | mandatory | [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-07 lockout_alert](decision-tables/a11_pw_passwords.md#cs-pw-07) | [`lockout_alert`](../reference/annex11.py#L2010) | 36 · 36/36 pass | D1 D3 D6c |
+| <a id="cs-pw-10"></a>**CS-PW-10** | Issued identification codes and passwords are periodically checked at least every credential_review_interval_days | mandatory | [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | [`a11_pw_passwords.dmn`](../rules/a11_pw_passwords.dmn): [CS-PW-10 pre-checks and base](decision-tables/a11_pw_passwords.md#cs-pw-10_pre), [CS-PW-10 status](decision-tables/a11_pw_passwords.md#cs-pw-10_status) | [`credential_review`](../reference/annex11.py#L2052) | 92 · 92/92 pass | D1 D3 D6a D8 |
 
 <details>
 <summary>2 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-pw-08"></a>CS-PW-08 | Loss management for tokens, cards and other devices | [P11 11.300(c)](../source/annex11_part11_extract.md?plain=1#L102) |
-| <a id="cs-pw-09"></a>CS-PW-09 | Initial and periodic testing of tokens and cards | [P11 11.300(e)](../source/annex11_part11_extract.md?plain=1#L104) |
+| <a id="cs-pw-08"></a>CS-PW-08 | Loss management for tokens, cards and other devices | [P11 11.300(c)](../source/annex11_part11_extract.md?plain=1#L106) |
+| <a id="cs-pw-09"></a>CS-PW-09 | Initial and periodic testing of tokens and cards | [P11 11.300(e)](../source/annex11_part11_extract.md?plain=1#L108) |
 
 </details>
 
@@ -407,7 +407,7 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-in-01"></a>CS-IN-01 | Incidents are reported and assessed; root cause of critical incidents is the basis for CAPA | [A11 13](../source/annex11_part11_extract.md?plain=1#L53) |
+| <a id="cs-in-01"></a>CS-IN-01 | Incidents are reported and assessed; root cause of critical incidents is the basis for CAPA | [A11 13](../source/annex11_part11_extract.md?plain=1#L57) |
 
 </details>
 
@@ -420,7 +420,7 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-bc-01"></a>CS-BC-01 | Business continuity provisions for systems supporting critical processes, documented and tested | [A11 16](../source/annex11_part11_extract.md?plain=1#L59) |
+| <a id="cs-bc-01"></a>CS-BC-01 | Business continuity provisions for systems supporting critical processes, documented and tested | [A11 16](../source/annex11_part11_extract.md?plain=1#L63) |
 
 </details>
 
@@ -433,7 +433,7 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-ar-01"></a>CS-AR-01 | Archived data are checked for accessibility, readability and integrity, also after system changes | [A11 17](../source/annex11_part11_extract.md?plain=1#L60) |
+| <a id="cs-ar-01"></a>CS-AR-01 | Archived data are checked for accessibility, readability and integrity, also after system changes | [A11 17](../source/annex11_part11_extract.md?plain=1#L64) |
 
 </details>
 
@@ -446,7 +446,7 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-os-01"></a>CS-OS-01 | Open systems: additional measures such as encryption and digital signatures | [P11 11.30](../source/annex11_part11_extract.md?plain=1#L79) |
+| <a id="cs-os-01"></a>CS-OS-01 | Open systems: additional measures such as encryption and digital signatures | [P11 11.30](../source/annex11_part11_extract.md?plain=1#L83) |
 
 </details>
 
@@ -459,8 +459,8 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-dc-01"></a>CS-DC-01 | Controlled distribution, access and use of system operation and maintenance documentation | [P11 11.10(k)(1)](../source/annex11_part11_extract.md?plain=1#L77) |
-| <a id="cs-dc-02"></a>CS-DC-02 | Revision and change control of system documentation with a time-sequenced audit trail | [P11 11.10(k)(2)](../source/annex11_part11_extract.md?plain=1#L78) |
+| <a id="cs-dc-01"></a>CS-DC-01 | Controlled distribution, access and use of system operation and maintenance documentation | [P11 11.10(k)(1)](../source/annex11_part11_extract.md?plain=1#L81) |
+| <a id="cs-dc-02"></a>CS-DC-02 | Revision and change control of system documentation with a time-sequenced audit trail | [P11 11.10(k)(2)](../source/annex11_part11_extract.md?plain=1#L82) |
 
 </details>
 
@@ -470,29 +470,29 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-es-01"></a>**CS-ES-01** | Signed records show the printed name of the signer | mandatory | [P11 11.50(a)(1)](../source/annex11_part11_extract.md?plain=1#L85) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-01 signature_name](decision-tables/a11_es_signatures.md#cs-es-01) | [`signature_name`](../reference/annex11.py#L965) | 18 · 18/18 pass | D1 |
-| <a id="cs-es-02"></a>**CS-ES-02** | Signed records show the date and time of signing | mandatory | [A11 14(c)](../source/annex11_part11_extract.md?plain=1#L57), [P11 11.50(a)(2)](../source/annex11_part11_extract.md?plain=1#L86) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-02 signature_date_time](decision-tables/a11_es_signatures.md#cs-es-02) | [`signature_date_time`](../reference/annex11.py#L973) | 17 · 17/17 pass | — |
-| <a id="cs-es-03"></a>**CS-ES-03** | Signed records show the meaning of the signature | mandatory | [P11 11.50(a)(3)](../source/annex11_part11_extract.md?plain=1#L87) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-03 signature_meaning](decision-tables/a11_es_signatures.md#cs-es-03) | [`signature_meaning`](../reference/annex11.py#L981) | 18 · 18/18 pass | D1 |
-| <a id="cs-es-04"></a>**CS-ES-04** | The signature manifestation appears on screen and on printouts of the record | mandatory | [P11 11.50(b)](../source/annex11_part11_extract.md?plain=1#L88) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-04 signature_display](decision-tables/a11_es_signatures.md#cs-es-04) | [`signature_display`](../reference/annex11.py#L989) | 19 · 19/19 pass | D1 |
-| <a id="cs-es-05"></a>**CS-ES-05** | Signatures are permanently linked to their record and cannot be removed, copied or transferred | mandatory | [A11 14(b)](../source/annex11_part11_extract.md?plain=1#L56), [P11 11.70](../source/annex11_part11_extract.md?plain=1#L89) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-05 signature_link](decision-tables/a11_es_signatures.md#cs-es-05) | [`signature_link`](../reference/annex11.py#L999) | 19 · 19/19 pass | D1 |
-| <a id="cs-es-06"></a>**CS-ES-06** | Each electronic signature belongs to one person and is never reused or reassigned | mandatory | [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L90) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-06 per account](decision-tables/a11_es_signatures.md#cs_es_06_item) | [`signature_uniqueness`](../reference/annex11.py#L1009) | 47 · 47/47 pass | D1 D4 |
-| <a id="cs-es-07"></a>**CS-ES-07** | Non-biometric signatures use at least two distinct components | mandatory | [P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L94) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-07 signature_component_count](decision-tables/a11_es_signatures.md#cs-es-07) | [`signature_component_count`](../reference/annex11.py#L1022) | 27 · 27/27 pass | D1 D5 |
-| <a id="cs-es-08"></a>**CS-ES-08** | The first signing in a session, and every signing outside a continuous session, uses all components | mandatory | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95), [P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L96) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-08 signature_full_authentication](decision-tables/a11_es_signatures.md#cs_es_08) | [`signature_full_authentication`](../reference/annex11.py#L1032) | 42 · 42/42 pass | D1 D5 |
-| <a id="cs-es-09"></a>**CS-ES-09** | Subsequent signings in a continuous session use at least one component only the owner can execute | mandatory | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-09 signature_subsequent_component](decision-tables/a11_es_signatures.md#cs_es_09) | [`signature_subsequent_component`](../reference/annex11.py#L1049) | 33 · 33/33 pass | D1 D5 |
-| <a id="cs-es-10"></a>**CS-ES-10** | Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords | mandatory | [P11 11.200(a)(2)](../source/annex11_part11_extract.md?plain=1#L97) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-10 per role](decision-tables/a11_es_signatures.md#cs_es_10_item), [CS-ES-10 signature_owner_only](decision-tables/a11_es_signatures.md#cs-es-10) | [`signature_owner_only`](../reference/annex11.py#L1062) | 24 · 24/24 pass | D1 |
+| <a id="cs-es-01"></a>**CS-ES-01** | Signed records show the printed name of the signer | mandatory | [P11 11.50(a)(1)](../source/annex11_part11_extract.md?plain=1#L89) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-01 signature_name](decision-tables/a11_es_signatures.md#cs-es-01) | [`signature_name`](../reference/annex11.py#L2111) | 18 · 18/18 pass | D1 |
+| <a id="cs-es-02"></a>**CS-ES-02** | Signed records show the date and time of signing | mandatory | [A11 14(c)](../source/annex11_part11_extract.md?plain=1#L61), [P11 11.50(a)(2)](../source/annex11_part11_extract.md?plain=1#L90) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-02 signature_date_time](decision-tables/a11_es_signatures.md#cs-es-02) | [`signature_date_time`](../reference/annex11.py#L2141) | 17 · 17/17 pass | — |
+| <a id="cs-es-03"></a>**CS-ES-03** | Signed records show the meaning of the signature | mandatory | [P11 11.50(a)(3)](../source/annex11_part11_extract.md?plain=1#L91) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-03 signature_meaning](decision-tables/a11_es_signatures.md#cs-es-03) | [`signature_meaning`](../reference/annex11.py#L2173) | 18 · 18/18 pass | D1 |
+| <a id="cs-es-04"></a>**CS-ES-04** | The signature manifestation appears on screen and on printouts of the record | mandatory | [P11 11.50(b)](../source/annex11_part11_extract.md?plain=1#L92) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-04 signature_display](decision-tables/a11_es_signatures.md#cs-es-04) | [`signature_display`](../reference/annex11.py#L2203) | 19 · 19/19 pass | D1 |
+| <a id="cs-es-05"></a>**CS-ES-05** | Signatures are permanently linked to their record and cannot be removed, copied or transferred | mandatory | [A11 14(b)](../source/annex11_part11_extract.md?plain=1#L60), [P11 11.70](../source/annex11_part11_extract.md?plain=1#L93) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-05 signature_link](decision-tables/a11_es_signatures.md#cs-es-05) | [`signature_link`](../reference/annex11.py#L2239) | 19 · 19/19 pass | D1 |
+| <a id="cs-es-06"></a>**CS-ES-06** | Each electronic signature belongs to one person and is never reused or reassigned | mandatory | [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L94) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-06 per account](decision-tables/a11_es_signatures.md#cs_es_06_item) | [`signature_uniqueness`](../reference/annex11.py#L2278) | 47 · 47/47 pass | D1 D4 |
+| <a id="cs-es-07"></a>**CS-ES-07** | Non-biometric signatures use at least two distinct components | mandatory | [P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L98) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-07 signature_component_count](decision-tables/a11_es_signatures.md#cs-es-07) | [`signature_component_count`](../reference/annex11.py#L2326) | 27 · 27/27 pass | D1 D5 |
+| <a id="cs-es-08"></a>**CS-ES-08** | The first signing in a session, and every signing outside a continuous session, uses all components | mandatory | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99), [P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L100) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-08 signature_full_authentication](decision-tables/a11_es_signatures.md#cs_es_08) | [`signature_full_authentication`](../reference/annex11.py#L2366) | 42 · 42/42 pass | D1 D5 |
+| <a id="cs-es-09"></a>**CS-ES-09** | Subsequent signings in a continuous session use at least one component only the owner can execute | mandatory | [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-09 signature_subsequent_component](decision-tables/a11_es_signatures.md#cs_es_09) | [`signature_subsequent_component`](../reference/annex11.py#L2417) | 33 · 33/33 pass | D1 D5 |
+| <a id="cs-es-10"></a>**CS-ES-10** | Signatures can be used only by their genuine owner: no signing on behalf, no readable passwords | mandatory | [P11 11.200(a)(2)](../source/annex11_part11_extract.md?plain=1#L101) | [`a11_es_signatures.dmn`](../rules/a11_es_signatures.dmn): [CS-ES-10 per role](decision-tables/a11_es_signatures.md#cs_es_10_item), [CS-ES-10 signature_owner_only](decision-tables/a11_es_signatures.md#cs-es-10) | [`signature_owner_only`](../reference/annex11.py#L2462) | 24 · 24/24 pass | D1 |
 
 <details>
 <summary>7 not executable (open norm, company decision or QA judgement)</summary>
 
 | Requirement | Title | Paragraph |
 |---|---|---|
-| <a id="cs-es-11"></a>CS-ES-11 | Misuse of a signature by someone else requires collaboration of two or more individuals | [P11 11.200(a)(3)](../source/annex11_part11_extract.md?plain=1#L98) |
-| <a id="cs-es-12"></a>CS-ES-12 | Biometric signatures cannot be used by anyone other than their owner | [P11 11.200(b)](../source/annex11_part11_extract.md?plain=1#L99) |
-| <a id="cs-es-13"></a>CS-ES-13 | Identity is verified before an electronic signature is issued | [P11 11.100(b)](../source/annex11_part11_extract.md?plain=1#L91) |
-| <a id="cs-es-14"></a>CS-ES-14 | Electronic signatures have the same effect as handwritten signatures within the company | [A11 14](../source/annex11_part11_extract.md?plain=1#L54), [A11 14(a)](../source/annex11_part11_extract.md?plain=1#L55) |
-| <a id="cs-es-15"></a>CS-ES-15 | Certification to FDA that electronic signatures are the legal equivalent of handwritten signatures | [P11 11.100(c)(1)](../source/annex11_part11_extract.md?plain=1#L92), [P11 11.100(c)(2)](../source/annex11_part11_extract.md?plain=1#L93) |
-| <a id="cs-es-16"></a>CS-ES-16 | Written policy holding individuals accountable for actions under their electronic signature | [P11 11.10(j)](../source/annex11_part11_extract.md?plain=1#L76) |
-| <a id="cs-es-17"></a>CS-ES-17 | Handwritten signatures executed to electronic records are linked to their records | [P11 11.70](../source/annex11_part11_extract.md?plain=1#L89) |
+| <a id="cs-es-11"></a>CS-ES-11 | Misuse of a signature by someone else requires collaboration of two or more individuals | [P11 11.200(a)(3)](../source/annex11_part11_extract.md?plain=1#L102) |
+| <a id="cs-es-12"></a>CS-ES-12 | Biometric signatures cannot be used by anyone other than their owner | [P11 11.200(b)](../source/annex11_part11_extract.md?plain=1#L103) |
+| <a id="cs-es-13"></a>CS-ES-13 | Identity is verified before an electronic signature is issued | [P11 11.100(b)](../source/annex11_part11_extract.md?plain=1#L95) |
+| <a id="cs-es-14"></a>CS-ES-14 | Electronic signatures have the same effect as handwritten signatures within the company | [A11 14](../source/annex11_part11_extract.md?plain=1#L58), [A11 14(a)](../source/annex11_part11_extract.md?plain=1#L59) |
+| <a id="cs-es-15"></a>CS-ES-15 | Certification to FDA that electronic signatures are the legal equivalent of handwritten signatures | [P11 11.100(c)(1)](../source/annex11_part11_extract.md?plain=1#L96), [P11 11.100(c)(2)](../source/annex11_part11_extract.md?plain=1#L97) |
+| <a id="cs-es-16"></a>CS-ES-16 | Written policy holding individuals accountable for actions under their electronic signature | [P11 11.10(j)](../source/annex11_part11_extract.md?plain=1#L80) |
+| <a id="cs-es-17"></a>CS-ES-17 | Handwritten signatures executed to electronic records are linked to their records | [P11 11.70](../source/annex11_part11_extract.md?plain=1#L93) |
 
 </details>
 
@@ -502,86 +502,86 @@ Register [`register/annex11_part11.yaml`](../register/annex11_part11.yaml) · ex
 
 | Requirement | What it checks | Severity | Paragraph | DMN decisions | Python reference | Cases | Gate decisions |
 |---|---|---|---|---|---|---|---|
-| <a id="cs-br-01"></a>**CS-BR-01** | Only Qualified Persons can certify batch release | mandatory | [A11 15](../source/annex11_part11_extract.md?plain=1#L58) | [`a11_br_batch_release.dmn`](../rules/a11_br_batch_release.dmn): [CS-BR-01 per user](decision-tables/a11_br_batch_release.md#cs_br_01_item) | [`batch_release_qp`](../reference/annex11.py#L1079) | 37 · 37/37 pass | D1 |
-| <a id="cs-br-02"></a>**CS-BR-02** | Batch release is recorded with an electronic signature that identifies the releasing person | mandatory | [A11 15](../source/annex11_part11_extract.md?plain=1#L58) | [`a11_br_batch_release.dmn`](../rules/a11_br_batch_release.dmn): [CS-BR-02 batch_release_signature](decision-tables/a11_br_batch_release.md#cs_br_02) | [`batch_release_signature`](../reference/annex11.py#L1092) | 19 · 19/19 pass | D1 |
+| <a id="cs-br-01"></a>**CS-BR-01** | Only Qualified Persons can certify batch release | mandatory | [A11 15](../source/annex11_part11_extract.md?plain=1#L62) | [`a11_br_batch_release.dmn`](../rules/a11_br_batch_release.dmn): [CS-BR-01 per user](decision-tables/a11_br_batch_release.md#cs_br_01_item) | [`batch_release_qp`](../reference/annex11.py#L2504) | 37 · 37/37 pass | D1 |
+| <a id="cs-br-02"></a>**CS-BR-02** | Batch release is recorded with an electronic signature that identifies the releasing person | mandatory | [A11 15](../source/annex11_part11_extract.md?plain=1#L62) | [`a11_br_batch_release.dmn`](../rules/a11_br_batch_release.dmn): [CS-BR-02 batch_release_signature](decision-tables/a11_br_batch_release.md#cs_br_02) | [`batch_release_signature`](../reference/annex11.py#L2543) | 19 · 19/19 pass | D1 |
 
 <details>
 <summary>By paragraph: from a paragraph of the regulation to the requirements that cite it (72 paragraphs)</summary>
 
 | Paragraph | Requirements |
 |---|---|
-| [A11 P1](../source/annex11_part11_extract.md?plain=1#L23) | [CS-SC-01](#cs-sc-01) |
-| [A11 P2](../source/annex11_part11_extract.md?plain=1#L24) | [CS-VA-01](#cs-va-01), [CS-VA-02](#cs-va-02) |
-| [A11 P3](../source/annex11_part11_extract.md?plain=1#L25) | [CS-VA-03](#cs-va-03) |
-| [A11 1](../source/annex11_part11_extract.md?plain=1#L26) | [CS-RM-01](#cs-rm-01) |
-| [A11 2](../source/annex11_part11_extract.md?plain=1#L27) | [CS-PE-01](#cs-pe-01), [CS-PE-02](#cs-pe-02) |
-| [A11 3.1](../source/annex11_part11_extract.md?plain=1#L28) | [CS-SU-01](#cs-su-01) |
-| [A11 3.2](../source/annex11_part11_extract.md?plain=1#L29) | [CS-SU-02](#cs-su-02) |
-| [A11 3.3](../source/annex11_part11_extract.md?plain=1#L30) | [CS-SU-03](#cs-su-03) |
-| [A11 3.4](../source/annex11_part11_extract.md?plain=1#L31) | [CS-SU-04](#cs-su-04) |
-| [A11 4.1](../source/annex11_part11_extract.md?plain=1#L32) | [CS-VA-04](#cs-va-04) |
-| [A11 4.2](../source/annex11_part11_extract.md?plain=1#L33) | [CS-VA-05](#cs-va-05) |
-| [A11 4.3](../source/annex11_part11_extract.md?plain=1#L34) | [CS-VA-06](#cs-va-06) |
-| [A11 4.4](../source/annex11_part11_extract.md?plain=1#L35) | [CS-VA-07](#cs-va-07) |
-| [A11 4.5](../source/annex11_part11_extract.md?plain=1#L36) | [CS-VA-08](#cs-va-08) |
-| [A11 4.6](../source/annex11_part11_extract.md?plain=1#L37) | [CS-VA-09](#cs-va-09) |
-| [A11 4.7](../source/annex11_part11_extract.md?plain=1#L38) | [CS-VA-10](#cs-va-10) |
-| [A11 4.8](../source/annex11_part11_extract.md?plain=1#L39) | [CS-VA-11](#cs-va-11) |
-| [A11 5](../source/annex11_part11_extract.md?plain=1#L40) | [CS-DA-01](#cs-da-01) |
-| [A11 6](../source/annex11_part11_extract.md?plain=1#L41) | [CS-DA-02](#cs-da-02) |
-| [A11 7.1](../source/annex11_part11_extract.md?plain=1#L42) | [CS-DA-03](#cs-da-03), [CS-DA-04](#cs-da-04) |
-| [A11 7.2](../source/annex11_part11_extract.md?plain=1#L43) | [CS-BK-01](#cs-bk-01), [CS-BK-02](#cs-bk-02), [CS-BK-03](#cs-bk-03) |
-| [A11 8.1](../source/annex11_part11_extract.md?plain=1#L44) | [CS-RC-01](#cs-rc-01) |
-| [A11 8.2](../source/annex11_part11_extract.md?plain=1#L45) | [CS-RC-03](#cs-rc-03) |
-| [A11 9](../source/annex11_part11_extract.md?plain=1#L46) | [CS-AT-01](#cs-at-01), [CS-AT-03](#cs-at-03), [CS-AT-04](#cs-at-04), [CS-AT-06](#cs-at-06), [CS-AT-08](#cs-at-08), [CS-AT-09](#cs-at-09) |
-| [A11 10](../source/annex11_part11_extract.md?plain=1#L47) | [CS-CC-01](#cs-cc-01), [CS-CC-02](#cs-cc-02) |
-| [A11 11](../source/annex11_part11_extract.md?plain=1#L48) | [CS-PR-01](#cs-pr-01), [CS-PR-02](#cs-pr-02) |
-| [A11 12.1](../source/annex11_part11_extract.md?plain=1#L49) | [CS-AC-01](#cs-ac-01), [CS-AC-02](#cs-ac-02), [CS-AC-04](#cs-ac-04), [CS-AC-06](#cs-ac-06), [CS-AC-07](#cs-ac-07) |
-| [A11 12.2](../source/annex11_part11_extract.md?plain=1#L50) | [CS-AC-07](#cs-ac-07), [CS-PW-03](#cs-pw-03), [CS-PW-04](#cs-pw-04) |
-| [A11 12.3](../source/annex11_part11_extract.md?plain=1#L51) | [CS-AC-05](#cs-ac-05) |
-| [A11 12.4](../source/annex11_part11_extract.md?plain=1#L52) | [CS-AT-04](#cs-at-04), [CS-AT-05](#cs-at-05), [CS-TM-02](#cs-tm-02), [CS-AC-03](#cs-ac-03) |
-| [A11 13](../source/annex11_part11_extract.md?plain=1#L53) | [CS-IN-01](#cs-in-01) |
-| [A11 14](../source/annex11_part11_extract.md?plain=1#L54) | [CS-ES-14](#cs-es-14) |
-| [A11 14(a)](../source/annex11_part11_extract.md?plain=1#L55) | [CS-ES-14](#cs-es-14) |
-| [A11 14(b)](../source/annex11_part11_extract.md?plain=1#L56) | [CS-ES-05](#cs-es-05) |
-| [A11 14(c)](../source/annex11_part11_extract.md?plain=1#L57) | [CS-TM-02](#cs-tm-02), [CS-ES-02](#cs-es-02) |
-| [A11 15](../source/annex11_part11_extract.md?plain=1#L58) | [CS-BR-01](#cs-br-01), [CS-BR-02](#cs-br-02) |
-| [A11 16](../source/annex11_part11_extract.md?plain=1#L59) | [CS-BC-01](#cs-bc-01) |
-| [A11 17](../source/annex11_part11_extract.md?plain=1#L60) | [CS-AR-01](#cs-ar-01) |
-| [P11 11.10](../source/annex11_part11_extract.md?plain=1#L66) | [CS-SC-01](#cs-sc-01) |
-| [P11 11.10(a)](../source/annex11_part11_extract.md?plain=1#L67) | [CS-VA-01](#cs-va-01), [CS-VA-12](#cs-va-12) |
-| [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L68) | [CS-RC-01](#cs-rc-01), [CS-RC-02](#cs-rc-02), [CS-AT-08](#cs-at-08) |
-| [P11 11.10(c)](../source/annex11_part11_extract.md?plain=1#L69) | [CS-DA-03](#cs-da-03), [CS-DA-04](#cs-da-04), [CS-BK-01](#cs-bk-01) |
-| [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L70) | [CS-AC-01](#cs-ac-01), [CS-AC-02](#cs-ac-02), [CS-AC-06](#cs-ac-06) |
-| [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L71) | [CS-DA-04](#cs-da-04), [CS-AT-01](#cs-at-01), [CS-AT-02](#cs-at-02), [CS-AT-03](#cs-at-03), [CS-AT-04](#cs-at-04), [CS-AT-05](#cs-at-05), [CS-AT-07](#cs-at-07), [CS-AT-08](#cs-at-08), [CS-TM-01](#cs-tm-01), [CS-TM-02](#cs-tm-02), [CS-TM-03](#cs-tm-03), [CS-AC-03](#cs-ac-03) |
-| [P11 11.10(f)](../source/annex11_part11_extract.md?plain=1#L72) | [CS-AC-08](#cs-ac-08) |
-| [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L73) | [CS-AC-02](#cs-ac-02), [CS-AC-04](#cs-ac-04) |
-| [P11 11.10(h)](../source/annex11_part11_extract.md?plain=1#L74) | [CS-AC-09](#cs-ac-09) |
-| [P11 11.10(i)](../source/annex11_part11_extract.md?plain=1#L75) | [CS-PE-02](#cs-pe-02) |
-| [P11 11.10(j)](../source/annex11_part11_extract.md?plain=1#L76) | [CS-ES-16](#cs-es-16) |
-| [P11 11.10(k)(1)](../source/annex11_part11_extract.md?plain=1#L77) | [CS-DC-01](#cs-dc-01) |
-| [P11 11.10(k)(2)](../source/annex11_part11_extract.md?plain=1#L78) | [CS-DC-02](#cs-dc-02) |
-| [P11 11.30](../source/annex11_part11_extract.md?plain=1#L79) | [CS-OS-01](#cs-os-01) |
-| [P11 11.50(a)(1)](../source/annex11_part11_extract.md?plain=1#L85) | [CS-ES-01](#cs-es-01) |
-| [P11 11.50(a)(2)](../source/annex11_part11_extract.md?plain=1#L86) | [CS-ES-02](#cs-es-02) |
-| [P11 11.50(a)(3)](../source/annex11_part11_extract.md?plain=1#L87) | [CS-ES-03](#cs-es-03) |
-| [P11 11.50(b)](../source/annex11_part11_extract.md?plain=1#L88) | [CS-ES-04](#cs-es-04) |
-| [P11 11.70](../source/annex11_part11_extract.md?plain=1#L89) | [CS-ES-05](#cs-es-05), [CS-ES-17](#cs-es-17) |
-| [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L90) | [CS-ES-06](#cs-es-06) |
-| [P11 11.100(b)](../source/annex11_part11_extract.md?plain=1#L91) | [CS-ES-13](#cs-es-13) |
-| [P11 11.100(c)(1)](../source/annex11_part11_extract.md?plain=1#L92) | [CS-ES-15](#cs-es-15) |
-| [P11 11.100(c)(2)](../source/annex11_part11_extract.md?plain=1#L93) | [CS-ES-15](#cs-es-15) |
-| [P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L94) | [CS-ES-07](#cs-es-07) |
-| [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L95) | [CS-ES-08](#cs-es-08), [CS-ES-09](#cs-es-09) |
-| [P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L96) | [CS-ES-08](#cs-es-08) |
-| [P11 11.200(a)(2)](../source/annex11_part11_extract.md?plain=1#L97) | [CS-ES-10](#cs-es-10) |
-| [P11 11.200(a)(3)](../source/annex11_part11_extract.md?plain=1#L98) | [CS-ES-11](#cs-es-11) |
-| [P11 11.200(b)](../source/annex11_part11_extract.md?plain=1#L99) | [CS-ES-12](#cs-es-12) |
-| [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L100) | [CS-PW-01](#cs-pw-01) |
-| [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L101) | [CS-PW-02](#cs-pw-02), [CS-PW-10](#cs-pw-10) |
-| [P11 11.300(c)](../source/annex11_part11_extract.md?plain=1#L102) | [CS-PW-08](#cs-pw-08) |
-| [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L103) | [CS-PW-03](#cs-pw-03), [CS-PW-04](#cs-pw-04), [CS-PW-05](#cs-pw-05), [CS-PW-06](#cs-pw-06), [CS-PW-07](#cs-pw-07) |
-| [P11 11.300(e)](../source/annex11_part11_extract.md?plain=1#L104) | [CS-PW-09](#cs-pw-09) |
+| [A11 P1](../source/annex11_part11_extract.md?plain=1#L27) | [CS-SC-01](#cs-sc-01) |
+| [A11 P2](../source/annex11_part11_extract.md?plain=1#L28) | [CS-VA-01](#cs-va-01), [CS-VA-02](#cs-va-02) |
+| [A11 P3](../source/annex11_part11_extract.md?plain=1#L29) | [CS-VA-03](#cs-va-03) |
+| [A11 1](../source/annex11_part11_extract.md?plain=1#L30) | [CS-RM-01](#cs-rm-01) |
+| [A11 2](../source/annex11_part11_extract.md?plain=1#L31) | [CS-PE-01](#cs-pe-01), [CS-PE-02](#cs-pe-02) |
+| [A11 3.1](../source/annex11_part11_extract.md?plain=1#L32) | [CS-SU-01](#cs-su-01) |
+| [A11 3.2](../source/annex11_part11_extract.md?plain=1#L33) | [CS-SU-02](#cs-su-02) |
+| [A11 3.3](../source/annex11_part11_extract.md?plain=1#L34) | [CS-SU-03](#cs-su-03) |
+| [A11 3.4](../source/annex11_part11_extract.md?plain=1#L35) | [CS-SU-04](#cs-su-04) |
+| [A11 4.1](../source/annex11_part11_extract.md?plain=1#L36) | [CS-VA-04](#cs-va-04) |
+| [A11 4.2](../source/annex11_part11_extract.md?plain=1#L37) | [CS-VA-05](#cs-va-05) |
+| [A11 4.3](../source/annex11_part11_extract.md?plain=1#L38) | [CS-VA-06](#cs-va-06) |
+| [A11 4.4](../source/annex11_part11_extract.md?plain=1#L39) | [CS-VA-07](#cs-va-07) |
+| [A11 4.5](../source/annex11_part11_extract.md?plain=1#L40) | [CS-VA-08](#cs-va-08) |
+| [A11 4.6](../source/annex11_part11_extract.md?plain=1#L41) | [CS-VA-09](#cs-va-09) |
+| [A11 4.7](../source/annex11_part11_extract.md?plain=1#L42) | [CS-VA-10](#cs-va-10) |
+| [A11 4.8](../source/annex11_part11_extract.md?plain=1#L43) | [CS-VA-11](#cs-va-11) |
+| [A11 5](../source/annex11_part11_extract.md?plain=1#L44) | [CS-DA-01](#cs-da-01) |
+| [A11 6](../source/annex11_part11_extract.md?plain=1#L45) | [CS-DA-02](#cs-da-02) |
+| [A11 7.1](../source/annex11_part11_extract.md?plain=1#L46) | [CS-DA-03](#cs-da-03), [CS-DA-04](#cs-da-04) |
+| [A11 7.2](../source/annex11_part11_extract.md?plain=1#L47) | [CS-BK-01](#cs-bk-01), [CS-BK-02](#cs-bk-02), [CS-BK-03](#cs-bk-03) |
+| [A11 8.1](../source/annex11_part11_extract.md?plain=1#L48) | [CS-RC-01](#cs-rc-01) |
+| [A11 8.2](../source/annex11_part11_extract.md?plain=1#L49) | [CS-RC-03](#cs-rc-03) |
+| [A11 9](../source/annex11_part11_extract.md?plain=1#L50) | [CS-AT-01](#cs-at-01), [CS-AT-03](#cs-at-03), [CS-AT-04](#cs-at-04), [CS-AT-06](#cs-at-06), [CS-AT-08](#cs-at-08), [CS-AT-09](#cs-at-09) |
+| [A11 10](../source/annex11_part11_extract.md?plain=1#L51) | [CS-CC-01](#cs-cc-01), [CS-CC-02](#cs-cc-02) |
+| [A11 11](../source/annex11_part11_extract.md?plain=1#L52) | [CS-PR-01](#cs-pr-01), [CS-PR-02](#cs-pr-02) |
+| [A11 12.1](../source/annex11_part11_extract.md?plain=1#L53) | [CS-AC-01](#cs-ac-01), [CS-AC-02](#cs-ac-02), [CS-AC-04](#cs-ac-04), [CS-AC-06](#cs-ac-06), [CS-AC-07](#cs-ac-07) |
+| [A11 12.2](../source/annex11_part11_extract.md?plain=1#L54) | [CS-AC-07](#cs-ac-07), [CS-PW-03](#cs-pw-03), [CS-PW-04](#cs-pw-04) |
+| [A11 12.3](../source/annex11_part11_extract.md?plain=1#L55) | [CS-AC-05](#cs-ac-05) |
+| [A11 12.4](../source/annex11_part11_extract.md?plain=1#L56) | [CS-AT-04](#cs-at-04), [CS-AT-05](#cs-at-05), [CS-TM-02](#cs-tm-02), [CS-AC-03](#cs-ac-03) |
+| [A11 13](../source/annex11_part11_extract.md?plain=1#L57) | [CS-IN-01](#cs-in-01) |
+| [A11 14](../source/annex11_part11_extract.md?plain=1#L58) | [CS-ES-14](#cs-es-14) |
+| [A11 14(a)](../source/annex11_part11_extract.md?plain=1#L59) | [CS-ES-14](#cs-es-14) |
+| [A11 14(b)](../source/annex11_part11_extract.md?plain=1#L60) | [CS-ES-05](#cs-es-05) |
+| [A11 14(c)](../source/annex11_part11_extract.md?plain=1#L61) | [CS-TM-02](#cs-tm-02), [CS-ES-02](#cs-es-02) |
+| [A11 15](../source/annex11_part11_extract.md?plain=1#L62) | [CS-BR-01](#cs-br-01), [CS-BR-02](#cs-br-02) |
+| [A11 16](../source/annex11_part11_extract.md?plain=1#L63) | [CS-BC-01](#cs-bc-01) |
+| [A11 17](../source/annex11_part11_extract.md?plain=1#L64) | [CS-AR-01](#cs-ar-01) |
+| [P11 11.10](../source/annex11_part11_extract.md?plain=1#L70) | [CS-SC-01](#cs-sc-01) |
+| [P11 11.10(a)](../source/annex11_part11_extract.md?plain=1#L71) | [CS-VA-01](#cs-va-01), [CS-VA-12](#cs-va-12) |
+| [P11 11.10(b)](../source/annex11_part11_extract.md?plain=1#L72) | [CS-RC-01](#cs-rc-01), [CS-RC-02](#cs-rc-02), [CS-AT-08](#cs-at-08) |
+| [P11 11.10(c)](../source/annex11_part11_extract.md?plain=1#L73) | [CS-DA-03](#cs-da-03), [CS-DA-04](#cs-da-04), [CS-BK-01](#cs-bk-01) |
+| [P11 11.10(d)](../source/annex11_part11_extract.md?plain=1#L74) | [CS-AC-01](#cs-ac-01), [CS-AC-02](#cs-ac-02), [CS-AC-06](#cs-ac-06) |
+| [P11 11.10(e)](../source/annex11_part11_extract.md?plain=1#L75) | [CS-DA-04](#cs-da-04), [CS-AT-01](#cs-at-01), [CS-AT-02](#cs-at-02), [CS-AT-03](#cs-at-03), [CS-AT-04](#cs-at-04), [CS-AT-05](#cs-at-05), [CS-AT-07](#cs-at-07), [CS-AT-08](#cs-at-08), [CS-TM-01](#cs-tm-01), [CS-TM-02](#cs-tm-02), [CS-TM-03](#cs-tm-03), [CS-AC-03](#cs-ac-03) |
+| [P11 11.10(f)](../source/annex11_part11_extract.md?plain=1#L76) | [CS-AC-08](#cs-ac-08) |
+| [P11 11.10(g)](../source/annex11_part11_extract.md?plain=1#L77) | [CS-AC-02](#cs-ac-02), [CS-AC-04](#cs-ac-04) |
+| [P11 11.10(h)](../source/annex11_part11_extract.md?plain=1#L78) | [CS-AC-09](#cs-ac-09) |
+| [P11 11.10(i)](../source/annex11_part11_extract.md?plain=1#L79) | [CS-PE-02](#cs-pe-02) |
+| [P11 11.10(j)](../source/annex11_part11_extract.md?plain=1#L80) | [CS-ES-16](#cs-es-16) |
+| [P11 11.10(k)(1)](../source/annex11_part11_extract.md?plain=1#L81) | [CS-DC-01](#cs-dc-01) |
+| [P11 11.10(k)(2)](../source/annex11_part11_extract.md?plain=1#L82) | [CS-DC-02](#cs-dc-02) |
+| [P11 11.30](../source/annex11_part11_extract.md?plain=1#L83) | [CS-OS-01](#cs-os-01) |
+| [P11 11.50(a)(1)](../source/annex11_part11_extract.md?plain=1#L89) | [CS-ES-01](#cs-es-01) |
+| [P11 11.50(a)(2)](../source/annex11_part11_extract.md?plain=1#L90) | [CS-ES-02](#cs-es-02) |
+| [P11 11.50(a)(3)](../source/annex11_part11_extract.md?plain=1#L91) | [CS-ES-03](#cs-es-03) |
+| [P11 11.50(b)](../source/annex11_part11_extract.md?plain=1#L92) | [CS-ES-04](#cs-es-04) |
+| [P11 11.70](../source/annex11_part11_extract.md?plain=1#L93) | [CS-ES-05](#cs-es-05), [CS-ES-17](#cs-es-17) |
+| [P11 11.100(a)](../source/annex11_part11_extract.md?plain=1#L94) | [CS-ES-06](#cs-es-06) |
+| [P11 11.100(b)](../source/annex11_part11_extract.md?plain=1#L95) | [CS-ES-13](#cs-es-13) |
+| [P11 11.100(c)(1)](../source/annex11_part11_extract.md?plain=1#L96) | [CS-ES-15](#cs-es-15) |
+| [P11 11.100(c)(2)](../source/annex11_part11_extract.md?plain=1#L97) | [CS-ES-15](#cs-es-15) |
+| [P11 11.200(a)(1)](../source/annex11_part11_extract.md?plain=1#L98) | [CS-ES-07](#cs-es-07) |
+| [P11 11.200(a)(1)(i)](../source/annex11_part11_extract.md?plain=1#L99) | [CS-ES-08](#cs-es-08), [CS-ES-09](#cs-es-09) |
+| [P11 11.200(a)(1)(ii)](../source/annex11_part11_extract.md?plain=1#L100) | [CS-ES-08](#cs-es-08) |
+| [P11 11.200(a)(2)](../source/annex11_part11_extract.md?plain=1#L101) | [CS-ES-10](#cs-es-10) |
+| [P11 11.200(a)(3)](../source/annex11_part11_extract.md?plain=1#L102) | [CS-ES-11](#cs-es-11) |
+| [P11 11.200(b)](../source/annex11_part11_extract.md?plain=1#L103) | [CS-ES-12](#cs-es-12) |
+| [P11 11.300(a)](../source/annex11_part11_extract.md?plain=1#L104) | [CS-PW-01](#cs-pw-01) |
+| [P11 11.300(b)](../source/annex11_part11_extract.md?plain=1#L105) | [CS-PW-02](#cs-pw-02), [CS-PW-10](#cs-pw-10) |
+| [P11 11.300(c)](../source/annex11_part11_extract.md?plain=1#L106) | [CS-PW-08](#cs-pw-08) |
+| [P11 11.300(d)](../source/annex11_part11_extract.md?plain=1#L107) | [CS-PW-03](#cs-pw-03), [CS-PW-04](#cs-pw-04), [CS-PW-05](#cs-pw-05), [CS-PW-06](#cs-pw-06), [CS-PW-07](#cs-pw-07) |
+| [P11 11.300(e)](../source/annex11_part11_extract.md?plain=1#L108) | [CS-PW-09](#cs-pw-09) |
 
 </details>
 

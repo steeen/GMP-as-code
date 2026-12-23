@@ -14,6 +14,18 @@ but each is asserted to be (a) a value of the right vocabulary and (b) a word of
 text, so a typo stops the script. rules/test_annex11_smoke.py checks the generated files against the
 register again, independently of this script.
 
+Provenance (prose next to code), generated, never typed here: every decision table and every rule row carries the
+requirement id(s) it implements with their severity, the source paragraph ids of those requirements (register
+source.paragraph, "; "-separated) with the extract text, strength and verification of each paragraph
+(source/annex11_part11_extract.md, columns Paragraph | Content | Type | Strength | Src | Verification), the gate
+decisions (conventions.decisions, with the chosen option on decision level), the interpretations (IC-xx) the
+requirement's rule or interpretation text cites, and the basis flags (severity recommendation/mixed under D2, open
+norm made concrete by company parameters, gate decisions, interpretation text in the register), flagged as
+interpretation. Tables that implement a register convention (E3, severity routing) carry the convention ids
+instead; the rows of 'Company parameter ranges' and 'Severity per requirement' carry the provenance of the
+requirements that use that parameter or have that severity. The prose is added by annotate() after a model is
+built, so the tables themselves are untouched.
+
 The .dmn files are the executable source of truth; this script does not run during evaluation.
 Variable names in the DMN are the register paths with "." replaced by "_"
 (security.lockout_threshold -> security_lockout_threshold).
@@ -31,12 +43,15 @@ from generate_dmn import ANY, Model, q
 
 HERE = Path(__file__).resolve().parent
 REGISTER = HERE.parent / "register" / "annex11_part11.yaml"
+EXTRACT = HERE.parent / "source" / "annex11_part11_extract.md"
 
 REG = yaml.safe_load(REGISTER.read_text(encoding="utf-8"))
 CONV = REG["conventions"]
 VOC = CONV["vocabularies"]
 REQ = {r["id"]: r for r in REG["requirements"]}
 EXECUTABLE = [r["id"] for r in REG["requirements"] if r.get("executable")]
+DECISIONS = CONV["decisions"]
+VERSION = REG["catalog"]["register_version"]
 
 NS_OLD = "https://gmp-as-code/annex1/"
 NS_NEW = "https://gmp-as-code/annex11/"
@@ -88,6 +103,128 @@ def lst(*items: str) -> str:
 
 EMPTY = "[]"
 FINDINGS = q("findings")
+
+
+# ============================================================ extract and provenance
+def parse_extract() -> dict[str, tuple[str, str, str]]:
+    """paragraph id -> (content, verification, strength) from the tables of source/annex11_part11_extract.md
+    (columns: Paragraph | Content | Type | Strength | Src | Verification)."""
+    out = {}
+    for line in EXTRACT.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("| "):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 6 or cells[0] in ("Paragraph", "Src") or set(cells[0]) <= set("-"):
+            continue
+        out[cells[0]] = (cells[1], cells[5], cells[3])
+    return out
+
+
+EXTRACT_ROWS = parse_extract()
+
+
+def paragraphs(rid: str) -> list[str]:
+    return [p.strip() for p in REQ[rid]["source"]["paragraph"].split(";")]
+
+
+def interpretation_ids(rid: str) -> list[str]:
+    text = " ".join(str(REQ[rid].get(k, "")) for k in ("rule", "interpretation"))
+    return sorted(set(re.findall(r"IC-\d{2}", text)))
+
+
+def basis_flags(rid: str) -> list[str]:
+    r = REQ[rid]
+    flags = []
+    if r.get("severity") == "recommendation":
+        flags.append("interpretation: reported as recommendation (D2, conventions.severity S2)")
+    elif r.get("severity") == "mixed":
+        flags.append("interpretation: mixed severity (D2, conventions.severity S3)")
+    params = list(r.get("parameters") or {})
+    if params and r.get("type") == "open_norm_parameterised":
+        flags.append("interpretation: open norm made concrete by company parameters (" + ", ".join(params) + ")")
+    elif params:
+        flags.append("company parameters (" + ", ".join(params) + ")")
+    if r.get("gate_decisions"):
+        flags.append("interpretation: shaped by gate decisions " + ", ".join(r["gate_decisions"]))
+    if r.get("interpretation"):
+        flags.append("interpretation text in the register")
+    return flags or ["regulation text as written (no interpretation recorded)"]
+
+
+def decision_label(d: str, long: bool) -> str:
+    spec = DECISIONS[d]
+    if spec.get("status") == "open":
+        return (f"{d} (OPEN, not decided; current behaviour {spec['current']}"
+                + (f": {spec['question']}" if long else "") + ")")
+    return f"{d} (chosen: {spec['chosen']})" if long else d
+
+
+def provenance(rids: list[str], long: bool) -> str:
+    paras = list(dict.fromkeys(p for rid in rids for p in paragraphs(rid)))
+    decs = list(dict.fromkeys(d for rid in rids for d in REQ[rid].get("gate_decisions") or []))
+    ics = sorted({i for rid in rids for i in interpretation_ids(rid)})
+    parts = ["Requirements: " + ", ".join(f"{r} ({REQ[r]['severity']})" for r in rids) + "."]
+    src = []
+    for p in paras:
+        content, verification, strength = EXTRACT_ROWS[p]
+        src.append(f'{p} [{strength}] [{verification}]: "{content}"')
+    parts.append("Source: " + " | ".join(src) + ".")
+    parts.append("Gate decisions: " + (", ".join(decision_label(d, long) for d in decs) if decs else "none") + ".")
+    parts.append("Interpretations: " + (", ".join(ics) if ics else "none") + ".")
+    parts.append("Basis: " + " | ".join(f"{rid}: " + "; ".join(basis_flags(rid)) for rid in rids) + ".")
+    return " ".join(parts)
+
+
+def convention_provenance(ids: str) -> str:
+    return (f"Register convention ({ids}) of register/annex11_part11.yaml v{VERSION}; evaluation mechanics, "
+            "no source paragraph of its own. Basis: register convention.")
+
+
+def param_users(name: str) -> list[str]:
+    users = [r for r in EXECUTABLE if name in (REQ[r].get("parameters") or {})]
+    assert users, name
+    return users
+
+
+# decision id -> convention ids, for the shared tables of a11_common.dmn
+CONVENTION_TABLES = {"parameter_check": "evaluation_order E3, validation V8",
+                     "finding_routing": "severity S1-S3, D2",
+                     "outcome_from_findings": "severity S1-S3, D2"}
+# decision id -> (convention ids, requirements of a row from its first input entry)
+ROW_KEYED_TABLES = {"parameter_ranges": ("company_parameters, validation V8", param_users),
+                    "severity": ("severity S1-S5, D2", lambda rid: [rid])}
+RID_IN_NAME = re.compile(r"(CS-[A-Z]{2}-\d{2})\b")
+
+
+def annotate(m: Model) -> Model:
+    """Appends the provenance to the file, every decision and every rule row (descriptions only)."""
+    file_rids: list[str] = []
+    for d in m.decisions:
+        if d["id"] in CONVENTION_TABLES:
+            text = convention_provenance(CONVENTION_TABLES[d["id"]])
+            d["description"] += " " + text
+            d["rules"] = [(i, o, f"{n or 'Rule row'} || {text}") for i, o, n in d["rules"]]
+            continue
+        if d["id"] in ROW_KEYED_TABLES:
+            ids, users = ROW_KEYED_TABLES[d["id"]]
+            d["description"] += " " + convention_provenance(ids)
+            rows = []
+            for i, o, n in d["rules"]:
+                rids = users(i[0].strip('"'))
+                file_rids += rids
+                rows.append((i, o, f"{n or 'Rule row'} || {provenance(rids, long=False)}"))
+            d["rules"] = rows
+            continue
+        if d["id"].startswith("scope_"):
+            rids = scopes()[d["id"][len("scope_"):]][1]
+        else:
+            rids = [RID_IN_NAME.match(d["name"]).group(1)]
+        file_rids += rids
+        d["description"] += " " + provenance(rids, long=True)
+        short = provenance(rids, long=False)
+        d["rules"] = [(i, o, f"{n or 'Rule row'} || {short}") for i, o, n in d["rules"]]
+    m.doc += " " + provenance([r for r in EXECUTABLE if r in file_rids], long=True)
+    return m
 
 
 def model(ident: str, name: str, rids: list[str], extra: str = "") -> Model:
@@ -829,10 +966,15 @@ FILES = {
 }
 
 
+def build(name: str) -> str:
+    return annotate(FILES[name]()).xml().replace(NS_OLD, NS_NEW)
+
+
 def main() -> None:
-    for name, build in FILES.items():
-        xml = build().xml().replace(NS_OLD, NS_NEW)
-        (HERE / name).write_text(xml, encoding="utf-8")
+    missing = {p for r in EXECUTABLE for p in paragraphs(r) if p not in EXTRACT_ROWS}
+    assert not missing, f"paragraph ids not in the extract: {sorted(missing)}"
+    for name in FILES:
+        (HERE / name).write_text(build(name), encoding="utf-8")
         print("written:", name)
 
 

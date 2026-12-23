@@ -28,6 +28,10 @@ Requirement A1-QUAL-01 from register/annex1.yaml. Decision 'qualification'.
 
 Table 2 of EU GMP Annex 1 (paragraph 4.31). Values taken from source/tables.yaml. 0 = 'no growth': any count >= 1 is an exceedance.
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 4](../../rules/a1_qual_01_qualification.dmn#L4).
 
 | # | When `grade` | When `method` | Then `table_limit` | Then `cell_status` | Why |
@@ -60,6 +64,10 @@ Table 2 of EU GMP Annex 1 (paragraph 4.31). Values taken from source/tables.yaml
 Part of **[A1-QUAL-01](../logic-index.md#a1-qual-01)** — Microbial limits during qualification according to Table 2 *(mandatory)*
 
 Step 2 of A1-QUAL-01: cfu <= limit -> compliant. 'glove_print' is not in Table 2 and is rejected as invalid_input by input validation (step 1).
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 99](../../rules/a1_qual_01_qualification.dmn#L99).
 

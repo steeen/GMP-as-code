@@ -4,7 +4,9 @@ Usage: python checks/check_register_annex11.py   (from the project folder)
 Exit code 0 = all checks passed.
 
 Checks:
-  N1  the extract has exactly the paragraphs in scope (graphs/branch-2-annex11-part11.md), each with a type
+  N1  the extract has exactly the paragraphs in scope (graphs/branch-2-annex11-part11.md), each with a type,
+      a strength (must, should, may, statement), source key S1 (Annex 11) or S2 (Part 11) and a verification mark
+      naming its official file (six columns, as branch 3)
   N2  register schema, unique ids and decisions, allowed types, complete executable requirements,
       every cited paragraph exists in the extract, every extract paragraph is cited,
       company parameters declared once with a bounded range and origin, used, and without a default,
@@ -49,7 +51,27 @@ P11_IN_SCOPE = (
 IN_SCOPE = [f"A11 {p}" for p in A11_IN_SCOPE] + [f"P11 {p}" for p in P11_IN_SCOPE]
 EXTRACT_TYPES = {"scope", "configuration", "interval", "process", "open norm"}
 
-rows = re.findall(r"^\| ((?:A11|P11) [^|]+?) \| ([^|]+?) \| ([^|]+?) \|\s*$", extract, flags=re.M)
+# Six columns since the B1/B2 prose retrofit (gate 1 Q1, 2026-12-23): Paragraph | Content | Type | Strength | Src |
+# Verification. The strength itself is checked against the official text by checks/check_extracts_official.py.
+EXTRACT_STRENGTHS = {"must", "should", "may", "statement"}
+EXTRACT_SRC = {"A11": ("S1", "annex11_2011.txt"), "P11": ("S2", "cfr21_11.txt")}
+row_lines = [l for l in extract.splitlines() if re.match(r"^\| (?:A11|P11) ", l)]
+rows = []
+for line in row_lines:
+    cols = [c.strip() for c in line.strip()[1:-1].split("|")]
+    if len(cols) != 6:
+        error(f"extract row '{cols[0]}': {len(cols)} columns, expected 6 (Paragraph | Content | Type | Strength | Src | "
+              "Verification)")
+        continue
+    pid, content, typ, strength, src, ver = cols
+    want_src, want_file = EXTRACT_SRC[pid[:3]]
+    if strength not in EXTRACT_STRENGTHS:
+        error(f"extract {pid}: strength '{strength}' must be one of {sorted(EXTRACT_STRENGTHS)}")
+    if src != want_src:
+        error(f"extract {pid}: Src '{src}', expected {want_src}")
+    if not re.fullmatch(rf"verified against source/official/{re.escape(want_file)} \(\d{{4}}-\d{{2}}-\d{{2}}\)", ver):
+        error(f"extract {pid}: verification must read 'verified against source/official/{want_file} (YYYY-MM-DD)'")
+    rows.append((pid, content, typ))
 extract_ids = [r[0] for r in rows]
 dupes = sorted({p for p in extract_ids if extract_ids.count(p) > 1})
 if dupes:

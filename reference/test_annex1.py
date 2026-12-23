@@ -291,3 +291,114 @@ def test_inputs_not_a_dict():
 def test_limits_from_yaml():
     import annex1
     assert annex1.TABLES["table_5"]["values"]["A"]["in_operation_5_0"] == 29
+
+
+# ---------------- Prose next to the code: generated docstrings ----------------
+import ast  # noqa: E402
+
+import annex1  # noqa: E402
+import gen_annex1_docs  # noqa: E402
+
+A1_REGISTER = gen_annex1_docs.load_register()
+A1_EXTRACT = gen_annex1_docs.load_extract()
+A1_TABLES = gen_annex1_docs.load_tables()
+A1_EXECUTABLE = {r["id"]: r for r in gen_annex1_docs.executable(A1_REGISTER)}
+A1_SOURCE = gen_annex1_docs.MODULE_PATH.read_text(encoding="utf-8")
+A1_RULE_FUNCTIONS = gen_annex1_docs.rule_function_requirements(A1_SOURCE, A1_REGISTER)
+
+# Functions that implement no requirement of their own: they carry no requirement docstring.
+A1_HELPERS = {
+    "_load_tables", "_is_int", "_required", "_optional", "_int_min", "_choice", "_date", "_cell",
+    "_empty_cell_kind", "_compare", "_add_months", "_monitoring_outcome", "evaluate",
+}
+
+
+def _function_qualnames(source: str) -> dict:
+    """Qualified name -> docstring of every function in the source (module level, methods, nested)."""
+    out = {}
+
+    def visit(node, prefix):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                out[prefix + child.name] = ast.get_docstring(child, clean=False)
+                visit(child, prefix + child.name + ".<locals>.")
+            elif isinstance(child, ast.ClassDef):
+                visit(child, prefix + child.name + ".")
+            else:
+                visit(child, prefix)
+
+    visit(ast.parse(source), "")
+    return out
+
+
+def _rule_function_of(rid):
+    names = [fn for fn, reqs in A1_RULE_FUNCTIONS.items() if rid in [r["id"] for r in reqs]]
+    assert len(names) == 1, (rid, names)
+    return names[0]
+
+
+def _norm(text):
+    return " ".join(str(text).split())
+
+
+def test_docstrings_are_generated_and_current():
+    """Fails when a rule docstring is missing or differs from the output of gen_annex1_docs.py."""
+    assert gen_annex1_docs.render(A1_SOURCE, A1_REGISTER, A1_EXTRACT, A1_TABLES) == A1_SOURCE, \
+        "run: python reference/gen_annex1_docs.py"
+
+
+def test_every_function_is_a_rule_function_or_a_listed_helper():
+    names = set(_function_qualnames(A1_SOURCE))
+    assert not (set(A1_RULE_FUNCTIONS) & A1_HELPERS)
+    assert names == set(A1_RULE_FUNCTIONS) | A1_HELPERS
+
+
+def test_every_executable_requirement_has_exactly_one_rule_function():
+    served = [r["id"] for reqs in A1_RULE_FUNCTIONS.values() for r in reqs]
+    assert sorted(served) == sorted(A1_EXECUTABLE)
+
+
+def test_rule_functions_have_a_requirement_docstring():
+    docs = _function_qualnames(A1_SOURCE)
+    for fn, reqs in A1_RULE_FUNCTIONS.items():
+        doc = docs[fn]
+        assert doc, (fn, "no docstring")
+        assert doc.startswith(reqs[0]["id"] + ":"), fn
+        for r in reqs:
+            assert f"{r['id']}: {r['title']}" in doc, (fn, r["id"])
+
+
+def test_helpers_have_no_requirement_docstring():
+    docs = _function_qualnames(A1_SOURCE)
+    for fn in A1_HELPERS:
+        assert not gen_annex1_docs.REQ_ID_RE.match(docs[fn] or ""), fn
+
+
+@pytest.mark.parametrize("rid", sorted(A1_EXECUTABLE))
+def test_docstring_carries_prose(rid):
+    req = A1_EXECUTABLE[rid]
+    doc = _norm(getattr(annex1, _rule_function_of(rid)).__doc__)
+    assert f"{rid}: {_norm(req['title'])}" in doc
+    for pid in gen_annex1_docs.paragraph_ids(req):
+        content, strength, verification = A1_EXTRACT[pid]
+        assert _norm(content) in doc, (rid, pid, "extract text")
+        assert f"{pid} [strength: {strength}; {verification}]" in doc, (rid, pid, "strength and verification")
+    for ref, table, key in gen_annex1_docs.table_note_refs(req, A1_TABLES):
+        assert _norm(A1_TABLES[table]["footnotes"][key]) in doc, (rid, ref)
+    for line in str(req["rule"]).splitlines():
+        assert _norm(line) in doc, (rid, "rule line", line)
+    if req.get("open_norm"):
+        assert f"{rid} [open norm]: {_norm(req['open_norm'])}" in doc
+
+
+def test_generator_detects_missing_paragraph_text_and_missing_docstring():
+    """In-memory mutations: the generator output must differ from a mutated module."""
+    content = A1_EXTRACT["4.27"][0]
+    wrapped_first = gen_annex1_docs._wrap(content, "")[0]
+    mutated = A1_SOURCE.replace(wrapped_first, "", 1)
+    assert mutated != A1_SOURCE
+    assert gen_annex1_docs.render(mutated, A1_REGISTER, A1_EXTRACT, A1_TABLES) != mutated
+    doc = '    """' + _function_qualnames(A1_SOURCE)["classification"] + '"""\n'
+    assert doc in A1_SOURCE
+    stripped = A1_SOURCE.replace(doc, "", 1)
+    assert gen_annex1_docs.render(stripped, A1_REGISTER, A1_EXTRACT, A1_TABLES) == A1_SOURCE

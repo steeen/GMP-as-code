@@ -8,6 +8,8 @@ GMP rules are written as prose: "the action limit for grade B air samples is 10 
 
 This project writes the deterministic part of GMP once, as **rules a computer can execute**, with every rule pointing back to its paragraph in the regulation. Measurements, records and system settings can then be checked automatically, the same way every time, with the evidence produced on the spot. What remains a judgement (is this "appropriate"? is this trend "adverse"?) stays with QA, but is listed explicitly instead of being hidden in prose.
 
+The regulation stays visible inside the code. In all three branches every decision table row and every reference function carries its paragraph id, the strength of the official wording (must, should, may), the summary of that paragraph with its verification status against the official text in `source/official/`, and the decisions or interpretations that shaped it, flagged as such. This text is generated from the register, never typed, and a test fails when it is missing or out of date.
+
 ## An intuitive picture
 
 Think of a **spell checker for GMP**.
@@ -37,7 +39,7 @@ The map starts with pharmaceutical production. Each branch takes one domain, lis
 
 1. **B1 Cleanrooms and environmental monitoring** (done): limit tables and excursion logic from Annex 1.
 2. **B2 Computerised systems** (built, verified and released on 2026-12-17): Annex 11 and 21 CFR Part 11 checked automatically against a system's configuration export. 90 requirements, 48 of them executable checks (audit trail, electronic signatures, access control, passwords, backup, periodic review); DMN and Python agree on all 1510 test cases. This is where CSV and CSA gain most: configuration checks replace much of the scripted IQ/OQ work and can run again after every change. See the [explanation](explanation-annex11.md) and the generated [verification report](annex11-verification-report.md).
-3. **B3 Qualification and validation** (built and verified; awaiting release at gate 3): Annex 15, 21 CFR 211, the FDA process validation guidance and the EMA HBEL guideline checked against a site's validation status export. 103 requirements, 27 of them executable checks: qualification order and use status, requalification due dates, release on validated status, continued process verification, change control, cleaning hold times, and cleaning limits calculated from the PDE (as company method CM-1, because no regulation states the formula). DMN and Python agree on all 2660 test cases. See the [explanation](explanation-annex15.md) and the generated [verification report](annex15-verification-report.md).
+3. **B3 Qualification and validation** (built, verified and released on 2026-12-18): Annex 15, 21 CFR 211, the FDA process validation guidance and the EMA HBEL guideline checked against a site's validation status export. 103 requirements, 27 of them executable checks: qualification order and use status, requalification due dates, release on validated status, continued process verification, change control, cleaning hold times, and cleaning limits calculated from the PDE (as company method CM-1, because no regulation states the formula). DMN and Python agree on all 2660 test cases. See the [explanation](explanation-annex15.md) and the generated [verification report](annex15-verification-report.md).
 4. **B4 Batch record review**: review by exception, linked to the regulation instead of configured per system.
 5. **B5–B8**: deviations, CAPA and change control; documentation and data integrity; QC laboratory; training.
 

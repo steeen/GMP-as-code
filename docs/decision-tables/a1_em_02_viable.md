@@ -29,6 +29,10 @@ Requirement A1-EM-02 from register/annex1.yaml. Decision 'monitoring_viable'.
 
 Table 6 of EU GMP Annex 1 (paragraph 9.30). Values taken from source/tables.yaml. 0 = 'no growth': any count >= 1 is an exceedance.
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 4](../../rules/a1_em_02_viable.dmn#L4).
 
 | # | When `grade` | When `method` | Then `table_limit` | Then `cell_status` | Why |
@@ -66,6 +70,10 @@ Part of **[A1-EM-02](../logic-index.md#a1-em-02)** — Monitoring of viable cont
 
 Steps 3-5 of A1-EM-02. step = 'continue' if there is an effective action limit; otherwise the outcome to stop with.
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 127](../../rules/a1_em_02_viable.dmn#L127).
 
 | # | When `cell_status` | When `grade` | When `stricter_action_limit` | When `alert_level` | Then `action_limit` | Then `step` | Why |
@@ -94,6 +102,10 @@ Steps 3-5 of A1-EM-02. step = 'continue' if there is an effective action limit; 
 Part of **[A1-EM-02](../logic-index.md#a1-em-02)** — Monitoring of viable contamination: action limit according to Table 6 and alert level *(mandatory)*
 
 Steps 6-7 of A1-EM-02.
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 196](../../rules/a1_em_02_viable.dmn#L196).
 

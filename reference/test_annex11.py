@@ -938,3 +938,123 @@ class TestBatchRelease:
         assert out("CS-BR-02", {"system.electronic_signatures_used": False,
                                 "signatures.batch_release_requires_signature": False}) == "non_compliant"
         assert out("CS-BR-02", {"system.electronic_signatures_used": None}) == "invalid_input"
+
+
+# --------------------------------------------------------------------------
+# Prose next to the code: generated docstrings
+# --------------------------------------------------------------------------
+import ast  # noqa: E402
+
+import gen_annex11_docs  # noqa: E402
+
+A11_EXTRACT = gen_annex11_docs.load_extract()
+A11_SOURCE = gen_annex11_docs.MODULE_PATH.read_text(encoding="utf-8")
+A11_RULE_FUNCTIONS = gen_annex11_docs.rule_function_ids(A11_SOURCE)
+A11_EXECUTABLE = {r["id"]: r for r in EXECUTABLE}
+
+# Functions that implement no requirement of their own: they carry no requirement docstring.
+A11_HELPERS = {
+    "_load_register", "_enum_values", "_param_range", "_t_bool", "_t_enum", "_t_int", "_t_date", "_is_int",
+    "_parse_date", "_check_value", "_lookup",
+    "Spec.__init__", "Spec.input_names", "Spec.list_fields",
+    "_Ctx.__init__", "_Ctx._validate", "_Ctx._validate_object_list", "_Ctx._check_role_references",
+    "_Ctx.e1", "_Ctx.e2", "_Ctx.e3", "_Ctx.e1_e2", "_Ctx.e1_e3", "_Ctx.__getitem__",
+    "_result", "_from_findings", "_add_days", "_effective_permissions", "_active",
+    "_register", "_register.<locals>.deco", "_single_value", "_interval", "evaluate",
+}
+
+
+def _function_docstrings(source: str) -> dict:
+    """Qualified name -> docstring of every function in the source (module level, methods, nested)."""
+    out = {}
+
+    def visit(node, prefix):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                out[prefix + child.name] = ast.get_docstring(child, clean=False)
+                visit(child, prefix + child.name + ".<locals>.")
+            elif isinstance(child, ast.ClassDef):
+                visit(child, prefix + child.name + ".")
+            else:
+                visit(child, prefix)
+
+    visit(ast.parse(source), "")
+    return out
+
+
+def _norm(text):
+    return " ".join(str(text).split())
+
+
+class TestGeneratedDocstrings:
+    def test_docstrings_are_generated_and_current(self):
+        """Fails when a rule docstring is missing or differs from the output of gen_annex11_docs.py."""
+        assert gen_annex11_docs.render(A11_SOURCE, REG, A11_EXTRACT) == A11_SOURCE, \
+            "run: python reference/gen_annex11_docs.py"
+
+    def test_generator_reads_the_same_register(self):
+        assert gen_annex11_docs.load_register() == REG
+
+    def test_every_function_is_a_rule_function_or_a_listed_helper(self):
+        names = set(_function_docstrings(A11_SOURCE))
+        assert not (set(A11_RULE_FUNCTIONS) & A11_HELPERS)
+        assert names == set(A11_RULE_FUNCTIONS) | A11_HELPERS
+
+    def test_static_parse_matches_runtime_registration(self):
+        static = sorted((rid, fn) for fn, ids in A11_RULE_FUNCTIONS.items() for rid in ids)
+        runtime = sorted((rid, fn.__name__) for rid, fn in annex11.RULES.items())
+        assert static == runtime
+        assert sorted(rid for rid, _ in static) == sorted(A11_EXECUTABLE)
+
+    def test_rule_functions_have_a_requirement_docstring(self):
+        docs = _function_docstrings(A11_SOURCE)
+        for fn, ids in A11_RULE_FUNCTIONS.items():
+            doc = docs[fn]
+            assert doc, (fn, "no docstring")
+            assert doc.startswith(ids[0] + ":"), fn
+            for rid in ids:
+                assert f"{rid}: {A11_EXECUTABLE[rid]['title']}" in doc, (fn, rid)
+
+    def test_helpers_have_no_requirement_docstring(self):
+        docs = _function_docstrings(A11_SOURCE)
+        for fn in A11_HELPERS:
+            assert not gen_annex11_docs.REQ_ID_RE.match(docs[fn] or ""), fn
+
+    @pytest.mark.parametrize("rid", sorted(A11_EXECUTABLE))
+    def test_docstring_carries_prose_and_decisions(self, rid):
+        req = A11_EXECUTABLE[rid]
+        doc = _norm(annex11.RULES[rid].__doc__)
+        conv = REG["conventions"]
+        assert f"{rid}: {_norm(req['title'])}" in doc
+        assert f"Severity: {req['severity']}" in doc
+        for pid in gen_annex11_docs.paragraph_ids(req):
+            assert pid in A11_EXTRACT, (rid, pid, "paragraph not in extract")
+            content, strength, verification = A11_EXTRACT[pid]
+            assert _norm(content) in doc, (rid, pid, "extract text")
+            assert f"{pid} [strength: {strength}; {verification}]" in doc, (rid, pid, "strength and verification")
+        for line in str(req["rule"]).splitlines():
+            assert _norm(line) in doc, (rid, "rule line", line)
+        for did in req.get("gate_decisions") or []:
+            assert f"{did} [gate decision" in doc, (rid, did)
+            if conv["decisions"][did].get("status") != "open":
+                assert _norm(conv["decisions"][did]["chosen"]) in doc, (rid, did, "chosen option")
+        for ic in gen_annex11_docs.interpretation_ids(req):
+            assert f"{ic} [interpretation]: {_norm(conv['interpretations'][ic])}" in doc, (rid, ic)
+        if req.get("interpretation"):
+            assert f"{rid} [interpretation]: {_norm(req['interpretation'])}" in doc
+        for name in req.get("parameters") or {}:
+            assert f"{name} [company parameter]" in doc, (rid, name)
+        if req.get("applies_if"):
+            assert f"Applies if: {_norm(req['applies_if'])}" in doc
+
+    def test_generator_detects_missing_paragraph_text_and_missing_docstring(self):
+        """In-memory mutations: the generator output must differ from a mutated module."""
+        content = A11_EXTRACT["A11 P2"][0]
+        first_line = gen_annex11_docs._wrap(content, "")[0]
+        mutated = A11_SOURCE.replace(first_line, "", 1)
+        assert mutated != A11_SOURCE
+        assert gen_annex11_docs.render(mutated, REG, A11_EXTRACT) != mutated
+        doc = '    """' + _function_docstrings(A11_SOURCE)["application_validated"] + '"""\n'
+        assert doc in A11_SOURCE
+        stripped = A11_SOURCE.replace(doc, "", 1)
+        assert gen_annex11_docs.render(stripped, REG, A11_EXTRACT) == A11_SOURCE

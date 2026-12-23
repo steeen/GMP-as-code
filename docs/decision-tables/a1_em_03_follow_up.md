@@ -29,6 +29,10 @@ Part of **[A1-EM-03](../logic-index.md#a1-em-03)** — Follow-up after a monitor
 
 Required actions per monitoring outcome (9.13, Table 6 footnote c, Table 5 footnote a). Any other value -> invalid_input.
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a1_em_03_follow_up.dmn#L4).
 
 | # | When `outcome` | Then `actions` | Then `result` | Why |

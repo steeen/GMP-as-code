@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_va" name="CS-VA Validation of application and infrastructure" namespace="https://gmp-as-code/annex11/a11_va">
-  <description>Implements CS-VA-01, CS-VA-02 of register/annex11_part11.yaml v0.2.3 (decisions: application_validated, infrastructure_qualification). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. </description>
+  <description>Implements CS-VA-01, CS-VA-02 of register/annex11_part11.yaml v0.2.3 (decisions: application_validated, infrastructure_qualification). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself.  Requirements: CS-VA-01 (mandatory), CS-VA-02 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified" | P11 11.10(a) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Validate systems for accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-VA-01: interpretation text in the register | CS-VA-02: interpretation: shaped by gate decisions D1.</description>
   <decision id="CS-VA-01" name="CS-VA-01 application_validated">
-    <description>Rule of CS-VA-01 (The application is validated before and during GMP use). Hit policy FIRST.</description>
+    <description>Rule of CS-VA-01 (The application is validated before and during GMP use). Hit policy FIRST. Requirements: CS-VA-01 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified" | P11 11.10(a) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Validate systems for accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records". Gate decisions: none. Interpretations: none. Basis: CS-VA-01: interpretation text in the register.</description>
     <informationRequirement id="ir_CS-VA-01__in_system_operational_since"><requiredInput href="#in_system_operational_since"/></informationRequirement>
     <informationRequirement id="ir_CS-VA-01__in_system_validation_status"><requiredInput href="#in_system_validation_status"/></informationRequirement>
     <informationRequirement id="ir_CS-VA-01__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
@@ -12,21 +12,21 @@
       <output id="out_5" label="status" name="status" typeRef="string"/>
       <output id="out_6" label="findings" name="findings"/>
       <rule id="rule_7">
-        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable</description>
+        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable || Requirements: CS-VA-01 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified" | P11 11.10(a) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Validate systems for accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records". Gate decisions: none. Interpretations: none. Basis: CS-VA-01: interpretation text in the register.</description>
         <inputEntry id="ie_8"><text>&gt; evaluation_date</text></inputEntry>
         <inputEntry id="ie_9"><text>-</text></inputEntry>
         <outputEntry id="oe_10"><text>"not_applicable"</text></outputEntry>
         <outputEntry id="oe_11"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_12">
-        <description>Step 3/4: compliant condition holds, no finding</description>
+        <description>Step 3/4: compliant condition holds, no finding || Requirements: CS-VA-01 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified" | P11 11.10(a) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Validate systems for accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records". Gate decisions: none. Interpretations: none. Basis: CS-VA-01: interpretation text in the register.</description>
         <inputEntry id="ie_13"><text>-</text></inputEntry>
         <inputEntry id="ie_14"><text>"validated"</text></inputEntry>
         <outputEntry id="oe_15"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_16"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_17">
-        <description>Otherwise finding system.validation_status</description>
+        <description>Otherwise finding system.validation_status || Requirements: CS-VA-01 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified" | P11 11.10(a) [must] [verified against source/official/cfr21_11.txt (2026-12-23)]: "Validate systems for accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records". Gate decisions: none. Interpretations: none. Basis: CS-VA-01: interpretation text in the register.</description>
         <inputEntry id="ie_18"><text>-</text></inputEntry>
         <inputEntry id="ie_19"><text>-</text></inputEntry>
         <outputEntry id="oe_20"><text>"findings"</text></outputEntry>
@@ -35,7 +35,7 @@
     </decisionTable>
   </decision>
   <decision id="CS-VA-02" name="CS-VA-02 infrastructure_qualification">
-    <description>Rule of CS-VA-02 (The IT infrastructure is qualified). Hit policy FIRST.</description>
+    <description>Rule of CS-VA-02 (The IT infrastructure is qualified). Hit policy FIRST. Requirements: CS-VA-02 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-VA-02: interpretation: shaped by gate decisions D1.</description>
     <informationRequirement id="ir_CS-VA-02__in_system_operational_since"><requiredInput href="#in_system_operational_since"/></informationRequirement>
     <informationRequirement id="ir_CS-VA-02__in_system_infrastructure_qualified"><requiredInput href="#in_system_infrastructure_qualified"/></informationRequirement>
     <informationRequirement id="ir_CS-VA-02__in_evaluation_date"><requiredInput href="#in_evaluation_date"/></informationRequirement>
@@ -45,21 +45,21 @@
       <output id="out_26" label="status" name="status" typeRef="string"/>
       <output id="out_27" label="findings" name="findings"/>
       <rule id="rule_28">
-        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable</description>
+        <description>Step 2: operational_since &gt; evaluation_date -&gt; not_applicable || Requirements: CS-VA-02 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified". Gate decisions: D1. Interpretations: none. Basis: CS-VA-02: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_29"><text>&gt; evaluation_date</text></inputEntry>
         <inputEntry id="ie_30"><text>-</text></inputEntry>
         <outputEntry id="oe_31"><text>"not_applicable"</text></outputEntry>
         <outputEntry id="oe_32"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_33">
-        <description>Step 3/4: compliant condition holds, no finding</description>
+        <description>Step 3/4: compliant condition holds, no finding || Requirements: CS-VA-02 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified". Gate decisions: D1. Interpretations: none. Basis: CS-VA-02: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_34"><text>-</text></inputEntry>
         <inputEntry id="ie_35"><text>true</text></inputEntry>
         <outputEntry id="oe_36"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_37"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_38">
-        <description>Otherwise finding system.infrastructure_qualified</description>
+        <description>Otherwise finding system.infrastructure_qualified || Requirements: CS-VA-02 (mandatory). Source: A11 P2 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "The application must be validated and the IT infrastructure must be qualified". Gate decisions: D1. Interpretations: none. Basis: CS-VA-02: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_39"><text>-</text></inputEntry>
         <inputEntry id="ie_40"><text>-</text></inputEntry>
         <outputEntry id="oe_41"><text>"findings"</text></outputEntry>

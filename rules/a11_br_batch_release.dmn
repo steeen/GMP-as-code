@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="a11_br" name="CS-BR Batch release" namespace="https://gmp-as-code/annex11/a11_br">
-  <description>Implements CS-BR-01, CS-BR-02 of register/annex11_part11.yaml v0.2.3 (decisions: batch_release_qp, batch_release_signature). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. Applicability is in a11_applicability.dmn.</description>
+  <description>Implements CS-BR-01, CS-BR-02 of register/annex11_part11.yaml v0.2.3 (decisions: batch_release_qp, batch_release_signature). Variable names are register paths with '.' replaced by '_'. Python glue (rules/annex11_dmn.py) validates the inputs (V1-V8), orders the evaluation (E1-E3), iterates lists and does date arithmetic; every mapping from conditions to an outcome or finding is in the tables below. Output 'status' = 'findings' means: continue to the severity tables in a11_common.dmn; any other value is the outcome itself. Applicability is in a11_applicability.dmn. Requirements: CS-BR-01 (mandatory), CS-BR-02 (mandatory). Source: A11 15 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-BR-01: interpretation: shaped by gate decisions D1; interpretation text in the register | CS-BR-02: interpretation: shaped by gate decisions D1.</description>
   <decision id="cs_br_01_item" name="CS-BR-01 per user">
-    <description>Step 2 of CS-BR-01: active user who can release batches and is not a Qualified Person. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true.</description>
+    <description>Step 2 of CS-BR-01: active user who can release batches and is not a Qualified Person. Hit policy FIRST. The glue calls this table once per list element and reports the element's key (user_id, role_id, record type name or change_id) when is_finding is true. Requirements: CS-BR-01 (mandatory). Source: A11 15 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-BR-01: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
     <informationRequirement id="ir_cs_br_01_item__in_user_status"><requiredInput href="#in_user_status"/></informationRequirement>
     <informationRequirement id="ir_cs_br_01_item__in_user_effective_permissions"><requiredInput href="#in_user_effective_permissions"/></informationRequirement>
     <informationRequirement id="ir_cs_br_01_item__in_user_qualified_person"><requiredInput href="#in_user_qualified_person"/></informationRequirement>
@@ -12,14 +12,14 @@
       <input id="inp_5" label="user_qualified_person"><inputExpression id="ie_6" typeRef="boolean"><text>user_qualified_person</text></inputExpression></input>
       <output id="out_7" label="is_finding" name="is_finding" typeRef="boolean"/>
       <rule id="rule_8">
-        <description>Active non-QP user with release_batch -&gt; finding</description>
+        <description>Active non-QP user with release_batch -&gt; finding || Requirements: CS-BR-01 (mandatory). Source: A11 15 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature". Gate decisions: D1. Interpretations: none. Basis: CS-BR-01: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_9"><text>"active"</text></inputEntry>
         <inputEntry id="ie_10"><text>list contains(user_effective_permissions, "release_batch")</text></inputEntry>
         <inputEntry id="ie_11"><text>false</text></inputEntry>
         <outputEntry id="oe_12"><text>true</text></outputEntry>
       </rule>
       <rule id="rule_13">
-        <description>No finding</description>
+        <description>No finding || Requirements: CS-BR-01 (mandatory). Source: A11 15 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature". Gate decisions: D1. Interpretations: none. Basis: CS-BR-01: interpretation: shaped by gate decisions D1; interpretation text in the register.</description>
         <inputEntry id="ie_14"><text>-</text></inputEntry>
         <inputEntry id="ie_15"><text>-</text></inputEntry>
         <inputEntry id="ie_16"><text>-</text></inputEntry>
@@ -28,7 +28,7 @@
     </decisionTable>
   </decision>
   <decision id="cs_br_02" name="CS-BR-02 batch_release_signature">
-    <description>Steps 1-3 of CS-BR-02. Hit policy FIRST.</description>
+    <description>Steps 1-3 of CS-BR-02. Hit policy FIRST. Requirements: CS-BR-02 (mandatory). Source: A11 15 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature". Gate decisions: D1 (chosen: A: stricter of both for every system). Interpretations: none. Basis: CS-BR-02: interpretation: shaped by gate decisions D1.</description>
     <informationRequirement id="ir_cs_br_02__in_signatures_batch_release_requires_signature"><requiredInput href="#in_signatures_batch_release_requires_signature"/></informationRequirement>
     <informationRequirement id="ir_cs_br_02__in_system_electronic_signatures_used"><requiredInput href="#in_system_electronic_signatures_used"/></informationRequirement>
     <decisionTable id="dt_cs_br_02" hitPolicy="FIRST">
@@ -37,21 +37,21 @@
       <output id="out_22" label="status" name="status" typeRef="string"/>
       <output id="out_23" label="findings" name="findings"/>
       <rule id="rule_24">
-        <description>Step 1: signature required but electronic signatures not used -&gt; invalid_input (inconsistent)</description>
+        <description>Step 1: signature required but electronic signatures not used -&gt; invalid_input (inconsistent) || Requirements: CS-BR-02 (mandatory). Source: A11 15 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature". Gate decisions: D1. Interpretations: none. Basis: CS-BR-02: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_25"><text>true</text></inputEntry>
         <inputEntry id="ie_26"><text>false</text></inputEntry>
         <outputEntry id="oe_27"><text>"invalid_input"</text></outputEntry>
         <outputEntry id="oe_28"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_29">
-        <description>Step 3: batch release requires a signature -&gt; compliant</description>
+        <description>Step 3: batch release requires a signature -&gt; compliant || Requirements: CS-BR-02 (mandatory). Source: A11 15 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature". Gate decisions: D1. Interpretations: none. Basis: CS-BR-02: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_30"><text>true</text></inputEntry>
         <inputEntry id="ie_31"><text>-</text></inputEntry>
         <outputEntry id="oe_32"><text>"findings"</text></outputEntry>
         <outputEntry id="oe_33"><text>[]</text></outputEntry>
       </rule>
       <rule id="rule_34">
-        <description>Step 3: otherwise finding signatures.batch_release_requires_signature</description>
+        <description>Step 3: otherwise finding signatures.batch_release_requires_signature || Requirements: CS-BR-02 (mandatory). Source: A11 15 [should] [verified against source/official/annex11_2011.txt (2026-12-23)]: "When a system is used for batch certification and release, only Qualified Persons can certify release, and the system clearly identifies and records the person releasing or certifying, using an electronic signature". Gate decisions: D1. Interpretations: none. Basis: CS-BR-02: interpretation: shaped by gate decisions D1.</description>
         <inputEntry id="ie_35"><text>-</text></inputEntry>
         <inputEntry id="ie_36"><text>-</text></inputEntry>
         <outputEntry id="oe_37"><text>"findings"</text></outputEntry>

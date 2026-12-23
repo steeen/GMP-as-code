@@ -41,6 +41,10 @@ Part of **[CS-AT-01](../logic-index.md#cs-at-01)** — Audit trail is enabled fo
 
 Steps 2-3 of CS-AT-01: in_scope = gmp_relevant; finding = gmp_relevant and audit trail disabled.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* IC-01
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_at_audit_trail.dmn#L4).
 
 | # | When `record_gmp_relevant` | When `record_audit_trail_enabled` | Then `in_scope` | Then `is_finding` | Why |
@@ -65,6 +69,10 @@ Part of **[CS-AT-01](../logic-index.md#cs-at-01)** — Audit trail is enabled fo
 
 Step 2 of CS-AT-01: no GMP-relevant record type -> not_applicable.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* IC-01
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 36](../../rules/a11_at_audit_trail.dmn#L36).
 
 | # | When `gmp_relevant_record_type_count` | Then `status` | Why |
@@ -86,6 +94,10 @@ Step 2 of CS-AT-01: no GMP-relevant record type -> not_applicable.
 Part of **[CS-AT-02](../logic-index.md#cs-at-02)** — Audit trail entries cannot be edited or deleted *(mandatory)*
 
 Step 2 of CS-AT-02: a role whose permissions contain edit_audit_trail or delete_audit_trail.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* IC-03
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 54](../../rules/a11_at_audit_trail.dmn#L54).
 
@@ -109,6 +121,10 @@ Part of **[CS-AT-03](../logic-index.md#cs-at-03)** — GMP users cannot disable 
 
 Step 2 of CS-AT-03: active user whose effective permissions contain (disable_audit_trail or change_system_time) and at least one value of gmp_permissions (create_record, modify_record, delete_record, approve_record, sign, release_batch).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 72](../../rules/a11_at_audit_trail.dmn#L72).
 
 | # | When `user_status` | When `user_effective_permissions` | Then `is_finding` | Why |
@@ -131,6 +147,10 @@ Step 2 of CS-AT-03: active user whose effective permissions contain (disable_aud
 Part of **[CS-AT-04](../logic-index.md#cs-at-04)** — The audit trail records create, modify, delete and confirm actions *(mandatory)*
 
 Rule of CS-AT-04 (The audit trail records create, modify, delete and confirm actions).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 94](../../rules/a11_at_audit_trail.dmn#L94).
 
@@ -156,6 +176,10 @@ Rule of CS-AT-04 (The audit trail records create, modify, delete and confirm act
 Part of **[CS-AT-05](../logic-index.md#cs-at-05)** — Each audit trail entry records who, when, which record, what action, old value and new value *(mandatory)*
 
 Rule of CS-AT-05 (Each audit trail entry records who, when, which record, what action, old value and new value).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 127](../../rules/a11_at_audit_trail.dmn#L127).
 
@@ -184,6 +208,10 @@ Part of **[CS-AT-06](../logic-index.md#cs-at-06)** — A reason is required when
 
 Steps 2-3 of CS-AT-06: in_scope = gmp_relevant; finding = gmp_relevant and no enforced reason.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 170](../../rules/a11_at_audit_trail.dmn#L170).
 
 | # | When `record_gmp_relevant` | When `record_reason_for_change_required` | Then `in_scope` | Then `is_finding` | Why |
@@ -208,6 +236,10 @@ Part of **[CS-AT-06](../logic-index.md#cs-at-06)** — A reason is required when
 
 Step 2 of CS-AT-06: no GMP-relevant record type -> not_applicable.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 202](../../rules/a11_at_audit_trail.dmn#L202).
 
 | # | When `gmp_relevant_record_type_count` | Then `status` | Why |
@@ -229,6 +261,10 @@ Step 2 of CS-AT-06: no GMP-relevant record type -> not_applicable.
 Part of **[CS-AT-07](../logic-index.md#cs-at-07)** — The audit trail is retained at least as long as the records it covers *(mandatory)*
 
 Steps 3-4 of CS-AT-07. null retention = indefinite. A record type retained longer than the audit trail (or indefinitely while the audit trail is not) is a finding.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 220](../../rules/a11_at_audit_trail.dmn#L220).
 
@@ -257,6 +293,10 @@ Part of **[CS-AT-07](../logic-index.md#cs-at-07)** — The audit trail is retain
 
 Step 2 of CS-AT-07: G (GMP-relevant record types) empty -> not_applicable.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 273](../../rules/a11_at_audit_trail.dmn#L273).
 
 | # | When `gmp_relevant_record_type_count` | Then `status` | Why |
@@ -278,6 +318,10 @@ Step 2 of CS-AT-07: G (GMP-relevant record types) empty -> not_applicable.
 Part of **[CS-AT-08](../logic-index.md#cs-at-08)** — The audit trail is available in human-readable form and as an electronic copy *(mixed)*
 
 Rule of CS-AT-08 (The audit trail is available in human-readable form and as an electronic copy).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant)
+
+*Interpretations:* none
 
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 291](../../rules/a11_at_audit_trail.dmn#L291).
 
@@ -302,6 +346,10 @@ Rule of CS-AT-08 (The audit trail is available in human-readable form and as an 
 Part of **[CS-AT-09](../logic-index.md#cs-at-09)** — The audit trail is reviewed at least every audit_trail_review_interval_days *(mandatory)*
 
 Steps 2-5 of CS-AT-09: not yet in GMP use, date after the evaluation date, E3 for audit_trail_review_interval_days, base of the interval (IC-06).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 323](../../rules/a11_at_audit_trail.dmn#L323).
 
@@ -330,6 +378,10 @@ Steps 2-5 of CS-AT-09: not yet in GMP use, date after the evaluation date, E3 fo
 Part of **[CS-AT-09](../logic-index.md#cs-at-09)** — The audit trail is reviewed at least every audit_trail_review_interval_days *(mandatory)*
 
 Steps 6-8 of CS-AT-09. The glue computes computed_due_date = base_date + audit_trail_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 385](../../rules/a11_at_audit_trail.dmn#L385).
 

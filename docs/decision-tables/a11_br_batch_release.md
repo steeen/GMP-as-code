@@ -30,6 +30,10 @@ Part of **[CS-BR-01](../logic-index.md#cs-br-01)** — Only Qualified Persons ca
 
 Step 2 of CS-BR-01: active user who can release batches and is not a Qualified Person.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_br_batch_release.dmn#L4).
 
 | # | When `user_status` | When `user_effective_permissions` | When `user_qualified_person` | Then `is_finding` | Why |
@@ -53,6 +57,10 @@ Step 2 of CS-BR-01: active user who can release batches and is not a Qualified P
 Part of **[CS-BR-02](../logic-index.md#cs-br-02)** — Batch release is recorded with an electronic signature that identifies the releasing person *(mandatory)*
 
 Steps 1-3 of CS-BR-02.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 30](../../rules/a11_br_batch_release.dmn#L30).
 

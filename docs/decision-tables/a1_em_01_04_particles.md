@@ -31,6 +31,10 @@ Requirements A1-EM-01 (decision 'monitoring_particles': Table 5 -> Effective act
 
 Table 5 of EU GMP Annex 1 (paragraph 9.15). Values taken from source/tables.yaml. cell_status 'limit' = the cell holds a number; otherwise the cell is empty and the status says why.
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 4](../../rules/a1_em_01_04_particles.dmn#L4).
 
 | # | When `grade` | When `state` | When `size` | Then `table_limit` | Then `cell_status` | Why |
@@ -49,8 +53,8 @@ Table 5 of EU GMP Annex 1 (paragraph 9.15). Values taken from source/tables.yaml
 | 12 | `C` | `in_operation` | `5.0` | `29300` | `limit` | Table 5 (9.15): 29300 particles/m3 |
 | 13 | `D` | `at_rest` | `0.5` | `3520000` | `limit` | Table 5 (9.15): 3520000 particles/m3 |
 | 14 | `D` | `at_rest` | `5.0` | `29300` | `limit` | Table 5 (9.15): 29300 particles/m3 |
-| 15 | `D` | `in_operation` | `0.5` | **empty** | `not_predetermined_a` | Table 5 (9.15): empty cell, 'not predetermined (a)' |
-| 16 | `D` | `in_operation` | `5.0` | **empty** | `not_predetermined_a` | Table 5 (9.15): empty cell, 'not predetermined (a)' |
+| 15 | `D` | `in_operation` | `0.5` | **empty** | `not_predetermined_a` | Table 5 (9.15): empty cell, 'not predetermined (a)' - footnote (a): Grade D in operation: limits to be established by the manufacturer based on a risk assessment and routine data. |
+| 16 | `D` | `in_operation` | `5.0` | **empty** | `not_predetermined_a` | Table 5 (9.15): empty cell, 'not predetermined (a)' - footnote (a): Grade D in operation: limits to be established by the manufacturer based on a risk assessment and routine data. |
 
 <details>
 <summary>What the inputs mean</summary>
@@ -68,6 +72,10 @@ Table 5 of EU GMP Annex 1 (paragraph 9.15). Values taken from source/tables.yaml
 Part of **[A1-EM-01](../logic-index.md#a1-em-01)** — Monitoring of total particles: action limit according to Table 5 and alert level *(mandatory)*
 
 Step 3 of A1-EM-01. A company action limit may be stricter (9.9), not looser. step = 'continue' if there is an effective action limit; otherwise the outcome to stop with.
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 145](../../rules/a1_em_01_04_particles.dmn#L145).
 
@@ -94,6 +102,10 @@ Step 3 of A1-EM-01. A company action limit may be stricter (9.9), not looser. st
 Part of **[A1-EM-01](../logic-index.md#a1-em-01)** — Monitoring of total particles: action limit according to Table 5 and alert level *(mandatory)*
 
 Steps 4-7 of A1-EM-01.
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 191](../../rules/a1_em_01_04_particles.dmn#L191).
 
@@ -123,6 +135,10 @@ Part of **[A1-EM-04](../logic-index.md#a1-em-04)** — Series of low >= 5 um cou
 
 A1-EM-04 uses the action limit from Table 5 for grade A, in operation, >= 5 um.
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 245](../../rules/a1_em_01_04_particles.dmn#L245).
 
 | # | Then `grade` | Then `state` | Then `size` | Why |
@@ -142,6 +158,10 @@ A1-EM-04 uses the action limit from Table 5 for grade A, in operation, >= 5 um.
 Part of **[A1-EM-04](../logic-index.md#a1-em-04)** — Series of low >= 5 um counts in grade A *(mandatory)*
 
 Steps 2-5 of A1-EM-04. The glue code computes max_count (highest count) and longest_run_above_zero (longest run of consecutive counts > 0). 'Regular but not consecutive' remains a judgement by QA (open norm).
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 259](../../rules/a1_em_01_04_particles.dmn#L259).
 
