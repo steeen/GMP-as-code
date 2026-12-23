@@ -34,6 +34,10 @@ Part of **[CS-AC-01](../logic-index.md#cs-ac-01)** — Access requires authentic
 
 Rule of CS-AC-01 (Access requires authentication; no anonymous access).
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 4](../../rules/a11_ac_access.dmn#L4).
 
 | # | When `security_authentication_required` | When `security_anonymous_access_enabled` | Then `finding` | Why |
@@ -57,6 +61,10 @@ Rule of CS-AC-01 (Access requires authentication; no anonymous access).
 Part of **[CS-AC-02](../logic-index.md#cs-ac-02)** — Active users hold only the roles approved for them *(mandatory)*
 
 Steps 2-3 of CS-AC-02. The glue passes whether an approved_access entry with the same user_id (exact) exists and how many of the user's roles are not in that entry's roles.
+
+*Gate decisions:* D7 (chosen: B: non_compliant)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 32](../../rules/a11_ac_access.dmn#L32).
 
@@ -83,6 +91,10 @@ Part of **[CS-AC-03](../logic-index.md#cs-ac-03)** — Shared accounts hold read
 
 Step 2 of CS-AC-03: active shared account whose effective permissions contain any value not in read_only_permissions (read_record, view_audit_trail). The list in the cell is vocabularies.permissions minus read_only_permissions.
 
+*Gate decisions:* D4 (chosen: A: shared accounts allowed with read-only permissions)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 65](../../rules/a11_ac_access.dmn#L65).
 
 | # | When `user_status` | When `user_shared` | When `user_effective_permissions` | Then `is_finding` | Why |
@@ -107,6 +119,10 @@ Part of **[CS-AC-04](../logic-index.md#cs-ac-04)** — No active user is both ad
 
 Step 2 of CS-AC-04: active user with at least one admin_permissions value and at least one gmp_permissions value.
 
+*Gate decisions:* D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 91](../../rules/a11_ac_access.dmn#L91).
 
 | # | When `user_status` | When `user_effective_permissions` | Then `is_finding` | Why |
@@ -129,6 +145,10 @@ Step 2 of CS-AC-04: active user with at least one admin_permissions value and at
 Part of **[CS-AC-05](../logic-index.md#cs-ac-05)** — Creation, change and cancellation of access authorisations are recorded *(mandatory)*
 
 Rule of CS-AC-05 (Creation, change and cancellation of access authorisations are recorded).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 113](../../rules/a11_ac_access.dmn#L113).
 
@@ -155,6 +175,10 @@ Rule of CS-AC-05 (Creation, change and cancellation of access authorisations are
 Part of **[CS-AC-06](../logic-index.md#cs-ac-06)** — Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this *(recommendation)*
 
 Rule of CS-AC-06 (Sessions time out after at most max_inactivity_timeout_minutes of inactivity, and users cannot disable this).
+
+*Gate decisions:* D2 (chosen: B: keep as executable, report as recommendation rather than non_compliant)
+
+*Interpretations:* none
 
 **Collect**: every row whose conditions hold applies, and all their results are collected. XML: [line 153](../../rules/a11_ac_access.dmn#L153).
 

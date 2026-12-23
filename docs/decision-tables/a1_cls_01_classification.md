@@ -28,16 +28,20 @@ Requirement A1-CLS-01 from register/annex1.yaml. Decision 'classification'.
 
 Table 1 of EU GMP Annex 1 (paragraph 4.27). Values taken from source/tables.yaml. cell_status 'limit' = the cell holds a number; otherwise the cell is empty and the status says why.
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 4](../../rules/a1_cls_01_classification.dmn#L4).
 
 | # | When `grade` | When `state` | When `size` | Then `table_limit` | Then `cell_status` | Why |
 |---|---|---|---|---|---|---|
 | 1 | `A` | `at_rest` | `0.5` | `3520` | `limit` | Table 1 (4.27): 3520 particles/m3 |
-| 2 | `A` | `at_rest` | `5.0` | **empty** | `not_specified_a` | Table 1 (4.27): empty cell, 'not specified (a)' |
+| 2 | `A` | `at_rest` | `5.0` | **empty** | `not_specified_a` | Table 1 (4.27): empty cell, 'not specified (a)' - footnote (a): Classification including >= 5 um particles may be considered where indicated by the CCS or historical trends. |
 | 3 | `A` | `in_operation` | `0.5` | `3520` | `limit` | Table 1 (4.27): 3520 particles/m3 |
-| 4 | `A` | `in_operation` | `5.0` | **empty** | `not_specified_a` | Table 1 (4.27): empty cell, 'not specified (a)' |
+| 4 | `A` | `in_operation` | `5.0` | **empty** | `not_specified_a` | Table 1 (4.27): empty cell, 'not specified (a)' - footnote (a): Classification including >= 5 um particles may be considered where indicated by the CCS or historical trends. |
 | 5 | `B` | `at_rest` | `0.5` | `3520` | `limit` | Table 1 (4.27): 3520 particles/m3 |
-| 6 | `B` | `at_rest` | `5.0` | **empty** | `not_specified_a` | Table 1 (4.27): empty cell, 'not specified (a)' |
+| 6 | `B` | `at_rest` | `5.0` | **empty** | `not_specified_a` | Table 1 (4.27): empty cell, 'not specified (a)' - footnote (a): Classification including >= 5 um particles may be considered where indicated by the CCS or historical trends. |
 | 7 | `B` | `in_operation` | `0.5` | `352000` | `limit` | Table 1 (4.27): 352000 particles/m3 |
 | 8 | `B` | `in_operation` | `5.0` | `2930` | `limit` | Table 1 (4.27): 2930 particles/m3 |
 | 9 | `C` | `at_rest` | `0.5` | `352000` | `limit` | Table 1 (4.27): 352000 particles/m3 |
@@ -46,8 +50,8 @@ Table 1 of EU GMP Annex 1 (paragraph 4.27). Values taken from source/tables.yaml
 | 12 | `C` | `in_operation` | `5.0` | `29300` | `limit` | Table 1 (4.27): 29300 particles/m3 |
 | 13 | `D` | `at_rest` | `0.5` | `3520000` | `limit` | Table 1 (4.27): 3520000 particles/m3 |
 | 14 | `D` | `at_rest` | `5.0` | `29300` | `limit` | Table 1 (4.27): 29300 particles/m3 |
-| 15 | `D` | `in_operation` | `0.5` | **empty** | `not_predetermined_b` | Table 1 (4.27): empty cell, 'not predetermined (b)' |
-| 16 | `D` | `in_operation` | `5.0` | **empty** | `not_predetermined_b` | Table 1 (4.27): empty cell, 'not predetermined (b)' |
+| 15 | `D` | `in_operation` | `0.5` | **empty** | `not_predetermined_b` | Table 1 (4.27): empty cell, 'not predetermined (b)' - footnote (b): Grade D in operation: no predetermined limits; the manufacturer establishes them based on a risk assessment and routine data. |
+| 16 | `D` | `in_operation` | `5.0` | **empty** | `not_predetermined_b` | Table 1 (4.27): empty cell, 'not predetermined (b)' - footnote (b): Grade D in operation: no predetermined limits; the manufacturer establishes them based on a risk assessment and routine data. |
 
 <details>
 <summary>What the inputs mean</summary>
@@ -65,6 +69,10 @@ Table 1 of EU GMP Annex 1 (paragraph 4.27). Values taken from source/tables.yaml
 Part of **[A1-CLS-01](../logic-index.md#a1-cls-01)** — Classification by total particles according to Table 1 *(mandatory)*
 
 Steps 3-5 of the rule of A1-CLS-01.
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 145](../../rules/a1_cls_01_classification.dmn#L145).
 

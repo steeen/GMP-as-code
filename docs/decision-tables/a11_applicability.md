@@ -32,6 +32,10 @@ applies_if conditions of CS-BR-01, CS-BR-02, CS-ES-01, CS-ES-02, CS-ES-03, CS-ES
 
 applies_if "system.holds_batch_release_records == true" of CS-RC-03.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_applicability.dmn#L4).
 
 | # | When `system_holds_batch_release_records` | Then `applicability` | Why |
@@ -52,6 +56,10 @@ applies_if "system.holds_batch_release_records == true" of CS-RC-03.
 ## Applicability part11_300_scope
 
 applies_if "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password" of CS-PW-01.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope)
+
+*Interpretations:* IC-08, IC-09
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 27](../../rules/a11_applicability.dmn#L27).
 
@@ -80,6 +88,10 @@ applies_if "system.electronic_signatures_used == true and signatures.method == n
 ## Applicability part11_300_scope_local_passwords
 
 applies_if "system.electronic_signatures_used == true and signatures.method == non_biometric and signatures.components contains user_id and signatures.components contains password and security.password_authentication == local" of CS-PW-02, CS-PW-03, CS-PW-04, CS-PW-05, CS-PW-06, CS-PW-07, CS-PW-10.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope), D6a (chosen: B: yes, with a periodic check of identification codes and passwords), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input), D6b (chosen: A: no; lockout_threshold == null is non_compliant), D6c (chosen: A: yes; alert_on_lockout == true is compliant)
+
+*Interpretations:* IC-06
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 95](../../rules/a11_applicability.dmn#L95).
 
@@ -112,6 +124,10 @@ applies_if "system.electronic_signatures_used == true and signatures.method == n
 
 applies_if "system.electronic_signatures_used == true" of CS-ES-01, CS-ES-02, CS-ES-03, CS-ES-04, CS-ES-05, CS-ES-06, CS-ES-10.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D4 (chosen: A: shared accounts allowed with read-only permissions)
+
+*Interpretations:* IC-03, IC-08
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 189](../../rules/a11_applicability.dmn#L189).
 
 | # | When `system_electronic_signatures_used` | Then `applicability` | Why |
@@ -132,6 +148,10 @@ applies_if "system.electronic_signatures_used == true" of CS-ES-01, CS-ES-02, CS
 ## Applicability non_biometric_signatures
 
 applies_if "system.electronic_signatures_used == true and signatures.method == non_biometric" of CS-ES-07, CS-ES-08, CS-ES-09.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D5 (chosen: B: password, PIN or biometric)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 212](../../rules/a11_applicability.dmn#L212).
 
@@ -156,6 +176,10 @@ applies_if "system.electronic_signatures_used == true and signatures.method == n
 ## Applicability batch_certification
 
 applies_if "system.used_for_batch_certification == true" of CS-BR-01, CS-BR-02.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 252](../../rules/a11_applicability.dmn#L252).
 

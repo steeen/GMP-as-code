@@ -31,6 +31,10 @@ Part of **[CS-CC-01](../logic-index.md#cs-cc-01)** — Every configuration chang
 
 Step 2 of CS-CC-01. The glue passes whether change_control_ref is null and its visible length = number of characters other than space, tab, carriage return and line feed.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_cc_pr_change_review.dmn#L4).
 
 | # | When `change_control_ref_is_null` | When `change_control_ref_visible_length` | Then `is_finding` | Why |
@@ -54,6 +58,10 @@ Step 2 of CS-CC-01. The glue passes whether change_control_ref is null and its v
 Part of **[CS-PR-01](../logic-index.md#cs-pr-01)** — The system is periodically evaluated at least every periodic_review_interval_days *(mandatory)*
 
 Steps 2-5 of CS-PR-01: not yet in GMP use, date after the evaluation date, E3 for periodic_review_interval_days, base of the interval (IC-06).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 32](../../rules/a11_cc_pr_change_review.dmn#L32).
 
@@ -82,6 +90,10 @@ Steps 2-5 of CS-PR-01: not yet in GMP use, date after the evaluation date, E3 fo
 Part of **[CS-PR-01](../logic-index.md#cs-pr-01)** — The system is periodically evaluated at least every periodic_review_interval_days *(mandatory)*
 
 Steps 6-8 of CS-PR-01. The glue computes computed_due_date = base_date + periodic_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 94](../../rules/a11_cc_pr_change_review.dmn#L94).
 

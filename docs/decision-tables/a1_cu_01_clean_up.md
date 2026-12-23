@@ -28,6 +28,10 @@ Requirement A1-CU-01 from register/annex1.yaml. Decision 'clean_up'. A guidance 
 
 Paragraph 4.29 / table 5 note 1: clean-up in less than 20 minutes (guidance value, not a hard limit).
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 4](../../rules/a1_cu_01_clean_up.dmn#L4).
 
 | # | Then `guidance_minutes` | Why |
@@ -47,6 +51,10 @@ Paragraph 4.29 / table 5 note 1: clean-up in less than 20 minutes (guidance valu
 Part of **[A1-CU-01](../logic-index.md#a1-cu-01)** — Clean-up to at-rest limits *(mandatory)*
 
 minutes < guidance value -> within_guidance; the guidance value itself is therefore already above_guidance.
+
+*Gate decisions:* none
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 14](../../rules/a1_cu_01_clean_up.dmn#L14).
 

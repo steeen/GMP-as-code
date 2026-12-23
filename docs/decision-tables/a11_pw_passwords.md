@@ -38,6 +38,10 @@ Part of **[CS-PW-01](../logic-index.md#cs-pw-01)** — No two accounts have the 
 
 Steps 2-3 of CS-PW-01. The glue groups all accounts (active and disabled, IC-08) by user_id_key (ASCII A-Z -> a-z only, IC-09) and passes the size of the account's group.
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope)
+
+*Interpretations:* IC-08, IC-09
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_pw_passwords.dmn#L4).
 
 | # | When `user_id_key_account_count` | Then `is_finding` | Why |
@@ -59,6 +63,10 @@ Steps 2-3 of CS-PW-01. The glue groups all accounts (active and disabled, IC-08)
 Part of **[CS-PW-02](../logic-index.md#cs-pw-02)** — Passwords expire after at most max_password_age_days, or never expire with a current periodic credential check *(mandatory)*
 
 Steps 1-5 of CS-PW-02 (D6a, D8).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope), D6a (chosen: B: yes, with a periodic check of identification codes and passwords), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 22](../../rules/a11_pw_passwords.dmn#L22).
 
@@ -90,6 +98,10 @@ Part of **[CS-PW-02](../logic-index.md#cs-pw-02)** — Passwords expire after at
 
 Steps 5-7 of CS-PW-02. The glue computes computed_due_date = base_date + credential_review_interval_days calendar days (due_date_in_range false if after 9999-12-31). No due_date output (see the register).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope), D6a (chosen: B: yes, with a periodic check of identification codes and passwords), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 110](../../rules/a11_pw_passwords.dmn#L110).
 
 | # | When `periodic_check_needed` | When `due_date_in_range` | When `evaluation_date` | Then `status` | Then `findings` | Why |
@@ -116,6 +128,10 @@ Part of **[CS-PW-03](../logic-index.md#cs-pw-03)** — Passwords have at least m
 
 Rule of CS-PW-03 (Passwords have at least min_password_length characters).
 
+*Gate decisions:* D3 (chosen: B: only within the 11.300 scope)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 156](../../rules/a11_pw_passwords.dmn#L156).
 
 | # | When `security_password_min_length` | Then `status` | Then `findings` | Why |
@@ -138,6 +154,10 @@ Part of **[CS-PW-04](../logic-index.md#cs-pw-04)** — Passwords require at leas
 
 Rule of CS-PW-04 (Passwords require at least min_password_character_classes character classes).
 
+*Gate decisions:* D3 (chosen: B: only within the 11.300 scope)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 178](../../rules/a11_pw_passwords.dmn#L178).
 
 | # | When `security_password_character_classes_required` | Then `status` | Then `findings` | Why |
@@ -159,6 +179,10 @@ Rule of CS-PW-04 (Passwords require at least min_password_character_classes char
 Part of **[CS-PW-05](../logic-index.md#cs-pw-05)** — Accounts lock after at most max_failed_login_attempts consecutive failed log-ins *(mandatory)*
 
 Steps 2-3 of CS-PW-05 (D6b: no lockout is non_compliant).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope), D6b (chosen: A: no; lockout_threshold == null is non_compliant)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 200](../../rules/a11_pw_passwords.dmn#L200).
 
@@ -183,6 +207,10 @@ Part of **[CS-PW-06](../logic-index.md#cs-pw-06)** — Failed log-in attempts ar
 
 Rule of CS-PW-06 (Failed log-in attempts are recorded).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 228](../../rules/a11_pw_passwords.dmn#L228).
 
 | # | When `security_failed_logins_logged` | Then `status` | Then `findings` | Why |
@@ -205,6 +233,10 @@ Part of **[CS-PW-07](../logic-index.md#cs-pw-07)** — Attempted unauthorised us
 
 Rule of CS-PW-07 (Attempted unauthorised use is reported automatically to the security function).
 
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope), D6c (chosen: A: yes; alert_on_lockout == true is compliant)
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 249](../../rules/a11_pw_passwords.dmn#L249).
 
 | # | When `security_alert_on_lockout` | Then `status` | Then `findings` | Why |
@@ -226,6 +258,10 @@ Rule of CS-PW-07 (Attempted unauthorised use is reported automatically to the se
 Part of **[CS-PW-10](../logic-index.md#cs-pw-10)** — Issued identification codes and passwords are periodically checked at least every credential_review_interval_days *(mandatory)*
 
 Steps 2-5 of CS-PW-10: not yet in GMP use, date after the evaluation date, E3 for credential_review_interval_days, base of the interval (IC-06).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope), D6a (chosen: B: yes, with a periodic check of identification codes and passwords), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 270](../../rules/a11_pw_passwords.dmn#L270).
 
@@ -254,6 +290,10 @@ Steps 2-5 of CS-PW-10: not yet in GMP use, date after the evaluation date, E3 fo
 Part of **[CS-PW-10](../logic-index.md#cs-pw-10)** — Issued identification codes and passwords are periodically checked at least every credential_review_interval_days *(mandatory)*
 
 Steps 6-8 of CS-PW-10. The glue computes computed_due_date = base_date + credential_review_interval_days calendar days; due_date_in_range is false when that date would be after 9999-12-31 (value_ranges.date_arithmetic). The interval is met on its due date. due_date is null on every outcome other than compliant and non_compliant.
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system), D3 (chosen: B: only within the 11.300 scope), D6a (chosen: B: yes, with a periodic check of identification codes and passwords), D8 (chosen: As provisional: days; first interval from operational_since; missing item = invalid_input)
+
+*Interpretations:* IC-06
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 332](../../rules/a11_pw_passwords.dmn#L332).
 

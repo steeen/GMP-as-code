@@ -29,7 +29,7 @@ Shared tables of register/annex11_part11.yaml: conventions.company_parameters (r
 
 ## Company parameter ranges
 
-conventions.company_parameters: allowed integer range per company parameter (V8). A parameter that is present but not an integer within [minimum, maximum] is invalid_input; absent is parameter_missing. No parameter has a default.
+conventions.company_parameters: allowed integer range per company parameter (V8). A parameter that is present but not an integer within [minimum, maximum] is invalid_input; absent is parameter_missing. No parameter has a default. Register convention (company_parameters, validation V8) of register/annex11_part11.yaml v0.2.3; evaluation mechanics, no source paragraph of its own. Basis: register convention.
 
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 4](../../rules/a11_common.dmn#L4).
 
@@ -57,7 +57,7 @@ conventions.company_parameters: allowed integer range per company parameter (V8)
 
 ## Company parameter check (E3)
 
-E3 for requirements whose rule starts with '1. E1-E3.' and that have parameters (CS-AC-06, CS-PW-03, CS-PW-04, CS-PW-05). parameter_status comes from the V8 validation in the glue: 'invalid' (some parameter present but out of range), else 'missing' (some parameter absent), else 'valid'.
+E3 for requirements whose rule starts with '1. E1-E3.' and that have parameters (CS-AC-06, CS-PW-03, CS-PW-04, CS-PW-05). parameter_status comes from the V8 validation in the glue: 'invalid' (some parameter present but out of range), else 'missing' (some parameter absent), else 'valid'. Register convention (evaluation_order E3, validation V8) of register/annex11_part11.yaml v0.2.3; evaluation mechanics, no source paragraph of its own. Basis: register convention.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 73](../../rules/a11_common.dmn#L73).
 
@@ -78,7 +78,7 @@ E3 for requirements whose rule starts with '1. E1-E3.' and that have parameters 
 
 ## Severity per requirement
 
-Severity of every executable requirement (conventions.severity, decision D2).
+Severity of every executable requirement (conventions.severity, decision D2). Register convention (severity S1-S5, D2) of register/annex11_part11.yaml v0.2.3; evaluation mechanics, no source paragraph of its own. Basis: register convention.
 
 **Unique match**: at most one row can match the inputs; that row gives the result. XML: [line 96](../../rules/a11_common.dmn#L96).
 
@@ -144,7 +144,7 @@ Severity of every executable requirement (conventions.severity, decision D2).
 
 ## Finding routing (S1-S3)
 
-Which output list a finding goes to. finding_label is null for requirements whose rule does not label findings; only severity mixed (CS-AT-08) labels them.
+Which output list a finding goes to. finding_label is null for requirements whose rule does not label findings; only severity mixed (CS-AT-08) labels them. Register convention (severity S1-S3, D2) of register/annex11_part11.yaml v0.2.3; evaluation mechanics, no source paragraph of its own. Basis: register convention.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 344](../../rules/a11_common.dmn#L344).
 
@@ -167,7 +167,7 @@ Which output list a finding goes to. finding_label is null for requirements whos
 
 ## Outcome from findings (S1-S3)
 
-Outcome once the rule steps have produced their findings (routed by 'Finding routing').
+Outcome once the rule steps have produced their findings (routed by 'Finding routing'). Register convention (severity S1-S3, D2) of register/annex11_part11.yaml v0.2.3; evaluation mechanics, no source paragraph of its own. Basis: register convention.
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 378](../../rules/a11_common.dmn#L378).
 

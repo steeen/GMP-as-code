@@ -30,6 +30,10 @@ Part of **[CS-VA-01](../logic-index.md#cs-va-01)** — The application is valida
 
 Rule of CS-VA-01 (The application is validated before and during GMP use).
 
+*Gate decisions:* none
+
+*Interpretations:* none
+
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 4](../../rules/a11_va_validation.dmn#L4).
 
 | # | When `system_operational_since` | When `system_validation_status` | Then `status` | Then `findings` | Why |
@@ -53,6 +57,10 @@ Rule of CS-VA-01 (The application is validated before and during GMP use).
 Part of **[CS-VA-02](../logic-index.md#cs-va-02)** — The IT infrastructure is qualified *(mandatory)*
 
 Rule of CS-VA-02 (The IT infrastructure is qualified).
+
+*Gate decisions:* D1 (chosen: A: stricter of both for every system)
+
+*Interpretations:* none
 
 **First match**: the rows are read from top to bottom and the first row whose conditions all hold gives the result. XML: [line 37](../../rules/a11_va_validation.dmn#L37).
 
