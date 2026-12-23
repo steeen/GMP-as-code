@@ -6,11 +6,17 @@ This project turns defined parts of the GMP regulations into a requirements regi
 
 ![Project status](docs/status.svg)
 
+**New to GMP or to software?** [docs/how-the-rules-work.md](docs/how-the-rules-work.md) explains, with worked examples, how a sentence of a regulation becomes a checked rule and how to read the decision tables.
+
+**Looking for the code behind a rule?** [docs/logic-index.md](docs/logic-index.md) lists every requirement per branch and topic, with one-click links to its paragraph, its DMN decision tables (also as [readable tables](docs/decision-tables/), no XML), its Python reference function and its test cases.
+
 **Start here:** [docs/overview.md](docs/overview.md) explains the project in one minute, with an intuitive picture, the GMP hierarchy and a map of which regulation covers which part of pharmaceutical production (also as [PDF](docs/overview.pdf)).
 
 | Document | Contents |
 |---|---|
 | [Overview](docs/overview.md) | Summary, intuitive explanation, regulatory map, roadmap |
+| [How the rules work](docs/how-the-rules-work.md) | For non-specialists: from a sentence of the regulation to a checked result, two worked examples, what the outcomes mean, why the results can be trusted |
+| [Logic index](docs/logic-index.md) | Generated: per branch and topic, every requirement with links to its paragraph, DMN decisions, reference function and cases; also from paragraph to requirement. Every DMN decision table as a readable table in [docs/decision-tables/](docs/decision-tables/) |
 | [Status tables](docs/overview-status.md) | Generated: domains, references, requirements, regulatory watch |
 | [Explanation of branch 1](docs/explanation.md) | Annex 1, interpretation choices, technical design ([PDF](docs/explanation.pdf)) |
 | [Explanation of branch 2](docs/explanation-annex11.md) | Annex 11 and Part 11, checking a configuration export, gate decisions, limits ([PDF](docs/explanation-annex11.pdf)) |
@@ -132,6 +138,7 @@ python tools/build_ambiguities.py --check  # ambiguities document current with t
 cd rules && python -m pytest -q; cd ..   # DMN smoke tests (all branches)
 cd reference && python -m pytest -q; cd ..  # reference tests (all branches)
 python tools/build_overview.py         # regenerate the overviews (CI checks they are current)
+python tools/build_logic_index.py      # regenerate docs/logic-index.md and docs/decision-tables/ (CI checks they are current)
 ```
 
 Calling a decision:
